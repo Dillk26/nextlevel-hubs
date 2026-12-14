@@ -1,0 +1,2193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jeff Zarabi's Algebra B Test Prep Hub — Units 3E & 3F</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap');
+
+    body {
+      background: #f8fafc;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .math-expr {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      letter-spacing: -0.02em;
+    }
+
+    .glass-header {
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(12px);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+    }
+
+    .card-hover {
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .svg-grid-interactive {
+      cursor: crosshair;
+      touch-action: manipulation;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP STICKY HEADER -->
+  <header class="glass-header text-white sticky top-0 z-40 border-b border-slate-800 shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-emerald-400 flex items-center justify-center font-extrabold text-lg shadow-md">
+          JZ
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-extrabold text-base sm:text-lg tracking-tight leading-tight">Jeff Zarabi's Algebra B Hub</h1>
+            <span class="hidden sm:inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/25 text-indigo-200 border border-indigo-400/30">Units 3E & 3F</span>
+          </div>
+          <p class="text-xs text-slate-300">Systems of Inequalities &amp; Linear Word Problems</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 sm:gap-4 ml-auto">
+        <!-- Mastery Meter -->
+        <div class="hidden md:flex flex-col items-end min-w-[165px]">
+          <div class="flex items-center justify-between w-full text-xs mb-1">
+            <span class="text-slate-300 font-medium">Test Readiness</span>
+            <span id="header-readiness-pct" class="font-bold text-emerald-400">0%</span>
+          </div>
+          <div class="w-full h-2 bg-slate-700 rounded-full overflow-hidden">
+            <div id="header-readiness-bar" class="h-full bg-gradient-to-r from-indigo-400 to-emerald-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 px-3 py-1.5 rounded-xl text-xs font-semibold">
+          <span class="text-amber-400">★</span>
+          <span id="header-xp">0</span>
+          <span class="text-slate-400">pts</span>
+        </div>
+
+        <button onclick="openResetModal()" title="Reset all saved progress" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-600/90 text-slate-300 hover:text-white border border-slate-700 hover:border-rose-500 transition">
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- NAVIGATION BAR -->
+    <div class="max-w-6xl mx-auto px-4 pb-3">
+      <nav class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-900/70 p-1.5 rounded-2xl border border-slate-800">
+        <button onclick="switchTab('learn')" id="tab-learn" class="tab-btn active flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition text-slate-300 hover:text-white">
+          <span>🎨</span><span>Visual Lessons</span>
+        </button>
+        <button onclick="switchTab('walkthrough')" id="tab-walkthrough" class="tab-btn flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition text-slate-300 hover:text-white">
+          <span>🧭</span><span>Walkthrough <span id="wt-badge" class="ml-0.5 text-[11px] bg-white/15 px-1.5 py-0.5 rounded-md">0/20</span></span>
+        </button>
+        <button onclick="switchTab('practice')" id="tab-practice" class="tab-btn flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition text-slate-300 hover:text-white">
+          <span>⚡</span><span>Topic Quizzes</span>
+        </button>
+        <button onclick="switchTab('exam')" id="tab-exam" class="tab-btn flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition text-slate-300 hover:text-white">
+          <span>🏆</span><span>Final Exam</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1">
+
+    <!-- ==================== SECTION 1: VISUAL LESSONS ==================== -->
+    <section id="section-learn" class="space-y-8 fade-in">
+      <!-- Hero Welcome Card -->
+      <div class="rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-900 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden">
+        <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-emerald-400/15 blur-2xl pointer-events-none"></div>
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full mb-3">
+              <span>🚀</span> Personalized Study Plan for Jeff Zarabi
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">Master Both Worksheets Before Test Day</h2>
+            <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+              Everything on your <strong>3E Graphing Systems of Inequalities</strong> (12 problems) and <strong>3F Linear Systems Word Problems</strong> (8 problems) worksheets is built right into this hub. Explore the visuals below, walk through all 20 worksheet questions step by step, then crush the quizzes and full exam!
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-3 shrink-0">
+            <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-3.5 text-center">
+              <div id="dash-wt-count" class="text-2xl font-extrabold text-emerald-300">0/20</div>
+              <div class="text-[11px] text-indigo-100 font-medium">Worksheet Done</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-3.5 text-center">
+              <div id="dash-exam-best" class="text-2xl font-extrabold text-amber-300">—</div>
+              <div class="text-[11px] text-indigo-100 font-medium">Best Exam Score</div>
+            </div>
+            <button onclick="switchTab('walkthrough')" class="col-span-2 bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-sm py-2.5 px-4 rounded-xl shadow transition">
+              Start Worksheet Walkthrough →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- UNIT 3E VISUAL GUIDE -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-4 text-white flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-100">Unit 3E • 12 Worksheet Problems</span>
+            <h3 class="text-xl font-extrabold">Graphing Systems of Inequalities</h3>
+          </div>
+          <span class="text-xs font-semibold bg-white/15 px-3 py-1 rounded-full">Goal: Find the DOUBLE-SHADED overlap!</span>
+        </div>
+
+        <div class="p-6 space-y-6">
+          <!-- 4 Golden Rules Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="rounded-2xl border-2 border-indigo-100 bg-indigo-50/50 p-4 card-hover">
+              <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white font-extrabold flex items-center justify-center text-sm mb-2">1</div>
+              <h4 class="font-bold text-slate-900 mb-1">Solve for <span class="math-expr text-indigo-700">y</span> First</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">Put both inequalities in <span class="math-expr font-bold">y = mx + b</span> form so you immediately know the <strong>y-intercept (b)</strong> and <strong>slope (m)</strong>.</p>
+            </div>
+
+            <div class="rounded-2xl border-2 border-rose-200 bg-rose-50/60 p-4 card-hover">
+              <div class="w-8 h-8 rounded-lg bg-rose-600 text-white font-extrabold flex items-center justify-center text-sm mb-2">!</div>
+              <h4 class="font-bold text-rose-900 mb-1">The Negative Flip Trap</h4>
+              <p class="text-xs text-rose-800 leading-relaxed">Multiply or divide by a <strong>negative</strong>? <strong>FLIP the sign!</strong><br/><span class="math-expr font-bold">-y &lt; -x + 3 → y &gt; x - 3</span><br/>(Appears in #3, #7, #8!)</p>
+            </div>
+
+            <div class="rounded-2xl border-2 border-amber-200 bg-amber-50/60 p-4 card-hover">
+              <div class="w-8 h-8 rounded-lg bg-amber-500 text-white font-extrabold flex items-center justify-center text-sm mb-2">3</div>
+              <h4 class="font-bold text-slate-900 mb-1">Solid vs. Dashed Line</h4>
+              <div class="text-xs text-slate-700 space-y-1.5 mt-1">
+                <div class="flex items-center gap-2"><span class="math-expr font-bold bg-white px-1.5 py-0.5 rounded border border-amber-300">&le;  &ge;</span> <span><strong>SOLID</strong> (includes line)</span></div>
+                <div class="flex items-center gap-2"><span class="math-expr font-bold bg-white px-1.5 py-0.5 rounded border border-amber-300">&lt;  &gt;</span> <span><strong>DASHED</strong> (not included)</span></div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border-2 border-emerald-200 bg-emerald-50/60 p-4 card-hover">
+              <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white font-extrabold flex items-center justify-center text-sm mb-2">4</div>
+              <h4 class="font-bold text-slate-900 mb-1">Shade &amp; Test Point</h4>
+              <p class="text-xs text-slate-700 leading-relaxed">Once <span class="math-expr font-bold">y</span> is alone:<br/><strong>&gt; or &ge;</strong> → Shade <strong>ABOVE</strong><br/><strong>&lt; or &le;</strong> → Shade <strong>BELOW</strong><br/>Double-check with <span class="math-expr font-bold">(0,0)</span>!</p>
+            </div>
+          </div>
+
+          <!-- INTERACTIVE INEQUALITY SANDBOX -->
+          <div class="rounded-2xl bg-slate-900 text-white p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Interactive Lab</span>
+                <h4 class="text-lg font-extrabold">Play with a System of Inequalities Live</h4>
+                <p class="text-xs text-slate-300">Change the inequality signs, slopes, or <strong>click any point on the grid</strong> to test if it's in the double-shaded solution!</p>
+              </div>
+              <button onclick="resetSandbox()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700">Reset Lab</button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <!-- Controls -->
+              <div class="lg:col-span-5 space-y-4">
+                <!-- Line 1 Controls -->
+                <div class="p-4 rounded-xl bg-blue-500/15 border border-blue-400/30">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold uppercase text-blue-300">Inequality 1 (Blue)</span>
+                    <span id="sb-eq1-display" class="math-expr text-sm font-bold text-white">y &gt; x - 1</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2">
+                    <div>
+                      <label class="text-[10px] text-slate-300 block mb-1">Symbol</label>
+                      <select id="sb-op1" onchange="updateSandbox()" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-2 py-1.5 text-sm font-bold text-white">
+                        <option value=">">&gt; (dashed ↑)</option>
+                        <option value=">=">&ge; (solid ↑)</option>
+                        <option value="<">&lt; (dashed ↓)</option>
+                        <option value="<=">&le; (solid ↓)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="text-[10px] text-slate-300 block mb-1">Slope (m)</label>
+                      <select id="sb-m1" onchange="updateSandbox()" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-2 py-1.5 text-sm font-bold text-white">
+                        <option value="-2">-2</option>
+                        <option value="-1">-1</option>
+                        <option value="0">0 (flat)</option>
+                        <option value="1" selected>1</option>
+                        <option value="2">2</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="text-[10px] text-slate-300 block mb-1">y-int (b)</label>
+                      <select id="sb-b1" onchange="updateSandbox()" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-2 py-1.5 text-sm font-bold text-white">
+                        <option value="-3">-3</option>
+                        <option value="-2">-2</option>
+                        <option value="-1" selected>-1</option>
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Line 2 Controls -->
+                <div class="p-4 rounded-xl bg-amber-500/15 border border-amber-400/30">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold uppercase text-amber-300">Inequality 2 (Amber)</span>
+                    <span id="sb-eq2-display" class="math-expr text-sm font-bold text-white">y &le; -x + 2</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2">
+                    <div>
+                      <label class="text-[10px] text-slate-300 block mb-1">Symbol</label>
+                      <select id="sb-op2" onchange="updateSandbox()" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-2 py-1.5 text-sm font-bold text-white">
+                        <option value=">">&gt; (dashed ↑)</option>
+                        <option value=">=">&ge; (solid ↑)</option>
+                        <option value="<">&lt; (dashed ↓)</option>
+                        <option value="<=" selected>&le; (solid ↓)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="text-[10px] text-slate-300 block mb-1">Slope (m)</label>
+                      <select id="sb-m2" onchange="updateSandbox()" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-2 py-1.5 text-sm font-bold text-white">
+                        <option value="-2">-2</option>
+                        <option value="-1" selected>-1</option>
+                        <option value="0">0 (flat)</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="text-[10px] text-slate-300 block mb-1">y-int (b)</label>
+                      <select id="sb-b2" onchange="updateSandbox()" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-2 py-1.5 text-sm font-bold text-white">
+                        <option value="-3">-3</option>
+                        <option value="-2">-2</option>
+                        <option value="-1">-1</option>
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2" selected>2</option>
+                        <option value="3">3</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Test Point Feedback -->
+                <div id="sb-test-feedback" class="p-3.5 rounded-xl bg-slate-800 border border-slate-700 text-xs text-slate-200">
+                  👆 <strong>Click any grid point</strong> on the graph to run a live TRUE / FALSE test on both inequalities!
+                </div>
+
+                <div class="flex flex-wrap gap-2 text-[11px]">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-200"><span class="w-2.5 h-2.5 rounded-full bg-blue-400"></span> Ineq 1 Only</span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-200"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Ineq 2 Only</span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/25 text-emerald-200 font-bold"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> SOLUTION (Both!)</span>
+                </div>
+              </div>
+
+              <!-- Live SVG Graph -->
+              <div class="lg:col-span-7 flex justify-center">
+                <div id="sandbox-svg-wrap" class="bg-white rounded-2xl p-2 shadow-inner max-w-[360px] w-full"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Special Case Callout: Parallel Lines -->
+          <div class="rounded-2xl bg-purple-50 border border-purple-200 p-4 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <div class="text-3xl">🛤️</div>
+            <div>
+              <h4 class="font-bold text-purple-950 text-sm">Watch Out for Parallel Lines (Like Worksheet #9!)</h4>
+              <p class="text-xs text-purple-900 mt-0.5 leading-relaxed">
+                When two inequalities have the <strong>same slope</strong> (e.g. <span class="math-expr font-bold">y &gt; -3x - 3</span> and <span class="math-expr font-bold">y &le; -3x + 2</span>), the boundary lines never cross!
+                If they shade <strong>toward</strong> each other, the answer is a <strong>ribbon/strip between them</strong>. If they shade <strong>away</strong> from each other, there is <strong>No Solution</strong>!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- UNIT 3F VISUAL GUIDE -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-r from-emerald-600 to-teal-600 px-6 py-4 text-white flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-100">Unit 3F • 8 Worksheet Problems</span>
+            <h3 class="text-xl font-extrabold">Systems of Linear Equations Word Problems</h3>
+          </div>
+          <span class="text-xs font-semibold bg-white/15 px-3 py-1 rounded-full">4 Repeating Patterns — Know All 4!</span>
+        </div>
+
+        <div class="p-6 space-y-6">
+          <!-- The 4 Word Problem Blueprints -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Type 1 -->
+            <div class="rounded-2xl border-2 border-indigo-100 bg-indigo-50/40 p-5 card-hover">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700">Pattern 1 • Worksheet #1 &amp; #5</span>
+                <span class="text-xl">➕➖</span>
+              </div>
+              <h4 class="font-extrabold text-slate-900 text-base mb-1">Sum &amp; Difference Numbers</h4>
+              <p class="text-xs text-slate-600 mb-3">"Sum is S and difference is D." Jeff already crushed the variable setup on #1!</p>
+              <div class="bg-white rounded-xl p-3 border border-indigo-100 math-expr text-xs space-y-1">
+                <div>x + y = Sum</div>
+                <div>x - y = Diff</div>
+                <div class="border-t border-slate-200 pt-1 text-indigo-700 font-bold">Add straight down → 2x = Sum + Diff!</div>
+              </div>
+            </div>
+
+            <!-- Type 2 -->
+            <div class="rounded-2xl border-2 border-amber-100 bg-amber-50/40 p-5 card-hover">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">Pattern 2 • Worksheet #2 &amp; #6</span>
+                <span class="text-xl">🥧🚌</span>
+              </div>
+              <h4 class="font-extrabold text-slate-900 text-base mb-1">Two-Item Totals (Pies / Vans &amp; Buses)</h4>
+              <p class="text-xs text-slate-600 mb-3">Two people/schools buy or fill different counts of two items.</p>
+              <div class="bg-white rounded-xl p-3 border border-amber-100 math-expr text-xs space-y-1">
+                <div>4a + 12p = 188</div>
+                <div>14a + 6p = 226  <span class="text-amber-700 font-sans font-bold">← multiply by -2!</span></div>
+                <div class="border-t border-slate-200 pt-1 text-amber-800 font-bold">Match one coefficient, add to eliminate!</div>
+              </div>
+            </div>
+
+            <!-- Type 3 -->
+            <div class="rounded-2xl border-2 border-emerald-100 bg-emerald-50/40 p-5 card-hover">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">Pattern 3 • Worksheet #3 &amp; #7</span>
+                <span class="text-xl">🏦📈</span>
+              </div>
+              <h4 class="font-extrabold text-slate-900 text-base mb-1">Bank Accounts (Saving / Withdrawing)</h4>
+              <p class="text-xs text-slate-600 mb-3">"Starts with $Start and deposits (+)/withdraws (-) $Rate per week."</p>
+              <div class="bg-white rounded-xl p-3 border border-emerald-100 math-expr text-xs space-y-1">
+                <div>Person 1: y = Start₁ &plusmn; Rate₁·w</div>
+                <div>Person 2: y = Start₂ &plusmn; Rate₂·w</div>
+                <div class="border-t border-slate-200 pt-1 text-emerald-700 font-bold">Set Equal! Solve for w, plug back in for y!</div>
+              </div>
+            </div>
+
+            <!-- Type 4 -->
+            <div class="rounded-2xl border-2 border-sky-100 bg-sky-50/40 p-5 card-hover">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-sky-100 text-sky-800">Pattern 4 • Worksheet #4 &amp; #8</span>
+                <span class="text-xl">🪙💰</span>
+              </div>
+              <h4 class="font-extrabold text-slate-900 text-base mb-1">Coin Mixture (Count + Value)</h4>
+              <p class="text-xs text-slate-600 mb-3">One equation for <strong>HOW MANY coins</strong>, one equation for <strong>TOTAL VALUE</strong>.</p>
+              <div class="bg-white rounded-xl p-3 border border-sky-100 math-expr text-xs space-y-1">
+                <div>Count: q + p = 2000</div>
+                <div>Value: 0.25q + 0.01p = 452</div>
+                <div class="border-t border-slate-200 pt-1 text-sky-700 font-bold">Pro Trick: ×100 (cents!) → 25q + p = 45200</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual Diagram of Bank Account Crossing (Worksheet #3 Preview) -->
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 flex flex-col md:flex-row items-center gap-6">
+            <div class="w-full md:w-1/2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Visualizing "When Will They Have the Same Amount?"</span>
+              <h4 class="font-extrabold text-slate-900 text-base mt-1 mb-2">Why Setting Equations Equal Works</h4>
+              <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                Think of Jill's account (going UP at +$75/wk) and Jenny's account (going DOWN at -$40/wk) as two straight lines on a graph. The exact moment they have the same balance is simply the <strong>intersection point (w, y)</strong> where the two lines cross!
+              </p>
+              <div class="flex flex-wrap gap-2 text-xs font-semibold">
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800">Jill: y = 620 + 75w</span>
+                <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800">Jenny: y = 2000 - 40w</span>
+                <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800">Cross at (12 wks, $1520)</span>
+              </div>
+            </div>
+            <div class="w-full md:w-1/2 flex justify-center">
+              <svg viewBox="0 0 340 190" class="w-full max-w-[340px] bg-white rounded-xl border border-slate-200 p-2 shadow-sm">
+                <!-- Axes -->
+                <line x1="45" y1="155" x2="320" y2="155" stroke="#94a3b8" stroke-width="1.5"/>
+                <line x1="45" y1="155" x2="45" y2="15" stroke="#94a3b8" stroke-width="1.5"/>
+                <!-- Gridlines -->
+                <line x1="45" y1="120" x2="315" y2="120" stroke="#f1f5f9" stroke-width="1"/>
+                <line x1="45" y1="85" x2="315" y2="85" stroke="#f1f5f9" stroke-width="1"/>
+                <line x1="45" y1="50" x2="315" y2="50" stroke="#f1f5f9" stroke-width="1"/>
+                <!-- Labels -->
+                <text x="12" y="158" font-size="9" fill="#64748b">$0</text>
+                <text x="8" y="115" font-size="9" fill="#64748b">$620</text>
+                <text x="4" y="64" font-size="9" fill="#4f46e5" font-weight="bold">$1520</text>
+                <text x="4" y="28" font-size="9" fill="#64748b">$2000</text>
+                <text x="45" y="172" font-size="9" fill="#64748b">0 wk</text>
+                <text x="193" y="172" font-size="9" fill="#4f46e5" font-weight="bold">12 wks</text>
+                <text x="290" y="172" font-size="9" fill="#64748b">18 wks</text>
+                <!-- Dashed guide to intersection -->
+                <line x1="205" y1="60" x2="205" y2="155" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="4 3"/>
+                <line x1="45" y1="60" x2="205" y2="60" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="4 3"/>
+                <!-- Jill Line: (0,620)->(45,115), (12,1520)->(205,60), (16,1820)->(258,41) -->
+                <line x1="45" y1="115" x2="285" y2="32" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+                <text x="230" y="28" font-size="10" fill="#059669" font-weight="bold">Jill (+$75/wk)</text>
+                <!-- Jenny Line: (0,2000)->(45,25), (12,1520)->(205,60), (18,1280)->(285,78) -->
+                <line x1="45" y1="25" x2="285" y2="78" stroke="#f43f5e" stroke-width="3" stroke-linecap="round"/>
+                <text x="216" y="96" font-size="10" fill="#e11d48" font-weight="bold">Jenny (-$40/wk)</text>
+                <!-- Intersection Dot -->
+                <circle cx="205" cy="60" r="6" fill="#4f46e5" stroke="#ffffff" stroke-width="2"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: STEP-BY-STEP WALKTHROUGH ==================== -->
+    <section id="section-walkthrough" class="hidden space-y-5 fade-in">
+      <!-- Filter & Progress Header -->
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">Worksheet Step-by-Step Walkthrough</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Every single question from Jeff's uploaded worksheets (3E #1–12 &amp; 3F #1–8). Try first, then reveal the steps!</p>
+          </div>
+          <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
+            <button onclick="setWtFilter('all')" id="wtf-all" class="wtf-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm">All (20)</button>
+            <button onclick="setWtFilter('3E')" id="wtf-3E" class="wtf-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900">3E Graphs (12)</button>
+            <button onclick="setWtFilter('3F')" id="wtf-3F" class="wtf-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900">3F Word (8)</button>
+          </div>
+        </div>
+
+        <!-- Question Pill Navigator -->
+        <div id="wt-pill-nav" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Active Walkthrough Card -->
+      <div id="wt-card" class="bg-white rounded-3xl border border-slate-200 shadow-md overflow-hidden"></div>
+    </section>
+
+    <!-- ==================== SECTION 3: TOPIC PRACTICE QUIZZES ==================== -->
+    <section id="section-practice" class="hidden space-y-6 fade-in">
+      <!-- Topic Selector -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <button onclick="selectQuiz('3E')" id="qcard-3E" class="text-left rounded-3xl p-5 border-2 border-indigo-500 bg-white shadow-sm card-hover">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700">Unit 3E Quiz • 8 Questions</span>
+            <span id="qscore-3E" class="text-xs font-bold text-slate-500">Not attempted</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-slate-900">Graphing Systems of Inequalities</h3>
+          <p class="text-xs text-slate-600 mt-1">Sign-flipping, solid vs. dashed lines, reading shaded SVG graphs, test points, and parallel boundaries.</p>
+        </button>
+
+        <button onclick="selectQuiz('3F')" id="qcard-3F" class="text-left rounded-3xl p-5 border-2 border-slate-200 bg-white shadow-sm card-hover">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">Unit 3F Quiz • 8 Questions</span>
+            <span id="qscore-3F" class="text-xs font-bold text-slate-500">Not attempted</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-slate-900">Linear Systems Word Problems</h3>
+          <p class="text-xs text-slate-600 mt-1">Fresh practice problems on sum/difference, fundraisers, vans &amp; buses, bank accounts, and coin mixtures.</p>
+        </button>
+      </div>
+
+      <!-- Quiz Render Area -->
+      <div id="quiz-container" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7"></div>
+    </section>
+
+    <!-- ==================== SECTION 4: FULL FINAL PRACTICE EXAM ==================== -->
+    <section id="section-exam" class="hidden space-y-6 fade-in">
+      <div id="exam-container" class="bg-white rounded-3xl border border-slate-200 shadow-md overflow-hidden"></div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-200 bg-white py-4 mt-10">
+    <div class="max-w-6xl mx-auto px-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Built exclusively for <strong>Jeff Zarabi</strong> • Algebra B (Units 3E &amp; 3F)</span>
+      <span>Progress automatically saved in your browser</span>
+    </div>
+  </footer>
+
+  <!-- RESET CONFIRMATION MODAL -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200">
+      <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mb-3">⚠️</div>
+      <h3 class="text-lg font-extrabold text-slate-900">Reset All Progress?</h3>
+      <p class="text-sm text-slate-600 mt-1 mb-5">This clears Jeff's completed walkthrough checkmarks, quiz scores, final exam history, and points.</p>
+      <div class="flex items-center justify-end gap-2">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100">Cancel</button>
+        <button onclick="confirmResetProgress()" class="px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white shadow">Yes, Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ============================================================================
+   1. MATHEMATICAL SVG COORDINATE GRAPH ENGINE (Sutherland-Hodgman Clipping)
+   ============================================================================ */
+
+/**
+ * Normalizes an inequality y (op) m*x + b into half-plane A*x + B*y + C >= 0
+ */
+function toHalfPlane(ineq) {
+  const { m, b, op } = ineq;
+  // y >= mx + b  =>  -m*x + y - b >= 0
+  // y <= mx + b  =>   m*x - y + b >= 0
+  if (op === '>' || op === '>=') {
+    return { A: -m, B: 1, C: -b, strict: op === '>' };
+  } else {
+    return { A: m, B: -1, C: b, strict: op === '<' };
+  }
+}
+
+function evalIneq(ineq, x, y) {
+  const rhs = ineq.m * x + ineq.b;
+  const eps = 1e-9;
+  if (ineq.op === '>') return y > rhs + eps;
+  if (ineq.op === '>=') return y >= rhs - eps;
+  if (ineq.op === '<') return y < rhs - eps;
+  if (ineq.op === '<=') return y <= rhs + eps;
+  return false;
+}
+
+function clipPolygonByHalfPlane(poly, hp) {
+  if (!poly || poly.length === 0) return [];
+  const out = [];
+  const { A, B, C } = hp;
+  const evalFn = (p) => A * p[0] + B * p[1] + C;
+
+  for (let i = 0; i < poly.length; i++) {
+    const p1 = poly[i];
+    const p2 = poly[(i + 1) % poly.length];
+    const d1 = evalFn(p1);
+    const d2 = evalFn(p2);
+    const in1 = d1 >= -1e-9;
+    const in2 = d2 >= -1e-9;
+
+    if (in1 && in2) {
+      out.push(p2);
+    } else if (in1 && !in2) {
+      const t = d1 / (d1 - d2);
+      out.push([p1[0] + t * (p2[0] - p1[0]), p1[1] + t * (p2[1] - p1[1])]);
+    } else if (!in1 && in2) {
+      const t = d1 / (d1 - d2);
+      out.push([p1[0] + t * (p2[0] - p1[0]), p1[1] + t * (p2[1] - p1[1])]);
+      out.push(p2);
+    }
+  }
+  return out;
+}
+
+function getBoundarySegment(ineq, min = -5, max = 5) {
+  const { m, b } = ineq;
+  const pts = [];
+  const addPt = (x, y) => {
+    if (x >= min - 1e-6 && x <= max + 1e-6 && y >= min - 1e-6 && y <= max + 1e-6) {
+      const clampedX = Math.max(min, Math.min(max, x));
+      const clampedY = Math.max(min, Math.min(max, y));
+      if (!pts.some(p => Math.hypot(p[0] - clampedX, p[1] - clampedY) < 1e-4)) {
+        pts.push([clampedX, clampedY]);
+      }
+    }
+  };
+  // Intersect with x = min, x = max
+  addPt(min, m * min + b);
+  addPt(max, m * max + b);
+  // Intersect with y = min, y = max (if m != 0)
+  if (Math.abs(m) > 1e-9) {
+    addPt((min - b) / m, min);
+    addPt((max - b) / m, max);
+  }
+  return pts.length >= 2 ? [pts[0], pts[1]] : null;
+}
+
+function getIntersection(i1, i2) {
+  if (Math.abs(i1.m - i2.m) < 1e-9) return null;
+  const x = (i2.b - i1.b) / (i1.m - i2.m);
+  const y = i1.m * x + i1.b;
+  if (x >= -5 && x <= 5 && y >= -5 && y <= 5) return [x, y];
+  return null;
+}
+
+let svgUidCounter = 0;
+
+/**
+ * Renders a crisp, mathematically exact [-5, 5]x[-5, 5] SVG graph for a system of 2 inequalities
+ */
+function renderSystemSVG(ineq1, ineq2, opts = {}) {
+  const uid = 'g' + (++svgUidCounter);
+  const size = opts.size || 320;
+  const pad = 28;
+  const plot = size - pad * 2;
+  const toX = (x) => pad + ((x + 5) / 10) * plot;
+  const toY = (y) => pad + ((5 - y) / 10) * plot;
+  const box = [[-5, -5], [5, -5], [5, 5], [-5, 5]];
+
+  const showSolution = opts.showSolution !== false;
+  const hp1 = toHalfPlane(ineq1);
+  const hp2 = toHalfPlane(ineq2);
+
+  const poly1 = clipPolygonByHalfPlane(box, hp1);
+  const poly2 = clipPolygonByHalfPlane(box, hp2);
+  const polyBoth = clipPolygonByHalfPlane(poly1, hp2);
+
+  const polyToPoints = (poly) => poly.map(p => `${toX(p[0]).toFixed(1)},${toY(p[1]).toFixed(1)}`).join(' ');
+
+  const seg1 = getBoundarySegment(ineq1);
+  const seg2 = getBoundarySegment(ineq2);
+  const inter = getIntersection(ineq1, ineq2);
+
+  let gridLines = '';
+  for (let v = -5; v <= 5; v++) {
+    const x = toX(v);
+    const y = toY(v);
+    const isAxis = v === 0;
+    gridLines += `<line x1="${x}" y1="${pad}" x2="${x}" y2="${size - pad}" stroke="${isAxis ? '#0f172a' : '#e2e8f0'}" stroke-width="${isAxis ? 1.8 : 1}"/>`;
+    gridLines += `<line x1="${pad}" y1="${y}" x2="${size - pad}" y2="${y}" stroke="${isAxis ? '#0f172a' : '#e2e8f0'}" stroke-width="${isAxis ? 1.8 : 1}"/>`;
+    if (v !== 0) {
+      gridLines += `<text x="${x}" y="${toY(0) + 12}" text-anchor="middle" font-size="9" fill="#475569" font-family="Inter,sans-serif">${v}</text>`;
+      gridLines += `<text x="${toX(0) - 6}" y="${y + 3}" text-anchor="end" font-size="9" fill="#475569" font-family="Inter,sans-serif">${v}</text>`;
+    }
+  }
+
+  let shadedSvg = '';
+  if (showSolution) {
+    if (poly1.length >= 3) {
+      shadedSvg += `<polygon points="${polyToPoints(poly1)}" fill="#3b82f6" fill-opacity="0.16"/>`;
+    }
+    if (poly2.length >= 3) {
+      shadedSvg += `<polygon points="${polyToPoints(poly2)}" fill="#f59e0b" fill-opacity="0.16"/>`;
+    }
+    if (polyBoth.length >= 3) {
+      shadedSvg += `<polygon points="${polyToPoints(polyBoth)}" fill="url(#hatch-${uid})"/>`;
+      shadedSvg += `<polygon points="${polyToPoints(polyBoth)}" fill="#10b981" fill-opacity="0.34"/>`;
+    }
+    if (seg1) {
+      shadedSvg += `<line x1="${toX(seg1[0][0])}" y1="${toY(seg1[0][1])}" x2="${toX(seg1[1][0])}" y2="${toY(seg1[1][1])}" stroke="#2563eb" stroke-width="2.8" ${hp1.strict ? 'stroke-dasharray="7 5"' : ''} stroke-linecap="round"/>`;
+    }
+    if (seg2) {
+      shadedSvg += `<line x1="${toX(seg2[0][0])}" y1="${toY(seg2[0][1])}" x2="${toX(seg2[1][0])}" y2="${toY(seg2[1][1])}" stroke="#d97706" stroke-width="2.8" ${hp2.strict ? 'stroke-dasharray="7 5"' : ''} stroke-linecap="round"/>`;
+    }
+    if (inter && opts.showIntersection !== false) {
+      const ix = toX(inter[0]), iy = toY(inter[1]);
+      const bothSolid = !hp1.strict && !hp2.strict;
+      shadedSvg += `<circle cx="${ix}" cy="${iy}" r="4.5" fill="${bothSolid ? '#0f172a' : '#ffffff'}" stroke="#0f172a" stroke-width="2"/>`;
+    }
+  }
+
+  let testPtSvg = '';
+  if (opts.testPoint) {
+    const [tx, ty] = opts.testPoint;
+    const ok1 = evalIneq(ineq1, tx, ty);
+    const ok2 = evalIneq(ineq2, tx, ty);
+    const pass = ok1 && ok2;
+    const cx = toX(tx), cy = toY(ty);
+    testPtSvg = `
+      <circle cx="${cx}" cy="${cy}" r="7" fill="${pass ? '#10b981' : '#f43f5e'}" fill-opacity="0.28"/>
+      <circle cx="${cx}" cy="${cy}" r="4.5" fill="${pass ? '#059669' : '#e11d48'}" stroke="#ffffff" stroke-width="1.8"/>
+      <rect x="${cx + 7}" y="${cy - 17}" width="42" height="16" rx="4" fill="#0f172a" fill-opacity="0.88"/>
+      <text x="${cx + 28}" y="${cy - 6}" text-anchor="middle" font-size="9" font-weight="bold" fill="#ffffff">(${tx},${ty})</text>
+    `;
+  }
+
+  const interactiveAttr = opts.onClickFn ? `class="svg-grid-interactive w-full h-auto select-none" onclick="${opts.onClickFn}(event, ${size}, ${pad})"` : `class="w-full h-auto select-none"`;
+
+  return `
+    <svg viewBox="0 0 ${size} ${size}" ${interactiveAttr}>
+      <defs>
+        <pattern id="hatch-${uid}" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="8" stroke="#059669" stroke-width="1.6" stroke-opacity="0.45"/>
+        </pattern>
+        <clipPath id="clip-${uid}">
+          <rect x="${pad}" y="${pad}" width="${plot}" height="${plot}"/>
+        </clipPath>
+      </defs>
+      <rect x="0" y="0" width="${size}" height="${size}" rx="12" fill="#ffffff"/>
+      <rect x="${pad}" y="${pad}" width="${plot}" height="${plot}" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+      ${gridLines}
+      <!-- Axis arrowheads & labels -->
+      <text x="${size - pad + 11}" y="${toY(0) + 3}" font-size="11" font-weight="bold" font-style="italic" fill="#0f172a">x</text>
+      <text x="${toX(0)}" y="${pad - 10}" text-anchor="middle" font-size="11" font-weight="bold" font-style="italic" fill="#0f172a">y</text>
+      <g clip-path="url(#clip-${uid})">
+        ${shadedSvg}
+      </g>
+      ${testPtSvg}
+    </svg>
+  `;
+}
+
+function formatLinearIneq(m, b, op) {
+  const opSym = op === '>=' ? '≥' : op === '<=' ? '≤' : op;
+  let rhs = '';
+  if (m === 0) {
+    rhs = `${b}`;
+  } else {
+    const mStr = m === 1 ? 'x' : m === -1 ? '-x' : `${m}x`;
+    if (b === 0) rhs = mStr;
+    else if (b > 0) rhs = `${mStr} + ${b}`;
+    else rhs = `${mStr} - ${Math.abs(b)}`;
+  }
+  return `y ${opSym} ${rhs}`;
+}
+
+/* ============================================================================
+   2. COMPLETE DATASET: ALL 20 WORKSHEET QUESTIONS (3E #1–12 & 3F #1–8)
+   ============================================================================ */
+
+const WORKSHEET_QUESTIONS = [
+  // ---- UNIT 3E: GRAPHING SYSTEMS OF INEQUALITIES (12 QUESTIONS) ----
+  {
+    id: '3E-1', unit: '3E', num: 1, title: 'Worksheet 3E #1',
+    eq1Text: 'y > 6x - 3', eq2Text: 'y > x + 2',
+    ineq1: { m: 6, b: -3, op: '>' }, ineq2: { m: 1, b: 2, op: '>' },
+    checkPrompt: 'Before revealing the graph: which point is inside the DOUBLE-SHADED solution region?',
+    choices: ['(0, 4)', '(2, 3)', '(0, 0)', '(1, 3)'],
+    correctChoice: 0,
+    testPoint: [0, 4],
+    hint: 'Both inequalities are strictly greater than (>). Plug each point into BOTH y > 6x - 3 and y > x + 2. Notice (1, 3) is on the dashed boundary, so it does NOT count!',
+    steps: [
+      '<strong>Inequality 1:</strong> <span class="math-expr">y > 6x - 3</span> → y-intercept at <strong>(0, -3)</strong>, slope <strong>6</strong> (up 6, right 1 to <strong>(1, 3)</strong>). Symbol is <strong>&gt;</strong>, so draw a <strong>DASHED</strong> line and shade <strong>ABOVE</strong>.',
+      '<strong>Inequality 2:</strong> <span class="math-expr">y > x + 2</span> → y-intercept at <strong>(0, 2)</strong>, slope <strong>1</strong> (up 1, right 1 to <strong>(1, 3)</strong>). Symbol is <strong>&gt;</strong>, so draw a <strong>DASHED</strong> line and shade <strong>ABOVE</strong>.',
+      '<strong>Intersection:</strong> Both dashed lines cross at <strong>(1, 3)</strong> (open circle since both are dashed).',
+      '<strong>Check Test Point (0, 4):</strong> <span class="math-expr">4 > 6(0) - 3 → 4 > -3 ✓</span> and <span class="math-expr">4 > 0 + 2 → 4 > 2 ✓</span>. Shade the upper-left wedge above both lines!'
+    ]
+  },
+  {
+    id: '3E-2', unit: '3E', num: 2, title: 'Worksheet 3E #2',
+    eq1Text: 'y ≥ 6x - 3', eq2Text: 'y ≥ 3',
+    ineq1: { m: 6, b: -3, op: '>=' }, ineq2: { m: 0, b: 3, op: '>=' },
+    checkPrompt: 'What kind of line is y ≥ 3, and which point is in the solution?',
+    choices: ['Horizontal SOLID line; (-1, 4) works', 'Vertical SOLID line; (2, 4) works', 'Horizontal DASHED line; (0, 3) works', 'Horizontal SOLID line; (2, 4) works'],
+    correctChoice: 0,
+    testPoint: [-1, 4],
+    hint: 'y ≥ 3 has slope 0 (horizontal line at y = 3, shaded above). Test (-1, 4) vs (2, 4) in y ≥ 6x - 3!',
+    steps: [
+      '<strong>Inequality 1:</strong> <span class="math-expr">y ≥ 6x - 3</span> → y-intercept <strong>(0, -3)</strong>, slope <strong>6</strong> (passes through <strong>(1, 3)</strong>). Symbol is <strong>≥</strong> → <strong>SOLID</strong> line, shade <strong>ABOVE</strong> (left side of steep line).',
+      '<strong>Inequality 2:</strong> <span class="math-expr">y ≥ 3</span> → <strong>Horizontal SOLID</strong> line across y = 3. Shade <strong>ABOVE</strong>.',
+      '<strong>Intersection:</strong> Solid lines meet at <strong>(1, 3)</strong> (included in the solution!).',
+      '<strong>Verify (-1, 4):</strong> <span class="math-expr">4 ≥ 6(-1) - 3 → 4 ≥ -9 ✓</span> and <span class="math-expr">4 ≥ 3 ✓</span>. Solution is the upper-left corner above y = 3 and left of y = 6x - 3.'
+    ]
+  },
+  {
+    id: '3E-3', unit: '3E', num: 3, title: 'Worksheet 3E #3',
+    eq1Text: 'x - y ≤ -1', eq2Text: 'x + y ≥ 3',
+    ineq1: { m: 1, b: 1, op: '>=' }, ineq2: { m: -1, b: 3, op: '>=' },
+    checkPrompt: 'Watch out for the Negative Flip Trap! What does x - y ≤ -1 become when solved for y?',
+    choices: ['y ≥ x + 1 (sign flips!)', 'y ≤ x + 1 (no flip)', 'y ≤ -x - 1', 'y ≥ -x + 1'],
+    correctChoice: 0,
+    testPoint: [1, 4],
+    hint: 'Subtract x from both sides: -y ≤ -x - 1. Now divide EVERY term by -1 — remember to flip ≤ to ≥!',
+    steps: [
+      '<strong>Convert #1:</strong> <span class="math-expr">x - y ≤ -1 → -y ≤ -x - 1</span>. Divide by <strong>-1</strong> and <strong>FLIP the sign</strong> → <span class="math-expr font-bold text-rose-600">y ≥ x + 1</span>. (y-int (0, 1), slope 1, <strong>SOLID</strong>, shade <strong>ABOVE</strong>).',
+      '<strong>Convert #2:</strong> <span class="math-expr">x + y ≥ 3 → y ≥ -x + 3</span>. (y-int (0, 3), slope -1, <strong>SOLID</strong>, shade <strong>ABOVE</strong>).',
+      '<strong>Intersection:</strong> <span class="math-expr">x + 1 = -x + 3 → 2x = 2 → x = 1, y = 2</span> → <strong>(1, 2)</strong>.',
+      '<strong>Check (1, 4):</strong> <span class="math-expr">1 - 4 = -3 ≤ -1 ✓</span> and <span class="math-expr">1 + 4 = 5 ≥ 3 ✓</span>. Solution is the top V-shaped region above (1, 2)!'
+    ]
+  },
+  {
+    id: '3E-4', unit: '3E', num: 4, title: 'Worksheet 3E #4',
+    eq1Text: '2x + y > -2', eq2Text: 'x + 2y > 2',
+    ineq1: { m: -2, b: -2, op: '>' }, ineq2: { m: -0.5, b: 1, op: '>' },
+    checkPrompt: 'After solving both for y, what are the two boundary equations & line styles?',
+    choices: ['y > -2x - 2 & y > -½x + 1 (both DASHED, shade ABOVE)', 'y < -2x - 2 & y < -½x + 1 (both DASHED, shade BELOW)', 'y ≥ -2x - 2 & y ≥ -½x + 1 (both SOLID)', 'y > 2x - 2 & y > ½x + 1 (both DASHED)'],
+    correctChoice: 0,
+    testPoint: [0, 3],
+    hint: 'For 2x + y > -2, just subtract 2x. For x + 2y > 2, subtract x and divide by POSITIVE 2 (no sign flip!).',
+    steps: [
+      '<strong>Convert #1:</strong> <span class="math-expr">2x + y > -2 → y > -2x - 2</span>. y-int <strong>(0, -2)</strong>, slope <strong>-2</strong>. <strong>DASHED</strong> line, shade <strong>ABOVE</strong>.',
+      '<strong>Convert #2:</strong> <span class="math-expr">x + 2y > 2 → 2y > -x + 2 → y > -½x + 1</span>. (Divided by +2, so sign stays &gt;!) y-int <strong>(0, 1)</strong>, slope <strong>-½</strong>. <strong>DASHED</strong> line, shade <strong>ABOVE</strong>.',
+      '<strong>Intersection:</strong> <span class="math-expr">-2x - 2 = -½x + 1 → -1.5x = 3 → x = -2, y = 2</span> → <strong>(-2, 2)</strong>.',
+      '<strong>Check (0, 3):</strong> <span class="math-expr">2(0) + 3 = 3 > -2 ✓</span> and <span class="math-expr">0 + 2(3) = 6 > 2 ✓</span>. Shade the upper-right region above both dashed lines!'
+    ]
+  },
+  {
+    id: '3E-5', unit: '3E', num: 5, title: 'Worksheet 3E #5',
+    eq1Text: 'y > (2/3)x + 3', eq2Text: 'y ≤ -(2/3)x - 1',
+    ineq1: { m: 2/3, b: 3, op: '>' }, ineq2: { m: -2/3, b: -1, op: '<=' },
+    checkPrompt: 'Which region gets double-shaded for y > (2/3)x + 3 and y ≤ -(2/3)x - 1?',
+    choices: ['The LEFT wedge (to the left of (-3, 1))', 'The RIGHT wedge (to the right of (-3, 1))', 'The TOP wedge (contains (0, 4))', 'The BOTTOM wedge (contains (0, -3))'],
+    correctChoice: 0,
+    testPoint: [-4, 1],
+    hint: 'Line 1 shades ABOVE (y > ...), Line 2 shades BELOW (y ≤ ...). Try testing (-4, 1) vs (0, 0)!',
+    steps: [
+      '<strong>Inequality 1:</strong> <span class="math-expr">y > (2/3)x + 3</span> → y-int <strong>(0, 3)</strong>, slope <strong>+2/3</strong> (also hits <strong>(-3, 1)</strong> and <strong>(3, 5)</strong>). <strong>DASHED</strong> line, shade <strong>ABOVE</strong>.',
+      '<strong>Inequality 2:</strong> <span class="math-expr">y ≤ -(2/3)x - 1</span> → y-int <strong>(0, -1)</strong>, slope <strong>-2/3</strong> (also hits <strong>(-3, 1)</strong> and <strong>(3, -3)</strong>). <strong>SOLID</strong> line, shade <strong>BELOW</strong>.',
+      '<strong>Intersection:</strong> They cross right on the grid at <strong>(-3, 1)</strong>!',
+      '<strong>Check (-4, 1):</strong> <span class="math-expr">1 > (2/3)(-4) + 3 = 1/3 ✓</span> and <span class="math-expr">1 ≤ -(2/3)(-4) - 1 = 5/3 ✓</span>. Solution is the narrow <strong>LEFT wedge</strong>!'
+    ]
+  },
+  {
+    id: '3E-6', unit: '3E', num: 6, title: 'Worksheet 3E #6',
+    eq1Text: 'y ≤ -x + 3', eq2Text: 'y ≥ 5x - 3',
+    ineq1: { m: -1, b: 3, op: '<=' }, ineq2: { m: 5, b: -3, op: '>=' },
+    checkPrompt: 'Is the origin (0, 0) part of the solution to y ≤ -x + 3 and y ≥ 5x - 3?',
+    choices: ['Yes! (0, 0) satisfies both inequalities', 'No, it fails the first inequality', 'No, it fails the second inequality', 'No, it fails both inequalities'],
+    correctChoice: 0,
+    testPoint: [0, 0],
+    hint: 'Plug x = 0, y = 0 into both: is 0 ≤ 3? Is 0 ≥ -3?',
+    steps: [
+      '<strong>Inequality 1:</strong> <span class="math-expr">y ≤ -x + 3</span> → y-int <strong>(0, 3)</strong>, slope <strong>-1</strong> (hits <strong>(1, 2)</strong> and <strong>(3, 0)</strong>). <strong>SOLID</strong> line, shade <strong>BELOW</strong>.',
+      '<strong>Inequality 2:</strong> <span class="math-expr">y ≥ 5x - 3</span> → y-int <strong>(0, -3)</strong>, slope <strong>5</strong> (up 5, right 1 to <strong>(1, 2)</strong>). <strong>SOLID</strong> line, shade <strong>ABOVE</strong> (left side).',
+      '<strong>Intersection:</strong> Both solid lines cross at <strong>(1, 2)</strong>.',
+      '<strong>Check (0, 0):</strong> <span class="math-expr">0 ≤ 3 ✓</span> and <span class="math-expr">0 ≥ -3 ✓</span>. Solution is the large <strong>LEFT wedge</strong> containing the origin!'
+    ]
+  },
+  {
+    id: '3E-7', unit: '3E', num: 7, title: 'Worksheet 3E #7',
+    eq1Text: 'x - y < 3', eq2Text: 'x + y > -1',
+    ineq1: { m: 1, b: -3, op: '>' }, ineq2: { m: -1, b: -1, op: '>' },
+    checkPrompt: 'Watch the negative y! When you solve both for y, which directions do you shade?',
+    choices: ['BOTH shade ABOVE (y > x - 3 and y > -x - 1)', 'First BELOW, second ABOVE', 'BOTH shade BELOW', 'First ABOVE, second BELOW'],
+    correctChoice: 0,
+    testPoint: [0, 0],
+    hint: 'x - y < 3 → -y < -x + 3 → divide by -1 and FLIP to y > x - 3!',
+    steps: [
+      '<strong>Convert #1:</strong> <span class="math-expr">x - y < 3 → -y < -x + 3</span>. Divide by <strong>-1</strong> and <strong>FLIP</strong> → <span class="math-expr font-bold text-rose-600">y > x - 3</span>. (y-int (0, -3), slope 1, <strong>DASHED</strong>, shade <strong>ABOVE</strong>).',
+      '<strong>Convert #2:</strong> <span class="math-expr">x + y > -1 → y > -x - 1</span>. (y-int (0, -1), slope -1, <strong>DASHED</strong>, shade <strong>ABOVE</strong>).',
+      '<strong>Intersection:</strong> <span class="math-expr">x - 3 = -x - 1 → 2x = 2 → x = 1, y = -2</span> → <strong>(1, -2)</strong>.',
+      '<strong>Check (0, 0):</strong> <span class="math-expr">0 - 0 < 3 ✓</span> and <span class="math-expr">0 + 0 > -1 ✓</span>. Shade the upper V-wedge containing the origin!'
+    ]
+  },
+  {
+    id: '3E-8', unit: '3E', num: 8, title: 'Worksheet 3E #8',
+    eq1Text: 'x - y > -3', eq2Text: 'x + y ≤ -1',
+    ineq1: { m: 1, b: 3, op: '<' }, ineq2: { m: -1, b: -1, op: '<=' },
+    checkPrompt: 'Convert x - y > -3 and x + y ≤ -1 to slope-intercept form. Which pair is right?',
+    choices: ['y < x + 3 (dashed ↓) and y ≤ -x - 1 (solid ↓)', 'y > x + 3 (dashed ↑) and y ≤ -x - 1 (solid ↓)', 'y < x - 3 (dashed ↓) and y ≥ -x - 1 (solid ↑)', 'y ≤ x + 3 (solid ↓) and y < -x - 1 (dashed ↓)'],
+    correctChoice: 0,
+    testPoint: [0, -3],
+    hint: 'Subtract x: -y > -x - 3. Divide by -1 and FLIP > to < → y < x + 3!',
+    steps: [
+      '<strong>Convert #1:</strong> <span class="math-expr">x - y > -3 → -y > -x - 3</span>. Divide by <strong>-1</strong> and <strong>FLIP</strong> → <span class="math-expr font-bold text-rose-600">y < x + 3</span>. (y-int (0, 3), slope 1, <strong>DASHED</strong>, shade <strong>BELOW</strong>).',
+      '<strong>Convert #2:</strong> <span class="math-expr">x + y ≤ -1 → y ≤ -x - 1</span>. (y-int (0, -1), slope -1, <strong>SOLID</strong>, shade <strong>BELOW</strong>).',
+      '<strong>Intersection:</strong> <span class="math-expr">x + 3 = -x - 1 → 2x = -4 → x = -2, y = 1</span> → <strong>(-2, 1)</strong>.',
+      '<strong>Check (0, -3):</strong> <span class="math-expr">0 - (-3) = 3 > -3 ✓</span> and <span class="math-expr">0 + (-3) = -3 ≤ -1 ✓</span>. Solution is the lower V-wedge below (-2, 1)!'
+    ]
+  },
+  {
+    id: '3E-9', unit: '3E', num: 9, title: 'Worksheet 3E #9 (Special Case!)',
+    eq1Text: 'y > -3x - 3', eq2Text: 'y ≤ -3x + 2',
+    ineq1: { m: -3, b: -3, op: '>' }, ineq2: { m: -3, b: 2, op: '<=' },
+    checkPrompt: 'Both lines have slope m = -3 (parallel!). What does the solution region look like?',
+    choices: ['A diagonal STRIP between the two parallel lines', 'No solution (they shade away from each other)', 'Everything above the top line', 'A single intersection point'],
+    correctChoice: 0,
+    testPoint: [0, 0],
+    hint: 'The lower line (b = -3) shades ABOVE (>), and the upper line (b = +2) shades BELOW (≤). They shade TOWARD each other!',
+    steps: [
+      '<strong>Notice the Slopes:</strong> Both lines have <strong>m = -3</strong>, so they are <strong>PARALLEL</strong> and never intersect!',
+      '<strong>Inequality 1:</strong> <span class="math-expr">y > -3x - 3</span> → lower line at y-int <strong>(0, -3)</strong>, <strong>DASHED</strong>, shaded <strong>ABOVE</strong> (toward the other line).',
+      '<strong>Inequality 2:</strong> <span class="math-expr">y ≤ -3x + 2</span> → upper line at y-int <strong>(0, 2)</strong>, <strong>SOLID</strong>, shaded <strong>BELOW</strong> (toward the other line).',
+      '<strong>Check (0, 0):</strong> <span class="math-expr">0 > -3 ✓</span> and <span class="math-expr">0 ≤ 2 ✓</span>. The overlap is the <strong>diagonal strip trapped between the two parallel lines</strong>!'
+    ]
+  },
+  {
+    id: '3E-10', unit: '3E', num: 10, title: 'Worksheet 3E #10',
+    eq1Text: 'y ≤ x - 2', eq2Text: 'y ≤ -(1/3)x + 2',
+    ineq1: { m: 1, b: -2, op: '<=' }, ineq2: { m: -1/3, b: 2, op: '<=' },
+    checkPrompt: 'Where do the two solid boundary lines intersect, and which way do BOTH shade?',
+    choices: ['Intersect at (3, 1); BOTH shade BELOW', 'Intersect at (3, 1); BOTH shade ABOVE', 'Intersect at (2, 0); BOTH shade BELOW', 'Intersect at (-3, 3); shade opposite ways'],
+    correctChoice: 0,
+    testPoint: [3, -2],
+    hint: 'Set x - 2 = -(1/3)x + 2 → (4/3)x = 4 → x = 3! Both symbols are ≤.',
+    steps: [
+      '<strong>Inequality 1:</strong> <span class="math-expr">y ≤ x - 2</span> → y-int <strong>(0, -2)</strong>, slope <strong>1</strong> (passes through <strong>(3, 1)</strong>). <strong>SOLID</strong> line, shade <strong>BELOW</strong>.',
+      '<strong>Inequality 2:</strong> <span class="math-expr">y ≤ -(1/3)x + 2</span> → y-int <strong>(0, 2)</strong>, slope <strong>-1/3</strong> (down 1, right 3 to <strong>(3, 1)</strong>). <strong>SOLID</strong> line, shade <strong>BELOW</strong>.',
+      '<strong>Intersection:</strong> Clean grid intersection at <strong>(3, 1)</strong>.',
+      '<strong>Check (3, -2):</strong> <span class="math-expr">-2 ≤ 3 - 2 = 1 ✓</span> and <span class="math-expr">-2 ≤ -1 + 2 = 1 ✓</span>. Solution is the lower wedge below (3, 1)!'
+    ]
+  },
+  {
+    id: '3E-11', unit: '3E', num: 11, title: 'Worksheet 3E #11',
+    eq1Text: 'y < -(1/2)x + 2', eq2Text: 'y < (3/2)x - 2',
+    ineq1: { m: -0.5, b: 2, op: '<' }, ineq2: { m: 1.5, b: -2, op: '<' },
+    checkPrompt: 'Pick a valid solution point for y < -½x + 2 and y < (3/2)x - 2:',
+    choices: ['(2, -1)', '(0, 0)', '(2, 1)', '(-2, 0)'],
+    correctChoice: 0,
+    testPoint: [2, -1],
+    hint: 'Both lines are DASHED and shade BELOW (<). Test (2, -1): is -1 < 1 AND -1 < 1? Check (2, 1) too — it sits right on the dashed intersection!',
+    steps: [
+      '<strong>Inequality 1:</strong> <span class="math-expr">y < -(1/2)x + 2</span> → y-int <strong>(0, 2)</strong>, slope <strong>-1/2</strong> (down 1, right 2 to <strong>(2, 1)</strong>). <strong>DASHED</strong>, shade <strong>BELOW</strong>.',
+      '<strong>Inequality 2:</strong> <span class="math-expr">y < (3/2)x - 2</span> → y-int <strong>(0, -2)</strong>, slope <strong>+3/2</strong> (up 3, right 2 to <strong>(2, 1)</strong>). <strong>DASHED</strong>, shade <strong>BELOW</strong>.',
+      '<strong>Intersection:</strong> Cross at <strong>(2, 1)</strong> (NOT included since both lines are dashed).',
+      '<strong>Check (2, -1):</strong> <span class="math-expr">-1 < -1 + 2 = 1 ✓</span> and <span class="math-expr">-1 < 3 - 2 = 1 ✓</span>. Shade the bottom V-region below (2, 1)!'
+    ]
+  },
+  {
+    id: '3E-12', unit: '3E', num: 12, title: 'Worksheet 3E #12',
+    eq1Text: 'y > -5x - 2', eq2Text: 'y < -x + 2',
+    ineq1: { m: -5, b: -2, op: '>' }, ineq2: { m: -1, b: 2, op: '<' },
+    checkPrompt: 'Where do y = -5x - 2 and y = -x + 2 cross, and is (0, 0) in the solution?',
+    choices: ['Cross at (-1, 3); YES, (0, 0) is in the solution', 'Cross at (1, 1); NO, (0, 0) is outside', 'Cross at (-1, 3); NO, (0, 0) is outside', 'Cross at (0, 2); YES, (0, 0) is in the solution'],
+    correctChoice: 0,
+    testPoint: [0, 0],
+    hint: 'Set -5x - 2 = -x + 2 → -4x = 4 → x = -1, y = 3. Now plug (0, 0) into both!',
+    steps: [
+      '<strong>Inequality 1:</strong> <span class="math-expr">y > -5x - 2</span> → y-int <strong>(0, -2)</strong>, slope <strong>-5</strong> (up 5, left 1 to <strong>(-1, 3)</strong>). <strong>DASHED</strong>, shade <strong>ABOVE</strong> (right side).',
+      '<strong>Inequality 2:</strong> <span class="math-expr">y < -x + 2</span> → y-int <strong>(0, 2)</strong>, slope <strong>-1</strong> (up 1, left 1 to <strong>(-1, 3)</strong>). <strong>DASHED</strong>, shade <strong>BELOW</strong>.',
+      '<strong>Intersection:</strong> Both dashed lines intersect at <strong>(-1, 3)</strong>.',
+      '<strong>Check (0, 0):</strong> <span class="math-expr">0 > -2 ✓</span> and <span class="math-expr">0 < 2 ✓</span>. Shade the lower-right wedge containing the origin!'
+    ]
+  },
+
+  // ---- UNIT 3F: LINEAR SYSTEMS WORD PROBLEMS (8 QUESTIONS) ----
+  {
+    id: '3F-1', unit: '3F', num: 1, title: 'Worksheet 3F #1',
+    pattern: 'Sum & Difference',
+    jeffNote: 'Awesome job on your sheet writing "x = 1st number, y = second number"! Let\'s finish solving it!',
+    prompt: 'Find the value of two numbers if their sum is 144 and their difference is 38.',
+    inputs: [
+      { label: 'Larger Number (x)', answer: 91, placeholder: 'e.g. 91' },
+      { label: 'Smaller Number (y)', answer: 53, placeholder: 'e.g. 53' }
+    ],
+    unordered: true,
+    hint: 'Write x + y = 144 and x - y = 38. Add the two equations straight down so the y\'s cancel: 2x = 182!',
+    steps: [
+      '<strong>Step 1 — Define Variables:</strong> Let <span class="math-expr">x</span> = 1st (larger) number, <span class="math-expr">y</span> = 2nd (smaller) number.',
+      '<strong>Step 2 — Write the System:</strong><br/><span class="math-expr font-bold">x + y = 144</span><br/><span class="math-expr font-bold">x - y = 38</span>',
+      '<strong>Step 3 — Solve by Elimination:</strong> Add both equations together:<br/><span class="math-expr">2x = 182 → x = 91</span><br/>Plug x = 91 into the first equation: <span class="math-expr">91 + y = 144 → y = 53</span>.',
+      '<strong>Step 4 — Check:</strong> <span class="math-expr">91 + 53 = 144 ✓</span> and <span class="math-expr">91 - 53 = 38 ✓</span>. The numbers are <strong>91 and 53</strong>!'
+    ]
+  },
+  {
+    id: '3F-2', unit: '3F', num: 2, title: 'Worksheet 3F #2',
+    pattern: 'Two-Item Totals',
+    prompt: 'Wilbur and Kim are selling pies for a school fundraiser. Customers can buy apple pies and pumpkin pies. Wilbur sold 4 apple pies and 12 pumpkin pies for a total of $188. Kim sold 14 apple pies and 6 pumpkin pies for a total of $226. What is the cost each of one apple pie and one pumpkin pie?',
+    inputs: [
+      { label: 'Apple Pie Cost ($)', answer: 11, placeholder: '$' },
+      { label: 'Pumpkin Pie Cost ($)', answer: 12, placeholder: '$' }
+    ],
+    hint: 'Set up 4a + 12p = 188 and 14a + 6p = 226. Multiply Kim\'s equation by -2 to get -12p and eliminate p!',
+    steps: [
+      '<strong>Step 1 — Define Variables:</strong> Let <span class="math-expr">a</span> = cost of 1 apple pie, <span class="math-expr">p</span> = cost of 1 pumpkin pie.',
+      '<strong>Step 2 — Write the System:</strong><br/>Wilbur: <span class="math-expr font-bold">4a + 12p = 188</span><br/>Kim: <span class="math-expr font-bold">14a + 6p = 226</span>',
+      '<strong>Step 3 — Eliminate p:</strong> Multiply Kim\'s equation by <strong>-2</strong> → <span class="math-expr">-28a - 12p = -452</span>.<br/>Add to Wilbur\'s equation: <span class="math-expr">-24a = -264 → a = 11</span>.<br/>Plug a = 11 into Wilbur\'s: <span class="math-expr">4(11) + 12p = 188 → 44 + 12p = 188 → 12p = 144 → p = 12</span>.',
+      '<strong>Step 4 — Check Kim:</strong> <span class="math-expr">14(11) + 6(12) = 154 + 72 = $226 ✓</span>. <strong>Apple pie = $11, Pumpkin pie = $12</strong>!'
+    ]
+  },
+  {
+    id: '3F-3', unit: '3F', num: 3, title: 'Worksheet 3F #3',
+    pattern: 'Bank Accounts',
+    prompt: 'Jill has $620 in her account and deposits $75 per week. Jenny has $2000 in her account and withdraws $40 per week. When will they have the same amount of money in their accounts and how much will they have?',
+    inputs: [
+      { label: 'How many weeks?', answer: 12, placeholder: 'weeks' },
+      { label: 'How much money ($)?', answer: 1520, placeholder: '$' }
+    ],
+    hint: 'Jill: y = 620 + 75w. Jenny: y = 2000 - 40w (withdraw means MINUS!). Set 620 + 75w = 2000 - 40w.',
+    steps: [
+      '<strong>Step 1 — Define Variables:</strong> Let <span class="math-expr">w</span> = weeks, <span class="math-expr">y</span> = account balance ($).',
+      '<strong>Step 2 — Write Equations:</strong><br/>Jill (deposits +): <span class="math-expr font-bold">y = 620 + 75w</span><br/>Jenny (withdraws -): <span class="math-expr font-bold">y = 2000 - 40w</span>',
+      '<strong>Step 3 — Set Equal &amp; Solve:</strong><br/><span class="math-expr">620 + 75w = 2000 - 40w</span><br/>Add 40w and subtract 620: <span class="math-expr">115w = 1380 → w = 12 weeks</span>.<br/>Find balance: <span class="math-expr">y = 620 + 75(12) = 620 + 900 = $1,520</span>.',
+      '<strong>Step 4 — Check Jenny:</strong> <span class="math-expr">2000 - 40(12) = 2000 - 480 = $1,520 ✓</span>. After <strong>12 weeks</strong>, both have <strong>$1,520</strong>!'
+    ]
+  },
+  {
+    id: '3F-4', unit: '3F', num: 4, title: 'Worksheet 3F #4',
+    pattern: 'Coin Mixture',
+    prompt: 'You have 2000 coins that are quarters and pennies. The value of the coins is $452. How many of each coin do you have?',
+    inputs: [
+      { label: 'Number of Quarters', answer: 1800, placeholder: 'quarters' },
+      { label: 'Number of Pennies', answer: 200, placeholder: 'pennies' }
+    ],
+    hint: 'Count: q + p = 2000. Value in cents (×100): 25q + 1p = 45200. Subtract the count equation from the cents equation to get 24q = 43200!',
+    steps: [
+      '<strong>Step 1 — Define Variables:</strong> Let <span class="math-expr">q</span> = quarters, <span class="math-expr">p</span> = pennies.',
+      '<strong>Step 2 — Write Count &amp; Value Equations:</strong><br/>Count: <span class="math-expr font-bold">q + p = 2000</span><br/>Value: <span class="math-expr font-bold">0.25q + 0.01p = 452</span> → multiply by 100 (cents!): <span class="math-expr font-bold">25q + p = 45200</span>',
+      '<strong>Step 3 — Eliminate p:</strong> Subtract the first equation from the cents equation:<br/><span class="math-expr">(25q + p) - (q + p) = 45200 - 2000</span><br/><span class="math-expr">24q = 43200 → q = 1800</span>.<br/>Then <span class="math-expr">p = 2000 - 1800 = 200</span>.',
+      '<strong>Step 4 — Check:</strong> <span class="math-expr">1800($0.25) + 200($0.01) = $450 + $2 = $452 ✓</span>. <strong>1,800 quarters and 200 pennies</strong>!'
+    ]
+  },
+  {
+    id: '3F-5', unit: '3F', num: 5, title: 'Worksheet 3F #5',
+    pattern: 'Sum & Difference',
+    prompt: 'The sum of two numbers is 153. Their difference is 15. Find the numbers.',
+    inputs: [
+      { label: 'Larger Number (x)', answer: 84, placeholder: '1st number' },
+      { label: 'Smaller Number (y)', answer: 69, placeholder: '2nd number' }
+    ],
+    unordered: true,
+    hint: 'Write x + y = 153 and x - y = 15. Add straight down: 2x = 168!',
+    steps: [
+      '<strong>Step 1 — Define Variables:</strong> Let <span class="math-expr">x</span> = larger number, <span class="math-expr">y</span> = smaller number.',
+      '<strong>Step 2 — Write System:</strong><br/><span class="math-expr font-bold">x + y = 153</span><br/><span class="math-expr font-bold">x - y = 15</span>',
+      '<strong>Step 3 — Add to Eliminate y:</strong><br/><span class="math-expr">2x = 168 → x = 84</span>.<br/>Plug in: <span class="math-expr">84 + y = 153 → y = 69</span>.',
+      '<strong>Step 4 — Check:</strong> <span class="math-expr">84 + 69 = 153 ✓</span> and <span class="math-expr">84 - 69 = 15 ✓</span>. The numbers are <strong>84 and 69</strong>!'
+    ]
+  },
+  {
+    id: '3F-6', unit: '3F', num: 6, title: 'Worksheet 3F #6',
+    pattern: 'Two-Item Totals',
+    prompt: 'The senior classes at High School A and High School B planned separate trips to the water park. The senior class at High School A rented and filled 12 vans and 2 buses with 136 students. High School B rented and filled 6 vans and 4 buses with 128 students. Each van and each bus carried the same number of students. Find the number of students in each van and in each bus.',
+    inputs: [
+      { label: 'Students per Van (v)', answer: 8, placeholder: 'van' },
+      { label: 'Students per Bus (b)', answer: 20, placeholder: 'bus' }
+    ],
+    hint: 'HS A: 12v + 2b = 136. HS B: 6v + 4b = 128. Multiply HS A by -2 to cancel 4b, OR multiply HS B by -2 to cancel 12v!',
+    steps: [
+      '<strong>Step 1 — Define Variables:</strong> Let <span class="math-expr">v</span> = students per van, <span class="math-expr">b</span> = students per bus.',
+      '<strong>Step 2 — Write System:</strong><br/>School A: <span class="math-expr font-bold">12v + 2b = 136</span><br/>School B: <span class="math-expr font-bold">6v + 4b = 128</span>',
+      '<strong>Step 3 — Eliminate b:</strong> Multiply School A by <strong>-2</strong> → <span class="math-expr">-24v - 4b = -272</span>.<br/>Add to School B: <span class="math-expr">-18v = -144 → v = 8</span>.<br/>Plug v = 8 into School A: <span class="math-expr">12(8) + 2b = 136 → 96 + 2b = 136 → 2b = 40 → b = 20</span>.',
+      '<strong>Step 4 — Check School B:</strong> <span class="math-expr">6(8) + 4(20) = 48 + 80 = 128 ✓</span>. <strong>8 students per van and 20 students per bus</strong>!'
+    ]
+  },
+  {
+    id: '3F-7', unit: '3F', num: 7, title: 'Worksheet 3F #7',
+    pattern: 'Bank Accounts',
+    prompt: 'Bill has $2175 in his account and deposits $50 per week. Jim has $1800 in his account and deposits $75 per week. When will they have the same amount of money in their accounts and how much will they have?',
+    inputs: [
+      { label: 'How many weeks?', answer: 15, placeholder: 'weeks' },
+      { label: 'How much money ($)?', answer: 2925, placeholder: '$' }
+    ],
+    hint: 'Both are DEPOSITING (+)! Bill: y = 2175 + 50w. Jim: y = 1800 + 75w. Set them equal: 2175 + 50w = 1800 + 75w.',
+    steps: [
+      '<strong>Step 1 — Define Variables:</strong> Let <span class="math-expr">w</span> = weeks, <span class="math-expr">y</span> = account balance ($).',
+      '<strong>Step 2 — Write Equations (both deposit +):</strong><br/>Bill: <span class="math-expr font-bold">y = 2175 + 50w</span><br/>Jim: <span class="math-expr font-bold">y = 1800 + 75w</span>',
+      '<strong>Step 3 — Set Equal &amp; Solve:</strong><br/><span class="math-expr">2175 + 50w = 1800 + 75w</span><br/>Subtract 50w and 1800: <span class="math-expr">375 = 25w → w = 15 weeks</span>.<br/>Find balance: <span class="math-expr">y = 2175 + 50(15) = 2175 + 750 = $2,925</span>.',
+      '<strong>Step 4 — Check Jim:</strong> <span class="math-expr">1800 + 75(15) = 1800 + 1125 = $2,925 ✓</span>. After <strong>15 weeks</strong>, both have <strong>$2,925</strong>!'
+    ]
+  },
+  {
+    id: '3F-8', unit: '3F', num: 8, title: 'Worksheet 3F #8',
+    pattern: 'Coin Mixture',
+    prompt: 'You have 1440 coins that are quarters and nickels. The value of the coins is $316. How many of each coin do you have?',
+    inputs: [
+      { label: 'Number of Quarters', answer: 1220, placeholder: 'quarters' },
+      { label: 'Number of Nickels', answer: 220, placeholder: 'nickels' }
+    ],
+    hint: 'Count: q + n = 1440. Cents: 25q + 5n = 31600. Divide the cents equation by 5 to get 5q + n = 6320 — then subtract q + n = 1440!',
+    steps: [
+      '<strong>Step 1 — Define Variables:</strong> Let <span class="math-expr">q</span> = quarters, <span class="math-expr">n</span> = nickels.',
+      '<strong>Step 2 — Write Count &amp; Value Equations:</strong><br/>Count: <span class="math-expr font-bold">q + n = 1440</span><br/>Value in cents (×100): <span class="math-expr font-bold">25q + 5n = 31600</span><br/>Shortcut — divide by 5: <span class="math-expr font-bold">5q + n = 6320</span>',
+      '<strong>Step 3 — Subtract to Eliminate n:</strong><br/><span class="math-expr">(5q + n) - (q + n) = 6320 - 1440</span><br/><span class="math-expr">4q = 4880 → q = 1220</span>.<br/>Then <span class="math-expr">n = 1440 - 1220 = 220</span>.',
+      '<strong>Step 4 — Check:</strong> <span class="math-expr">1220($0.25) + 220($0.05) = $305 + $11 = $316 ✓</span>. <strong>1,220 quarters and 220 nickels</strong>!'
+    ]
+  }
+];
+
+/* ============================================================================
+   3. TOPIC PRACTICE QUIZZES (UNIT 3E & UNIT 3F — 8 FRESH QUESTIONS EACH)
+   ============================================================================ */
+
+const TOPIC_QUIZZES = {
+  '3E': {
+    title: 'Unit 3E Practice Quiz: Graphing Systems of Inequalities',
+    questions: [
+      {
+        q: 'Rewrite <span class="math-expr font-bold">2x - y ≤ 4</span> in slope-intercept form.',
+        options: ['y ≥ 2x - 4', 'y ≤ 2x - 4', 'y ≤ -2x + 4', 'y ≥ -2x - 4'],
+        answer: 0,
+        explain: 'Subtract 2x: -y ≤ -2x + 4. Divide every term by -1 and FLIP ≤ to ≥ → y ≥ 2x - 4.'
+      },
+      {
+        q: 'How should you draw the boundary line and shading for <span class="math-expr font-bold">y < -3x + 5</span>?',
+        options: ['Dashed line, shaded BELOW', 'Solid line, shaded BELOW', 'Dashed line, shaded ABOVE', 'Solid line, shaded ABOVE'],
+        answer: 0,
+        explain: 'Strictly less than (<) always means a DASHED boundary line and shading BELOW the line.'
+      },
+      {
+        q: 'Which point is a solution to the system <span class="math-expr font-bold">y > 2x - 1</span> and <span class="math-expr font-bold">y ≤ -x + 4</span>?',
+        options: ['(0, 0)', '(2, 3)', '(3, 0)', '(-1, 6)'],
+        answer: 0,
+        explain: 'Test (0, 0): 0 > -1 (True!) and 0 ≤ 4 (True!). Notice (2, 3) fails 3 > 3 (strict >), (3, 0) fails 0 > 5, and (-1, 6) fails 6 ≤ 5.'
+      },
+      {
+        q: 'Which system of inequalities matches the graph below?',
+        graph: { i1: { m: 1, b: -1, op: '>=' }, i2: { m: -1, b: 3, op: '<' } },
+        options: ['y ≥ x - 1 and y < -x + 3', 'y ≤ x - 1 and y > -x + 3', 'y > x - 1 and y ≤ -x + 3', 'y ≥ x + 1 and y < -x - 3'],
+        answer: 0,
+        explain: 'Blue line: solid, y-int -1, slope +1, shaded ABOVE → y ≥ x - 1. Amber line: dashed, y-int +3, slope -1, shaded BELOW → y < -x + 3.'
+      },
+      {
+        q: 'What is the solution to the parallel system <span class="math-expr font-bold">y ≥ 2x + 3</span> and <span class="math-expr font-bold">y < 2x - 1</span>?',
+        options: ['No solution (regions never overlap)', 'A strip between the two lines', 'All points above y = 2x + 3', 'The single point (0, 2)'],
+        answer: 0,
+        explain: 'Both lines have slope 2 (parallel). The top line (b = +3) shades UP, and the bottom line (b = -1) shades DOWN. They shade away from each other → No Solution!'
+      },
+      {
+        q: 'Does the point <span class="math-expr font-bold">(1, 2)</span> satisfy the system <span class="math-expr font-bold">x - y ≥ -1</span> and <span class="math-expr font-bold">x + y < 4</span>?',
+        options: ['Yes — it satisfies both inequalities', 'No — it fails the first inequality', 'No — it fails the second inequality', 'No — it fails both'],
+        answer: 0,
+        explain: 'First: 1 - 2 = -1 ≥ -1 (True because of ≥!). Second: 1 + 2 = 3 < 4 (True!). Both hold!'
+      },
+      {
+        q: 'Which system of inequalities matches the graph below?',
+        graph: { i1: { m: 0, b: 2, op: '<=' }, i2: { m: -2, b: 2, op: '>' } },
+        options: ['y ≤ 2 and y > -2x + 2', 'y ≥ 2 and y < -2x + 2', 'y < 2 and y ≥ -2x + 2', 'y ≤ 2 and y > 2x + 2'],
+        answer: 0,
+        explain: 'Blue line is horizontal SOLID at y = 2 shaded BELOW (y ≤ 2). Amber line is DASHED with y-int 2 and slope -2 shaded ABOVE (y > -2x + 2).'
+      },
+      {
+        q: 'Solve <span class="math-expr font-bold">3x - 2y > 6</span> for y:',
+        options: ['y < (3/2)x - 3', 'y > (3/2)x - 3', 'y < -(3/2)x + 3', 'y > -(3/2)x - 3'],
+        answer: 0,
+        explain: 'Subtract 3x: -2y > -3x + 6. Divide every term by -2 and FLIP the sign → y < (3/2)x - 3.'
+      }
+    ]
+  },
+  '3F': {
+    title: 'Unit 3F Practice Quiz: Systems of Linear Equations Word Problems',
+    questions: [
+      {
+        q: 'Two numbers have a sum of 110 and a difference of 24. What are the two numbers?',
+        options: ['67 and 43', '70 and 40', '62 and 48', '72 and 38'],
+        answer: 0,
+        explain: 'x + y = 110 and x - y = 24. Add them: 2x = 134 → x = 67. Then y = 110 - 67 = 43. Check: 67 - 43 = 24 ✓.'
+      },
+      {
+        q: 'Maya bought 3 burgers and 2 fries for $23. Leo bought 5 burgers and 4 fries for $41. What is the cost of 1 burger and 1 fries?',
+        options: ['Burger = $5, Fries = $4', 'Burger = $6, Fries = $2.50', 'Burger = $4, Fries = $5.50', 'Burger = $5.50, Fries = $3.25'],
+        answer: 0,
+        explain: '3b + 2f = 23 and 5b + 4f = 41. Multiply Maya\'s by 2 → 6b + 4f = 46. Subtract Leo\'s → b = 5. Then 3(5) + 2f = 23 → 2f = 8 → f = 4.'
+      },
+      {
+        q: 'Alex has $300 and deposits $45 per week. Sam has $1,140 and withdraws $25 per week. When will they have the same amount, and how much?',
+        options: ['12 weeks, $840', '10 weeks, $750', '14 weeks, $930', '16 weeks, $1,020'],
+        answer: 0,
+        explain: '300 + 45w = 1140 - 25w → 70w = 840 → w = 12 weeks. Balance: 300 + 45(12) = $840.'
+      },
+      {
+        q: 'You have 50 coins made of quarters and dimes worth $9.50. How many quarters and dimes do you have?',
+        options: ['30 quarters and 20 dimes', '35 quarters and 15 dimes', '25 quarters and 25 dimes', '20 quarters and 30 dimes'],
+        answer: 0,
+        explain: 'q + d = 50 and 25q + 10d = 950. Multiply first by 10 → 10q + 10d = 500. Subtract: 15q = 450 → q = 30, d = 20.'
+      },
+      {
+        q: 'School X rented 4 vans and 3 buses for 142 students. School Y rented 2 vans and 5 buses for 190 students. How many students fit in each van and each bus?',
+        options: ['10 per van, 34 per bus', '12 per van, 32 per bus', '8 per van, 36 per bus', '14 per van, 30 per bus'],
+        answer: 0,
+        explain: '4v + 3b = 142 and 2v + 5b = 190. Multiply School Y by 2 → 4v + 10b = 380. Subtract School X → 7b = 238 → b = 34. Then 4v + 102 = 142 → v = 10.'
+      },
+      {
+        q: 'Taylor starts with $500 and saves $30/week. Jordan starts with $260 and saves $50/week. When will their balances be equal, and how much will they have?',
+        options: ['12 weeks, $860', '8 weeks, $740', '10 weeks, $800', '15 weeks, $950'],
+        answer: 0,
+        explain: '500 + 30w = 260 + 50w → 240 = 20w → w = 12 weeks. Balance: 500 + 30(12) = $860.'
+      },
+      {
+        q: 'You have 100 coins that are quarters and pennies worth $16.36. How many of each coin do you have?',
+        options: ['64 quarters and 36 pennies', '60 quarters and 40 pennies', '68 quarters and 32 pennies', '56 quarters and 44 pennies'],
+        answer: 0,
+        explain: 'q + p = 100 and 25q + p = 1636. Subtract: 24q = 1536 → q = 64 quarters, p = 36 pennies. Check: $16.00 + $0.36 = $16.36 ✓.'
+      },
+      {
+        q: 'The sum of two numbers is 92, and the larger number is 18 more than the smaller. Which system & solution is correct?',
+        options: ['x + y = 92, x - y = 18 → 55 and 37', 'x + y = 92, x - y = 18 → 56 and 36', 'x + y = 92, y - x = 18 → 60 and 32', '2x + y = 92, x - y = 18 → 50 and 42'],
+        answer: 0,
+        explain: 'x + y = 92 and x - y = 18. Add them: 2x = 110 → x = 55, y = 37. Check: 55 + 37 = 92 and 55 - 37 = 18 ✓.'
+      }
+    ]
+  }
+};
+
+/* ============================================================================
+   4. FULL FINAL PRACTICE EXAM (16 CUMULATIVE QUESTIONS: 8 UNIT 3E + 8 UNIT 3F)
+   ============================================================================ */
+
+const FINAL_EXAM_QUESTIONS = [
+  // 8 Unit 3E Questions
+  {
+    unit: '3E',
+    q: 'Convert <span class="math-expr font-bold">x - y ≤ -4</span> into slope-intercept form.',
+    options: ['y ≥ x + 4', 'y ≤ x + 4', 'y ≥ -x - 4', 'y ≤ x - 4'],
+    answer: 0,
+    explain: 'Subtract x: -y ≤ -x - 4. Divide by -1 and FLIP the inequality sign → y ≥ x + 4.'
+  },
+  {
+    unit: '3E',
+    q: 'Which system of inequalities is shown in the graph?',
+    graph: { i1: { m: 2, b: -2, op: '>' }, i2: { m: -1, b: 1, op: '<=' } },
+    options: ['y > 2x - 2 and y ≤ -x + 1', 'y ≥ 2x - 2 and y < -x + 1', 'y < 2x - 2 and y ≥ -x + 1', 'y > -2x - 2 and y ≤ x + 1'],
+    answer: 0,
+    explain: 'Blue line: DASHED, y-int -2, slope +2, shaded ABOVE (y > 2x - 2). Amber line: SOLID, y-int +1, slope -1, shaded BELOW (y ≤ -x + 1).'
+  },
+  {
+    unit: '3E',
+    q: 'Is <span class="math-expr font-bold">(2, 1)</span> a solution to the system <span class="math-expr font-bold">y ≥ x - 1</span> and <span class="math-expr font-bold">y < -x + 3</span>?',
+    options: ['No — it lies on the dashed boundary y = -x + 3 (1 < 1 is FALSE)', 'Yes — it satisfies both inequalities', 'No — it fails the first inequality (1 ≥ 1 is FALSE)', 'No — it fails both inequalities'],
+    answer: 0,
+    explain: 'Check #1: 1 ≥ 2 - 1 → 1 ≥ 1 (TRUE). Check #2: 1 < -2 + 3 → 1 < 1 (FALSE!). Points on a dashed line are NOT solutions.'
+  },
+  {
+    unit: '3E',
+    q: 'Which parallel system matches this shaded diagonal strip?',
+    graph: { i1: { m: -1, b: -2, op: '>=' }, i2: { m: -1, b: 2, op: '<' } },
+    options: ['y ≥ -x - 2 and y < -x + 2', 'y ≤ -x - 2 and y > -x + 2', 'y > -x - 2 and y ≤ -x + 2', 'y ≥ x - 2 and y < x + 2'],
+    answer: 0,
+    explain: 'Lower blue line is SOLID at b = -2 shaded ABOVE (y ≥ -x - 2). Upper amber line is DASHED at b = +2 shaded BELOW (y < -x + 2).'
+  },
+  {
+    unit: '3E',
+    q: 'Which point IS inside the solution set of <span class="math-expr font-bold">2x + y > 2</span> and <span class="math-expr font-bold">y ≤ 3</span>?',
+    options: ['(2, 1)', '(0, 2)', '(1, 4)', '(-2, 3)'],
+    answer: 0,
+    explain: 'Test (2, 1): 2(2) + 1 = 5 > 2 ✓ and 1 ≤ 3 ✓. Notice (0, 2) gives 2 > 2 (False), (1, 4) fails y ≤ 3, and (-2, 3) gives -1 > 2 (False).'
+  },
+  {
+    unit: '3E',
+    q: 'Describe the graph of <span class="math-expr font-bold">4x - 2y ≥ 8</span> after solving for y:',
+    options: ['Solid line y = 2x - 4, shaded BELOW', 'Solid line y = 2x - 4, shaded ABOVE', 'Dashed line y = 2x - 4, shaded BELOW', 'Solid line y = -2x + 4, shaded ABOVE'],
+    answer: 0,
+    explain: '4x - 2y ≥ 8 → -2y ≥ -4x + 8 → divide by -2 (FLIP!) → y ≤ 2x - 4. Symbol ≤ means SOLID line shaded BELOW.'
+  },
+  {
+    unit: '3E',
+    q: 'Which system of inequalities is shown in the graph?',
+    graph: { i1: { m: 0, b: -2, op: '>' }, i2: { m: 3, b: 1, op: '<=' } },
+    options: ['y > -2 and y ≤ 3x + 1', 'y ≥ -2 and y < 3x + 1', 'y < -2 and y ≥ 3x + 1', 'y > -2 and y ≤ -3x + 1'],
+    answer: 0,
+    explain: 'Blue line: horizontal DASHED at y = -2, shaded ABOVE (y > -2). Amber line: SOLID, y-int +1, slope +3, shaded BELOW (y ≤ 3x + 1).'
+  },
+  {
+    unit: '3E',
+    q: 'At what point do the boundary lines of <span class="math-expr font-bold">x + y ≥ 4</span> and <span class="math-expr font-bold">x - y ≤ 2</span> intersect?',
+    options: ['(3, 1)', '(1, 3)', '(2, 2)', '(4, 0)'],
+    answer: 0,
+    explain: 'Add the boundary equations x + y = 4 and x - y = 2 → 2x = 6 → x = 3. Then 3 + y = 4 → y = 1. Intersection: (3, 1).'
+  },
+  // 8 Unit 3F Questions
+  {
+    unit: '3F',
+    q: 'The sum of two numbers is 126 and their difference is 32. Find the two numbers.',
+    options: ['79 and 47', '81 and 45', '76 and 50', '74 and 52'],
+    answer: 0,
+    explain: 'x + y = 126 and x - y = 32. Add: 2x = 158 → x = 79. Then y = 126 - 79 = 47.'
+  },
+  {
+    unit: '3F',
+    q: 'For a bake sale, Noah sold 5 brownies and 3 cookies for $26. Emma sold 10 brownies and 8 cookies for $56. What is the price of 1 brownie and 1 cookie?',
+    options: ['Brownie = $4, Cookie = $2', 'Brownie = $3, Cookie = $3.50', 'Brownie = $5, Cookie = $1', 'Brownie = $4.50, Cookie = $1.50'],
+    answer: 0,
+    explain: '5b + 3c = 26 and 10b + 8c = 56. Multiply Noah\'s by 2 → 10b + 6c = 52. Subtract from Emma\'s → 2c = 4 → c = 2. Then 5b + 6 = 26 → b = 4.'
+  },
+  {
+    unit: '3F',
+    q: 'Mia has $450 in her account and deposits $60/week. Lucas has $1,350 and withdraws $30/week. When will they have the same amount, and how much?',
+    options: ['10 weeks, $1,050', '12 weeks, $1,170', '9 weeks, $990', '15 weeks, $1,350'],
+    answer: 0,
+    explain: '450 + 60w = 1350 - 30w → 90w = 900 → w = 10 weeks. Balance: 450 + 60(10) = $1,050.'
+  },
+  {
+    unit: '3F',
+    q: 'You have 200 coins that are quarters and nickels worth $38.00. How many quarters and nickels do you have?',
+    options: ['140 quarters and 60 nickels', '130 quarters and 70 nickels', '150 quarters and 50 nickels', '120 quarters and 80 nickels'],
+    answer: 0,
+    explain: 'q + n = 200 and 25q + 5n = 3800 (divide by 5 → 5q + n = 760). Subtract: 4q = 560 → q = 140, n = 60.'
+  },
+  {
+    unit: '3F',
+    q: 'Trip A filled 8 vans and 3 buses with 154 students. Trip B filled 4 vans and 5 buses with 182 students. How many students fit in each van and each bus?',
+    options: ['8 per van, 30 per bus', '10 per van, 25 per bus', '7 per van, 32 per bus', '9 per van, 28 per bus'],
+    answer: 0,
+    explain: '8v + 3b = 154 and 4v + 5b = 182. Multiply Trip B by 2 → 8v + 10b = 364. Subtract Trip A → 7b = 210 → b = 30. Then 8v + 90 = 154 → v = 8.'
+  },
+  {
+    unit: '3F',
+    q: 'Omar has $900 and deposits $40/week. Devon has $620 and deposits $75/week. When will their accounts be equal, and how much will each have?',
+    options: ['8 weeks, $1,220', '7 weeks, $1,180', '10 weeks, $1,300', '9 weeks, $1,260'],
+    answer: 0,
+    explain: '900 + 40w = 620 + 75w → 280 = 35w → w = 8 weeks. Balance: 900 + 40(8) = $1,220.'
+  },
+  {
+    unit: '3F',
+    q: 'You have 500 coins made of quarters and pennies worth $89.00. How many quarters and pennies do you have?',
+    options: ['350 quarters and 150 pennies', '340 quarters and 160 pennies', '360 quarters and 140 pennies', '320 quarters and 180 pennies'],
+    answer: 0,
+    explain: 'q + p = 500 and 25q + p = 8900. Subtract: 24q = 8400 → q = 350, p = 150. Check: $87.50 + $1.50 = $89.00 ✓.'
+  },
+  {
+    unit: '3F',
+    q: 'A movie theater sold 120 tickets. Adult tickets cost $12 and student tickets cost $8. Total ticket sales were $1,160. How many adult and student tickets were sold?',
+    options: ['50 adult and 70 student', '60 adult and 60 student', '45 adult and 75 student', '55 adult and 65 student'],
+    answer: 0,
+    explain: 'a + s = 120 and 12a + 8s = 1160. Multiply first by 8 → 8a + 8s = 960. Subtract: 4a = 200 → a = 50 adult, s = 70 student.'
+  }
+];
+
+/* ============================================================================
+   5. STATE & LOCALSTORAGE MANAGEMENT
+   ============================================================================ */
+
+const STORAGE_KEY = 'jeff_zarabi_algebra_hub_v1';
+
+const defaultState = {
+  activeTab: 'learn',
+  wtFilter: 'all',
+  wtIndex: 0,
+  wtCompleted: {},       // { '3E-1': true, ... }
+  quizState: {
+    '3E': { answers: {}, submitted: false, bestPct: null },
+    '3F': { answers: {}, submitted: false, bestPct: null }
+  },
+  activeQuiz: '3E',
+  exam: {
+    started: false,
+    answers: {},
+    submitted: false,
+    bestPct: null,
+    useTimer: false,
+    secondsLeft: 1800
+  },
+  xp: 0
+};
+
+let state = loadState();
+let sandboxTestPt = null;
+let examTimerInterval = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return JSON.parse(JSON.stringify(defaultState));
+    const parsed = JSON.parse(raw);
+    return {
+      ...JSON.parse(JSON.stringify(defaultState)),
+      ...parsed,
+      quizState: { ...JSON.parse(JSON.stringify(defaultState.quizState)), ...(parsed.quizState || {}) },
+      exam: { ...JSON.parse(JSON.stringify(defaultState.exam)), ...(parsed.exam || {}) }
+    };
+  } catch (e) {
+    return JSON.parse(JSON.stringify(defaultState));
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+  updateHeaderStats();
+}
+
+function updateHeaderStats() {
+  const wtDone = Object.keys(state.wtCompleted).length;
+  const q3e = state.quizState['3E'].bestPct || 0;
+  const q3f = state.quizState['3F'].bestPct || 0;
+  const ex = state.exam.bestPct || 0;
+
+  // Readiness formula: 40% walkthrough + 20% 3E quiz + 20% 3F quiz + 20% exam
+  const readiness = Math.round((wtDone / 20) * 40 + (q3e / 100) * 20 + (q3f / 100) * 20 + (ex / 100) * 20);
+
+  document.getElementById('header-readiness-pct').textContent = readiness + '%';
+  document.getElementById('header-readiness-bar').style.width = readiness + '%';
+  document.getElementById('header-xp').textContent = state.xp;
+  document.getElementById('wt-badge').textContent = `${wtDone}/20`;
+  document.getElementById('dash-wt-count').textContent = `${wtDone}/20`;
+  document.getElementById('dash-exam-best').textContent = state.exam.bestPct !== null ? `${state.exam.bestPct}%` : '—';
+
+  // Quiz badges
+  ['3E', '3F'].forEach(u => {
+    const el = document.getElementById(`qscore-${u}`);
+    if (el) {
+      const b = state.quizState[u].bestPct;
+      el.textContent = b !== null ? `Best: ${b}%` : 'Not attempted';
+      el.className = b !== null
+        ? (b >= 80 ? 'text-xs font-extrabold text-emerald-600' : 'text-xs font-extrabold text-amber-600')
+        : 'text-xs font-bold text-slate-400';
+    }
+  });
+}
+
+/* ============================================================================
+   6. NAVIGATION & RESET MODAL
+   ============================================================================ */
+
+function switchTab(tab) {
+  state.activeTab = tab;
+  ['learn', 'walkthrough', 'practice', 'exam'].forEach(t => {
+    document.getElementById(`section-${t}`).classList.toggle('hidden', t !== tab);
+    document.getElementById(`tab-${t}`).classList.toggle('active', t === tab);
+  });
+  if (tab === 'walkthrough') renderWalkthrough();
+  if (tab === 'practice') renderQuiz();
+  if (tab === 'exam') renderExam();
+  saveState();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openResetModal() {
+  const m = document.getElementById('reset-modal');
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+}
+
+function closeResetModal() {
+  const m = document.getElementById('reset-modal');
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+}
+
+function confirmResetProgress() {
+  clearInterval(examTimerInterval);
+  localStorage.removeItem(STORAGE_KEY);
+  state = JSON.parse(JSON.stringify(defaultState));
+  sandboxTestPt = null;
+  closeResetModal();
+  updateSandbox();
+  switchTab('learn');
+  updateHeaderStats();
+}
+
+/* ============================================================================
+   7. INTERACTIVE SANDBOX (VISUAL LESSONS)
+   ============================================================================ */
+
+function getSandboxIneqs() {
+  const i1 = {
+    op: document.getElementById('sb-op1').value,
+    m: parseFloat(document.getElementById('sb-m1').value),
+    b: parseFloat(document.getElementById('sb-b1').value)
+  };
+  const i2 = {
+    op: document.getElementById('sb-op2').value,
+    m: parseFloat(document.getElementById('sb-m2').value),
+    b: parseFloat(document.getElementById('sb-b2').value)
+  };
+  return [i1, i2];
+}
+
+function updateSandbox() {
+  const [i1, i2] = getSandboxIneqs();
+  document.getElementById('sb-eq1-display').textContent = formatLinearIneq(i1.m, i1.b, i1.op);
+  document.getElementById('sb-eq2-display').textContent = formatLinearIneq(i2.m, i2.b, i2.op);
+
+  const svg = renderSystemSVG(i1, i2, {
+    size: 330,
+    testPoint: sandboxTestPt,
+    onClickFn: 'onSandboxGridClick'
+  });
+  document.getElementById('sandbox-svg-wrap').innerHTML = svg;
+
+  const fb = document.getElementById('sb-test-feedback');
+  if (sandboxTestPt) {
+    const [tx, ty] = sandboxTestPt;
+    const ok1 = evalIneq(i1, tx, ty);
+    const ok2 = evalIneq(i2, tx, ty);
+    const both = ok1 && ok2;
+    fb.className = `p-3.5 rounded-xl border text-xs ${both ? 'bg-emerald-500/20 border-emerald-400/40 text-emerald-100' : 'bg-rose-500/20 border-rose-400/40 text-rose-100'}`;
+    fb.innerHTML = `
+      <div class="font-extrabold mb-1">Test Point (${tx}, ${ty}): ${both ? '✅ SOLUTION! Inside BOTH shaded regions!' : '❌ NOT a solution'}</div>
+      <div class="math-expr text-[11px] space-y-0.5">
+        <div>Blue (${formatLinearIneq(i1.m, i1.b, i1.op)}): ${ty} ${i1.op} ${i1.m * tx + i1.b} → <strong>${ok1 ? 'TRUE ✓' : 'FALSE ✗'}</strong></div>
+        <div>Amber (${formatLinearIneq(i2.m, i2.b, i2.op)}): ${ty} ${i2.op} ${i2.m * tx + i2.b} → <strong>${ok2 ? 'TRUE ✓' : 'FALSE ✗'}</strong></div>
+      </div>
+    `;
+  } else {
+    fb.className = 'p-3.5 rounded-xl bg-slate-800 border border-slate-700 text-xs text-slate-200';
+    fb.innerHTML = '👆 <strong>Click any grid point</strong> on the graph to run a live TRUE / FALSE test on both inequalities!';
+  }
+}
+
+function onSandboxGridClick(evt, size, pad) {
+  const svg = evt.currentTarget;
+  const rect = svg.getBoundingClientRect();
+  const px = ((evt.clientX - rect.left) / rect.width) * size;
+  const py = ((evt.clientY - rect.top) / rect.height) * size;
+  const plot = size - pad * 2;
+  const gx = Math.round(((px - pad) / plot) * 10 - 5);
+  const gy = Math.round(5 - ((py - pad) / plot) * 10);
+  if (gx >= -5 && gx <= 5 && gy >= -5 && gy <= 5) {
+    sandboxTestPt = [gx, gy];
+    updateSandbox();
+  }
+}
+
+function resetSandbox() {
+  document.getElementById('sb-op1').value = '>';
+  document.getElementById('sb-m1').value = '1';
+  document.getElementById('sb-b1').value = '-1';
+  document.getElementById('sb-op2').value = '<=';
+  document.getElementById('sb-m2').value = '-1';
+  document.getElementById('sb-b2').value = '2';
+  sandboxTestPt = null;
+  updateSandbox();
+}
+
+/* ============================================================================
+   8. STEP-BY-STEP WORKSHEET WALKTHROUGH (ALL 20 QUESTIONS)
+   ============================================================================ */
+
+let wtSessionUI = {}; // tracks revealed/checked state per question in current view
+
+function getFilteredWtList() {
+  if (state.wtFilter === 'all') return WORKSHEET_QUESTIONS;
+  return WORKSHEET_QUESTIONS.filter(q => q.unit === state.wtFilter);
+}
+
+function setWtFilter(filter) {
+  state.wtFilter = filter;
+  state.wtIndex = 0;
+  ['all', '3E', '3F'].forEach(f => {
+    const b = document.getElementById(`wtf-${f}`);
+    b.className = f === filter
+      ? 'wtf-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm'
+      : 'wtf-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900';
+  });
+  saveState();
+  renderWalkthrough();
+}
+
+function jumpWt(idx) {
+  state.wtIndex = idx;
+  saveState();
+  renderWalkthrough();
+}
+
+function renderWalkthrough() {
+  const list = getFilteredWtList();
+  if (state.wtIndex >= list.length) state.wtIndex = 0;
+  const q = list[state.wtIndex];
+  const ui = wtSessionUI[q.id] || { selectedChoice: null, inputVals: ['', ''], showHint: false, revealed: !!state.wtCompleted[q.id], feedback: null };
+  wtSessionUI[q.id] = ui;
+
+  // Render Pill Navigator
+  const pillNav = document.getElementById('wt-pill-nav');
+  pillNav.innerHTML = list.map((item, idx) => {
+    const isCur = idx === state.wtIndex;
+    const isDone = !!state.wtCompleted[item.id];
+    let cls = 'px-2.5 py-1.5 rounded-xl text-xs font-bold border transition ';
+    if (isCur) cls += 'bg-indigo-600 text-white border-indigo-600 shadow-sm';
+    else if (isDone) cls += 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100';
+    else cls += 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100';
+    return `<button onclick="jumpWt(${idx})" class="${cls}">${item.unit} #${item.num}${isDone ? ' ✓' : ''}</button>`;
+  }).join('');
+
+  // Render Card
+  const card = document.getElementById('wt-card');
+  const isDone = !!state.wtCompleted[q.id];
+  const unitColors = q.unit === '3E'
+    ? 'from-blue-600 to-indigo-600'
+    : 'from-emerald-600 to-teal-600';
+
+  let bodyHtml = '';
+
+  if (q.unit === '3E') {
+    // 3E Graphing Walkthrough UI
+    const graphHtml = renderSystemSVG(q.ineq1, q.ineq2, {
+      size: 320,
+      showSolution: ui.revealed,
+      testPoint: ui.revealed ? q.testPoint : null
+    });
+
+    const choicesHtml = q.choices.map((ch, ci) => {
+      let cls = 'w-full text-left px-4 py-3 rounded-xl border-2 text-xs sm:text-sm font-semibold transition ';
+      if (ui.revealed) {
+        if (ci === q.correctChoice) cls += 'bg-emerald-50 border-emerald-500 text-emerald-900';
+        else if (ui.selectedChoice === ci) cls += 'bg-rose-50 border-rose-400 text-rose-900';
+        else cls += 'bg-slate-50 border-slate-200 text-slate-400';
+      } else {
+        cls += ui.selectedChoice === ci
+          ? 'bg-indigo-50 border-indigo-600 text-indigo-900 shadow-sm'
+          : 'bg-white border-slate-200 hover:border-indigo-300 text-slate-800';
+      }
+      return `<button onclick="selectWtChoice('${q.id}', ${ci})" ${ui.revealed ? 'disabled' : ''} class="${cls}">
+        <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-200/80 text-slate-700 text-[11px] font-bold mr-2">${String.fromCharCode(65 + ci)}</span>
+        ${ch}
+      </button>`;
+    }).join('');
+
+    bodyHtml = `
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="rounded-2xl bg-slate-900 text-white p-5">
+            <div class="text-[11px] uppercase tracking-wider font-bold text-indigo-300 mb-2">Sketch the solution to the system:</div>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3 math-expr text-xl sm:text-2xl font-bold">
+              <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-blue-400"></span>${q.eq1Text}</span>
+              <span class="hidden sm:inline text-slate-500">and</span>
+              <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-amber-400"></span>${q.eq2Text}</span>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="text-sm font-bold text-slate-800">🎯 Your Turn First: ${q.checkPrompt}</div>
+            <div class="grid grid-cols-1 gap-2">${choicesHtml}</div>
+          </div>
+
+          ${ui.feedback ? `<div class="p-3.5 rounded-xl text-xs sm:text-sm font-bold ${ui.feedback.ok ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-amber-50 text-amber-900 border border-amber-200'}">${ui.feedback.msg}</div>` : ''}
+
+          <div class="flex flex-wrap gap-2">
+            ${!ui.revealed ? `
+              <button onclick="checkWt3E('${q.id}')" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow transition">Check &amp; Reveal Graph</button>
+              <button onclick="toggleWtHint('${q.id}')" class="px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-sm transition">💡 Hint</button>
+              <button onclick="revealWtDirectly('${q.id}')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">Show Steps</button>
+            ` : `
+              <button onclick="retryWt('${q.id}')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">↺ Try Again</button>
+            `}
+          </div>
+
+          ${ui.showHint && !ui.revealed ? `<div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900"><strong>💡 Hint:</strong> ${q.hint}</div>` : ''}
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="w-full max-w-[330px] rounded-2xl border-2 ${ui.revealed ? 'border-emerald-300 shadow-md' : 'border-slate-200'} p-2 bg-slate-50">
+            ${graphHtml}
+          </div>
+          <div class="text-[11px] text-slate-500 mt-2 text-center font-medium">
+            ${ui.revealed ? 'Blue = Ineq 1 • Amber = Ineq 2 • <strong class="text-emerald-700">Green Hatch = Final Solution</strong>' : 'Blank worksheet grid — answer to reveal the shaded solution!'}
+          </div>
+        </div>
+      </div>
+    `;
+  } else {
+    // 3F Word Problem Walkthrough UI
+    const inputsHtml = q.inputs.map((inp, idx) => `
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">${inp.label}</label>
+        <input type="number" step="any" id="wt-inp-${idx}" value="${ui.inputVals[idx] || ''}" oninput="updateWtInput('${q.id}', ${idx}, this.value)"
+          placeholder="${inp.placeholder}" ${ui.revealed ? 'disabled' : ''}
+          class="w-full rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none px-3.5 py-2.5 text-base font-bold math-expr bg-white disabled:bg-slate-50"/>
+      </div>
+    `).join('');
+
+    bodyHtml = `
+      <div class="space-y-5">
+        ${q.jeffNote ? `<div class="rounded-2xl bg-indigo-50 border border-indigo-200 px-4 py-3 text-xs sm:text-sm text-indigo-900 font-semibold flex items-center gap-2"><span>👏</span><span>${q.jeffNote}</span></div>` : ''}
+
+        <div class="rounded-2xl bg-slate-50 border-2 border-slate-200 p-5">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">${q.pattern}</span>
+          </div>
+          <p class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">${q.prompt}</p>
+        </div>
+
+        <div class="rounded-2xl bg-white border-2 border-emerald-100 p-5 space-y-4">
+          <div class="text-sm font-extrabold text-slate-800">✏️ Enter Your Answers First:</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">${inputsHtml}</div>
+
+          ${ui.feedback ? `<div class="p-3.5 rounded-xl text-xs sm:text-sm font-bold ${ui.feedback.ok ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-amber-50 text-amber-900 border border-amber-200'}">${ui.feedback.msg}</div>` : ''}
+
+          <div class="flex flex-wrap gap-2">
+            ${!ui.revealed ? `
+              <button onclick="checkWt3F('${q.id}')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow transition">Check My Answer</button>
+              <button onclick="toggleWtHint('${q.id}')" class="px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-sm transition">💡 Hint</button>
+              <button onclick="revealWtDirectly('${q.id}')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">Reveal Step-by-Step</button>
+            ` : `
+              <button onclick="retryWt('${q.id}')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">↺ Try Again</button>
+            `}
+          </div>
+
+          ${ui.showHint && !ui.revealed ? `<div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900"><strong>💡 Hint:</strong> ${q.hint}</div>` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  // Step-by-step explanation box (shown once revealed)
+  const stepsHtml = ui.revealed ? `
+    <div class="mt-6 rounded-2xl bg-gradient-to-br from-emerald-50 to-indigo-50 border-2 border-emerald-200 p-5 space-y-3 fade-in">
+      <div class="flex items-center justify-between">
+        <h4 class="font-extrabold text-slate-900 text-base flex items-center gap-2"><span>✅</span> Step-by-Step Solution</h4>
+        <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">Mastered</span>
+      </div>
+      <ol class="space-y-2.5">
+        ${q.steps.map((st, si) => `
+          <li class="flex items-start gap-3 bg-white/90 rounded-xl p-3 border border-slate-200/80 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">${si + 1}</span>
+            <div>${st}</div>
+          </li>
+        `).join('')}
+      </ol>
+    </div>
+  ` : '';
+
+  card.innerHTML = `
+    <div class="bg-gradient-to-r ${unitColors} px-6 py-4 text-white flex items-center justify-between gap-2">
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-wider opacity-85">Question ${state.wtIndex + 1} of ${list.length}</span>
+        <h3 class="text-lg sm:text-xl font-extrabold">${q.title}</h3>
+      </div>
+      <span class="text-xs font-bold px-3 py-1 rounded-full ${isDone ? 'bg-emerald-400 text-slate-950' : 'bg-white/20 text-white'}">
+        ${isDone ? '✓ Completed' : 'In Progress'}
+      </span>
+    </div>
+
+    <div class="p-5 sm:p-6">
+      ${bodyHtml}
+      ${stepsHtml}
+
+      <!-- Prev / Next Footer -->
+      <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between gap-3">
+        <button onclick="jumpWt(${Math.max(0, state.wtIndex - 1)})" ${state.wtIndex === 0 ? 'disabled' : ''}
+          class="px-4 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-40 transition">
+          ← Previous
+        </button>
+        <span class="text-xs font-semibold text-slate-400">${state.wtIndex + 1} / ${list.length}</span>
+        <button onclick="jumpWt(${Math.min(list.length - 1, state.wtIndex + 1)})" ${state.wtIndex === list.length - 1 ? 'disabled' : ''}
+          class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs sm:text-sm font-bold disabled:opacity-40 transition">
+          Next Question →
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function selectWtChoice(qid, idx) {
+  wtSessionUI[qid].selectedChoice = idx;
+  renderWalkthrough();
+}
+
+function updateWtInput(qid, idx, val) {
+  wtSessionUI[qid].inputVals[idx] = val;
+}
+
+function toggleWtHint(qid) {
+  wtSessionUI[qid].showHint = !wtSessionUI[qid].showHint;
+  renderWalkthrough();
+}
+
+function markWtDone(qid, bonusPoints = 15) {
+  if (!state.wtCompleted[qid]) {
+    state.wtCompleted[qid] = true;
+    state.xp += bonusPoints;
+    saveState();
+  }
+}
+
+function checkWt3E(qid) {
+  const q = WORKSHEET_QUESTIONS.find(x => x.id === qid);
+  const ui = wtSessionUI[qid];
+  if (ui.selectedChoice === null) {
+    ui.feedback = { ok: false, msg: 'Pick one of the choices above first — or click "Show Steps"!' };
+    renderWalkthrough();
+    return;
+  }
+  const ok = ui.selectedChoice === q.correctChoice;
+  ui.revealed = true;
+  ui.feedback = ok
+    ? { ok: true, msg: '🎉 Spot on, Jeff! Check out the full graph and step-by-step confirmation below.' }
+    : { ok: false, msg: `Not quite — the correct answer is "${q.choices[q.correctChoice]}". Review the graph and steps below!` };
+  markWtDone(qid, ok ? 20 : 10);
+  renderWalkthrough();
+}
+
+function checkWt3F(qid) {
+  const q = WORKSHEET_QUESTIONS.find(x => x.id === qid);
+  const ui = wtSessionUI[qid];
+  const v0 = parseFloat(ui.inputVals[0]);
+  const v1 = parseFloat(ui.inputVals[1]);
+  if (isNaN(v0) || isNaN(v1)) {
+    ui.feedback = { ok: false, msg: 'Enter numbers in both boxes first (no $ signs needed), or click "Hint"!' };
+    renderWalkthrough();
+    return;
+  }
+  const a0 = q.inputs[0].answer, a1 = q.inputs[1].answer;
+  let ok = (Math.abs(v0 - a0) < 0.01 && Math.abs(v1 - a1) < 0.01);
+  if (!ok && q.unordered) {
+    ok = (Math.abs(v0 - a1) < 0.01 && Math.abs(v1 - a0) < 0.01);
+  }
+  ui.revealed = true;
+  ui.feedback = ok
+    ? { ok: true, msg: `🔥 Nailed it, Jeff! Both answers (${a0} and ${a1}) are 100% correct!` }
+    : { ok: false, msg: `Close! The exact answers are ${q.inputs[0].label}: ${a0} and ${q.inputs[1].label}: ${a1}. Walk through the steps below!` };
+  markWtDone(qid, ok ? 25 : 10);
+  renderWalkthrough();
+}
+
+function revealWtDirectly(qid) {
+  wtSessionUI[qid].revealed = true;
+  wtSessionUI[qid].feedback = { ok: true, msg: 'Here is the full step-by-step solution!' };
+  markWtDone(qid, 10);
+  renderWalkthrough();
+}
+
+function retryWt(qid) {
+  wtSessionUI[qid] = { selectedChoice: null, inputVals: ['', ''], showHint: false, revealed: false, feedback: null };
+  renderWalkthrough();
+}
+
+/* ============================================================================
+   9. TOPIC PRACTICE QUIZZES (UNIT 3E & UNIT 3F)
+   ============================================================================ */
+
+function selectQuiz(unit) {
+  state.activeQuiz = unit;
+  ['3E', '3F'].forEach(u => {
+    const el = document.getElementById(`qcard-${u}`);
+    el.className = u === unit
+      ? 'text-left rounded-3xl p-5 border-2 border-indigo-500 bg-white shadow-md card-hover ring-4 ring-indigo-50'
+      : 'text-left rounded-3xl p-5 border-2 border-slate-200 bg-white shadow-sm card-hover opacity-85 hover:opacity-100';
+  });
+  saveState();
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const unit = state.activeQuiz;
+  const quiz = TOPIC_QUIZZES[unit];
+  const qs = state.quizState[unit];
+  const container = document.getElementById('quiz-container');
+
+  // Update card borders
+  ['3E', '3F'].forEach(u => {
+    const el = document.getElementById(`qcard-${u}`);
+    if (el) {
+      el.className = u === unit
+        ? 'text-left rounded-3xl p-5 border-2 border-indigo-500 bg-white shadow-md card-hover ring-4 ring-indigo-50'
+        : 'text-left rounded-3xl p-5 border-2 border-slate-200 bg-white shadow-sm card-hover opacity-85 hover:opacity-100';
+    }
+  });
+
+  let scoreBanner = '';
+  if (qs.submitted) {
+    let correct = 0;
+    quiz.questions.forEach((item, i) => { if (qs.answers[i] === item.answer) correct++; });
+    const pct = Math.round((correct / quiz.questions.length) * 100);
+    const tone = pct >= 85 ? 'from-emerald-600 to-teal-600' : pct >= 65 ? 'from-amber-500 to-orange-500' : 'from-rose-600 to-pink-600';
+    scoreBanner = `
+      <div class="rounded-2xl bg-gradient-to-r ${tone} text-white p-5 mb-6 flex flex-wrap items-center justify-between gap-4 shadow">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider opacity-90">Quiz Results</div>
+          <div class="text-2xl sm:text-3xl font-extrabold">${correct} / ${quiz.questions.length} (${pct}%)</div>
+          <p class="text-xs sm:text-sm opacity-95 mt-0.5">${pct >= 85 ? 'Awesome work, Jeff! You are ready for this unit!' : 'Review the explanations below and retake to hit 85%+!'}</p>
+        </div>
+        <button onclick="retakeQuiz('${unit}')" class="px-5 py-2.5 rounded-xl bg-white text-slate-900 font-extrabold text-sm shadow hover:bg-slate-100 transition">↺ Retake Quiz</button>
+      </div>
+    `;
+  }
+
+  const questionsHtml = quiz.questions.map((item, qi) => {
+    const picked = qs.answers[qi];
+    const graphHtml = item.graph ? `<div class="max-w-[260px] my-3 border border-slate-200 rounded-xl p-1.5 bg-slate-50">${renderSystemSVG(item.graph.i1, item.graph.i2, { size: 260 })}</div>` : '';
+    const optsHtml = item.options.map((opt, oi) => {
+      let cls = 'w-full text-left px-4 py-2.5 rounded-xl border-2 text-xs sm:text-sm font-semibold transition flex items-center gap-2 ';
+      if (qs.submitted) {
+        if (oi === item.answer) cls += 'bg-emerald-50 border-emerald-500 text-emerald-900';
+        else if (picked === oi) cls += 'bg-rose-50 border-rose-400 text-rose-900';
+        else cls += 'bg-slate-50 border-slate-200 text-slate-400';
+      } else {
+        cls += picked === oi
+          ? 'bg-indigo-50 border-indigo-600 text-indigo-900'
+          : 'bg-white border-slate-200 hover:border-indigo-300 text-slate-800';
+      }
+      return `<button onclick="pickQuizAnswer('${unit}', ${qi}, ${oi})" ${qs.submitted ? 'disabled' : ''} class="${cls}">
+        <span class="w-5 h-5 rounded-full bg-slate-200/80 text-slate-700 text-[11px] font-bold flex items-center justify-center shrink-0">${String.fromCharCode(65 + oi)}</span>
+        <span>${opt}</span>
+      </button>`;
+    }).join('');
+
+    const explainHtml = qs.submitted ? `
+      <div class="mt-3 p-3 rounded-xl text-xs leading-relaxed ${picked === item.answer ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-amber-50 text-amber-950 border border-amber-200'}">
+        <strong>${picked === item.answer ? '✓ Correct!' : '✗ Explanation:'}</strong> ${item.explain}
+      </div>
+    ` : '';
+
+    return `
+      <div class="rounded-2xl border border-slate-200 p-4 sm:p-5 bg-slate-50/40">
+        <div class="flex items-start gap-2.5 mb-3">
+          <span class="w-6 h-6 rounded-lg bg-slate-900 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${qi + 1}</span>
+          <div class="text-sm sm:text-base font-bold text-slate-900 leading-snug">${item.q}</div>
+        </div>
+        ${graphHtml}
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${optsHtml}</div>
+        ${explainHtml}
+      </div>
+    `;
+  }).join('');
+
+  const answeredCount = Object.keys(qs.answers).length;
+  container.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+      <div>
+        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">${quiz.title}</h3>
+        <p class="text-xs text-slate-500">Select an answer for each question, then click Grade Quiz for instant scoring &amp; explanations.</p>
+      </div>
+      <span class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">${answeredCount} / ${quiz.questions.length} answered</span>
+    </div>
+    ${scoreBanner}
+    <div class="space-y-4">${questionsHtml}</div>
+    ${!qs.submitted ? `
+      <div class="mt-6 flex items-center justify-between flex-wrap gap-3 pt-4 border-t border-slate-200">
+        <span class="text-xs text-slate-500">Answered ${answeredCount} of ${quiz.questions.length} questions</span>
+        <button onclick="submitQuiz('${unit}')" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-md transition">
+          Grade Unit ${unit} Quiz →
+        </button>
+      </div>
+    ` : ''}
+  `;
+}
+
+function pickQuizAnswer(unit, qi, oi) {
+  state.quizState[unit].answers[qi] = oi;
+  saveState();
+  renderQuiz();
+}
+
+function submitQuiz(unit) {
+  const quiz = TOPIC_QUIZZES[unit];
+  const qs = state.quizState[unit];
+  let correct = 0;
+  quiz.questions.forEach((item, i) => { if (qs.answers[i] === item.answer) correct++; });
+  const pct = Math.round((correct / quiz.questions.length) * 100);
+  qs.submitted = true;
+  if (qs.bestPct === null || pct > qs.bestPct) {
+    qs.bestPct = pct;
+    state.xp += correct * 10;
+  }
+  saveState();
+  renderQuiz();
+  window.scrollTo({ top: 180, behavior: 'smooth' });
+}
+
+function retakeQuiz(unit) {
+  state.quizState[unit].answers = {};
+  state.quizState[unit].submitted = false;
+  saveState();
+  renderQuiz();
+}
+
+/* ============================================================================
+   10. FULL FINAL PRACTICE EXAM (16 CUMULATIVE QUESTIONS)
+   ============================================================================ */
+
+function formatTimer(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function startExam(useTimer) {
+  state.exam.started = true;
+  state.exam.submitted = false;
+  state.exam.answers = {};
+  state.exam.useTimer = useTimer;
+  state.exam.secondsLeft = 1800; // 30 mins
+  saveState();
+  clearInterval(examTimerInterval);
+  if (useTimer) {
+    examTimerInterval = setInterval(() => {
+      if (!state.exam.started || state.exam.submitted) {
+        clearInterval(examTimerInterval);
+        return;
+      }
+      state.exam.secondsLeft--;
+      const el = document.getElementById('exam-timer-display');
+      if (el) el.textContent = formatTimer(Math.max(0, state.exam.secondsLeft));
+      if (state.exam.secondsLeft <= 0) {
+        clearInterval(examTimerInterval);
+        submitExam();
+      }
+    }, 1000);
+  }
+  renderExam();
+}
+
+function renderExam() {
+  const ex = state.exam;
+  const container = document.getElementById('exam-container');
+
+  if (!ex.started) {
+    container.innerHTML = `
+      <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-8 sm:p-10 text-center">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-3xl shadow-lg mb-4">🏆</div>
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-300">Cumulative Algebra B Simulation</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1 mb-3">Full Final Practice Exam</h2>
+        <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto mb-6 leading-relaxed">
+          16 exam-style questions combining <strong>Unit 3E (8 Graphing Systems of Inequalities)</strong> and <strong>Unit 3F (8 Word Problems)</strong>. Instant grading with a unit-by-unit breakdown and full explanations!
+        </p>
+
+        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-8">
+          <div class="bg-white/10 rounded-2xl p-3 border border-white/10">
+            <div class="text-xl font-extrabold text-white">16</div>
+            <div class="text-[11px] text-slate-300">Questions</div>
+          </div>
+          <div class="bg-white/10 rounded-2xl p-3 border border-white/10">
+            <div class="text-xl font-extrabold text-emerald-300">3E + 3F</div>
+            <div class="text-[11px] text-slate-300">Both Units</div>
+          </div>
+          <div class="bg-white/10 rounded-2xl p-3 border border-white/10">
+            <div class="text-xl font-extrabold text-amber-300">${ex.bestPct !== null ? ex.bestPct + '%' : '—'}</div>
+            <div class="text-[11px] text-slate-300">Best Score</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button onclick="startExam(false)" class="px-6 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-sm shadow-lg transition">
+            Start Untimed Exam →
+          </button>
+          <button onclick="startExam(true)" class="px-6 py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/20 font-bold text-sm transition">
+            ⏱️ Start 30-Min Timed Exam
+          </button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  let reportHtml = '';
+  if (ex.submitted) {
+    let totalRight = 0, u3eRight = 0, u3fRight = 0;
+    FINAL_EXAM_QUESTIONS.forEach((item, i) => {
+      if (ex.answers[i] === item.answer) {
+        totalRight++;
+        if (item.unit === '3E') u3eRight++; else u3fRight++;
+      }
+    });
+    const pct = Math.round((totalRight / FINAL_EXAM_QUESTIONS.length) * 100);
+    const grade = pct >= 90 ? 'A' : pct >= 80 ? 'B' : pct >= 70 ? 'C' : pct >= 60 ? 'D' : 'Review';
+    const bannerColor = pct >= 80 ? 'from-emerald-600 to-indigo-700' : pct >= 65 ? 'from-amber-500 to-orange-600' : 'from-rose-600 to-purple-700';
+
+    reportHtml = `
+      <div class="bg-gradient-to-r ${bannerColor} text-white p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider opacity-90">Final Practice Exam Report — Jeff Zarabi</span>
+            <div class="text-3xl sm:text-4xl font-extrabold mt-1">${totalRight} / 16 (${pct}%) — Grade: ${grade}</div>
+            <p class="text-xs sm:text-sm opacity-95 mt-1">${pct >= 90 ? '🔥 Test-day ready! You crushed both units!' : pct >= 75 ? '💪 Strong score! Review the missed items below to lock in an A!' : '📚 Great practice run! Check the unit breakdown below and revisit the walkthrough.'}</p>
+          </div>
+          <button onclick="resetExamToStart()" class="px-5 py-2.5 rounded-xl bg-white text-slate-900 font-extrabold text-sm shadow hover:bg-slate-100 transition">↺ Retake Final Exam</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
+          <div class="bg-white/15 backdrop-blur rounded-2xl p-3.5 flex items-center justify-between">
+            <span class="text-sm font-bold">Unit 3E (Graphing Inequalities)</span>
+            <span class="text-lg font-extrabold">${u3eRight} / 8 (${Math.round((u3eRight / 8) * 100)}%)</span>
+          </div>
+          <div class="bg-white/15 backdrop-blur rounded-2xl p-3.5 flex items-center justify-between">
+            <span class="text-sm font-bold">Unit 3F (Word Problems)</span>
+            <span class="text-lg font-extrabold">${u3fRight} / 8 (${Math.round((u3fRight / 8) * 100)}%)</span>
+          </div>
+        </div>
+      </div>
+    `;
+  } else {
+    const answered = Object.keys(ex.answers).length;
+    reportHtml = `
+      <div class="bg-slate-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="font-extrabold text-base sm:text-lg">Full Final Practice Exam (16 Questions)</h3>
+          <p class="text-xs text-slate-300">${answered} / 16 answered • Submit at the bottom when finished</p>
+        </div>
+        <div class="flex items-center gap-3">
+          ${ex.useTimer ? `<span class="math-expr text-sm font-bold px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-400/30">⏱️ <span id="exam-timer-display">${formatTimer(ex.secondsLeft)}</span></span>` : ''}
+          <button onclick="resetExamToStart()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">Exit</button>
+        </div>
+      </div>
+    `;
+  }
+
+  const questionsHtml = FINAL_EXAM_QUESTIONS.map((item, qi) => {
+    const picked = ex.answers[qi];
+    const badgeCls = item.unit === '3E' ? 'bg-blue-100 text-blue-700' : 'bg-emerald-100 text-emerald-800';
+    const graphHtml = item.graph ? `<div class="max-w-[260px] my-3 border border-slate-200 rounded-xl p-1.5 bg-slate-50">${renderSystemSVG(item.graph.i1, item.graph.i2, { size: 260 })}</div>` : '';
+
+    const optsHtml = item.options.map((opt, oi) => {
+      let cls = 'w-full text-left px-4 py-2.5 rounded-xl border-2 text-xs sm:text-sm font-semibold transition flex items-center gap-2 ';
+      if (ex.submitted) {
+        if (oi === item.answer) cls += 'bg-emerald-50 border-emerald-500 text-emerald-900';
+        else if (picked === oi) cls += 'bg-rose-50 border-rose-400 text-rose-900';
+        else cls += 'bg-slate-50 border-slate-200 text-slate-400';
+      } else {
+        cls += picked === oi
+          ? 'bg-indigo-50 border-indigo-600 text-indigo-900'
+          : 'bg-white border-slate-200 hover:border-indigo-300 text-slate-800';
+      }
+      return `<button onclick="pickExamAnswer(${qi}, ${oi})" ${ex.submitted ? 'disabled' : ''} class="${cls}">
+        <span class="w-5 h-5 rounded-full bg-slate-200/80 text-slate-700 text-[11px] font-bold flex items-center justify-center shrink-0">${String.fromCharCode(65 + oi)}</span>
+        <span>${opt}</span>
+      </button>`;
+    }).join('');
+
+    const explainHtml = ex.submitted ? `
+      <div class="mt-3 p-3 rounded-xl text-xs leading-relaxed ${picked === item.answer ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-amber-50 text-amber-950 border border-amber-200'}">
+        <strong>${picked === item.answer ? '✓ Correct!' : '✗ Solution:'}</strong> ${item.explain}
+      </div>
+    ` : '';
+
+    return `
+      <div class="rounded-2xl border border-slate-200 p-4 sm:p-5 bg-slate-50/40">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div class="flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-slate-900 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${qi + 1}</span>
+            <div class="text-sm sm:text-base font-bold text-slate-900 leading-snug">${item.q}</div>
+          </div>
+          <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full shrink-0 ${badgeCls}">Unit ${item.unit}</span>
+        </div>
+        ${graphHtml}
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${optsHtml}</div>
+        ${explainHtml}
+      </div>
+    `;
+  }).join('');
+
+  container.innerHTML = `
+    ${reportHtml}
+    <div class="p-5 sm:p-7 space-y-4">
+      ${questionsHtml}
+      ${!ex.submitted ? `
+        <div class="pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <span class="text-xs text-slate-500 font-semibold">Completed ${Object.keys(ex.answers).length} of 16 exam questions</span>
+          <button onclick="submitExam()" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-700 hover:to-emerald-700 text-white font-extrabold text-sm shadow-lg transition">
+            Submit Final Practice Exam →
+          </button>
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+function pickExamAnswer(qi, oi) {
+  state.exam.answers[qi] = oi;
+  saveState();
+  renderExam();
+}
+
+function submitExam() {
+  clearInterval(examTimerInterval);
+  let correct = 0;
+  FINAL_EXAM_QUESTIONS.forEach((item, i) => {
+    if (state.exam.answers[i] === item.answer) correct++;
+  });
+  const pct = Math.round((correct / FINAL_EXAM_QUESTIONS.length) * 100);
+  state.exam.submitted = true;
+  if (state.exam.bestPct === null || pct > state.exam.bestPct) {
+    state.exam.bestPct = pct;
+    state.xp += correct * 15;
+  }
+  saveState();
+  renderExam();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetExamToStart() {
+  clearInterval(examTimerInterval);
+  state.exam.started = false;
+  state.exam.submitted = false;
+  state.exam.answers = {};
+  saveState();
+  renderExam();
+}
+
+/* ============================================================================
+   11. INITIALIZATION
+   ============================================================================ */
+
+document.addEventListener('DOMContentLoaded', () => {
+  updateSandbox();
+  updateHeaderStats();
+  switchTab(state.activeTab || 'learn');
+});
+</script>
+</body>
+</html>
