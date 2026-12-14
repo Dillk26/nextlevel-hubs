@@ -1,0 +1,2006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mashaaaaaallah's DKU Study Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: white;
+      box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.55);
+    }
+    .fade-in {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .option-btn {
+      transition: all 0.16s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+    .progress-ring {
+      transition: stroke-dashoffset 0.5s ease;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50/40 to-teal-50/40 pb-20">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-500 flex items-center justify-center text-white font-extrabold text-xl shadow-md">
+          M
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">Mashaaaaaallah's DKU Hub</h1>
+            <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700">Interactive Study Studio</span>
+          </div>
+          <p class="text-xs text-slate-500">Visual Lessons • Step-by-Step Walkthroughs • Practice Tests &amp; Final Exam</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
+          <span class="text-xs font-semibold text-slate-500">Mastery</span>
+          <span id="headerMasteryPct" class="text-sm font-extrabold text-indigo-600">0%</span>
+        </div>
+        <button onclick="openResetModal()" class="px-3 py-1.5 rounded-xl text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition">
+          Reset Progress
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-6xl mx-auto px-4 pb-3">
+      <nav class="flex gap-2 overflow-x-auto no-scrollbar py-0.5" aria-label="Study Hub Sections">
+        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="tab-btn active shrink-0 px-4 py-2 rounded-xl text-sm font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
+          🏠 Dashboard
+        </button>
+        <button onclick="switchTab('learn')" data-tab="learn" class="tab-btn shrink-0 px-4 py-2 rounded-xl text-sm font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
+          🎨 Visual Lessons
+        </button>
+        <button onclick="switchTab('walkthrough')" data-tab="walkthrough" class="tab-btn shrink-0 px-4 py-2 rounded-xl text-sm font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
+          🪜 Step-by-Step Walkthrough
+        </button>
+        <button onclick="switchTab('practice')" data-tab="practice" class="tab-btn shrink-0 px-4 py-2 rounded-xl text-sm font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
+          🎯 Topic Practice Tests
+        </button>
+        <button onclick="switchTab('exam')" data-tab="exam" class="tab-btn shrink-0 px-4 py-2 rounded-xl text-sm font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
+          🏆 Final Practice Exam
+        </button>
+        <button onclick="switchTab('materials')" data-tab="materials" class="tab-btn shrink-0 px-4 py-2 rounded-xl text-sm font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
+          📎 My DKU Materials
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 pt-5 space-y-6">
+
+    <!-- Notice Banner (since no files were attached in the prompt) -->
+    <div id="attachmentNotice" class="rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-start gap-3">
+        <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 text-lg font-bold">📌</div>
+        <div>
+          <p class="text-sm font-bold text-amber-950">Starter DKU Pack Loaded — No Study Guides Were Attached Yet!</p>
+          <p class="text-xs sm:text-sm text-amber-800 mt-0.5">
+            Everything works right now with a built-in <strong>DKU (Demonstrating Knowledge &amp; Understanding) Starter Pack</strong>. Want to study from your exact class worksheets or photos? Open <strong>My DKU Materials</strong> to attach worksheet photos, paste notes, or add your exact DKU questions directly into the Walkthrough &amp; Exams!
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="switchTab('materials')" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-sm transition">
+          + Add My Materials
+        </button>
+        <button onclick="dismissNotice()" class="px-2.5 py-2 rounded-xl text-amber-800 hover:bg-amber-100 text-xs font-bold transition" title="Hide notice">
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: DASHBOARD ==================== -->
+    <section id="tab-dashboard" class="tab-panel fade-in space-y-6">
+      <!-- Welcome Hero -->
+      <div class="rounded-3xl bg-gradient-to-r from-indigo-600 via-violet-600 to-teal-500 p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+        <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-white/10 blur-xl"></div>
+        <div class="absolute right-20 -bottom-16 w-44 h-44 rounded-full bg-teal-300/20 blur-xl"></div>
+
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="max-w-xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider mb-3">
+              ✨ Ready to crush the DKU
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+              You've got this, Mashaaaaaallah!
+            </h2>
+            <p class="text-indigo-100 text-sm sm:text-base mt-2">
+              Follow the 4-step path below: learn with visuals, walk through every question step by step, practice each topic, and ace the full DKU Final Exam.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2.5">
+              <button onclick="switchTab('learn')" class="px-4 py-2.5 rounded-xl bg-white text-indigo-700 font-extrabold text-sm shadow hover:bg-indigo-50 transition">
+                Start Visual Lessons →
+              </button>
+              <button onclick="switchTab('walkthrough')" class="px-4 py-2.5 rounded-xl bg-white/20 hover:bg-white/30 text-white font-bold text-sm border border-white/30 transition">
+                Jump to Walkthrough
+              </button>
+            </div>
+          </div>
+
+          <!-- Progress Ring -->
+          <div class="flex items-center gap-4 bg-white/15 backdrop-blur-md rounded-2xl p-4 border border-white/20 shrink-0">
+            <div class="relative w-24 h-24">
+              <svg class="w-24 h-24 -rotate-90" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="10"></circle>
+                <circle id="dashProgressRing" class="progress-ring" cx="50" cy="50" r="40" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="251.2"></circle>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span id="dashRingPct" class="text-xl font-extrabold">0%</span>
+                <span class="text-[10px] uppercase tracking-wide text-indigo-100">Ready</span>
+              </div>
+            </div>
+            <div class="text-xs space-y-1.5">
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-indigo-100">Topics Learned</span>
+                <strong id="statTopics" class="font-extrabold">0 / 3</strong>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-indigo-100">Walkthroughs</span>
+                <strong id="statWalkthrough" class="font-extrabold">0 / 15</strong>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-indigo-100">Best Final Exam</span>
+                <strong id="statBestExam" class="font-extrabold">—</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Topic Progress Cards -->
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-lg font-extrabold text-slate-800">Your DKU Study Units</h3>
+          <span class="text-xs font-semibold text-slate-500">Click any unit to jump straight in</span>
+        </div>
+        <div id="dashboardUnitsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <!-- Quick Study Roadmap -->
+      <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-base font-extrabold text-slate-800 mb-4">Recommended DKU Study Game Plan</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="rounded-2xl bg-indigo-50/70 border border-indigo-100 p-4">
+            <div class="text-xs font-extrabold text-indigo-600 uppercase">Step 1</div>
+            <div class="font-bold text-slate-800 mt-1">Explore Visuals</div>
+            <p class="text-xs text-slate-600 mt-1">Review each color-coded diagram and interactive key idea until it clicks.</p>
+          </div>
+          <div class="rounded-2xl bg-teal-50/70 border border-teal-100 p-4">
+            <div class="text-xs font-extrabold text-teal-600 uppercase">Step 2</div>
+            <div class="font-bold text-slate-800 mt-1">Walkthrough Every Q</div>
+            <p class="text-xs text-slate-600 mt-1">Try answering each question first, then unlock the step-by-step solution.</p>
+          </div>
+          <div class="rounded-2xl bg-amber-50/70 border border-amber-100 p-4">
+            <div class="text-xs font-extrabold text-amber-600 uppercase">Step 3</div>
+            <div class="font-bold text-slate-800 mt-1">Topic Practice Tests</div>
+            <p class="text-xs text-slate-600 mt-1">Test one subject at a time to spot and fix weak areas fast.</p>
+          </div>
+          <div class="rounded-2xl bg-rose-50/70 border border-rose-100 p-4">
+            <div class="text-xs font-extrabold text-rose-600 uppercase">Step 4</div>
+            <div class="font-bold text-slate-800 mt-1">Final Practice Exam</div>
+            <p class="text-xs text-slate-600 mt-1">Take the full mixed DKU exam with instant grading and full answer review.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: VISUAL LESSONS ==================== -->
+    <section id="tab-learn" class="tab-panel hidden fade-in space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900">Visual Concept Studio</h2>
+          <p class="text-sm text-slate-600">Interactive diagrams, clean formulas, and bite-sized memory tricks for every DKU unit.</p>
+        </div>
+        <div id="learnFilterPills" class="flex flex-wrap gap-2">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <div id="learnCardsContainer" class="space-y-6">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: STEP-BY-STEP WALKTHROUGH ==================== -->
+    <section id="tab-walkthrough" class="tab-panel hidden fade-in space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900">Step-by-Step Walkthrough Mode</h2>
+          <p class="text-sm text-slate-600">Enter or select your answer first — then reveal the full guided breakdown one question at a time.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="wtUnitFilter" onchange="setWalkthroughFilter(this.value)" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-700 shadow-sm">
+            <option value="all">All Units</option>
+          </select>
+          <span id="wtProgressBadge" class="px-3 py-2 rounded-xl bg-indigo-100 text-indigo-700 text-xs font-extrabold">
+            Q 1 of 15
+          </span>
+        </div>
+      </div>
+
+      <!-- Question Navigator Dots -->
+      <div id="wtDotBar" class="flex flex-wrap gap-1.5 bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Active Walkthrough Card -->
+      <div id="wtCard" class="bg-white rounded-3xl border border-slate-200 shadow-md p-5 sm:p-7 space-y-5">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: TOPIC PRACTICE TESTS ==================== -->
+    <section id="tab-practice" class="tab-panel hidden fade-in space-y-6">
+      <div>
+        <h2 class="text-2xl font-extrabold text-slate-900">Topic Practice Tests</h2>
+        <p class="text-sm text-slate-600">Pick a unit to take a focused mini-test with instant grading and full explanations.</p>
+      </div>
+
+      <!-- Unit Selector -->
+      <div id="practiceUnitCards" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Active Practice Quiz Area -->
+      <div id="practiceQuizContainer" class="hidden bg-white rounded-3xl border border-slate-200 shadow-md p-5 sm:p-7 space-y-6">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: FULL FINAL PRACTICE EXAM ==================== -->
+    <section id="tab-exam" class="tab-panel hidden fade-in space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900">Full DKU Final Practice Exam</h2>
+          <p class="text-sm text-slate-600">All topics mixed together — complete every question, then submit for instant grading, unit breakdown, and explanations.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <div id="examTimerBox" class="hidden px-3.5 py-2 rounded-xl bg-slate-900 text-white text-sm font-mono font-bold">
+            ⏱ 00:00
+          </div>
+          <button id="startExamBtn" onclick="startFinalExam()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-extrabold text-sm shadow-md transition">
+            Start New Final Exam
+          </button>
+        </div>
+      </div>
+
+      <!-- Exam History Summary -->
+      <div id="examHistoryBox" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Exam Content Area -->
+      <div id="examContainer" class="bg-white rounded-3xl border border-slate-200 shadow-md p-5 sm:p-7">
+        <div class="text-center py-8 max-w-md mx-auto">
+          <div class="w-16 h-16 rounded-2xl bg-indigo-100 text-indigo-600 mx-auto flex items-center justify-center text-3xl mb-4">🏆</div>
+          <h3 class="text-xl font-extrabold text-slate-800">Ready to test everything at once?</h3>
+          <p class="text-sm text-slate-600 mt-2">
+            This full exam pulls questions from every unit (including any custom DKU questions you add!). You'll get an instant score, unit-by-unit mastery breakdown, and clear explanations for every question.
+          </p>
+          <button onclick="startFinalExam()" class="mt-5 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-md transition">
+            Begin Final Exam Now →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: MY DKU MATERIALS (CUSTOM UPLOAD / IMPORT) ==================== -->
+    <section id="tab-materials" class="tab-panel hidden fade-in space-y-6">
+      <div>
+        <h2 class="text-2xl font-extrabold text-slate-900">My DKU Study Materials &amp; Custom Questions</h2>
+        <p class="text-sm text-slate-600">
+          Add your own DKU study guide notes, attach photos of your worksheets to view while studying, or enter questions from your teacher's review sheet — they'll automatically appear in Walkthrough, Practice Tests, and the Final Exam!
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Add Custom Question Form -->
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-extrabold">＋</span>
+            <h3 class="text-lg font-extrabold text-slate-800">Add a Question from Your DKU Sheet</h3>
+          </div>
+
+          <form id="customQuestionForm" onsubmit="addCustomQuestion(event)" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Unit / Subject</label>
+                <select id="cqUnit" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold">
+                  <option value="custom">My DKU Custom Unit</option>
+                  <option value="math">Math &amp; Problem Solving</option>
+                  <option value="science">Science &amp; Systems</option>
+                  <option value="ela">ELA &amp; Reasoning</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Question Type</label>
+                <select id="cqType" onchange="toggleCustomQType()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold">
+                  <option value="mcq">Multiple Choice</option>
+                  <option value="input">Type-In Short Answer</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Question Prompt *</label>
+              <textarea id="cqPrompt" required rows="2" placeholder="Paste or type your DKU question here..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+            </div>
+
+            <div id="cqMcqFields" class="space-y-2">
+              <label class="block text-xs font-bold text-slate-600">Choices (A–D)</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input id="cqOpt0" type="text" placeholder="Option A" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+                <input id="cqOpt1" type="text" placeholder="Option B" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+                <input id="cqOpt2" type="text" placeholder="Option C" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+                <input id="cqOpt3" type="text" placeholder="Option D" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Correct Option</label>
+                <select id="cqCorrectIdx" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold">
+                  <option value="0">Option A</option>
+                  <option value="1">Option B</option>
+                  <option value="2">Option C</option>
+                  <option value="3">Option D</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="cqInputField" class="hidden">
+              <label class="block text-xs font-bold text-slate-600 mb-1">Correct Answer *</label>
+              <input id="cqAnswerText" type="text" placeholder="e.g., 42 or Photosynthesis" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Step-by-Step Explanation (one step per line)</label>
+              <textarea id="cqSteps" rows="3" placeholder="Step 1: Identify what the question is asking.&#10;Step 2: Apply the rule or formula.&#10;Step 3: Check your final answer." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow transition">
+              Save Question to Study Hub
+            </button>
+          </form>
+
+          <div id="customQList" class="pt-2 border-t border-slate-100 space-y-2">
+            <!-- Lists saved custom questions -->
+          </div>
+        </div>
+
+        <!-- Notes & Worksheet Photo Viewer -->
+        <div class="space-y-6">
+          <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-extrabold text-slate-800">📝 Personal DKU Study Notes</h3>
+              <span id="notesSavedTag" class="text-xs font-bold text-emerald-600 opacity-0 transition">Saved ✓</span>
+            </div>
+            <textarea id="personalNotesArea" oninput="savePersonalNotes()" rows="6" placeholder="Paste your class study guide, vocabulary, formulas, or key dates here. Everything saves automatically on this device..." class="w-full p-3.5 rounded-2xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400"></textarea>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-extrabold text-slate-800">📷 Worksheet / Study Guide Photos</h3>
+              <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition">
+                + Upload Image
+                <input type="file" accept="image/*" multiple onchange="handlePhotoUpload(event)" class="hidden" />
+              </label>
+            </div>
+            <p class="text-xs text-slate-500">Attach photos of your worksheets or class notes to reference while studying (stays private in your browser).</p>
+            <div id="photoGallery" class="grid grid-cols-2 gap-3 pt-1">
+              <div class="col-span-2 text-center py-6 rounded-2xl border-2 border-dashed border-slate-200 text-xs text-slate-400">
+                No worksheet photos uploaded yet.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl">🔄</div>
+      <h3 class="text-lg font-extrabold text-slate-900">Reset Study Progress?</h3>
+      <p class="text-sm text-slate-600">
+        Choose whether to clear only your progress &amp; quiz scores, or wipe everything including your custom notes and added DKU questions.
+      </p>
+      <div class="flex flex-col gap-2 pt-1">
+        <button onclick="performReset(false)" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition">
+          Reset Progress &amp; Scores Only
+        </button>
+        <button onclick="performReset(true)" class="w-full py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-sm transition">
+          Reset Everything (Including Custom Items)
+        </button>
+        <button onclick="closeResetModal()" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Zoom Lightbox -->
+  <div id="photoModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="closePhotoModal()">
+    <div class="max-w-4xl max-h-[90vh] relative" onclick="event.stopPropagation()">
+      <button onclick="closePhotoModal()" class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-white text-slate-900 font-extrabold shadow-lg">✕</button>
+      <img id="photoModalImg" src="" alt="Study sheet preview" class="max-h-[85vh] rounded-2xl shadow-2xl object-contain" />
+    </div>
+  </div>
+
+  <script>
+    // ==================== DATA MODEL ====================
+    const STORAGE_KEY = 'mashaaaaaallah_dku_hub_v1';
+
+    const UNITS = [
+      {
+        id: 'math',
+        title: 'Math & Problem Solving',
+        short: 'Math',
+        icon: '📐',
+        color: 'indigo',
+        badgeBg: 'bg-indigo-100 text-indigo-700',
+        accentGrad: 'from-indigo-500 to-blue-600',
+        border: 'border-indigo-200',
+        softBg: 'bg-indigo-50/70',
+        tagline: 'Equations, Slope, Ratios, Geometry & Percents',
+        visualSummary: 'Use balance-scale logic for equations, rise-over-run for slope, and clean unit rates for word problems.',
+        keyConcepts: [
+          {
+            title: 'Solving Two-Step Equations',
+            formula: 'ax + b = c  →  Undo +/− first, then ×/÷',
+            tip: 'Think of unwrapping a gift in reverse order: peel away the constant (+ or −) before dividing by the coefficient.'
+          },
+          {
+            title: 'Slope Between Two Points',
+            formula: 'm = (y₂ − y₁) / (x₂ − x₁)',
+            tip: 'Rise over Run! Always subtract the y-values on top and the x-values in the exact same order on bottom.'
+          },
+          {
+            title: 'Area of a Triangle & Percents',
+            formula: 'A = ½ × base × height   |   Part = % × Whole',
+            tip: 'A triangle is always half of a matching rectangle! For discounts, find the % off first, then subtract.'
+          }
+        ],
+        svg: `
+          <svg viewBox="0 0 420 200" class="w-full h-auto rounded-2xl bg-white border border-indigo-100 p-2">
+            <!-- Coordinate Grid -->
+            <defs>
+              <pattern id="gridMath" width="25" height="25" patternUnits="userSpaceOnUse">
+                <path d="M 25 0 L 0 0 0 25" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <rect x="20" y="15" width="180" height="165" fill="url(#gridMath)" rx="8"/>
+            <line x1="35" y1="165" x2="195" y2="165" stroke="#475569" stroke-width="2"/>
+            <line x1="35" y1="20" x2="35" y2="165" stroke="#475569" stroke-width="2"/>
+            <!-- Line & Rise/Run triangle -->
+            <line x1="50" y1="150" x2="175" y2="40" stroke="#4f46e5" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="75" y1="128" x2="150" y2="128" stroke="#0d9488" stroke-width="2.5" stroke-dasharray="5,4"/>
+            <line x1="150" y1="128" x2="150" y2="62" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="5,4"/>
+            <circle cx="75" cy="128" r="5" fill="#4f46e5"/>
+            <circle cx="150" cy="62" r="5" fill="#4f46e5"/>
+            <text x="103" y="145" font-size="11" font-weight="700" fill="#0d9488">Run (Δx)</text>
+            <text x="155" y="100" font-size="11" font-weight="700" fill="#e11d48">Rise (Δy)</text>
+            <text x="45" y="34" font-size="11" font-weight="800" fill="#4f46e5">Slope = Rise / Run</text>
+
+            <!-- Balance Scale Graphic -->
+            <rect x="220" y="15" width="185" height="165" rx="14" fill="#eef2ff"/>
+            <text x="312" y="38" text-anchor="middle" font-size="12" font-weight="800" fill="#3730a3">Equation Balance Rule</text>
+            <polygon points="312,155 292,172 332,172" fill="#6366f1"/>
+            <line x1="242" y1="138" x2="382" y2="138" stroke="#312e81" stroke-width="4" stroke-linecap="round"/>
+            <rect x="242" y="98" width="58" height="36" rx="8" fill="#ffffff" stroke="#6366f1" stroke-width="2"/>
+            <text x="271" y="121" text-anchor="middle" font-size="12" font-weight="800" fill="#312e81">3x + 7</text>
+            <rect x="324" y="98" width="58" height="36" rx="8" fill="#ffffff" stroke="#6366f1" stroke-width="2"/>
+            <text x="353" y="121" text-anchor="middle" font-size="12" font-weight="800" fill="#312e81">22</text>
+            <text x="312" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">Do the SAME operation</text>
+            <text x="312" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">to BOTH sides!</text>
+          </svg>
+        `,
+        quickCheck: {
+          prompt: 'Quick Check: In 4x − 5 = 19, what should you do FIRST?',
+          reveal: 'Add 5 to both sides first (giving 4x = 24), then divide both sides by 4 to get x = 6!'
+        }
+      },
+      {
+        id: 'science',
+        title: 'Science & Systems',
+        short: 'Science',
+        icon: '🔬',
+        color: 'teal',
+        badgeBg: 'bg-teal-100 text-teal-700',
+        accentGrad: 'from-teal-500 to-emerald-600',
+        border: 'border-teal-200',
+        softBg: 'bg-teal-50/70',
+        tagline: 'Photosynthesis, Matter, Forces (F=ma) & Scientific Inquiry',
+        visualSummary: 'Track what goes IN and what comes OUT of systems, and remember how energy drives every change.',
+        keyConcepts: [
+          {
+            title: 'Photosynthesis Energy Flow',
+            formula: 'Sunlight + CO₂ + H₂O  →  Glucose + O₂',
+            tip: 'Plants breathe IN carbon dioxide (CO₂) and release oxygen (O₂) while storing solar energy in glucose.'
+          },
+          {
+            title: "Newton's Second Law & Matter",
+            formula: 'Force (N) = Mass (kg) × Acceleration (m/s²)',
+            tip: 'Adding thermal energy speeds up particles (solid → liquid → gas = melting & evaporation).'
+          },
+          {
+            title: 'Experimental Variables',
+            formula: 'Independent = I change  |  Dependent = Data measured',
+            tip: 'Use "I" for Independent (what I intentionally change) and "D" for Dependent (the Data outcome you measure).'
+          }
+        ],
+        svg: `
+          <svg viewBox="0 0 420 200" class="w-full h-auto rounded-2xl bg-white border border-teal-100 p-2">
+            <!-- Sun -->
+            <circle cx="52" cy="48" r="22" fill="#facc15"/>
+            <text x="52" y="52" text-anchor="middle" font-size="10" font-weight="800" fill="#854d0e">SUN</text>
+            <!-- Arrow Sun -> Leaf -->
+            <path d="M 78 55 Q 112 65 128 85" fill="none" stroke="#eab308" stroke-width="3" marker-end="url(#arrowY)"/>
+            <!-- Leaf -->
+            <ellipse cx="170" cy="110" rx="52" ry="30" fill="#10b981" stroke="#047857" stroke-width="2.5"/>
+            <line x1="122" y1="110" x2="218" y2="110" stroke="#a7f3d0" stroke-width="2"/>
+            <text x="170" y="106" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">PLANT LEAF</text>
+            <text x="170" y="121" text-anchor="middle" font-size="9" font-weight="700" fill="#d1fae5">Chloroplasts</text>
+
+            <!-- Inputs -->
+            <rect x="18" y="96" width="84" height="24" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+            <text x="60" y="112" text-anchor="middle" font-size="10" font-weight="800" fill="#0369a1">IN: CO₂ + H₂O</text>
+            <line x1="102" y1="108" x2="116" y2="108" stroke="#0284c7" stroke-width="2.5"/>
+
+            <!-- Outputs -->
+            <rect x="236" y="88" width="96" height="44" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="284" y="106" text-anchor="middle" font-size="10" font-weight="800" fill="#166534">OUT: Glucose</text>
+            <text x="284" y="122" text-anchor="middle" font-size="10" font-weight="800" fill="#166534">+ Oxygen (O₂)</text>
+            <line x1="222" y1="110" x2="236" y2="110" stroke="#16a34a" stroke-width="2.5"/>
+
+            <!-- F = ma mini badge -->
+            <rect x="342" y="24" width="66" height="152" rx="14" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.5"/>
+            <text x="375" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">Force</text>
+            <circle cx="375" cy="96" r="24" fill="#0d9488"/>
+            <text x="375" y="101" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">F=ma</text>
+            <text x="375" y="142" text-anchor="middle" font-size="9" font-weight="700" fill="#115e59">kg · m/s²</text>
+            <text x="375" y="156" text-anchor="middle" font-size="9" font-weight="700" fill="#115e59">= Newtons</text>
+
+            <text x="170" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">Energy + Matter Flow Inside a Living System</text>
+          </svg>
+        `,
+        quickCheck: {
+          prompt: 'Quick Check: You test whether warm water dissolves sugar faster than cold water. What is the Independent Variable?',
+          reveal: 'Water temperature! Because that is the one factor you intentionally change in the experiment.'
+        }
+      },
+      {
+        id: 'ela',
+        title: 'ELA & Critical Reasoning',
+        short: 'ELA',
+        icon: '📚',
+        color: 'amber',
+        badgeBg: 'bg-amber-100 text-amber-800',
+        accentGrad: 'from-amber-500 to-orange-600',
+        border: 'border-amber-200',
+        softBg: 'bg-amber-50/70',
+        tagline: 'CER Arguments, Main Idea, Context Clues & Inferences',
+        visualSummary: 'Strong readers prove every answer using text clues — never guess when the evidence is right on the page.',
+        keyConcepts: [
+          {
+            title: 'The CER Framework',
+            formula: 'Claim (Answer) + Evidence (Quote/Fact) + Reasoning (Why)',
+            tip: 'Reasoning is the bridge! It explains HOW your evidence connects back to prove your claim.'
+          },
+          {
+            title: 'Main Idea vs. Supporting Details',
+            formula: 'Main Idea = Umbrella  |  Details = Raindrops underneath',
+            tip: 'If a sentence only gives one specific fact or example, it is a detail — zoom out to find the umbrella idea.'
+          },
+          {
+            title: 'Smart Inferencing & Context Clues',
+            formula: 'Text Clues + Background Knowledge = Inference',
+            tip: 'For tricky vocabulary, plug each answer choice into the sentence and look for contrast words like "despite" or "however."'
+          }
+        ],
+        svg: `
+          <svg viewBox="0 0 420 200" class="w-full h-auto rounded-2xl bg-white border border-amber-100 p-2">
+            <!-- CER Pyramid -->
+            <polygon points="115,22 35,172 195,172" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.5"/>
+            <line x1="88" y1="72" x2="142" y2="72" stroke="#f59e0b" stroke-width="2"/>
+            <line x1="62" y1="122" x2="168" y2="122" stroke="#f59e0b" stroke-width="2"/>
+            <text x="115" y="58" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">CLAIM</text>
+            <text x="115" y="102" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309">EVIDENCE</text>
+            <text x="115" y="152" text-anchor="middle" font-size="12" font-weight="800" fill="#78350f">REASONING (The Bridge)</text>
+
+            <!-- Inference Equation -->
+            <rect x="218" y="24" width="186" height="150" rx="16" fill="#fffbeb" stroke="#fbbf24" stroke-width="2"/>
+            <text x="311" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">Reading Formula</text>
+            <rect x="234" y="60" width="154" height="28" rx="8" fill="#ffffff" stroke="#fcd34d"/>
+            <text x="311" y="78" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">🔍 Clues in the Text</text>
+            <text x="311" y="103" text-anchor="middle" font-size="13" font-weight="800" fill="#d97706">+</text>
+            <rect x="234" y="110" width="154" height="28" rx="8" fill="#ffffff" stroke="#fcd34d"/>
+            <text x="311" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">🧠 What You Know</text>
+            <text x="311" y="160" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">= Strong Inference!</text>
+          </svg>
+        `,
+        quickCheck: {
+          prompt: 'Quick Check: Signal words like "therefore," "as a result," and "because" point to which text structure?',
+          reveal: 'Cause and Effect! They show how one event leads directly to an outcome.'
+        }
+      }
+    ];
+
+    const BASE_QUESTIONS = [
+      // ===== MATH (5) =====
+      {
+        id: 'm1',
+        unit: 'math',
+        type: 'input',
+        prompt: 'Solve for x:   3x + 7 = 22',
+        placeholder: 'Type a number (e.g., 5)',
+        answer: '5',
+        accepted: ['5', 'x=5', 'x = 5'],
+        hint: 'Undo the +7 first before dividing by 3.',
+        steps: [
+          'Start with the equation: 3x + 7 = 22.',
+          'Subtract 7 from both sides to isolate the 3x term: 3x = 22 − 7 = 15.',
+          'Divide both sides by 3: x = 15 ÷ 3 = 5.',
+          'Check your answer: 3(5) + 7 = 15 + 7 = 22. Correct!'
+        ]
+      },
+      {
+        id: 'm2',
+        unit: 'math',
+        type: 'mcq',
+        prompt: 'What is the slope of the line passing through the points (2, 3) and (6, 11)?',
+        options: ['1/2', '2', '4', '8'],
+        correctIndex: 1,
+        hint: 'Use the slope formula m = (y₂ − y₁) / (x₂ − x₁).',
+        steps: [
+          'Label the points: (x₁, y₁) = (2, 3) and (x₂, y₂) = (6, 11).',
+          'Find the Rise (change in y): 11 − 3 = 8.',
+          'Find the Run (change in x): 6 − 2 = 4.',
+          'Divide Rise by Run: m = 8 ÷ 4 = 2.'
+        ]
+      },
+      {
+        id: 'm3',
+        unit: 'math',
+        type: 'mcq',
+        prompt: 'A car travels 180 miles in 3 hours at a constant speed. How far will it travel in 5 hours?',
+        options: ['240 miles', '270 miles', '300 miles', '360 miles'],
+        correctIndex: 2,
+        hint: 'First find the speed for 1 hour (the unit rate).',
+        steps: [
+          'Find the unit rate (miles per 1 hour): 180 miles ÷ 3 hours = 60 miles per hour.',
+          'Multiply the unit rate by 5 hours: 60 × 5 = 300 miles.',
+          'Double-check: 3 hours → 180 mi, so 2 more hours adds 120 mi, and 180 + 120 = 300 miles.'
+        ]
+      },
+      {
+        id: 'm4',
+        unit: 'math',
+        type: 'input',
+        prompt: 'Find the area (in cm²) of a triangle with a base of 10 cm and a height of 6 cm.',
+        placeholder: 'Enter number only (e.g., 30)',
+        answer: '30',
+        accepted: ['30', '30 cm2', '30cm2', '30 cm²'],
+        hint: 'Remember: Area of a triangle = ½ × base × height.',
+        steps: [
+          'Write the triangle area formula: A = ½ × base × height.',
+          'Substitute base = 10 cm and height = 6 cm: A = ½ × 10 × 6.',
+          'Multiply 10 × 6 = 60, then take half: 60 ÷ 2 = 30 cm².'
+        ]
+      },
+      {
+        id: 'm5',
+        unit: 'math',
+        type: 'mcq',
+        prompt: 'A $40 jacket is on sale for 25% off. What is the sale price before tax?',
+        options: ['$10', '$15', '$30', '$35'],
+        correctIndex: 2,
+        hint: '25% is the same as 1/4 of the original price.',
+        steps: [
+          'Find the discount amount: 25% of $40 = 0.25 × 40 = $10 off.',
+          'Subtract the discount from the original price: $40 − $10 = $30.',
+          'Shortcut check: Paying 75% of $40 is 0.75 × 40 = $30.'
+        ]
+      },
+
+      // ===== SCIENCE (5) =====
+      {
+        id: 's1',
+        unit: 'science',
+        type: 'mcq',
+        prompt: 'During photosynthesis, which gas do plants take IN from the air to make glucose?',
+        options: ['Oxygen (O₂)', 'Carbon dioxide (CO₂)', 'Nitrogen (N₂)', 'Helium (He)'],
+        correctIndex: 1,
+        hint: 'Remember: Plants release oxygen and absorb the gas animals exhale.',
+        steps: [
+          'Recall the photosynthesis equation: Sunlight + CO₂ + H₂O → Glucose + O₂.',
+          'The inputs on the left side are sunlight, water, and carbon dioxide (CO₂).',
+          'Oxygen (O₂) is released as an output, so the gas taken IN is Carbon dioxide (CO₂).'
+        ]
+      },
+      {
+        id: 's2',
+        unit: 'science',
+        type: 'mcq',
+        prompt: 'When liquid water absorbs thermal energy and changes into water vapor (gas), what is this process called?',
+        options: ['Condensation', 'Freezing', 'Evaporation', 'Deposition'],
+        correctIndex: 2,
+        hint: 'Think of a puddle drying up on a sunny afternoon.',
+        steps: [
+          'Identify the starting and ending states: Liquid → Gas.',
+          'Adding heat energy makes water molecules move faster and escape into the air as vapor.',
+          'Liquid to gas is called evaporation (while condensation is gas back to liquid).'
+        ]
+      },
+      {
+        id: 's3',
+        unit: 'science',
+        type: 'input',
+        prompt: "Using Newton's Second Law (F = m × a), what net force (in Newtons) accelerates a 4 kg box at 3 m/s²?",
+        placeholder: 'Enter number (e.g., 12)',
+        answer: '12',
+        accepted: ['12', '12n', '12 n', '12 newtons'],
+        hint: 'Multiply the mass (4 kg) by the acceleration (3 m/s²).',
+        steps: [
+          "Write Newton's Second Law: F = m × a.",
+          'Plug in the given values: m = 4 kg and a = 3 m/s².',
+          'Calculate: F = 4 × 3 = 12 Newtons (12 N).'
+        ]
+      },
+      {
+        id: 's4',
+        unit: 'science',
+        type: 'mcq',
+        prompt: 'In an ecosystem, organisms like fungi and bacteria that break down dead matter and recycle nutrients back into the soil are called:',
+        options: ['Producers', 'Decomposers', 'Primary consumers', 'Apex predators'],
+        correctIndex: 1,
+        hint: 'They are nature’s recycling crew!',
+        steps: [
+          'Producers (like plants) make their own food using sunlight.',
+          'Consumers eat other organisms for energy.',
+          'Decomposers (fungi, bacteria, worms) break down dead organisms and return nutrients to the soil.'
+        ]
+      },
+      {
+        id: 's5',
+        unit: 'science',
+        type: 'mcq',
+        prompt: 'A student tests how different colors of light affect how tall bean plants grow. What is the INDEPENDENT variable?',
+        options: [
+          'The height of the bean plants',
+          'The color of the light',
+          'The amount of water given to all plants',
+          'The type of soil used'
+        ],
+        correctIndex: 1,
+        hint: 'Independent = what "I" intentionally change between test groups.',
+        steps: [
+          'Ask: What is the scientist intentionally changing from one group to another? The color of the light.',
+          'Plant height is the dependent variable (the outcome measured).',
+          'Water and soil are controlled variables (kept the same so the test is fair).'
+        ]
+      },
+
+      // ===== ELA (5) =====
+      {
+        id: 'e1',
+        unit: 'ela',
+        type: 'mcq',
+        prompt: 'In a CER (Claim–Evidence–Reasoning) response, what is the main job of the REASONING?',
+        options: [
+          'To introduce the topic with a hook',
+          'To copy a quote directly from the text',
+          'To explain how and why the evidence proves the claim',
+          'To summarize the author’s biography'
+        ],
+        correctIndex: 2,
+        hint: 'Think of reasoning as the bridge connecting your proof to your main answer.',
+        steps: [
+          'Claim = your direct answer or argument.',
+          'Evidence = facts, data, or quotes from the text.',
+          'Reasoning = the explanation showing HOW and WHY that evidence supports the claim.'
+        ]
+      },
+      {
+        id: 'e2',
+        unit: 'ela',
+        type: 'mcq',
+        prompt: 'A paragraph explains that solar panels lower monthly electric bills, reduce air pollution, and need very little maintenance. What is the BEST main idea?',
+        options: [
+          'Solar panels are expensive to install in winter.',
+          'Solar panels provide several practical and environmental benefits.',
+          'Electric bills are rising across the country.',
+          'Homeowners should wash solar panels once a year.'
+        ],
+        correctIndex: 1,
+        hint: 'Look for the "umbrella" statement that covers all three details.',
+        steps: [
+          'List the supporting details: lower bills (practical), less pollution (environmental), low maintenance (practical).',
+          'Eliminate narrow or unsupported choices (winter cost, washing panels, rising bills).',
+          'Choose the broad umbrella sentence that combines all three details: Solar panels provide practical and environmental benefits.'
+        ]
+      },
+      {
+        id: 'e3',
+        unit: 'ela',
+        type: 'mcq',
+        prompt: 'Read the sentence: "Despite the ARDUOUS climb up the steep, icy ridge, the hikers reached the summit smiling." What does ARDUOUS most likely mean?',
+        options: ['Quick and effortless', 'Very difficult and tiring', 'Warm and relaxing', 'Short and confusing'],
+        correctIndex: 1,
+        hint: 'Notice the contrast word "Despite" and the clues "steep, icy ridge."',
+        steps: [
+          'Spot the context clues: "steep, icy ridge" describes a tough challenge.',
+          'Notice the contrast word "Despite": they were smiling EVEN THOUGH the climb was hard.',
+          'Plug in "very difficult and tiring" — it fits the sentence smoothly and logically!'
+        ]
+      },
+      {
+        id: 'e4',
+        unit: 'ela',
+        type: 'mcq',
+        prompt: 'Signal words such as "consequently," "as a result," and "therefore" most strongly indicate which text structure?',
+        options: ['Chronological order', 'Compare and contrast', 'Cause and effect', 'Spatial description'],
+        correctIndex: 2,
+        hint: 'These words introduce what happens AFTER something triggers it.',
+        steps: [
+          'Chronological uses words like first, next, finally.',
+          'Compare/contrast uses similarly, however, in contrast.',
+          '"Consequently," "as a result," and "therefore" signal an outcome caused by an earlier event → Cause and effect.'
+        ]
+      },
+      {
+        id: 'e5',
+        unit: 'ela',
+        type: 'mcq',
+        prompt: 'Maya checked her watch three times, tapped her foot, and kept peering down the empty bus lane. What can you BEST infer?',
+        options: [
+          'Maya forgot her backpack at home.',
+          'Maya is impatient or worried that the bus is late.',
+          'Maya enjoys watching cars drive past.',
+          'Maya is waiting for a friend inside the school.'
+        ],
+        correctIndex: 1,
+        hint: 'Combine the body-language clues (checking watch, tapping foot) with "empty bus lane."',
+        steps: [
+          'Gather the text clues: checking watch 3 times + tapping foot + looking down an empty bus lane.',
+          'Connect to real-life experience: people do those actions when waiting anxiously for something overdue.',
+          'Best supported inference: Maya is impatient or worried the bus is late.'
+        ]
+      }
+    ];
+
+    // ==================== STATE & LOCALSTORAGE ====================
+    function defaultState() {
+      return {
+        noticeDismissed: false,
+        learnedUnits: [],
+        wtCompleted: {},     // { qId: { correct: true/false } }
+        practiceBest: {},    // { unitId: { score, total, pct } }
+        examHistory: [],     // [{ date, score, total, pct }]
+        customQuestions: [], // user-added questions
+        personalNotes: '',
+        photos: []           // [{ name, dataUrl }] (lightweight)
+      };
+    }
+
+    let state = loadState();
+    let currentTab = 'dashboard';
+    let learnFilter = 'all';
+
+    // Walkthrough ephemeral state
+    let wtFilter = 'all';
+    let wtIndex = 0;
+    let wtRevealed = false;
+    let wtSelectedOption = null;
+    let wtTypedAnswer = '';
+
+    // Practice test ephemeral state
+    let activePracticeUnit = null;
+    let practiceAnswers = {};
+    let practiceSubmitted = false;
+
+    // Final exam ephemeral state
+    let examActive = false;
+    let examQuestions = [];
+    let examAnswers = {};
+    let examSubmitted = false;
+    let examTimerInterval = null;
+    let examSeconds = 0;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        return Object.assign(defaultState(), JSON.parse(raw));
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore quota errors gracefully
+      }
+      updateHeaderAndDashboard();
+    }
+
+    function getAllUnits() {
+      const list = [...UNITS];
+      if (state.customQuestions.some(q => q.unit === 'custom')) {
+        list.push({
+          id: 'custom',
+          title: 'My Custom DKU Unit',
+          short: 'Custom',
+          icon: '⭐',
+          color: 'rose',
+          badgeBg: 'bg-rose-100 text-rose-700',
+          accentGrad: 'from-rose-500 to-pink-600',
+          border: 'border-rose-200',
+          softBg: 'bg-rose-50/70',
+          tagline: 'Your own teacher questions & DKU review sheet items',
+          visualSummary: 'These questions were added directly from your personal DKU materials!',
+          keyConcepts: [
+            {
+              title: 'Your Study Notes',
+              formula: 'Review your notes in "My DKU Materials" anytime',
+              tip: state.personalNotes ? state.personalNotes.slice(0, 180) + (state.personalNotes.length > 180 ? '...' : '') : 'Add notes in the My DKU Materials tab to see a quick preview here.'
+            }
+          ],
+          svg: `
+            <svg viewBox="0 0 420 150" class="w-full h-auto rounded-2xl bg-white border border-rose-100 p-2">
+              <rect x="20" y="20" width="380" height="110" rx="16" fill="#fff1f2" stroke="#fda4af" stroke-width="2"/>
+              <text x="210" y="64" text-anchor="middle" font-size="16" font-weight="800" fill="#9f1239">⭐ Mashaaaaaallah's Custom DKU Deck</text>
+              <text x="210" y="92" text-anchor="middle" font-size="12" font-weight="600" fill="#be123c">Built directly from your personal study guides &amp; class questions</text>
+            </svg>
+          `,
+          quickCheck: null
+        });
+      }
+      return list;
+    }
+
+    function getAllQuestions() {
+      return [...BASE_QUESTIONS, ...state.customQuestions];
+    }
+
+    function getUnitMeta(unitId) {
+      return getAllUnits().find(u => u.id === unitId) || UNITS[0];
+    }
+
+    function normalizeAnswer(str) {
+      return String(str || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    function checkQuestionCorrect(q, userVal) {
+      if (q.type === 'mcq') {
+        return Number(userVal) === q.correctIndex;
+      } else {
+        const norm = normalizeAnswer(userVal);
+        if (!norm) return false;
+        const accepted = (q.accepted && q.accepted.length ? q.accepted : [q.answer]).map(normalizeAnswer);
+        return accepted.includes(norm);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchTab(tabId) {
+      currentTab = tabId;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const activePanel = document.getElementById('tab-' + tabId);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+
+      if (tabId === 'dashboard') updateHeaderAndDashboard();
+      if (tabId === 'learn') renderLearnTab();
+      if (tabId === 'walkthrough') renderWalkthroughTab();
+      if (tabId === 'practice') renderPracticeTab();
+      if (tabId === 'exam') renderExamHistory();
+      if (tabId === 'materials') renderMaterialsTab();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function dismissNotice() {
+      state.noticeDismissed = true;
+      document.getElementById('attachmentNotice').classList.add('hidden');
+      saveState();
+    }
+
+    // ==================== DASHBOARD ====================
+    function calculateMastery() {
+      const allUnits = getAllUnits();
+      const allQs = getAllQuestions();
+      const learnedCount = allUnits.filter(u => state.learnedUnits.includes(u.id)).length;
+      const wtDoneCount = allQs.filter(q => state.wtCompleted[q.id]).length;
+      const practiceUnitsDone = allUnits.filter(u => state.practiceBest[u.id] && state.practiceBest[u.id].pct >= 70).length;
+      const bestExamPct = state.examHistory.length ? Math.max(...state.examHistory.map(e => e.pct)) : 0;
+
+      // Weighted readiness: 25% lessons + 35% walkthrough + 20% practice + 20% exam
+      const lessonPart = allUnits.length ? (learnedCount / allUnits.length) * 25 : 0;
+      const wtPart = allQs.length ? (wtDoneCount / allQs.length) * 35 : 0;
+      const pracPart = allUnits.length ? (practiceUnitsDone / allUnits.length) * 20 : 0;
+      const examPart = (bestExamPct / 100) * 20;
+
+      return {
+        pct: Math.round(lessonPart + wtPart + pracPart + examPart),
+        learnedCount,
+        totalUnits: allUnits.length,
+        wtDoneCount,
+        totalQs: allQs.length,
+        bestExamPct: state.examHistory.length ? bestExamPct : null
+      };
+    }
+
+    function updateHeaderAndDashboard() {
+      const m = calculateMastery();
+      document.getElementById('headerMasteryPct').textContent = m.pct + '%';
+      document.getElementById('dashRingPct').textContent = m.pct + '%';
+
+      const circumference = 251.2;
+      const offset = circumference - (m.pct / 100) * circumference;
+      const ring = document.getElementById('dashProgressRing');
+      if (ring) ring.style.strokeDashoffset = offset;
+
+      document.getElementById('statTopics').textContent = `${m.learnedCount} / ${m.totalUnits}`;
+      document.getElementById('statWalkthrough').textContent = `${m.wtDoneCount} / ${m.totalQs}`;
+      document.getElementById('statBestExam').textContent = m.bestExamPct !== null ? `${m.bestExamPct}%` : '—';
+
+      if (state.noticeDismissed) {
+        document.getElementById('attachmentNotice').classList.add('hidden');
+      }
+
+      // Render unit cards
+      const grid = document.getElementById('dashboardUnitsGrid');
+      const allQs = getAllQuestions();
+      grid.innerHTML = getAllUnits().map(u => {
+        const unitQs = allQs.filter(q => q.unit === u.id);
+        const wtCount = unitQs.filter(q => state.wtCompleted[q.id]).length;
+        const learned = state.learnedUnits.includes(u.id);
+        const bestPrac = state.practiceBest[u.id];
+        const pct = unitQs.length ? Math.round((wtCount / unitQs.length) * 100) : 0;
+
+        return `
+          <div class="bg-white rounded-3xl border ${u.border} p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="w-11 h-11 rounded-2xl bg-gradient-to-br ${u.accentGrad} text-white flex items-center justify-center text-xl shadow-sm">${u.icon}</span>
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold ${learned ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600'}">
+                  ${learned ? '✓ Lesson Learned' : 'Lesson Pending'}
+                </span>
+              </div>
+              <h4 class="text-base font-extrabold text-slate-900 mt-3">${escapeHtml(u.title)}</h4>
+              <p class="text-xs text-slate-500 mt-1">${escapeHtml(u.tagline)}</p>
+            </div>
+
+            <div class="space-y-2.5">
+              <div>
+                <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
+                  <span>Walkthrough: ${wtCount}/${unitQs.length}</span>
+                  <span>Best Quiz: ${bestPrac ? bestPrac.pct + '%' : '—'}</span>
+                </div>
+                <div class="h-2 rounded-full bg-slate-100 overflow-hidden">
+                  <div class="h-full rounded-full bg-gradient-to-r ${u.accentGrad}" style="width:${pct}%"></div>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <button onclick="jumpToLearn('${u.id}')" class="py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                  🎨 Study Lesson
+                </button>
+                <button onclick="jumpToPractice('${u.id}')" class="py-2 rounded-xl text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 transition">
+                  🎯 Practice Test
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function jumpToLearn(unitId) {
+      learnFilter = unitId;
+      switchTab('learn');
+    }
+
+    function jumpToPractice(unitId) {
+      switchTab('practice');
+      startTopicPractice(unitId);
+    }
+
+    // ==================== VISUAL LESSONS TAB ====================
+    function renderLearnTab() {
+      const units = getAllUnits();
+      const pills = document.getElementById('learnFilterPills');
+      pills.innerHTML = [
+        `<button onclick="setLearnFilter('all')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition ${learnFilter === 'all' ? 'bg-slate-900 text-white' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'}">All Units</button>`,
+        ...units.map(u => `
+          <button onclick="setLearnFilter('${u.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition ${learnFilter === u.id ? 'bg-indigo-600 text-white' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'}">
+            ${u.icon} ${escapeHtml(u.short)}
+          </button>
+        `)
+      ].join('');
+
+      const filtered = learnFilter === 'all' ? units : units.filter(u => u.id === learnFilter);
+      const container = document.getElementById('learnCardsContainer');
+      container.innerHTML = filtered.map(u => {
+        const isLearned = state.learnedUnits.includes(u.id);
+        return `
+          <article class="bg-white rounded-3xl border ${u.border} shadow-sm overflow-hidden">
+            <div class="bg-gradient-to-r ${u.accentGrad} p-5 sm:p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-2xl">${u.icon}</div>
+                <div>
+                  <h3 class="text-xl font-extrabold">${escapeHtml(u.title)}</h3>
+                  <p class="text-xs sm:text-sm text-white/90">${escapeHtml(u.visualSummary)}</p>
+                </div>
+              </div>
+              <button onclick="toggleUnitLearned('${u.id}')" class="shrink-0 px-4 py-2 rounded-xl text-xs font-extrabold transition ${isLearned ? 'bg-emerald-400 text-emerald-950 shadow' : 'bg-white/20 hover:bg-white/30 text-white border border-white/30'}">
+                ${isLearned ? '✓ Marked as Learned' : 'Mark Topic Learned'}
+              </button>
+            </div>
+
+            <div class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <!-- Visual Diagram -->
+              <div class="lg:col-span-5 space-y-3">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Visual Diagram</div>
+                ${u.svg}
+                ${u.quickCheck ? `
+                  <div class="rounded-2xl ${u.softBg} border ${u.border} p-4 space-y-2">
+                    <p class="text-xs font-extrabold text-slate-800">⚡ ${escapeHtml(u.quickCheck.prompt)}</p>
+                    <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.textContent = this.nextElementSibling.classList.contains('hidden') ? 'Reveal Answer' : 'Hide Answer';" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-indigo-700 hover:bg-indigo-50 transition">
+                      Reveal Answer
+                    </button>
+                    <p class="hidden text-xs font-semibold text-slate-700 bg-white/80 rounded-xl p-2.5 border border-slate-200">
+                      💡 ${escapeHtml(u.quickCheck.reveal)}
+                    </p>
+                  </div>
+                ` : ''}
+              </div>
+
+              <!-- Key Concepts -->
+              <div class="lg:col-span-7 space-y-3">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Core Concepts &amp; Memory Tricks</div>
+                <div class="space-y-3">
+                  ${u.keyConcepts.map((c, idx) => `
+                    <div class="rounded-2xl border border-slate-200 p-4 hover:border-indigo-300 transition bg-slate-50/50">
+                      <div class="flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-lg ${u.badgeBg} flex items-center justify-center text-xs font-extrabold">${idx + 1}</span>
+                        <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">${escapeHtml(c.title)}</h4>
+                      </div>
+                      <div class="mt-2 inline-block px-3 py-1 rounded-xl bg-white border border-slate-200 font-mono text-xs font-bold text-indigo-700">
+                        ${escapeHtml(c.formula)}
+                      </div>
+                      <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                        <strong class="text-slate-800">Pro Tip:</strong> ${escapeHtml(c.tip)}
+                      </p>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <div class="pt-2 flex flex-wrap gap-2">
+                  <button onclick="openWalkthroughForUnit('${u.id}')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition">
+                    🪜 Walkthrough ${escapeHtml(u.short)} Questions →
+                  </button>
+                  <button onclick="jumpToPractice('${u.id}')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition">
+                    🎯 Take ${escapeHtml(u.short)} Practice Test
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function setLearnFilter(id) {
+      learnFilter = id;
+      renderLearnTab();
+    }
+
+    function toggleUnitLearned(unitId) {
+      if (state.learnedUnits.includes(unitId)) {
+        state.learnedUnits = state.learnedUnits.filter(id => id !== unitId);
+      } else {
+        state.learnedUnits.push(unitId);
+      }
+      saveState();
+      renderLearnTab();
+    }
+
+    function openWalkthroughForUnit(unitId) {
+      wtFilter = unitId;
+      wtIndex = 0;
+      resetWalkthroughQuestionState();
+      switchTab('walkthrough');
+    }
+
+    // ==================== STEP-BY-STEP WALKTHROUGH TAB ====================
+    function getWalkthroughQuestions() {
+      const all = getAllQuestions();
+      return wtFilter === 'all' ? all : all.filter(q => q.unit === wtFilter);
+    }
+
+    function resetWalkthroughQuestionState() {
+      wtRevealed = false;
+      wtSelectedOption = null;
+      wtTypedAnswer = '';
+    }
+
+    function setWalkthroughFilter(unitId) {
+      wtFilter = unitId;
+      wtIndex = 0;
+      resetWalkthroughQuestionState();
+      renderWalkthroughTab();
+    }
+
+    function jumpWalkthrough(idx) {
+      wtIndex = idx;
+      resetWalkthroughQuestionState();
+      renderWalkthroughTab();
+    }
+
+    function renderWalkthroughTab() {
+      // Populate unit filter dropdown
+      const select = document.getElementById('wtUnitFilter');
+      const units = getAllUnits();
+      select.innerHTML = `<option value="all">All Units (${getAllQuestions().length})</option>` +
+        units.map(u => {
+          const count = getAllQuestions().filter(q => q.unit === u.id).length;
+          return `<option value="${u.id}" ${wtFilter === u.id ? 'selected' : ''}>${u.icon} ${escapeHtml(u.short)} (${count})</option>`;
+        }).join('');
+      select.value = wtFilter;
+
+      const qs = getWalkthroughQuestions();
+      if (!qs.length) {
+        document.getElementById('wtCard').innerHTML = `<p class="text-center text-slate-500 py-8">No questions in this unit yet.</p>`;
+        document.getElementById('wtDotBar').innerHTML = '';
+        document.getElementById('wtProgressBadge').textContent = 'Q 0 of 0';
+        return;
+      }
+
+      if (wtIndex >= qs.length) wtIndex = 0;
+      const q = qs[wtIndex];
+      const meta = getUnitMeta(q.unit);
+
+      document.getElementById('wtProgressBadge').textContent = `Q ${wtIndex + 1} of ${qs.length}`;
+
+      // Dot navigator
+      document.getElementById('wtDotBar').innerHTML = qs.map((item, i) => {
+        const done = state.wtCompleted[item.id];
+        let cls = 'bg-slate-100 text-slate-600 border-slate-200';
+        if (done) cls = done.correct ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-amber-100 text-amber-800 border-amber-300';
+        if (i === wtIndex) cls += ' ring-2 ring-indigo-600 ring-offset-1 font-extrabold';
+        return `
+          <button onclick="jumpWalkthrough(${i})" class="w-8 h-8 rounded-xl border text-xs font-bold transition ${cls}" title="Question ${i + 1}">
+            ${i + 1}
+          </button>
+        `;
+      }).join('');
+
+      // Question Card
+      const isCorrect = wtRevealed ? checkQuestionCorrect(q, q.type === 'mcq' ? wtSelectedOption : wtTypedAnswer) : false;
+
+      let answerUi = '';
+      if (q.type === 'mcq') {
+        const letters = ['A', 'B', 'C', 'D'];
+        answerUi = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${q.options.map((opt, idx) => {
+              let btnCls = 'border-slate-200 bg-slate-50/70 hover:bg-indigo-50/60 hover:border-indigo-300 text-slate-800';
+              if (!wtRevealed && wtSelectedOption === idx) {
+                btnCls = 'border-indigo-600 bg-indigo-50 text-indigo-900 ring-2 ring-indigo-200';
+              }
+              if (wtRevealed) {
+                if (idx === q.correctIndex) {
+                  btnCls = 'border-emerald-500 bg-emerald-50 text-emerald-900 ring-2 ring-emerald-200';
+                } else if (wtSelectedOption === idx && idx !== q.correctIndex) {
+                  btnCls = 'border-rose-400 bg-rose-50 text-rose-900';
+                } else {
+                  btnCls = 'border-slate-200 bg-slate-50 text-slate-400';
+                }
+              }
+              return `
+                <button ${wtRevealed ? 'disabled' : ''} onclick="selectWtOption(${idx})" class="option-btn text-left p-4 rounded-2xl border-2 flex items-start gap-3 ${btnCls}">
+                  <span class="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-xs font-extrabold shrink-0">${letters[idx] || idx + 1}</span>
+                  <span class="text-sm font-semibold pt-0.5">${escapeHtml(opt)}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        answerUi = `
+          <div class="max-w-md space-y-2">
+            <label class="block text-xs font-bold text-slate-500 uppercase">Enter Your Answer First</label>
+            <input id="wtTextInput" ${wtRevealed ? 'disabled' : ''} value="${escapeHtml(wtTypedAnswer)}" oninput="wtTypedAnswer = this.value" onkeydown="if(event.key==='Enter' && !wtRevealed) submitWalkthroughAnswer();" type="text" placeholder="${escapeHtml(q.placeholder || 'Type your answer...')}" class="w-full px-4 py-3 rounded-2xl border-2 border-slate-300 focus:border-indigo-500 focus:outline-none text-base font-bold text-slate-900 bg-white disabled:bg-slate-100" />
+          </div>
+        `;
+      }
+
+      document.getElementById('wtCard').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold ${meta.badgeBg}">${meta.icon} ${escapeHtml(meta.title)}</span>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600">${q.type === 'mcq' ? 'Multiple Choice' : 'Short Answer'}</span>
+          </div>
+          ${q.hint ? `
+            <button onclick="document.getElementById('wtHintBox').classList.toggle('hidden')" class="text-xs font-bold text-amber-700 bg-amber-50 hover:bg-amber-100 px-3 py-1.5 rounded-xl border border-amber-200 transition">
+              💡 Need a Hint?
+            </button>
+          ` : ''}
+        </div>
+
+        ${q.hint ? `<div id="wtHintBox" class="hidden rounded-2xl bg-amber-50 border border-amber-200 p-3.5 text-xs sm:text-sm font-semibold text-amber-900">💡 Hint: ${escapeHtml(q.hint)}</div>` : ''}
+
+        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">
+          ${escapeHtml(q.prompt)}
+        </h3>
+
+        ${answerUi}
+
+        ${!wtRevealed ? `
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button onclick="submitWalkthroughAnswer()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-extrabold text-sm shadow-md transition">
+              Check Answer &amp; Reveal Steps →
+            </button>
+            <div class="flex gap-2">
+              <button onclick="prevWalkthrough()" ${wtIndex === 0 ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-xs font-bold text-slate-700">← Prev</button>
+              <button onclick="nextWalkthrough()" ${wtIndex === qs.length - 1 ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-xs font-bold text-slate-700">Skip →</button>
+            </div>
+          </div>
+          <p id="wtInputError" class="hidden text-xs font-bold text-rose-600">Pick or type an answer first so you actively test your brain!</p>
+        ` : `
+          <div class="fade-in rounded-2xl p-5 border-2 ${isCorrect ? 'bg-emerald-50/80 border-emerald-300' : 'bg-rose-50/80 border-rose-300'} space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl ${isCorrect ? 'bg-emerald-500' : 'bg-rose-500'} text-white flex items-center justify-center text-lg font-extrabold shrink-0">
+                ${isCorrect ? '✓' : '✕'}
+              </div>
+              <div>
+                <div class="font-extrabold text-base ${isCorrect ? 'text-emerald-900' : 'text-rose-900'}">
+                  ${isCorrect ? 'Awesome job, Mashaaaaaallah! You nailed it!' : 'Good try — let’s walk through why!'}
+                </div>
+                <div class="text-xs font-bold ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}">
+                  Correct Answer: ${escapeHtml(q.type === 'mcq' ? q.options[q.correctIndex] : q.answer)}
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-2.5">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Step-by-Step Walkthrough</div>
+              <ol class="space-y-2">
+                ${q.steps.map((s, idx) => `
+                  <li class="flex items-start gap-2.5 text-sm text-slate-700">
+                    <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                    <span>${escapeHtml(s)}</span>
+                  </li>
+                `).join('')}
+              </ol>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <button onclick="retryWalkthroughQuestion()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-xs font-bold text-slate-700">
+                ↻ Try Again
+              </button>
+              <div class="flex gap-2">
+                <button onclick="prevWalkthrough()" ${wtIndex === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 disabled:opacity-40 text-xs font-bold text-slate-700">← Previous</button>
+                ${wtIndex < qs.length - 1 ? `
+                  <button onclick="nextWalkthrough()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow transition">
+                    Next Question →
+                  </button>
+                ` : `
+                  <button onclick="switchTab('practice')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow transition">
+                    All Done! Go to Practice Tests →
+                  </button>
+                `}
+              </div>
+            </div>
+          </div>
+        `}
+      `;
+    }
+
+    function selectWtOption(idx) {
+      wtSelectedOption = idx;
+      renderWalkthroughTab();
+    }
+
+    function submitWalkthroughAnswer() {
+      const qs = getWalkthroughQuestions();
+      const q = qs[wtIndex];
+      const userVal = q.type === 'mcq' ? wtSelectedOption : wtTypedAnswer;
+
+      if ((q.type === 'mcq' && userVal === null) || (q.type === 'input' && !String(userVal).trim())) {
+        const err = document.getElementById('wtInputError');
+        if (err) err.classList.remove('hidden');
+        return;
+      }
+
+      const correct = checkQuestionCorrect(q, userVal);
+      wtRevealed = true;
+      state.wtCompleted[q.id] = { correct };
+      saveState();
+      renderWalkthroughTab();
+    }
+
+    function retryWalkthroughQuestion() {
+      resetWalkthroughQuestionState();
+      renderWalkthroughTab();
+    }
+
+    function nextWalkthrough() {
+      const qs = getWalkthroughQuestions();
+      if (wtIndex < qs.length - 1) {
+        wtIndex++;
+        resetWalkthroughQuestionState();
+        renderWalkthroughTab();
+      }
+    }
+
+    function prevWalkthrough() {
+      if (wtIndex > 0) {
+        wtIndex--;
+        resetWalkthroughQuestionState();
+        renderWalkthroughTab();
+      }
+    }
+
+    // ==================== TOPIC PRACTICE TESTS TAB ====================
+    function renderPracticeTab() {
+      const units = getAllUnits();
+      const allQs = getAllQuestions();
+      const cardsEl = document.getElementById('practiceUnitCards');
+
+      cardsEl.innerHTML = units.map(u => {
+        const count = allQs.filter(q => q.unit === u.id).length;
+        const best = state.practiceBest[u.id];
+        const isSelected = activePracticeUnit === u.id;
+        return `
+          <div class="bg-white rounded-3xl border-2 ${isSelected ? 'border-indigo-500 ring-2 ring-indigo-100' : u.border} p-5 shadow-sm flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-2xl">${u.icon}</span>
+                <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${best ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600'}">
+                  ${best ? `Best: ${best.score}/${best.total} (${best.pct}%)` : 'Not Taken Yet'}
+                </span>
+              </div>
+              <h3 class="text-base font-extrabold text-slate-900 mt-3">${escapeHtml(u.title)}</h3>
+              <p class="text-xs text-slate-500 mt-1">${count} questions • Instant grading &amp; explanations</p>
+            </div>
+            <button onclick="startTopicPractice('${u.id}')" class="w-full py-2.5 rounded-xl bg-gradient-to-r ${u.accentGrad} text-white font-extrabold text-xs shadow hover:opacity-95 transition">
+              ${best ? 'Retake Practice Test' : 'Start Practice Test'} →
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      renderPracticeQuizBox();
+    }
+
+    function startTopicPractice(unitId) {
+      activePracticeUnit = unitId;
+      practiceAnswers = {};
+      practiceSubmitted = false;
+      renderPracticeTab();
+      const box = document.getElementById('practiceQuizContainer');
+      box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderPracticeQuizBox() {
+      const box = document.getElementById('practiceQuizContainer');
+      if (!activePracticeUnit) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+
+      const meta = getUnitMeta(activePracticeUnit);
+      const qs = getAllQuestions().filter(q => q.unit === activePracticeUnit);
+
+      let scoreBanner = '';
+      if (practiceSubmitted) {
+        const correctCount = qs.filter(q => checkQuestionCorrect(q, practiceAnswers[q.id])).length;
+        const pct = Math.round((correctCount / qs.length) * 100);
+        const msg = pct >= 80 ? 'Outstanding work, Mashaaaaaallah! 🌟' : pct >= 60 ? 'Solid progress! Review the missed explanations below.' : 'Great practice run! Read the step-by-step explanations and try again.';
+        scoreBanner = `
+          <div class="rounded-2xl p-5 bg-gradient-to-r ${pct >= 80 ? 'from-emerald-500 to-teal-500' : 'from-indigo-600 to-violet-600'} text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="text-xs font-extrabold uppercase tracking-wider text-white/80">${escapeHtml(meta.title)} Result</div>
+              <div class="text-2xl font-extrabold mt-0.5">${correctCount} / ${qs.length} Correct (${pct}%)</div>
+              <p class="text-sm text-white/90 mt-1">${msg}</p>
+            </div>
+            <button onclick="startTopicPractice('${activePracticeUnit}')" class="shrink-0 px-4 py-2.5 rounded-xl bg-white text-indigo-700 font-extrabold text-xs shadow hover:bg-indigo-50 transition">
+              ↻ Try Again
+            </button>
+          </div>
+        `;
+      }
+
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">${meta.icon}</span>
+            <h3 class="text-lg font-extrabold text-slate-900">${escapeHtml(meta.title)} — Practice Test</h3>
+          </div>
+          <span class="text-xs font-bold text-slate-500">${qs.length} Questions</span>
+        </div>
+
+        ${scoreBanner}
+
+        <div class="space-y-5">
+          ${qs.map((q, idx) => renderQuizQuestionCard(q, idx, practiceAnswers[q.id], practiceSubmitted, 'practice')).join('')}
+        </div>
+
+        ${!practiceSubmitted ? `
+          <div class="pt-3 flex items-center justify-between gap-3 border-t border-slate-100">
+            <span class="text-xs font-semibold text-slate-500">Answer all questions, then grade instantly!</span>
+            <button onclick="submitTopicPractice()" class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-md transition">
+              Grade Practice Test ✓
+            </button>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function setQuizAnswer(mode, qId, value) {
+      if (mode === 'practice') {
+        practiceAnswers[qId] = value;
+        renderPracticeQuizBox();
+      } else {
+        examAnswers[qId] = value;
+        renderFinalExamBody();
+      }
+    }
+
+    function setQuizTextAnswer(mode, qId, value) {
+      if (mode === 'practice') {
+        practiceAnswers[qId] = value;
+      } else {
+        examAnswers[qId] = value;
+      }
+    }
+
+    function submitTopicPractice() {
+      const qs = getAllQuestions().filter(q => q.unit === activePracticeUnit);
+      const correctCount = qs.filter(q => checkQuestionCorrect(q, practiceAnswers[q.id])).length;
+      const pct = Math.round((correctCount / qs.length) * 100);
+      practiceSubmitted = true;
+
+      const prev = state.practiceBest[activePracticeUnit];
+      if (!prev || pct >= prev.pct) {
+        state.practiceBest[activePracticeUnit] = { score: correctCount, total: qs.length, pct };
+      }
+      saveState();
+      renderPracticeTab();
+    }
+
+    function renderQuizQuestionCard(q, idx, currentVal, submitted, mode) {
+      const isCorrect = submitted ? checkQuestionCorrect(q, currentVal) : false;
+      const meta = getUnitMeta(q.unit);
+      const letters = ['A', 'B', 'C', 'D'];
+
+      let inputHtml = '';
+      if (q.type === 'mcq') {
+        inputHtml = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
+            ${q.options.map((opt, oIdx) => {
+              let cls = 'border-slate-200 bg-white hover:border-indigo-300 text-slate-700';
+              if (!submitted && Number(currentVal) === oIdx && currentVal !== undefined) {
+                cls = 'border-indigo-600 bg-indigo-50 text-indigo-900 font-bold';
+              }
+              if (submitted) {
+                if (oIdx === q.correctIndex) cls = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-bold';
+                else if (Number(currentVal) === oIdx && currentVal !== undefined) cls = 'border-rose-400 bg-rose-50 text-rose-900';
+                else cls = 'border-slate-200 bg-slate-50 text-slate-400';
+              }
+              return `
+                <button ${submitted ? 'disabled' : ''} onclick="setQuizAnswer('${mode}', '${q.id}', ${oIdx})" class="text-left p-3 rounded-xl border-2 text-sm flex items-start gap-2.5 transition ${cls}">
+                  <span class="w-6 h-6 rounded-lg bg-slate-100 flex items-center justify-center text-xs font-extrabold shrink-0">${letters[oIdx] || oIdx + 1}</span>
+                  <span>${escapeHtml(opt)}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        inputHtml = `
+          <div class="mt-3 max-w-sm">
+            <input ${submitted ? 'disabled' : ''} value="${escapeHtml(currentVal || '')}" oninput="setQuizTextAnswer('${mode}', '${q.id}', this.value)" type="text" placeholder="${escapeHtml(q.placeholder || 'Type your answer...')}" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 focus:border-indigo-500 focus:outline-none text-sm font-bold text-slate-900 bg-white disabled:bg-slate-100" />
+          </div>
+        `;
+      }
+
+      return `
+        <div class="rounded-2xl border p-4 sm:p-5 ${submitted ? (isCorrect ? 'border-emerald-300 bg-emerald-50/30' : 'border-rose-300 bg-rose-50/30') : 'border-slate-200 bg-slate-50/40'}">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-extrabold text-slate-500">Question ${idx + 1}</span>
+              ${mode === 'exam' ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${meta.badgeBg}">${meta.icon} ${escapeHtml(meta.short)}</span>` : ''}
+            </div>
+            ${submitted ? `
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                ${isCorrect ? '✓ Correct' : '✕ Incorrect'}
+              </span>
+            ` : ''}
+          </div>
+          <p class="font-bold text-slate-900 text-sm sm:text-base">${escapeHtml(q.prompt)}</p>
+          ${inputHtml}
+          ${submitted ? `
+            <div class="mt-3 pt-3 border-t border-slate-200/80 text-xs sm:text-sm space-y-1.5">
+              <div class="font-extrabold text-slate-800">
+                Correct Answer: <span class="text-emerald-700">${escapeHtml(q.type === 'mcq' ? q.options[q.correctIndex] : q.answer)}</span>
+              </div>
+              <div class="text-slate-600 space-y-1">
+                ${q.steps.map((s, sIdx) => `<div><strong class="text-indigo-700">Step ${sIdx + 1}:</strong> ${escapeHtml(s)}</div>`).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // ==================== FULL FINAL PRACTICE EXAM ====================
+    function renderExamHistory() {
+      const box = document.getElementById('examHistoryBox');
+      if (!state.examHistory.length) {
+        box.innerHTML = `<div class="text-xs sm:text-sm text-slate-500 font-medium">No final practice exams completed yet. Take your first full DKU exam below to track your score growth!</div>`;
+        return;
+      }
+      const best = Math.max(...state.examHistory.map(e => e.pct));
+      const latest = state.examHistory[state.examHistory.length - 1];
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm">
+            <div><span class="text-slate-500">Attempts:</span> <strong class="text-slate-900">${state.examHistory.length}</strong></div>
+            <div><span class="text-slate-500">Best Score:</span> <strong class="text-emerald-600">${best}%</strong></div>
+            <div><span class="text-slate-500">Latest:</span> <strong class="text-indigo-600">${latest.score}/${latest.total} (${latest.pct}%)</strong></div>
+          </div>
+          <div class="flex gap-1.5 flex-wrap">
+            ${state.examHistory.slice(-5).map((h, i) => `
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-bold text-slate-700">#${state.examHistory.length - Math.min(5, state.examHistory.length) + i + 1}: ${h.pct}%</span>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startFinalExam() {
+      examQuestions = shuffleArray(getAllQuestions());
+      examAnswers = {};
+      examSubmitted = false;
+      examActive = true;
+      examSeconds = 0;
+
+      if (examTimerInterval) clearInterval(examTimerInterval);
+      const timerBox = document.getElementById('examTimerBox');
+      timerBox.classList.remove('hidden');
+      updateTimerDisplay();
+      examTimerInterval = setInterval(() => {
+        examSeconds++;
+        updateTimerDisplay();
+      }, 1000);
+
+      renderFinalExamBody();
+    }
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(examSeconds / 60)).padStart(2, '0');
+      const s = String(examSeconds % 60).padStart(2, '0');
+      document.getElementById('examTimerBox').textContent = `⏱ ${m}:${s}`;
+    }
+
+    function renderFinalExamBody() {
+      const container = document.getElementById('examContainer');
+      if (!examActive) return;
+
+      let summaryHtml = '';
+      if (examSubmitted) {
+        const total = examQuestions.length;
+        const correct = examQuestions.filter(q => checkQuestionCorrect(q, examAnswers[q.id])).length;
+        const pct = Math.round((correct / total) * 100);
+        const mins = Math.floor(examSeconds / 60);
+        const secs = examSeconds % 60;
+
+        // Breakdown by unit
+        const unitStats = getAllUnits().map(u => {
+          const uQs = examQuestions.filter(q => q.unit === u.id);
+          if (!uQs.length) return '';
+          const uCorrect = uQs.filter(q => checkQuestionCorrect(q, examAnswers[q.id])).length;
+          const uPct = Math.round((uCorrect / uQs.length) * 100);
+          return `
+            <div class="rounded-2xl bg-white/15 border border-white/20 p-3">
+              <div class="text-xs font-bold text-white/80">${u.icon} ${escapeHtml(u.short)}</div>
+              <div class="text-lg font-extrabold">${uCorrect}/${uQs.length} (${uPct}%)</div>
+            </div>
+          `;
+        }).join('');
+
+        summaryHtml = `
+          <div class="rounded-3xl p-6 bg-gradient-to-r ${pct >= 80 ? 'from-emerald-600 to-teal-600' : 'from-indigo-600 to-violet-600'} text-white space-y-4 mb-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div class="text-xs font-extrabold uppercase tracking-wider text-white/80">Final DKU Practice Exam Score</div>
+                <div class="text-3xl font-extrabold mt-1">${correct} / ${total} (${pct}%)</div>
+                <p class="text-sm text-white/90 mt-1">
+                  Time: ${mins}m ${secs}s • ${pct >= 85 ? 'DKU Ready! Amazing job, Mashaaaaaallah! 🎉' : pct >= 70 ? 'Strong score! Review the missed questions below to push past 90%.' : 'Good warm-up! Review every explanation below and retake when ready.'}
+                </p>
+              </div>
+              <button onclick="startFinalExam()" class="shrink-0 px-5 py-2.5 rounded-xl bg-white text-indigo-700 font-extrabold text-sm shadow hover:bg-indigo-50 transition">
+                ↻ Take Another Exam
+              </button>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              ${unitStats}
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        ${summaryHtml}
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-base font-extrabold text-slate-800">${examSubmitted ? 'Full Exam Answer Review & Explanations' : `Exam In Progress (${examQuestions.length} Questions)`}</h3>
+          ${!examSubmitted ? `<span class="text-xs font-bold text-slate-500">Mixed Units • Auto-Graded</span>` : ''}
+        </div>
+        <div class="space-y-4">
+          ${examQuestions.map((q, idx) => renderQuizQuestionCard(q, idx, examAnswers[q.id], examSubmitted, 'exam')).join('')}
+        </div>
+        ${!examSubmitted ? `
+          <div class="mt-6 pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p class="text-xs text-slate-500 font-medium">Double-check your answers, then click Submit for instant grading and step-by-step explanations.</p>
+            <button onclick="submitFinalExam()" class="px-7 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-extrabold text-sm shadow-lg transition">
+              Submit Final Exam ✓
+            </button>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function submitFinalExam() {
+      if (examTimerInterval) clearInterval(examTimerInterval);
+      examSubmitted = true;
+      const total = examQuestions.length;
+      const score = examQuestions.filter(q => checkQuestionCorrect(q, examAnswers[q.id])).length;
+      const pct = Math.round((score / total) * 100);
+
+      state.examHistory.push({
+        date: new Date().toLocaleDateString(),
+        score,
+        total,
+        pct
+      });
+      saveState();
+      renderExamHistory();
+      renderFinalExamBody();
+      document.getElementById('examContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ==================== MY DKU MATERIALS TAB ====================
+    function toggleCustomQType() {
+      const type = document.getElementById('cqType').value;
+      document.getElementById('cqMcqFields').classList.toggle('hidden', type !== 'mcq');
+      document.getElementById('cqInputField').classList.toggle('hidden', type !== 'input');
+    }
+
+    function addCustomQuestion(e) {
+      e.preventDefault();
+      const unit = document.getElementById('cqUnit').value;
+      const type = document.getElementById('cqType').value;
+      const prompt = document.getElementById('cqPrompt').value.trim();
+      const stepsRaw = document.getElementById('cqSteps').value.trim();
+      const steps = stepsRaw
+        ? stepsRaw.split('\n').map(s => s.trim()).filter(Boolean)
+        : ['Review your class notes for this question and verify the key concept.'];
+
+      if (!prompt) return;
+
+      const newQ = {
+        id: 'cq_' + Date.now(),
+        unit,
+        type,
+        prompt,
+        steps
+      };
+
+      if (type === 'mcq') {
+        const opts = [0, 1, 2, 3].map(i => document.getElementById('cqOpt' + i).value.trim()).filter(Boolean);
+        if (opts.length < 2) {
+          alert('Please enter at least 2 answer options for a multiple-choice question.');
+          return;
+        }
+        newQ.options = opts;
+        const cIdx = Number(document.getElementById('cqCorrectIdx').value);
+        newQ.correctIndex = cIdx < opts.length ? cIdx : 0;
+      } else {
+        const ans = document.getElementById('cqAnswerText').value.trim();
+        if (!ans) {
+          alert('Please enter the correct answer.');
+          return;
+        }
+        newQ.answer = ans;
+        newQ.accepted = [ans];
+        newQ.placeholder = 'Type your answer...';
+      }
+
+      state.customQuestions.push(newQ);
+      saveState();
+      document.getElementById('customQuestionForm').reset();
+      toggleCustomQType();
+      renderMaterialsTab();
+    }
+
+    function deleteCustomQuestion(id) {
+      state.customQuestions = state.customQuestions.filter(q => q.id !== id);
+      delete state.wtCompleted[id];
+      saveState();
+      renderMaterialsTab();
+    }
+
+    let notesTimeout = null;
+    function savePersonalNotes() {
+      state.personalNotes = document.getElementById('personalNotesArea').value;
+      saveState();
+      const tag = document.getElementById('notesSavedTag');
+      tag.style.opacity = '1';
+      clearTimeout(notesTimeout);
+      notesTimeout = setTimeout(() => { tag.style.opacity = '0'; }, 1200);
+    }
+
+    function handlePhotoUpload(e) {
+      const files = Array.from(e.target.files || []);
+      files.forEach(file => {
+        if (!file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          // Keep gallery reasonable for localStorage
+          state.photos.push({ name: file.name, dataUrl: ev.target.result });
+          saveState();
+          renderMaterialsTab();
+        };
+        reader.readAsDataURL(file);
+      });
+      e.target.value = '';
+    }
+
+    function deletePhoto(idx) {
+      state.photos.splice(idx, 1);
+      saveState();
+      renderMaterialsTab();
+    }
+
+    function openPhotoModal(src) {
+      document.getElementById('photoModalImg').src = src;
+      document.getElementById('photoModal').classList.remove('hidden');
+    }
+
+    function closePhotoModal() {
+      document.getElementById('photoModal').classList.add('hidden');
+    }
+
+    function renderMaterialsTab() {
+      document.getElementById('personalNotesArea').value = state.personalNotes || '';
+
+      const listEl = document.getElementById('customQList');
+      if (!state.customQuestions.length) {
+        listEl.innerHTML = `<p class="text-xs text-slate-400">No custom DKU questions added yet. Add one above and it will instantly appear in Walkthrough, Practice Tests, and Final Exam!</p>`;
+      } else {
+        listEl.innerHTML = `
+          <div class="text-xs font-extrabold text-slate-600 mb-1">Your Saved Custom Questions (${state.customQuestions.length})</div>
+          ${state.customQuestions.map(q => `
+            <div class="flex items-start justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs">
+                <div class="font-bold text-slate-800">${escapeHtml(q.prompt)}</div>
+                <div class="text-slate-500 mt-0.5">Answer: ${escapeHtml(q.type === 'mcq' ? q.options[q.correctIndex] : q.answer)}</div>
+              </div>
+              <button onclick="deleteCustomQuestion('${q.id}')" class="text-rose-500 hover:text-rose-700 font-bold text-xs px-2 py-1">Delete</button>
+            </div>
+          `).join('')}
+        `;
+      }
+
+      const gallery = document.getElementById('photoGallery');
+      if (!state.photos.length) {
+        gallery.innerHTML = `<div class="col-span-2 text-center py-6 rounded-2xl border-2 border-dashed border-slate-200 text-xs text-slate-400">No worksheet photos uploaded yet.</div>`;
+      } else {
+        gallery.innerHTML = state.photos.map((p, idx) => `
+          <div class="relative group rounded-2xl overflow-hidden border border-slate-200 bg-slate-50">
+            <img src="${p.dataUrl}" alt="${escapeHtml(p.name)}" onclick="openPhotoModal('${p.dataUrl}')" class="w-full h-32 object-cover cursor-pointer hover:opacity-90 transition" />
+            <div class="p-2 flex items-center justify-between text-[11px] bg-white">
+              <span class="truncate font-semibold text-slate-700">${escapeHtml(p.name)}</span>
+              <button onclick="deletePhoto(${idx})" class="text-rose-600 font-bold ml-1">✕</button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    // ==================== RESET MODAL ====================
+    function openResetModal() {
+      document.getElementById('resetModal').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('resetModal').classList.add('hidden');
+    }
+
+    function performReset(wipeAll) {
+      if (wipeAll) {
+        state = defaultState();
+      } else {
+        state.learnedUnits = [];
+        state.wtCompleted = {};
+        state.practiceBest = {};
+        state.examHistory = [];
+      }
+      activePracticeUnit = null;
+      examActive = false;
+      if (examTimerInterval) clearInterval(examTimerInterval);
+      document.getElementById('examTimerBox').classList.add('hidden');
+      resetWalkthroughQuestionState();
+      wtIndex = 0;
+
+      saveState();
+      closeResetModal();
+      switchTab('dashboard');
+    }
+
+    // ==================== INIT ====================
+    updateHeaderAndDashboard();
+  </script>
+</body>
+</html>
