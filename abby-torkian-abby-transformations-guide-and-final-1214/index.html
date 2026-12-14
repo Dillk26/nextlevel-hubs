@@ -1,0 +1,2702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abby Torkian's Geometry Guide & Final Study Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .font-mono-math {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    .tab-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
+    }
+    .card-lift {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.12);
+    }
+    .fade-in {
+      animation: fadeIn 0.28s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .svg-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .option-btn {
+      transition: all 0.16s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: #6366f1;
+      background: #eef2ff;
+    }
+    .teacher-note {
+      background: linear-gradient(135deg, #fefce8 0%, #fef3c7 100%);
+      border-left: 4px solid #f59e0b;
+    }
+    .step-badge {
+      min-width: 28px;
+      height: 28px;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-500 text-white flex items-center justify-center font-extrabold text-xl shadow-md">
+            AT
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 leading-tight">
+              Abby Torkian's Geometry Hub
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-500 font-medium">
+              Transformations, Congruent Triangles, Angles, Parallel Lines &amp; Parallelograms
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:flex flex-col items-end">
+            <div class="flex items-center gap-2 text-xs font-bold text-slate-600">
+              <span>Overall Mastery</span>
+              <span id="headerMasteryPct" class="text-indigo-600">0%</span>
+            </div>
+            <div class="w-36 h-2.5 bg-slate-200 rounded-full overflow-hidden mt-1">
+              <div id="headerMasteryBar" class="h-full bg-gradient-to-r from-indigo-500 via-emerald-500 to-amber-500 transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+          <button onclick="openResetModal()" class="px-3 py-2 text-xs font-bold text-slate-600 hover:text-rose-600 hover:bg-rose-50 border border-slate-200 rounded-xl transition">
+            Reset Progress
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Bar -->
+      <nav class="flex items-center gap-2 overflow-x-auto pt-3 pb-1 -mx-1 px-1" id="mainNav">
+        <button data-tab="dashboard" onclick="switchTab('dashboard')" class="tab-btn active whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-100 transition">
+          🏠 Study Dashboard
+        </button>
+        <button data-tab="learn" onclick="switchTab('learn')" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-100 transition">
+          🎨 Visual Guides
+        </button>
+        <button data-tab="walkthrough" onclick="switchTab('walkthrough')" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-100 transition">
+          🧭 Worksheet Walkthrough (19)
+        </button>
+        <button data-tab="practice" onclick="switchTab('practice')" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-100 transition">
+          ⚡ Topic Practice Tests
+        </button>
+        <button data-tab="final" onclick="switchTab('final')" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-100 transition">
+          🏆 Full Final Exam (20)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="appMain" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Dynamic Tab Views Render Here -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Tailored Study Hub for <strong>Abby Torkian</strong> &bull; Progress saves automatically in your browser.</span>
+      <span class="font-semibold text-indigo-600">You've got this, Abby! One step at a time. ✨</span>
+    </div>
+  </footer>
+
+  <!-- Clean Reset Confirmation Modal -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 fade-in">
+      <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mb-4">🔄</div>
+      <h3 class="text-xl font-extrabold text-slate-900">Reset All Study Progress?</h3>
+      <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+        This will clear your completed visual lessons, worksheet walkthrough checkmarks, topic practice test scores, and final exam history so you can start fresh.
+      </p>
+      <div class="flex items-center justify-end gap-3 mt-6">
+        <button onclick="closeResetModal()" class="px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+          Cancel
+        </button>
+        <button onclick="confirmResetProgress()" class="px-4 py-2.5 rounded-xl text-sm font-bold text-white bg-rose-600 hover:bg-rose-700 shadow-sm transition">
+          Yes, Reset Everything
+        </button>
+      </div>
+    </div>
+  </div>
+
+<script>
+// ============================================================
+// 1. STATE & LOCALSTORAGE MANAGEMENT
+// ============================================================
+const STORAGE_KEY = 'abbyGeometryHub_v1';
+
+const UNITS = [
+  { id: 'transformations', name: 'Transformations', short: 'Transformations', icon: '🔄', color: 'indigo', hex: '#6366f1', bgLight: 'bg-indigo-50', border: 'border-indigo-200', text: 'text-indigo-700', badge: 'bg-indigo-600' },
+  { id: 'congruent', name: 'Congruent Triangles', short: 'Congruent △s', icon: '📐', color: 'emerald', hex: '#10b981', bgLight: 'bg-emerald-50', border: 'border-emerald-200', text: 'text-emerald-700', badge: 'bg-emerald-600' },
+  { id: 'angles', name: 'Angle Relationships', short: 'Angles', icon: '📏', color: 'amber', hex: '#f59e0b', bgLight: 'bg-amber-50', border: 'border-amber-200', text: 'text-amber-700', badge: 'bg-amber-500' },
+  { id: 'parallel', name: 'Parallel Lines', short: 'Parallel Lines', icon: '🥪', color: 'sky', hex: '#0ea5e9', bgLight: 'bg-sky-50', border: 'border-sky-200', text: 'text-sky-700', badge: 'bg-sky-600' },
+  { id: 'parallelograms', name: 'Parallelograms', short: 'Parallelograms', icon: '▱', color: 'rose', hex: '#f43f5e', bgLight: 'bg-rose-50', border: 'border-rose-200', text: 'text-rose-700', badge: 'bg-rose-600' }
+];
+
+function getDefaultState() {
+  return {
+    lessonsDone: {},       // { unitId: true }
+    walkthroughDone: {},   // { qId: true }
+    practiceBest: {},      // { unitId: { score, total } }
+    finalBest: null,       // { score, total, date }
+    finalAttempts: 0
+  };
+}
+
+let state = loadState();
+let currentTab = 'dashboard';
+let currentLearnUnit = 'transformations';
+let wtFilter = 'all';
+let wtIndex = 0;
+let wtRevealed = false;
+let wtUserPartA = '';
+let wtUserPartB = '';
+
+// Interactive Playground State
+let playgroundTransform = 'original';
+let sandwichHighlight = 'corresponding';
+let paraHighlight = 'oppAngles';
+
+// Practice Quiz Runtime State
+let activePracticeUnit = null;
+let practiceAnswers = {};
+let practiceSubmitted = false;
+
+// Final Exam Runtime State
+let finalStarted = false;
+let finalAnswers = {};
+let finalSubmitted = false;
+let finalCurrentQ = 0;
+let finalTimerOn = false;
+let finalSeconds = 0;
+let finalTimerInterval = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return getDefaultState();
+    return Object.assign(getDefaultState(), JSON.parse(raw));
+  } catch (e) {
+    return getDefaultState();
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+  updateHeaderMastery();
+}
+
+function calculateMastery() {
+  const lessonsScore = (Object.keys(state.lessonsDone).length / UNITS.length) * 20;
+  const wtScore = (Object.keys(state.walkthroughDone).length / WALKTHROUGH_QUESTIONS.length) * 35;
+  let practicePoints = 0;
+  UNITS.forEach(u => {
+    if (state.practiceBest[u.id]) {
+      practicePoints += (state.practiceBest[u.id].score / state.practiceBest[u.id].total) * (25 / UNITS.length);
+    }
+  });
+  const finalPoints = state.finalBest ? (state.finalBest.score / state.finalBest.total) * 20 : 0;
+  return Math.min(100, Math.round(lessonsScore + wtScore + practicePoints + finalPoints));
+}
+
+function updateHeaderMastery() {
+  const pct = calculateMastery();
+  const pctEl = document.getElementById('headerMasteryPct');
+  const barEl = document.getElementById('headerMasteryBar');
+  if (pctEl) pctEl.textContent = pct + '%';
+  if (barEl) barEl.style.width = pct + '%';
+}
+
+function openResetModal() {
+  const m = document.getElementById('resetModal');
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+}
+function closeResetModal() {
+  const m = document.getElementById('resetModal');
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+}
+function confirmResetProgress() {
+  state = getDefaultState();
+  saveState();
+  closeResetModal();
+  activePracticeUnit = null;
+  finalStarted = false;
+  finalSubmitted = false;
+  if (finalTimerInterval) clearInterval(finalTimerInterval);
+  renderCurrentTab();
+}
+
+// ============================================================
+// 2. SVG GEOMETRY DIAGRAM GENERATORS
+// ============================================================
+function svgCoordGrid(shapes, options = {}) {
+  // Grid from -5 to 5 in both x and y
+  const size = options.size || 270;
+  const pad = 24;
+  const inner = size - pad * 2;
+  const step = inner / 10;
+  const toX = x => pad + (x + 5) * step;
+  const toY = y => pad + (5 - y) * step;
+
+  let lines = '';
+  for (let i = -5; i <= 5; i++) {
+    const x = toX(i), y = toY(i);
+    const stroke = i === 0 ? '#0f172a' : '#e2e8f0';
+    const w = i === 0 ? 2.2 : 1;
+    lines += `<line x1="${x}" y1="${pad}" x2="${x}" y2="${size - pad}" stroke="${stroke}" stroke-width="${w}" />`;
+    lines += `<line x1="${pad}" y1="${y}" x2="${size - pad}" y2="${y}" stroke="${stroke}" stroke-width="${w}" />`;
+    if (i !== 0 && i % 2 === 0) {
+      lines += `<text x="${x}" y="${toY(0) + 12}" font-size="9" text-anchor="middle" fill="#64748b" font-family="JetBrains Mono">${i}</text>`;
+      lines += `<text x="${toX(0) - 9}" y="${y + 3}" font-size="9" text-anchor="end" fill="#64748b" font-family="JetBrains Mono">${i}</text>`;
+    }
+  }
+
+  let shapeSvg = '';
+  shapes.forEach(sh => {
+    const pts = sh.points.map(p => `${toX(p.x)},${toY(p.y)}`).join(' ');
+    shapeSvg += `<polygon points="${pts}" fill="${sh.fill || 'rgba(99,102,241,0.18)'}" stroke="${sh.stroke || '#4f46e5'}" stroke-width="2.5" ${sh.dashed ? 'stroke-dasharray="5,4"' : ''} />`;
+    sh.points.forEach(p => {
+      const px = toX(p.x), py = toY(p.y);
+      shapeSvg += `<circle cx="${px}" cy="${py}" r="4" fill="${sh.stroke || '#4f46e5'}" />`;
+      const ox = p.dx || 0, oy = p.dy || -9;
+      shapeSvg += `<text x="${px + ox}" y="${py + oy}" font-size="11.5" font-weight="800" fill="${sh.labelColor || sh.stroke || '#1e1b4b'}" text-anchor="middle">${p.label}</text>`;
+    });
+  });
+
+  const arrowSvg = options.ccwArrow ? `
+    <path d="M ${toX(-4.6)} ${toY(2.8)} Q ${toX(-5.6)} ${toY(1.2)} ${toX(-4.7)} ${toY(-0.2)}" fill="none" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/>
+    <polygon points="${toX(-4.7)},${toY(-0.2)} ${toX(-5.2)},${toY(0.3)} ${toX(-4.2)},${toY(0.2)}" fill="#e11d48"/>
+  ` : '';
+
+  return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" class="rounded-2xl bg-white border border-slate-200 shadow-inner">
+    ${lines}
+    <text x="${size - pad + 10}" y="${toY(0) + 4}" font-size="11" font-weight="800" fill="#0f172a">x</text>
+    <text x="${toX(0)}" y="${pad - 8}" font-size="11" font-weight="800" fill="#0f172a" text-anchor="middle">y</text>
+    ${shapeSvg}
+    ${arrowSvg}
+  </svg>`;
+}
+
+function svgCongruentDiagram(type) {
+  if (type === 'wt_hl') {
+    return `<svg viewBox="0 0 340 165" width="340" class="rounded-2xl bg-white border border-slate-200 p-2">
+      <!-- Triangle JIH -->
+      <polygon points="35,130 35,40 145,130" fill="#ecfdf5" stroke="#0f172a" stroke-width="2.4"/>
+      <rect x="35" y="116" width="14" height="14" fill="none" stroke="#0f172a" stroke-width="2"/>
+      <!-- 1 tick on JI -->
+      <line x1="29" y1="85" x2="41" y2="85" stroke="#059669" stroke-width="2.5"/>
+      <!-- 2 ticks on IH -->
+      <line x1="86" y1="78" x2="94" y2="89" stroke="#e11d48" stroke-width="2.5"/>
+      <line x1="92" y1="83" x2="100" y2="94" stroke="#e11d48" stroke-width="2.5"/>
+      <text x="26" y="36" font-size="13" font-weight="800" fill="#0f172a">I</text>
+      <text x="22" y="143" font-size="13" font-weight="800" fill="#0f172a">J</text>
+      <text x="150" y="138" font-size="13" font-weight="800" fill="#0f172a">H</text>
+      <text x="88" y="64" font-size="10" font-weight="700" fill="#e11d48">hypotenuse</text>
+      <!-- Triangle MLK -->
+      <polygon points="295,130 295,28 215,130" fill="#ecfdf5" stroke="#0f172a" stroke-width="2.4"/>
+      <rect x="281" y="116" width="14" height="14" fill="none" stroke="#0f172a" stroke-width="2"/>
+      <!-- 1 tick on LM -->
+      <line x1="255" y1="124" x2="255" y2="136" stroke="#059669" stroke-width="2.5"/>
+      <!-- 2 ticks on LK -->
+      <line x1="248" y1="75" x2="260" y2="83" stroke="#e11d48" stroke-width="2.5"/>
+      <line x1="253" y1="69" x2="265" y2="77" stroke="#e11d48" stroke-width="2.5"/>
+      <text x="297" y="25" font-size="13" font-weight="800" fill="#0f172a">K</text>
+      <text x="200" y="138" font-size="13" font-weight="800" fill="#0f172a">L</text>
+      <text x="300" y="142" font-size="13" font-weight="800" fill="#0f172a">M</text>
+      <text x="242" y="152" font-size="10" font-weight="700" fill="#059669">leg</text>
+    </svg>`;
+  }
+  if (type === 'wt_aaa') {
+    return `<svg viewBox="0 0 340 175" width="340" class="rounded-2xl bg-white border border-slate-200 p-2">
+      <polygon points="40,95 75,28 165,95" fill="#fef2f2" stroke="#0f172a" stroke-width="2.3"/>
+      <polygon points="165,95 295,95 255,155" fill="#fef2f2" stroke="#0f172a" stroke-width="2.3"/>
+      <!-- Triple arcs at K and Z -->
+      <path d="M 67,43 A 18,18 0 0,0 88,38" fill="none" stroke="#e11d48" stroke-width="1.8"/>
+      <path d="M 64,48 A 23,23 0 0,0 92,42" fill="none" stroke="#e11d48" stroke-width="1.8"/>
+      <path d="M 275,95 A 20,20 0 0,0 284,111" fill="none" stroke="#e11d48" stroke-width="1.8"/>
+      <path d="M 270,95 A 25,25 0 0,0 281,115" fill="none" stroke="#e11d48" stroke-width="1.8"/>
+      <!-- Double arcs at J and Y -->
+      <path d="M 55,95 A 15,15 0 0,0 47,82" fill="none" stroke="#2563eb" stroke-width="2"/>
+      <path d="M 60,95 A 20,20 0 0,0 50,77" fill="none" stroke="#2563eb" stroke-width="2"/>
+      <path d="M 244,142 A 16,16 0 0,1 264,141" fill="none" stroke="#2563eb" stroke-width="2"/>
+      <path d="M 240,138 A 21,21 0 0,1 267,137" fill="none" stroke="#2563eb" stroke-width="2"/>
+      <!-- Vertical angle single arcs at I -->
+      <path d="M 145,95 A 20,20 0 0,1 149,83" fill="none" stroke="#059669" stroke-width="2.2"/>
+      <path d="M 185,95 A 20,20 0 0,1 180,107" fill="none" stroke="#059669" stroke-width="2.2"/>
+      <text x="69" y="21" font-size="13" font-weight="800">K</text>
+      <text x="26" y="102" font-size="13" font-weight="800">J</text>
+      <text x="160" y="114" font-size="13" font-weight="800">I</text>
+      <text x="301" y="100" font-size="13" font-weight="800">Z</text>
+      <text x="251" y="170" font-size="13" font-weight="800">Y</text>
+    </svg>`;
+  }
+  if (type === 'wt_aas') {
+    return `<svg viewBox="0 0 340 170" width="340" class="rounded-2xl bg-white border border-slate-200 p-2">
+      <polygon points="55,145 125,35 165,115" fill="#ecfdf5" stroke="#0f172a" stroke-width="2.3"/>
+      <polygon points="125,35 275,35 165,115" fill="#eff6ff" stroke="#0f172a" stroke-width="2.3"/>
+      <!-- Shared side RS tick -->
+      <line x1="138" y1="80" x2="152" y2="72" stroke="#e11d48" stroke-width="2.8"/>
+      <!-- Angle G and Q single arc -->
+      <path d="M 66,127 A 22,22 0 0,1 75,139" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+      <path d="M 253,35 A 22,22 0 0,0 257,48" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+      <!-- Double arcs at GRS and QRS -->
+      <path d="M 114,52 A 20,20 0 0,0 134,53" fill="none" stroke="#059669" stroke-width="2"/>
+      <path d="M 111,57 A 25,25 0 0,0 136,58" fill="none" stroke="#059669" stroke-width="2"/>
+      <path d="M 134,53 A 20,20 0 0,0 145,35" fill="none" stroke="#059669" stroke-width="2"/>
+      <path d="M 136,58 A 25,25 0 0,0 150,35" fill="none" stroke="#059669" stroke-width="2"/>
+      <text x="117" y="26" font-size="13" font-weight="800">R</text>
+      <text x="281" y="40" font-size="13" font-weight="800">Q</text>
+      <text x="41" y="155" font-size="13" font-weight="800">G</text>
+      <text x="166" y="132" font-size="13" font-weight="800">S</text>
+      <text x="195" y="110" font-size="10.5" font-weight="700" fill="#e11d48">Shared side RS ≅ RS</text>
+    </svg>`;
+  }
+  if (type === 'wt_sas') {
+    return `<svg viewBox="0 0 340 165" width="340" class="rounded-2xl bg-white border border-slate-200 p-2">
+      <polygon points="45,135 145,135 95,28" fill="#ecfdf5" stroke="#0f172a" stroke-width="2.3"/>
+      <polygon points="145,135 295,135 182,58" fill="#fefce8" stroke="#0f172a" stroke-width="2.3"/>
+      <!-- 1 tick on GH and HQ -->
+      <line x1="95" y1="129" x2="95" y2="141" stroke="#2563eb" stroke-width="2.6"/>
+      <line x1="158" y1="93" x2="170" y2="100" stroke="#2563eb" stroke-width="2.6"/>
+      <!-- 2 ticks on IH and HS -->
+      <line x1="114" y1="81" x2="125" y2="76" stroke="#e11d48" stroke-width="2.4"/>
+      <line x1="117" y1="87" x2="128" y2="82" stroke="#e11d48" stroke-width="2.4"/>
+      <line x1="216" y1="129" x2="216" y2="141" stroke="#e11d48" stroke-width="2.4"/>
+      <line x1="223" y1="129" x2="223" y2="141" stroke="#e11d48" stroke-width="2.4"/>
+      <!-- Angle arcs at GHI and QHS -->
+      <path d="M 125,135 A 20,20 0 0,1 136,117" fill="none" stroke="#059669" stroke-width="2.5"/>
+      <path d="M 157,118 A 20,20 0 0,1 165,135" fill="none" stroke="#059669" stroke-width="2.5"/>
+      <text x="32" y="145" font-size="13" font-weight="800">G</text>
+      <text x="92" y="21" font-size="13" font-weight="800">I</text>
+      <text x="141" y="153" font-size="13" font-weight="800" fill="#059669">H</text>
+      <text x="180" y="50" font-size="13" font-weight="800">Q</text>
+      <text x="301" y="142" font-size="13" font-weight="800">S</text>
+    </svg>`;
+  }
+  return '';
+}
+
+function svgAngleDiagram(type, label1, label2, label3) {
+  if (type === 'complementary') {
+    return `<svg viewBox="0 0 320 165" width="320" class="rounded-2xl bg-white border border-slate-200 p-2">
+      <!-- Right angle rays -->
+      <line x1="40" y1="125" x2="255" y2="105" stroke="#0f172a" stroke-width="2.3"/>
+      <line x1="115" y1="118" x2="155" y2="22" stroke="#0f172a" stroke-width="2.3"/>
+      <line x1="115" y1="118" x2="245" y2="145" stroke="#0f172a" stroke-width="2.3"/>
+      <line x1="115" y1="118" x2="105" y2="142" stroke="#0f172a" stroke-width="2"/>
+      <!-- Right angle marker -->
+      <polygon points="115,118 128,121 124,133 111,130" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+      <text x="142" y="96" font-size="12.5" font-weight="800" fill="#4f46e5">${label1}</text>
+      <text x="148" y="131" font-size="12.5" font-weight="800" fill="#e11d48">${label2}</text>
+      <text x="200" y="34" font-size="11" font-weight="800" fill="#d97706">90° Corner!</text>
+    </svg>`;
+  }
+  if (type === 'supplementary') {
+    return `<svg viewBox="0 0 320 160" width="320" class="rounded-2xl bg-white border border-slate-200 p-2">
+      <!-- Straight line -->
+      <line x1="60" y1="30" x2="265" y2="140" stroke="#0f172a" stroke-width="2.5"/>
+      <!-- Ray splitting it -->
+      <line x1="162" y1="85" x2="140" y2="18" stroke="#4f46e5" stroke-width="2.5"/>
+      <path d="M 136,71 A 30,30 0 0,1 153,56" fill="none" stroke="#4f46e5" stroke-width="2.2"/>
+      <path d="M 153,56 A 30,30 0 0,1 188,99" fill="none" stroke="#e11d48" stroke-width="2.2"/>
+      <text x="82" y="45" font-size="12.5" font-weight="800" fill="#4f46e5">${label1}</text>
+      <text x="172" y="72" font-size="12.5" font-weight="800" fill="#e11d48">${label2}</text>
+      <text x="45" y="145" font-size="11" font-weight="700" fill="#64748b">Straight line = 180°</text>
+    </svg>`;
+  }
+  if (type === 'triangle') {
+    return `<svg viewBox="0 0 300 160" width="300" class="rounded-2xl bg-white border border-slate-200 p-2">
+      <polygon points="45,138 150,24 255,138" fill="#fffbeb" stroke="#0f172a" stroke-width="2.5"/>
+      <text x="150" y="64" font-size="13" font-weight="800" text-anchor="middle" fill="#4f46e5">${label1}</text>
+      <text x="84" y="128" font-size="13" font-weight="800" text-anchor="middle" fill="#059669">${label2}</text>
+      <text x="202" y="128" font-size="13" font-weight="800" text-anchor="middle" fill="#e11d48">${label3}</text>
+    </svg>`;
+  }
+  if (type === 'vertical') {
+    return `<svg viewBox="0 0 320 155" width="320" class="rounded-2xl bg-white border border-slate-200 p-2">
+      <line x1="95" y1="18" x2="225" y2="142" stroke="#0f172a" stroke-width="2.4"/>
+      <line x1="40" y1="45" x2="280" y2="115" stroke="#0f172a" stroke-width="2.4"/>
+      <!-- Opposite arcs -->
+      <path d="M 134,55 A 28,28 0 0,0 128,71" fill="none" stroke="#059669" stroke-width="2.5"/>
+      <path d="M 186,105 A 28,28 0 0,0 192,89" fill="none" stroke="#059669" stroke-width="2.5"/>
+      <text x="68" y="42" font-size="12.5" font-weight="800" fill="#059669">${label1}</text>
+      <text x="198" y="122" font-size="12.5" font-weight="800" fill="#059669">${label2}</text>
+    </svg>`;
+  }
+  return '';
+}
+
+function svgParallelDiagram(type, topLabel, botLabel, showArrows = true) {
+  // Two horizontal lines at y=55 and y=115
+  // Transversal goes either / or \
+  const slash = (type === 'corresponding' || type === 'altExt');
+  const tx1 = slash ? 195 : 115, ty1 = 15;
+  const tx2 = slash ? 125 : 215, ty2 = 155;
+  // Intersection points approx:
+  // If slash: at y=55 -> x=175; at y=115 -> x=145
+  // If backslash: at y=55 -> x=143; at y=115 -> x=186
+
+  let markers = '';
+  if (type === 'corresponding') {
+    // bottom-right of top (175,55) and bottom-right of bottom (145,115)
+    markers = `
+      <path d="M 193,55 A 18,18 0 0,1 167,71" fill="rgba(14,165,233,0.22)" stroke="#0284c7" stroke-width="2.4"/>
+      <path d="M 163,115 A 18,18 0 0,1 137,131" fill="rgba(14,165,233,0.22)" stroke="#0284c7" stroke-width="2.4"/>
+      <text x="184" y="75" font-size="12.5" font-weight="800" fill="#0369a1">${topLabel}</text>
+      <text x="155" y="135" font-size="12.5" font-weight="800" fill="#0369a1">${botLabel}</text>
+    `;
+  } else if (type === 'sameSideInt') {
+    // interior right: top (143,55) bottom-right, bottom (186,115) top-right
+    markers = `
+      <path d="M 163,55 A 20,20 0 0,1 154,71" fill="rgba(245,158,11,0.25)" stroke="#d97706" stroke-width="2.4"/>
+      <path d="M 175,99 A 20,20 0 0,1 206,115" fill="rgba(245,158,11,0.25)" stroke="#d97706" stroke-width="2.4"/>
+      <text x="166" y="73" font-size="12.5" font-weight="800" fill="#b45309">${topLabel}</text>
+      <text x="195" y="106" font-size="12.5" font-weight="800" fill="#b45309">${botLabel}</text>
+    `;
+  } else if (type === 'altInt') {
+    // interior left top (143,55), interior right bottom (186,115)
+    markers = `
+      <path d="M 123,55 A 20,20 0 0,0 154,71" fill="rgba(16,185,129,0.22)" stroke="#059669" stroke-width="2.4"/>
+      <path d="M 175,99 A 20,20 0 0,1 206,115" fill="rgba(16,185,129,0.22)" stroke="#059669" stroke-width="2.4"/>
+      <text x="95" y="76" font-size="12.5" font-weight="800" fill="#047857">${topLabel}</text>
+      <text x="195" y="106" font-size="12.5" font-weight="800" fill="#047857">${botLabel}</text>
+    `;
+  } else if (type === 'altExt') {
+    // exterior top-left (175,55), exterior bottom-right (145,115)
+    markers = `
+      <path d="M 155,55 A 20,20 0 0,1 184,38" fill="rgba(139,92,246,0.22)" stroke="#7c3aed" stroke-width="2.4"/>
+      <path d="M 165,115 A 20,20 0 0,1 136,132" fill="rgba(139,92,246,0.22)" stroke="#7c3aed" stroke-width="2.4"/>
+      <text x="96" y="45" font-size="12.5" font-weight="800" fill="#6d28d9">${topLabel}</text>
+      <text x="155" y="136" font-size="12.5" font-weight="800" fill="#6d28d9">${botLabel}</text>
+    `;
+  }
+
+  return `<svg viewBox="0 0 320 165" width="320" class="rounded-2xl bg-white border border-slate-200 p-1">
+    <!-- Sandwich Interior Shading -->
+    <rect x="30" y="55" width="260" height="60" fill="#f0fdf4" opacity="0.75"/>
+    <text x="284" y="88" font-size="9" font-weight="800" fill="#15803d" text-anchor="end">INTERIOR</text>
+    <text x="284" y="28" font-size="9" font-weight="700" fill="#94a3b8" text-anchor="end">EXTERIOR</text>
+    <text x="284" y="152" font-size="9" font-weight="700" fill="#94a3b8" text-anchor="end">EXTERIOR</text>
+    <!-- Parallel lines -->
+    <line x1="30" y1="55" x2="290" y2="55" stroke="#0f172a" stroke-width="2.4"/>
+    <line x1="30" y1="115" x2="290" y2="115" stroke="#0f172a" stroke-width="2.4"/>
+    ${showArrows ? `
+      <polygon points="70,55 62,51 62,59" fill="#0f172a"/>
+      <polygon points="70,115 62,111 62,119" fill="#0f172a"/>
+    ` : ''}
+    <!-- Transversal -->
+    <line x1="${tx1}" y1="${ty1}" x2="${tx2}" y2="${ty2}" stroke="#334155" stroke-width="2.2"/>
+    ${markers}
+  </svg>`;
+}
+
+function svgParallelogramDiagram(type, data = {}) {
+  if (type === 'oppAngles') {
+    return `<svg viewBox="0 0 300 165" width="300" class="rounded-2xl bg-white border border-slate-200 p-2">
+      <polygon points="75,35 235,35 215,135 55,135" fill="#fff1f2" stroke="#0f172a" stroke-width="2.5"/>
+      <path d="M 71,57 A 22,22 0 0,0 97,35" fill="none" stroke="#e11d48" stroke-width="2.2"/>
+      <path d="M 70,63 A 28,28 0 0,0 103,35" fill="none" stroke="#e11d48" stroke-width="2.2"/>
+      <path d="M 219,113 A 22,22 0 0,0 193,135" fill="none" stroke="#e11d48" stroke-width="2.2"/>
+      <path d="M 220,107 A 28,28 0 0,0 187,135" fill="none" stroke="#e11d48" stroke-width="2.2"/>
+      <text x="64" y="28" font-size="13" font-weight="800">${data.tl || 'K'}</text>
+      <text x="240" y="28" font-size="13" font-weight="800">${data.tr || 'L'}</text>
+      <text x="220" y="150" font-size="13" font-weight="800">${data.br || 'M'}</text>
+      <text x="42" y="150" font-size="13" font-weight="800">${data.bl || 'N'}</text>
+      <text x="86" y="55" font-size="13" font-weight="800" fill="#be123c">${data.a1 || '95°'}</text>
+      <text x="196" y="128" font-size="14" font-weight="800" fill="#be123c">${data.a2 || '?'}</text>
+    </svg>`;
+  }
+  if (type === 'diagonals') {
+    return `<svg viewBox="0 0 320 165" width="320" class="rounded-2xl bg-white border border-slate-200 p-2">
+      <polygon points="105,35 265,35 215,130 55,130" fill="#fff1f2" stroke="#0f172a" stroke-width="2.5"/>
+      <line x1="105" y1="35" x2="215" y2="130" stroke="#64748b" stroke-width="1.8"/>
+      <line x1="55" y1="130" x2="265" y2="35" stroke="#e11d48" stroke-width="2.6"/>
+      <circle cx="160" cy="82.5" r="4" fill="#0f172a"/>
+      <!-- Bisect ticks -->
+      <line x1="104" y1="101" x2="111" y2="112" stroke="#e11d48" stroke-width="2.4"/>
+      <line x1="110" y1="98" x2="117" y2="109" stroke="#e11d48" stroke-width="2.4"/>
+      <line x1="206" y1="54" x2="213" y2="65" stroke="#e11d48" stroke-width="2.4"/>
+      <line x1="212" y1="51" x2="219" y2="62" stroke="#e11d48" stroke-width="2.4"/>
+      <text x="96" y="28" font-size="13" font-weight="800">${data.tl || 'V'}</text>
+      <text x="272" y="34" font-size="13" font-weight="800">${data.tr || 'W'}</text>
+      <text x="218" y="146" font-size="13" font-weight="800">${data.br || 'X'}</text>
+      <text x="41" y="143" font-size="13" font-weight="800">${data.bl || 'Y'}</text>
+      <text x="163" y="74" font-size="12" font-weight="800" fill="#be123c">${data.mid || 'P'}</text>
+      <text x="16" y="24" font-size="11.5" font-weight="700" fill="#0f172a">${data.given1 || 'WY = 42'}</text>
+      <text x="16" y="42" font-size="11.5" font-weight="700" fill="#e11d48">${data.given2 || 'PY = 2x + 5'}</text>
+    </svg>`;
+  }
+  if (type === 'oppSides') {
+    return `<svg viewBox="0 0 300 165" width="300" class="rounded-2xl bg-white border border-slate-200 p-2">
+      <polygon points="85,35 195,35 220,130 110,130" fill="#fff1f2" stroke="#0f172a" stroke-width="2.5"/>
+      <line x1="136" y1="29" x2="136" y2="41" stroke="#e11d48" stroke-width="2.4"/>
+      <line x1="142" y1="29" x2="142" y2="41" stroke="#e11d48" stroke-width="2.4"/>
+      <line x1="162" y1="124" x2="162" y2="136" stroke="#e11d48" stroke-width="2.4"/>
+      <line x1="168" y1="124" x2="168" y2="136" stroke="#e11d48" stroke-width="2.4"/>
+      <text x="72" y="34" font-size="13" font-weight="800">${data.tl || 'L'}</text>
+      <text x="200" y="34" font-size="13" font-weight="800">${data.tr || 'M'}</text>
+      <text x="226" y="140" font-size="13" font-weight="800">${data.br || 'N'}</text>
+      <text x="95" y="142" font-size="13" font-weight="800">${data.bl || 'K'}</text>
+      <text x="140" y="23" font-size="13" font-weight="800" text-anchor="middle" fill="#be123c">${data.top || '8'}</text>
+      <text x="165" y="150" font-size="13" font-weight="800" text-anchor="middle" fill="#be123c">${data.bot || 'x - 4'}</text>
+    </svg>`;
+  }
+  if (type === 'consecAngles') {
+    return `<svg viewBox="0 0 300 165" width="300" class="rounded-2xl bg-white border border-slate-200 p-2">
+      <polygon points="95,35 235,35 205,135 65,135" fill="#fff1f2" stroke="#0f172a" stroke-width="2.5"/>
+      <text x="84" y="28" font-size="13" font-weight="800">${data.tl || 'T'}</text>
+      <text x="240" y="28" font-size="13" font-weight="800" fill="#4f46e5">${data.tr || 'U'}</text>
+      <text x="210" y="150" font-size="13" font-weight="800">${data.br || 'V'}</text>
+      <text x="52" y="150" font-size="13" font-weight="800">${data.bl || 'S'}</text>
+      <text x="102" y="57" font-size="12.5" font-weight="800" fill="#be123c">${data.a1 || '34x + 3'}</text>
+      <text x="80" y="126" font-size="12.5" font-weight="800" fill="#059669">${data.a2 || '24x + 3'}</text>
+      <text x="206" y="57" font-size="12.5" font-weight="800" fill="#4f46e5">${data.target || 'Find m∠U'}</text>
+    </svg>`;
+  }
+  return '';
+}
+
+// ============================================================
+// 3. ALL 19 EXACT WORKSHEET WALKTHROUGH QUESTIONS
+// ============================================================
+const WALKTHROUGH_QUESTIONS = [
+  // --- UNIT 1: TRANSFORMATIONS (3 questions) ---
+  {
+    id: 'wt_t1',
+    unit: 'transformations',
+    worksheetNum: 'Transformations #1',
+    prompt: 'Look at preimage △BCD and image △B\'C\'D\' on the coordinate grid. (a) Describe the transformation in words. (b) Write the rule in function notation.',
+    svg: () => svgCoordGrid([
+      {
+        stroke: '#0f172a', fill: 'rgba(15,23,42,0.12)',
+        points: [
+          { x: -3, y: 5, label: 'C', dy: -6 },
+          { x: -4, y: 1, label: 'B', dx: -10, dy: 4 },
+          { x: -1, y: 2, label: 'D', dx: 10, dy: 4 }
+        ]
+      },
+      {
+        stroke: '#4f46e5', fill: 'rgba(99,102,241,0.18)',
+        points: [
+          { x: -5, y: -3, label: "C'", dx: -10, dy: 4 },
+          { x: -1, y: -4, label: "B'", dx: 10, dy: 10 },
+          { x: -2, y: -1, label: "D'", dx: 10, dy: -4 }
+        ]
+      }
+    ], { ccwArrow: true }),
+    partALabel: 'Part (a): Pick the transformation description',
+    partAOptions: [
+      'Rotation 90° counterclockwise (CCW) about the origin',
+      'Reflection across the x-axis',
+      'Rotation 180° about the origin',
+      'Translation 4 units down'
+    ],
+    partAAnswer: 'Rotation 90° counterclockwise (CCW) about the origin',
+    partBLabel: 'Part (b): Pick the function notation rule',
+    partBOptions: [
+      'r(90° CCW)(△BCD)  [Coordinate rule: (x, y) → (-y, x)]',
+      'R(x-axis)(△BCD)  [Coordinate rule: (x, y) → (x, -y)]',
+      'T<0, -4>(△BCD)  [Coordinate rule: (x, y) → (x, y - 4)]',
+      'r(90° CW)(△BCD)  [Coordinate rule: (x, y) → (y, -x)]'
+    ],
+    partBAnswer: 'r(90° CCW)(△BCD)  [Coordinate rule: (x, y) → (-y, x)]',
+    steps: [
+      '<strong>List the preimage coordinates</strong> from the graph: C(-3, 5), B(-4, 1), and D(-1, 2). All three points start in Quadrant II.',
+      '<strong>List the image coordinates</strong> (with prime marks): C\'(-5, -3), B\'(-1, -4), and D\'(-2, -1). The whole triangle swung one full quadrant counterclockwise into Quadrant III!',
+      '<strong>Check the coordinate pattern:</strong> Notice how (x, y) turned into (-y, x)! Check C(-3, 5) → swap them and negate the old y → (-5, -3). Check B(-4, 1) → (-1, -4). Check D(-1, 2) → (-2, -1). Every single vertex matches!',
+      '<strong>Write the final answers:</strong> (a) Rotation 90° counterclockwise (CCW) about the origin. (b) Function notation uses a lowercase <em>r</em> for rotation: <span class="font-mono-math font-bold">r<sub>90° CCW</sub>(△BCD)</span>.'
+    ],
+    tip: 'Memory Check: Lowercase <strong>r</strong> = rotation, Capital <strong>R</strong> = reflection, Capital <strong>T</strong> = translation!'
+  },
+  {
+    id: 'wt_t2',
+    unit: 'transformations',
+    worksheetNum: 'Transformations #2',
+    prompt: 'For the transformation R(x-axis)(△TUS): Graph the image and state the coordinates of T\', U\', and S\'. Preimage vertices are T(-2, 4), U(-4, -1), S(0, -1).',
+    svg: () => svgCoordGrid([
+      {
+        stroke: '#0f172a', fill: 'rgba(15,23,42,0.12)',
+        points: [
+          { x: -2, y: 4, label: 'T', dy: -8 },
+          { x: -4, y: -1, label: 'U', dx: -10, dy: 12 },
+          { x: 0, y: -1, label: 'S', dx: 10, dy: 12 }
+        ]
+      },
+      {
+        stroke: '#e11d48', fill: 'rgba(225,29,72,0.15)', dashed: true,
+        points: [
+          { x: -2, y: -4, label: "T'", dy: 14 },
+          { x: -4, y: 1, label: "U'", dx: -10, dy: -6 },
+          { x: 0, y: 1, label: "S'", dx: 10, dy: -6 }
+        ]
+      }
+    ]),
+    partALabel: 'Part (a): Which coordinate rule reflects across the x-axis?',
+    partAOptions: [
+      '(x, y) → (x, -y)  (keep x, flip the sign of y)',
+      '(x, y) → (-x, y)  (flip the sign of x, keep y)',
+      '(x, y) → (-x, -y)  (flip both signs)',
+      '(x, y) → (y, x)  (swap x and y)'
+    ],
+    partAAnswer: '(x, y) → (x, -y)  (keep x, flip the sign of y)',
+    partBLabel: 'Part (b): Select the correct image coordinates',
+    partBOptions: [
+      "T'(-2, -4), U'(-4, 1), S'(0, 1)",
+      "T'(2, 4), U'(4, -1), S'(0, -1)",
+      "T'(2, -4), U'(4, 1), S'(0, 1)",
+      "T'(-4, -2), U'(-1, -4), S'(-1, 0)"
+    ],
+    partBAnswer: "T'(-2, -4), U'(-4, 1), S'(0, 1)",
+    steps: [
+      '<strong>Identify the mirror line:</strong> R<sub>x-axis</sub> means we fold the graph vertically across the horizontal x-axis. Anything above the x-axis flips below it, and anything below flips above!',
+      '<strong>Apply the x-axis reflection rule (x, y) → (x, -y):</strong> The x-coordinate stays identical, while the y-coordinate changes sign (positive becomes negative, negative becomes positive).',
+      '<strong>Transform each point one by one:</strong><br>• T(-2, 4) → <strong>T\'(-2, -4)</strong> (4 flips to -4)<br>• U(-4, -1) → <strong>U\'(-4, 1)</strong> (-1 flips to +1)<br>• S(0, -1) → <strong>S\'(0, 1)</strong> (-1 flips to +1)',
+      '<strong>Visual check:</strong> Notice how the dashed red triangle is an exact mirror image across the horizontal x-axis!'
+    ],
+    tip: 'Remember the chart from your notes: Across <strong>x-axis</strong> → keep x, change y: (x, -y). Across <strong>y-axis</strong> → change x, keep y: (-x, y).'
+  },
+  {
+    id: 'wt_t3',
+    unit: 'transformations',
+    worksheetNum: 'Transformations #3',
+    prompt: 'Preimage: A(0, 4), B(-1, -1), C(2, 1), D(2, 3) maps to Image: A\'(2, 3), B\'(1, -2), C\'(4, 0), D\'(4, 2). (a) Describe in words. (b) Write the function notation rule.',
+    svg: () => svgCoordGrid([
+      {
+        stroke: '#0f172a', fill: 'rgba(15,23,42,0.10)',
+        points: [
+          { x: 0, y: 4, label: 'A', dy: -7 },
+          { x: -1, y: -1, label: 'B', dx: -10, dy: 6 },
+          { x: 2, y: 1, label: 'C', dx: 10, dy: 6 },
+          { x: 2, y: 3, label: 'D', dx: 10, dy: -5 }
+        ]
+      },
+      {
+        stroke: '#059669', fill: 'rgba(16,185,129,0.16)', dashed: true,
+        points: [
+          { x: 2, y: 3, label: "A'", dx: -12, dy: -6 },
+          { x: 1, y: -2, label: "B'", dx: -10, dy: 10 },
+          { x: 4, y: 0, label: "C'", dx: 10, dy: 10 },
+          { x: 4, y: 2, label: "D'", dx: 10, dy: -5 }
+        ]
+      }
+    ]),
+    partALabel: 'Part (a): Describe the translation in words',
+    partAOptions: [
+      'Translation 2 units right and 1 unit down',
+      'Translation 2 units left and 1 unit up',
+      'Translation 1 unit right and 2 units down',
+      'Reflection across the y-axis'
+    ],
+    partAAnswer: 'Translation 2 units right and 1 unit down',
+    partBLabel: 'Part (b): Pick the function notation rule',
+    partBOptions: [
+      'T<2, -1>(ABCD)',
+      'T<-2, 1>(ABCD)',
+      'T<-1, 2>(ABCD)',
+      'r<2, -1>(ABCD)'
+    ],
+    partBAnswer: 'T<2, -1>(ABCD)',
+    steps: [
+      '<strong>Compare x-coordinates (left/right movement):</strong> Look at A(0, 4) → A\'(2, 3). To go from 0 to 2, we add <strong>+2</strong>. Let\'s verify on all other points: B(-1 + 2 = 1), C(2 + 2 = 4), D(2 + 2 = 4). Adding 2 to x means sliding <strong>2 units right</strong>.',
+      '<strong>Compare y-coordinates (up/down movement):</strong> Look at A(0, 4) → A\'(2, 3). To go from 4 to 3, we subtract <strong>-1</strong>. Verify on the others: B(-1 - 1 = -2), C(1 - 1 = 0), D(3 - 1 = 2). Subtracting 1 from y means sliding <strong>1 unit down</strong>.',
+      '<strong>Write in function notation:</strong> Translations use capital <strong>T</strong> with angle brackets <Δx, Δy>. So we write <span class="font-mono-math font-bold">T<sub>&lt;2, -1&gt;</sub>(ABCD)</span> (and in coordinate form: (x, y) → (x + 2, y - 1)).'
+    ],
+    tip: 'Always check at least TWO points to confirm it\'s a true slide (translation) and not a rotation or reflection!'
+  },
+
+  // --- UNIT 2: CONGRUENT TRIANGLES (4 questions) ---
+  {
+    id: 'wt_c1',
+    unit: 'congruent',
+    worksheetNum: 'Congruent Triangles #1',
+    prompt: 'Examine right triangles △JIH and △MLK. (a) Identify the congruent corresponding parts. (b) Determine if there is sufficient info and write the theorem + congruence statement.',
+    svg: () => svgCongruentDiagram('wt_hl'),
+    partALabel: 'Part (a): Which corresponding parts are marked congruent?',
+    partAOptions: [
+      'Hypotenuses IH ≅ LK, Legs JI ≅ LM, and right angles ∠J & ∠M',
+      'All three sides are marked congruent (SSS)',
+      'Only two angles are marked congruent',
+      'Legs JH ≅ KM and ∠I ≅ ∠K'
+    ],
+    partAAnswer: 'Hypotenuses IH ≅ LK, Legs JI ≅ LM, and right angles ∠J & ∠M',
+    partBLabel: 'Part (b & c): Are the triangles congruent? Pick the theorem & statement',
+    partBOptions: [
+      'Yes — HL, so △JIH ≅ △MLK',
+      'Yes — SAS, so △JIH ≅ △MLK',
+      'No — SSA does not work',
+      'Yes — AAS, so △JIH ≅ △KML'
+    ],
+    partBAnswer: 'Yes — HL, so △JIH ≅ △MLK',
+    steps: [
+      '<strong>Spot the right angles first:</strong> Both △JIH and △MLK have a 90° square corner (∠J and ∠M). Whenever you see right triangles, immediately put <strong>HL (Hypotenuse-Leg)</strong> on your radar!',
+      '<strong>Check the Hypotenuse (H):</strong> The hypotenuse is always the longest side, sitting directly across from the 90° angle. Here, <span class="font-mono-math font-bold">IH ≅ LK</span> (both have 2 tick marks).',
+      '<strong>Check a Leg (L):</strong> One leg in each right triangle has 1 tick mark: <span class="font-mono-math font-bold">JI ≅ LM</span>.',
+      '<strong>Match the vertex order carefully!</strong> Right angle J matches right angle M. The 1-tick leg goes from J→I and M→L, so I matches L. The remaining vertex H matches K. Therefore: <strong>Yes, by HL, △JIH ≅ △MLK</strong>.'
+    ],
+    tip: 'Normally Side-Side-Angle (SSA) is forbidden, EXCEPT in a right triangle where it becomes the superstar theorem <strong>HL</strong>!'
+  },
+  {
+    id: 'wt_c2',
+    unit: 'congruent',
+    worksheetNum: 'Congruent Triangles #2',
+    prompt: 'Examine the bowtie triangles △KIJ and △ZIY. State the congruent parts and decide if there is enough information to prove them congruent.',
+    svg: () => svgCongruentDiagram('wt_aaa'),
+    partALabel: 'Part (a): Which corresponding parts are congruent?',
+    partAOptions: [
+      '∠K ≅ ∠Z, ∠J ≅ ∠Y, and vertical angles ∠KIJ ≅ ∠ZIY',
+      'Three pairs of sides are congruent',
+      'Two sides and an included angle',
+      'Only ∠K ≅ ∠Z'
+    ],
+    partAAnswer: '∠K ≅ ∠Z, ∠J ≅ ∠Y, and vertical angles ∠KIJ ≅ ∠ZIY',
+    partBLabel: 'Part (b & c): Are the triangles proven congruent?',
+    partBOptions: [
+      'No — Not enough info (AAA only proves similarity, not congruence)',
+      'Yes — by AAA, △KIJ ≅ △ZIY',
+      'Yes — by ASA, △KIJ ≅ △ZIY',
+      'Yes — by AAS, △KIJ ≅ △ZIY'
+    ],
+    partBAnswer: 'No — Not enough info (AAA only proves similarity, not congruence)',
+    steps: [
+      '<strong>List all marked angles:</strong> The triple arcs show ∠K ≅ ∠Z, and the double arcs show ∠J ≅ ∠Y.',
+      '<strong>Find hidden congruent angles:</strong> At vertex I, the two triangles meet in an X-shape, creating <strong>vertical angles</strong>: ∠KIJ ≅ ∠ZIY (notice we use 3 letters because multiple angles meet at I!).',
+      '<strong>Check for any congruent SIDES:</strong> There are zero tick marks on any sides, and no shared side! We only know three pairs of angles: <strong>A-A-A</strong>.',
+      '<strong>Why AAA fails:</strong> Imagine zooming in on a photo of a triangle — the angles stay identical, but one triangle is tiny and the other is giant! They are <em>similar</em>, NOT guaranteed to be <em>congruent</em>. Answer: <strong>NO — Not enough info (AAA)</strong>.'
+    ],
+    tip: 'Danger Zone Alert! Neither <strong>AAA</strong> nor <strong>SSA</strong> (unless right triangle HL) can EVER prove two triangles congruent.'
+  },
+  {
+    id: 'wt_c3',
+    unit: 'congruent',
+    worksheetNum: 'Congruent Triangles #3',
+    prompt: 'Examine triangles △GRS and △QRS sharing side RS. Identify the congruent parts, theorem, and congruence statement.',
+    svg: () => svgCongruentDiagram('wt_aas'),
+    partALabel: 'Part (a): Which list correctly names ALL congruent parts?',
+    partAOptions: [
+      '∠G ≅ ∠Q, ∠GRS ≅ ∠QRS, and shared side RS ≅ RS',
+      '∠G ≅ ∠Q and ∠R ≅ ∠R',
+      'GS ≅ QS and RS ≅ RS',
+      '∠G ≅ ∠Q, ∠S ≅ ∠S, and GR ≅ QR'
+    ],
+    partAAnswer: '∠G ≅ ∠Q, ∠GRS ≅ ∠QRS, and shared side RS ≅ RS',
+    partBLabel: 'Part (b & c): Pick the theorem and triangle congruence statement',
+    partBOptions: [
+      'Yes — AAS, so △GRS ≅ △QRS',
+      'Yes — ASA, so △GRS ≅ △QRS',
+      'Yes — SAS, so △GRS ≅ △QRS',
+      'No — Not enough information'
+    ],
+    partBAnswer: 'Yes — AAS, so △GRS ≅ △QRS',
+    steps: [
+      '<strong>Read the given markings:</strong> Single arcs show ∠G ≅ ∠Q. Double arcs at vertex R show ∠GRS ≅ ∠QRS.',
+      '<strong>Use your teacher\'s crucial rule!</strong> NEVER write "∠R ≅ ∠R" here because vertex R is split into two different angles. Always use <strong>3 letters</strong> with the vertex in the middle: ∠GRS ≅ ∠QRS (or ∠SRQ).',
+      '<strong>Spot the hidden shared side:</strong> Both triangles are glued along segment <strong>RS</strong>. By the Reflexive Property ("shared sides are congruent"), <span class="font-mono-math font-bold">RS ≅ RS</span>.',
+      '<strong>Choose AAS vs. ASA:</strong> Trace around △GRS: Angle G → Angle GRS → Side RS. Is side RS trapped <em>between</em> ∠G and ∠GRS? No! Side GR is between them, while RS is outside. Two angles + a non-included side = <strong>AAS</strong>, so <strong>△GRS ≅ △QRS</strong>.'
+    ],
+    tip: 'Teacher\'s Green Bubble Reminder: <strong>DON\'T write ∠R ≅ ∠R</strong> when angles share a vertex! Always name them with 3 letters.'
+  },
+  {
+    id: 'wt_c4',
+    unit: 'congruent',
+    worksheetNum: 'Congruent Triangles #4',
+    prompt: 'Examine △GHI and △QHS meeting at vertex H. State the congruent corresponding parts, theorem, and triangle congruence statement.',
+    svg: () => svgCongruentDiagram('wt_sas'),
+    partALabel: 'Part (a): Which corresponding parts are congruent?',
+    partAOptions: [
+      'GH ≅ HQ, IH ≅ HS, and included angles ∠GHI ≅ ∠QHS',
+      'GH ≅ HS, IH ≅ HQ, and ∠G ≅ ∠S',
+      '∠G ≅ ∠Q, ∠I ≅ ∠S, and ∠H ≅ ∠H',
+      'GI ≅ QS and GH ≅ HQ'
+    ],
+    partAAnswer: 'GH ≅ HQ, IH ≅ HS, and included angles ∠GHI ≅ ∠QHS',
+    partBLabel: 'Part (b & c): Pick the theorem and triangle congruence statement',
+    partBOptions: [
+      'Yes — SAS, so △GHI ≅ △QHS',
+      'Yes — SSS, so △GHI ≅ △QHS',
+      'Yes — ASA, so △GHI ≅ △QHS',
+      'No — SSA does not prove congruence'
+    ],
+    partBAnswer: 'Yes — SAS, so △GHI ≅ △QHS',
+    steps: [
+      '<strong>Match the tick marks carefully:</strong> 1 tick mark gives <span class="font-mono-math font-bold">GH ≅ HQ</span>. 2 tick marks give <span class="font-mono-math font-bold">IH ≅ HS</span>.',
+      '<strong>Name the congruent angles with the "elbow" in the middle:</strong> Both marked angle arcs sit at vertex H. Remember your teacher\'s note: <em>the middle letter represents the angle\'s elbow!</em> So we write <strong>∠GHI ≅ ∠QHS</strong> (with H in the middle).',
+      '<strong>Check if the angle is sandwiched:</strong> In △GHI, ∠GHI is formed right between sides GH and IH. In △QHS, ∠QHS is formed right between sides HQ and HS. Side – Angle – Side!',
+      '<strong>Write the matching vertex order:</strong> 1-tick outer vertex G matches Q, elbow H matches H, and 2-tick outer vertex I matches S. Therefore: <strong>Yes, by SAS, △GHI ≅ △QHS</strong>.'
+    ],
+    tip: 'Teacher\'s Green Bubble Reminder: <strong>The middle letter represents the angle\'s elbow!</strong> In ∠G<strong>H</strong>I and ∠Q<strong>H</strong>S, the elbow is H.'
+  },
+
+  // --- UNIT 3: ANGLE RELATIONSHIPS (4 questions) ---
+  {
+    id: 'wt_a1',
+    unit: 'angles',
+    worksheetNum: 'Angle Relationships #1',
+    prompt: 'Two adjacent angles measure (2 + 10x)° and (5x - 2)° and together form a 90° right angle. (a) State the relationship. (b) Solve for x.',
+    svg: () => svgAngleDiagram('complementary', '(2 + 10x)°', '(5x - 2)°'),
+    partALabel: 'Part (a): State the angle relationship',
+    partAOptions: [
+      'Complementary Angles (sum = 90°)',
+      'Supplementary Angles (sum = 180°)',
+      'Vertical Angles (equal)',
+      'Triangle Sum Theorem (sum = 180°)'
+    ],
+    partAAnswer: 'Complementary Angles (sum = 90°)',
+    partBLabel: 'Part (b): Type your value for x',
+    partBType: 'number',
+    partBAnswer: 6,
+    steps: [
+      '<strong>Identify the relationship:</strong> Notice the small right-angle square! Because the two angles combine to make a 90° corner, they are <strong>Complementary Angles</strong>.',
+      '<strong>Set up the equation:</strong> Complementary angles always add up to 90°:<br><span class="font-mono-math font-bold">(2 + 10x) + (5x - 2) = 90</span>',
+      '<strong>Combine like terms:</strong> Add the x\'s: 10x + 5x = 15x. Add the constants: +2 and -2 cancel out to 0! That leaves:<br><span class="font-mono-math font-bold">15x = 90</span>',
+      '<strong>Divide by 15:</strong> 90 ÷ 15 = <strong>6</strong>, so <strong>x = 6</strong>. (Quick check: 2 + 10(6) = 62° and 5(6) - 2 = 28°. 62° + 28° = 90°! ✓)'
+    ],
+    tip: 'Visual Trick: Think of <strong>C</strong>omplementary as a <strong>C</strong>orner (90°), and <strong>S</strong>upplementary as a <strong>S</strong>traight line (180°)!'
+  },
+  {
+    id: 'wt_a2',
+    unit: 'angles',
+    worksheetNum: 'Angle Relationships #2',
+    prompt: 'Two adjacent angles along a straight line measure (2x - 2)° and (-18 + 8x)°. (a) State the relationship. (b) Write and solve an equation for x.',
+    svg: () => svgAngleDiagram('supplementary', '(2x - 2)°', '(-18 + 8x)°'),
+    partALabel: 'Part (a): State the angle relationship',
+    partAOptions: [
+      'Supplementary Angles (sum = 180°)',
+      'Complementary Angles (sum = 90°)',
+      'Vertical Angles (equal)',
+      'Corresponding Angles (equal)'
+    ],
+    partAAnswer: 'Supplementary Angles (sum = 180°)',
+    partBLabel: 'Part (b): Type your value for x',
+    partBType: 'number',
+    partBAnswer: 20,
+    steps: [
+      '<strong>Identify the relationship:</strong> Together, the two angles sit flat on a straight line (a linear pair), so they are <strong>Supplementary Angles</strong> and add up to 180°.',
+      '<strong>Set up the equation:</strong><br><span class="font-mono-math font-bold">(2x - 2) + (-18 + 8x) = 180</span>',
+      '<strong>Combine like terms carefully with negatives:</strong> 2x + 8x = 10x. And -2 + (-18) = -20. So:<br><span class="font-mono-math font-bold">10x - 20 = 180</span>',
+      '<strong>Solve for x:</strong> Add 20 to both sides → 10x = 200. Divide by 10 → <strong>x = 20</strong>. (Check: 2(20)-2 = 38°, -18+8(20) = 142°, and 38 + 142 = 180°! ✓)'
+    ],
+    tip: 'Watch out for negative signs! Adding -2 and -18 gives -20 (you owe 2, then owe 18 more = owe 20).'
+  },
+  {
+    id: 'wt_a3',
+    unit: 'angles',
+    worksheetNum: 'Angle Relationships #3',
+    prompt: 'A triangle has interior angles measuring 77°, 49°, and (7x - 9)°. (a) State the theorem. (b) Write and solve an equation for x.',
+    svg: () => svgAngleDiagram('triangle', '77°', '49°', '7x - 9'),
+    partALabel: 'Part (a): State the appropriate theorem',
+    partAOptions: [
+      'Triangle Sum Theorem (sum = 180°)',
+      'Complementary Angles (sum = 90°)',
+      'Vertical Angles (equal)',
+      'Alternate Interior Angles'
+    ],
+    partAAnswer: 'Triangle Sum Theorem (sum = 180°)',
+    partBLabel: 'Part (b): Type your value for x',
+    partBType: 'number',
+    partBAnswer: 9,
+    steps: [
+      '<strong>Identify the theorem:</strong> The three interior angles of ANY triangle always add up to 180°. This is the <strong>Triangle Sum Theorem</strong>.',
+      '<strong>Write the equation:</strong><br><span class="font-mono-math font-bold">49 + 77 + (7x - 9) = 180</span>',
+      '<strong>Combine all the plain numbers:</strong> 49 + 77 = 126. Then subtract 9: 126 - 9 = 117. So:<br><span class="font-mono-math font-bold">117 + 7x = 180</span>',
+      '<strong>Isolate x:</strong> Subtract 117 from both sides → 7x = 63. Divide by 7 → <strong>x = 9</strong>. (Check: 7(9) - 9 = 54°, and 49 + 77 + 54 = 180°! ✓)'
+    ],
+    tip: 'Every single triangle on Earth — skinny, wide, right, or equilateral — adds up to exactly 180°!'
+  },
+  {
+    id: 'wt_a4',
+    unit: 'angles',
+    worksheetNum: 'Angle Relationships #4',
+    prompt: 'Two intersecting lines form opposite angles measuring (15x + 1)° and (14x + 3)°. (a) State the relationship. (b) Write and solve an equation for x.',
+    svg: () => svgAngleDiagram('vertical', '(15x + 1)°', '(14x + 3)°'),
+    partALabel: 'Part (a): State the angle relationship',
+    partAOptions: [
+      'Vertical Angles (congruent / equal)',
+      'Supplementary Angles (sum = 180°)',
+      'Complementary Angles (sum = 90°)',
+      'Same-Side Interior Angles'
+    ],
+    partAAnswer: 'Vertical Angles (congruent / equal)',
+    partBLabel: 'Part (b): Type your value for x',
+    partBType: 'number',
+    partBAnswer: 2,
+    steps: [
+      '<strong>Spot the X-intersection:</strong> Angles directly across from each other at an X-intersection are <strong>Vertical Angles</strong> (think of two opposite V\'s touching tips!). Vertical angles are ALWAYS equal.',
+      '<strong>Set them equal to each other:</strong><br><span class="font-mono-math font-bold">15x + 1 = 14x + 3</span>',
+      '<strong>Move x\'s to one side:</strong> Subtract 14x from both sides → <span class="font-mono-math font-bold">x + 1 = 3</span>.',
+      '<strong>Solve for x:</strong> Subtract 1 from both sides → <strong>x = 2</strong>. (Check: 15(2) + 1 = 31° and 14(2) + 3 = 31°. Equal! ✓)'
+    ],
+    tip: 'Teacher\'s Visual Trick: Draw a big green <strong>V</strong> for <strong>V</strong>ertical — opposite V\'s are always equal!'
+  },
+
+  // --- UNIT 4: PARALLEL LINES (4 questions) ---
+  {
+    id: 'wt_p1',
+    unit: 'parallel',
+    worksheetNum: 'Parallel Lines #1',
+    prompt: 'Two parallel horizontal lines are cut by a transversal. The labeled angles are (36x + 2)° and 110°. (a) State the angle relationship. (b) Solve for x.',
+    svg: () => svgParallelDiagram('corresponding', '36x + 2', '110°', true),
+    partALabel: 'Part (a): State the relationship of the labeled angles',
+    partAOptions: [
+      'Corresponding Angles (equal)',
+      'Same-Side Interior Angles (sum = 180°)',
+      'Alternate Interior Angles (equal)',
+      'Alternate Exterior Angles (equal)'
+    ],
+    partAAnswer: 'Corresponding Angles (equal)',
+    partBLabel: 'Part (b): Type your value for x',
+    partBType: 'number',
+    partBAnswer: 3,
+    steps: [
+      '<strong>Check their positions:</strong> Look at the top intersection and the bottom intersection. Both angles sit in the exact same spot: <em>bottom-right</em> of their intersection! If you slide the top intersection down onto the bottom one, they land right on top of each other.',
+      '<strong>Name the relationship:</strong> Angles in matching spots are <strong>Corresponding Angles</strong>. When lines are parallel, corresponding angles are <strong>congruent (equal)</strong>.',
+      '<strong>Set up and solve the equation:</strong><br><span class="font-mono-math font-bold">36x + 2 = 110</span><br>Subtract 2 from both sides → 36x = 108.',
+      '<strong>Divide by 36:</strong> 108 ÷ 36 = <strong>3</strong>, so <strong>x = 3</strong>. (Check: 36(3) + 2 = 108 + 2 = 110°! ✓)'
+    ],
+    tip: 'Corresponding = "Copy-Paste" position! One is inside the sandwich, one is outside, both on the same side.'
+  },
+  {
+    id: 'wt_p2',
+    unit: 'parallel',
+    worksheetNum: 'Parallel Lines #2',
+    prompt: 'Two parallel horizontal lines are cut by a transversal. Labeled angles are 50° and (10 + 20x)°. (a) State the relationship. (b) Solve for x.',
+    svg: () => svgParallelDiagram('sameSideInt', '50°', '10 + 20x', true),
+    partALabel: 'Part (a): State the relationship of the labeled angles',
+    partAOptions: [
+      'Same-Side Interior Angles (supplementary, sum = 180°)',
+      'Corresponding Angles (equal)',
+      'Alternate Interior Angles (equal)',
+      'Alternate Exterior Angles (equal)'
+    ],
+    partAAnswer: 'Same-Side Interior Angles (supplementary, sum = 180°)',
+    partBLabel: 'Part (b): Type your value for x',
+    partBType: 'number',
+    partBAnswer: 6,
+    steps: [
+      '<strong>Use the Sandwich Trick!</strong> Both 50° and (10 + 20x)° are tucked <em>inside</em> the parallel lines (the green "filling" of the sandwich = <strong>Interior</strong>). And both are on the right side of the transversal = <strong>Same-Side</strong>!',
+      '<strong>Remember the rule:</strong> <strong>Same-Side Interior Angles</strong> are the ONE special pair that adds up to <strong>180°</strong> (supplementary) — notice one looks acute (50°) and the other looks obtuse!',
+      '<strong>Set up and solve:</strong><br><span class="font-mono-math font-bold">50 + (10 + 20x) = 180</span><br>Combine 50 + 10 → 60 + 20x = 180.',
+      '<strong>Finish solving:</strong> Subtract 60 → 20x = 120. Divide by 20 → <strong>x = 6</strong>. (Check: 10 + 20(6) = 130°, and 50° + 130° = 180°! ✓)'
+    ],
+    tip: '<strong>S</strong>ame-<strong>S</strong>ide Interior = <strong>S</strong>upplementary (180°)! All those S\'s go together!'
+  },
+  {
+    id: 'wt_p3',
+    unit: 'parallel',
+    worksheetNum: 'Parallel Lines #3',
+    prompt: 'Find the value of x that makes the horizontal lines parallel, and justify using the appropriate angle definition. Angles: 130° and (x + 132)°.',
+    svg: () => svgParallelDiagram('altInt', '130°', 'x + 132', false),
+    partALabel: 'Part (a): State the angle relationship',
+    partAOptions: [
+      'Alternate Interior Angles (equal)',
+      'Same-Side Interior Angles (sum = 180°)',
+      'Alternate Exterior Angles (equal)',
+      'Corresponding Angles (equal)'
+    ],
+    partAAnswer: 'Alternate Interior Angles (equal)',
+    partBLabel: 'Part (b): Type your value for x (negative numbers are okay!)',
+    partBType: 'number',
+    partBAnswer: -2,
+    steps: [
+      '<strong>Check the Sandwich:</strong> Both angles sit between the two horizontal lines, so they are <strong>Interior</strong>.',
+      '<strong>Check the transversal sides:</strong> 130° is on the LEFT of the transversal, while (x + 132)° is on the RIGHT. Opposite sides = <strong>Alternate</strong>! Together they are <strong>Alternate Interior Angles</strong>.',
+      '<strong>Set them equal to make the lines parallel:</strong><br><span class="font-mono-math font-bold">130 = x + 132</span>',
+      '<strong>Subtract 132 from both sides:</strong> 130 - 132 = <strong>-2</strong>, so <strong>x = -2</strong>. Don\'t be scared of a negative x! When we plug it back in, (-2) + 132 = 130°, which is a totally valid positive angle! ✓'
+    ],
+    tip: 'A variable <em>x</em> CAN be negative as long as the actual angle measure stays positive (between 0° and 180°)!'
+  },
+  {
+    id: 'wt_p4',
+    unit: 'parallel',
+    worksheetNum: 'Parallel Lines #4',
+    prompt: 'Find the value of x that makes the horizontal lines parallel, and justify using the appropriate angle definition. Angles: (12x + 14)° and 110°.',
+    svg: () => svgParallelDiagram('altExt', '12x + 14', '110°', false),
+    partALabel: 'Part (a): State the angle relationship',
+    partAOptions: [
+      'Alternate Exterior Angles (equal)',
+      'Alternate Interior Angles (equal)',
+      'Corresponding Angles (equal)',
+      'Same-Side Interior Angles (sum = 180°)'
+    ],
+    partAAnswer: 'Alternate Exterior Angles (equal)',
+    partBLabel: 'Part (b): Type your value for x',
+    partBType: 'number',
+    partBAnswer: 8,
+    steps: [
+      '<strong>Check the Sandwich:</strong> Both angles are OUTSIDE the two horizontal lines (above the top bread and below the bottom bread) = <strong>Exterior</strong>.',
+      '<strong>Check the transversal sides:</strong> (12x + 14)° is on the LEFT of the transversal, while 110° is on the RIGHT = <strong>Alternate</strong>. Together: <strong>Alternate Exterior Angles</strong>.',
+      '<strong>Set them equal:</strong> Alternate Exterior Angles are congruent when lines are parallel:<br><span class="font-mono-math font-bold">12x + 14 = 110</span>',
+      '<strong>Solve for x:</strong> Subtract 14 → 12x = 96. Divide by 12 → <strong>x = 8</strong>. (Check: 12(8) + 14 = 96 + 14 = 110°! ✓)'
+    ],
+    tip: 'Quick Visual Check: On parallel lines, every obtuse angle equals every other obtuse angle, and every acute equals every other acute!'
+  },
+
+  // --- UNIT 5: PARALLELOGRAMS (4 questions: #16, #17, #18, #19) ---
+  {
+    id: 'wt_g16',
+    unit: 'parallelograms',
+    worksheetNum: 'Parallelograms #16',
+    prompt: 'In parallelogram KLMN, m∠K = 95°. Find m∠M (marked with ?) and justify with the appropriate property of parallelograms.',
+    svg: () => svgParallelogramDiagram('oppAngles', { tl: 'K', tr: 'L', br: 'M', bl: 'N', a1: '95°', a2: '?' }),
+    partALabel: 'Part (a): Pick the parallelogram property that justifies your work',
+    partAOptions: [
+      'In a parallelogram, opposite angles are congruent (≅)',
+      'In a parallelogram, consecutive angles are supplementary',
+      'In a parallelogram, diagonals bisect each other',
+      'In a parallelogram, opposite sides are congruent'
+    ],
+    partAAnswer: 'In a parallelogram, opposite angles are congruent (≅)',
+    partBLabel: 'Part (b): Type the measure of ∠M (just the number)',
+    partBType: 'number',
+    partBAnswer: 95,
+    steps: [
+      '<strong>Locate the two angles:</strong> ∠K is in the top-left corner and ∠M is diagonally across from it in the bottom-right corner. That makes them <strong>opposite angles</strong>.',
+      '<strong>Apply the property:</strong> In ANY parallelogram, <strong>opposite angles are congruent (equal)</strong>.',
+      '<strong>State the answer:</strong> Since m∠K = 95°, we immediately get <strong>m∠M = 95°</strong>!'
+    ],
+    tip: 'Across the shape = Opposite (EQUAL). Next to each other on the same side = Consecutive (SUM TO 180°).'
+  },
+  {
+    id: 'wt_g17',
+    unit: 'parallelograms',
+    worksheetNum: 'Parallelograms #17',
+    prompt: 'In parallelogram VWXY, diagonals intersect at P. Given full diagonal WY = 42 and half-segment PY = 2x + 5, justify your work and solve for x.',
+    svg: () => svgParallelogramDiagram('diagonals', { tl: 'V', tr: 'W', br: 'X', bl: 'Y', mid: 'P', given1: 'WY = 42', given2: 'PY = 2x + 5' }),
+    partALabel: 'Part (a): Pick the parallelogram property',
+    partAOptions: [
+      'In a parallelogram, diagonals bisect each other',
+      'In a parallelogram, opposite sides are congruent',
+      'In a parallelogram, opposite angles are congruent',
+      'In a parallelogram, diagonals are always perpendicular'
+    ],
+    partAAnswer: 'In a parallelogram, diagonals bisect each other',
+    partBLabel: 'Part (b): Type your value for x',
+    partBType: 'number',
+    partBAnswer: 8,
+    steps: [
+      '<strong>Understand "bisect":</strong> "Bi-sect" literally means <em>cut into 2 equal pieces</em>! So intersection point P is the exact midpoint of diagonal WY.',
+      '<strong>Watch out for the HALF vs. WHOLE trap!</strong> WY = 42 is the <em>entire</em> diagonal, while PY = 2x + 5 is only <em>half</em> of it! Never set 2x + 5 = 42!',
+      '<strong>Two easy ways to write the equation:</strong><br>• Way 1 (Double the half): <span class="font-mono-math font-bold">2(2x + 5) = 42</span> → 4x + 10 = 42 → 4x = 32 → <strong>x = 8</strong>.<br>• Way 2 (Half the whole): 2x + 5 = 42 ÷ 2 → 2x + 5 = 21 → 2x = 16 → <strong>x = 8</strong>.',
+      '<strong>Check:</strong> PY = 2(8) + 5 = 21. Two halves of 21 make 42 = WY! ✓'
+    ],
+    tip: 'Always check whether the problem gives you TWO HALVES (set them equal) or ONE HALF + THE WHOLE (multiply half by 2, or divide whole by 2)!'
+  },
+  {
+    id: 'wt_g18',
+    unit: 'parallelograms',
+    worksheetNum: 'Parallelograms #18',
+    prompt: 'In parallelogram LMNK, top side LM = 8 and bottom side KN = x - 4. Justify with the appropriate property and solve for x.',
+    svg: () => svgParallelogramDiagram('oppSides', { tl: 'L', tr: 'M', br: 'N', bl: 'K', top: '8', bot: 'x - 4' }),
+    partALabel: 'Part (a): Pick the parallelogram property',
+    partAOptions: [
+      'In a parallelogram, opposite sides are congruent (≅)',
+      'In a parallelogram, consecutive sides are congruent',
+      'In a parallelogram, diagonals bisect each other',
+      'In a parallelogram, opposite angles are supplementary'
+    ],
+    partAAnswer: 'In a parallelogram, opposite sides are congruent (≅)',
+    partBLabel: 'Part (b): Type your value for x',
+    partBType: 'number',
+    partBAnswer: 12,
+    steps: [
+      '<strong>Identify the parts:</strong> Side LM is across from side KN, making them <strong>opposite sides</strong> of the parallelogram.',
+      '<strong>Apply the property:</strong> In a parallelogram, <strong>opposite sides are congruent (equal in length)</strong>.',
+      '<strong>Write and solve the equation:</strong><br><span class="font-mono-math font-bold">8 = x - 4</span><br>Add 4 to both sides → <strong>x = 12</strong>.',
+      '<strong>Check:</strong> KN = 12 - 4 = 8, which matches LM = 8! ✓'
+    ],
+    tip: 'The two double-tick marks on LM and KN are also a visual clue that those two segments are equal!'
+  },
+  {
+    id: 'wt_g19',
+    unit: 'parallelograms',
+    worksheetNum: 'Parallelograms #19 (Careful! Read What It Asks!)',
+    prompt: 'In parallelogram TUVS, m∠T = (34x + 3)° and m∠S = (24x + 3)°. Justify your work and FIND m∠U!',
+    svg: () => svgParallelogramDiagram('consecAngles', { tl: 'T', tr: 'U', br: 'V', bl: 'S', a1: '34x + 3', a2: '24x + 3', target: 'Find m∠U!' }),
+    partALabel: 'Part (a): Pick the property used to solve for x',
+    partAOptions: [
+      'In a parallelogram, consecutive (same-side) angles are supplementary (sum = 180°)',
+      'In a parallelogram, consecutive angles are congruent',
+      'In a parallelogram, diagonals bisect each other',
+      'In a parallelogram, opposite sides are parallel'
+    ],
+    partAAnswer: 'In a parallelogram, consecutive (same-side) angles are supplementary (sum = 180°)',
+    partBLabel: 'Part (b): First find x, then plug in! What is m∠U? (just the number)',
+    partBType: 'number',
+    partBAnswer: 75,
+    steps: [
+      '<strong>Step 1 — Use consecutive angles to find x:</strong> ∠T and ∠S are next to each other along the same left side (consecutive angles). In a parallelogram, consecutive angles are <strong>supplementary</strong> (they add to 180°, just like Same-Side Interior angles on parallel lines!).',
+      '<strong>Step 2 — Solve for x:</strong><br><span class="font-mono-math font-bold">(34x + 3) + (24x + 3) = 180</span><br>Combine like terms → 58x + 6 = 180.<br>Subtract 6 → 58x = 174.<br>Divide by 58 → <strong>x = 3</strong>.',
+      '<strong>Step 3 — DON\'T STOP AT x = 3! Re-read the question!</strong> The worksheet says <em>"19) Find m∠U"</em>. Look at the diagram: ∠U is <strong>opposite</strong> to ∠S!',
+      '<strong>Step 4 — Plug x = 3 into ∠S to get ∠U:</strong> Since opposite angles are congruent, m∠U = m∠S = 24(3) + 3 = 72 + 3 = <strong>75°</strong>! (Double-check: m∠T = 34(3) + 3 = 105°, and 105° + 75° = 180°! ✓)'
+    ],
+    tip: '<strong>HUGE Final Exam Tip for Abby:</strong> Notice on your worksheet notes you stopped right after finding x = 3! Always circle what the question asks for — if it says "Find m∠U", remember to plug x back in!'
+  }
+];
+
+// ============================================================
+// 4. TOPIC PRACTICE TESTS (5 fresh questions per unit = 25)
+// ============================================================
+const PRACTICE_TESTS = {
+  transformations: [
+    {
+      q: 'What are the coordinates of A(3, -5) after a reflection across the x-axis, R(x-axis)?',
+      options: ["A'(3, 5)", "A'(-3, -5)", "A'(-3, 5)", "A'(-5, 3)"],
+      answer: "A'(3, 5)",
+      explanation: 'Reflecting across the x-axis uses the rule (x, y) → (x, -y). Keep x = 3 the same, and flip the sign of y from -5 to +5. Result: A\'(3, 5).'
+    },
+    {
+      q: 'What are the coordinates of B(-4, 2) after a reflection across the y-axis, R(y-axis)?',
+      options: ["B'(4, 2)", "B'(-4, -2)", "B'(4, -2)", "B'(2, -4)"],
+      answer: "B'(4, 2)",
+      explanation: 'Reflecting across the y-axis uses the rule (x, y) → (-x, y). Flip the sign of x from -4 to +4, and keep y = 2 unchanged. Result: B\'(4, 2).'
+    },
+    {
+      q: 'Point C(2, 5) is rotated 90° counterclockwise (CCW) about the origin. Where does C\' land?',
+      options: ["C'(-5, 2)", "C'(5, -2)", "C'(-2, -5)", "C'(2, -5)"],
+      answer: "C'(-5, 2)",
+      explanation: 'A 90° CCW rotation about the origin follows the rule (x, y) → (-y, x). Swap x and y, and negate the new first number: (2, 5) → (-5, 2). Visually, Quadrant I swings counterclockwise into Quadrant II (-, +)!'
+    },
+    {
+      q: 'Apply the translation rule T<-3, 4> to point P(1, -2). What are the coordinates of P\'?',
+      options: ["P'(-2, 2)", "P'(4, -6)", "P'(-2, -6)", "P'(4, 2)"],
+      answer: "P'(-2, 2)",
+      explanation: 'T<-3, 4> means move 3 units left (subtract 3 from x) and 4 units up (add 4 to y). So x\' = 1 - 3 = -2 and y\' = -2 + 4 = 2. Result: P\'(-2, 2).'
+    },
+    {
+      q: 'A segment with endpoints M(-2, 1) and N(0, 4) translates to M\'(3, -1) and N\'(5, 2). Write the translation rule.',
+      options: ['T<5, -2> (5 units right, 2 units down)', 'T<-5, 2> (5 units left, 2 units up)', 'T<2, -5> (2 units right, 5 units down)', 'T<5, 2> (5 units right, 2 units up)'],
+      answer: 'T<5, -2> (5 units right, 2 units down)',
+      explanation: 'Compare M(-2, 1) to M\'(3, -1): x went from -2 to 3 (a change of +5, right 5), and y went from 1 to -1 (a change of -2, down 2). Double-check with N(0, 4): (0+5, 4-2) = (5, 2). Rule: T<5, -2>.'
+    }
+  ],
+  congruent: [
+    {
+      q: 'In △ABC and △DEF, AB ≅ DE, BC ≅ EF, and AC ≅ DF. Which theorem proves △ABC ≅ △DEF?',
+      options: ['SSS (Side-Side-Side)', 'SAS (Side-Angle-Side)', 'HL (Hypotenuse-Leg)', 'AAS (Angle-Angle-Side)'],
+      answer: 'SSS (Side-Side-Side)',
+      explanation: 'All three pairs of corresponding sides are congruent (AB≅DE, BC≅EF, AC≅DF). Three pairs of congruent sides is the SSS congruence theorem.'
+    },
+    {
+      q: 'Two right triangles share the same hypotenuse and have one pair of congruent legs. Which theorem proves them congruent?',
+      options: ['HL (Hypotenuse-Leg)', 'AAA', 'ASA', 'SSS'],
+      answer: 'HL (Hypotenuse-Leg)',
+      explanation: 'Because both are right triangles, the shared hypotenuse is congruent by the Reflexive Property (H), and they have a congruent pair of legs (L). Together that satisfies HL!'
+    },
+    {
+      q: 'In △XYZ and △MNO, ∠X ≅ ∠M, ∠Y ≅ ∠N, and ∠Z ≅ ∠O, with no side lengths given. Can we prove △XYZ ≅ △MNO?',
+      options: ['No — AAA only proves triangles are similar, not congruent', 'Yes — by AAA', 'Yes — by AAS', 'Yes — by ASA'],
+      answer: 'No — AAA only proves triangles are similar, not congruent',
+      explanation: 'Knowing all three angles match (AAA) guarantees the triangles have the same shape, NOT the same size! You must know at least one pair of congruent sides to prove triangle congruence.'
+    },
+    {
+      q: 'In △ABC and △DEF, AB ≅ DE, ∠B ≅ ∠E, and BC ≅ EF. Which theorem proves △ABC ≅ △DEF?',
+      options: ['SAS (Side-Angle-Side)', 'SSA (Not enough info)', 'ASA (Angle-Side-Angle)', 'AAS (Angle-Angle-Side)'],
+      answer: 'SAS (Side-Angle-Side)',
+      explanation: 'Notice that vertex B is shared by sides AB and BC, meaning ∠B is the "included" angle sandwiched right between the two congruent sides! Two sides + the included angle = SAS.'
+    },
+    {
+      q: 'In △PQR and △STU, ∠P ≅ ∠S, ∠Q ≅ ∠T, and QR ≅ TU. Which theorem proves △PQR ≅ △STU?',
+      options: ['AAS (Angle-Angle-Side)', 'ASA (Angle-Side-Angle)', 'SAS (Side-Angle-Side)', 'HL (Hypotenuse-Leg)'],
+      answer: 'AAS (Angle-Angle-Side)',
+      explanation: 'The side included between ∠P and ∠Q would be PQ. Instead, we are given QR (a non-included side). Two angles followed by a non-included side proves congruence by AAS!'
+    }
+  ],
+  angles: [
+    {
+      q: 'Two complementary angles measure (3x + 6)° and (2x + 4)°. Solve for x.',
+      options: ['x = 16', 'x = 34', 'x = 18', 'x = 14'],
+      answer: 'x = 16',
+      explanation: 'Complementary angles add up to 90°: (3x + 6) + (2x + 4) = 90 → 5x + 10 = 90 → 5x = 80 → x = 16. Check: 54° + 36° = 90°.'
+    },
+    {
+      q: 'Two supplementary angles form a linear pair measuring (6x - 10)° and (4x + 20)°. Solve for x.',
+      options: ['x = 17', 'x = 8', 'x = 19', 'x = 15'],
+      answer: 'x = 17',
+      explanation: 'Supplementary angles add up to 180°: (6x - 10) + (4x + 20) = 180 → 10x + 10 = 180 → 10x = 170 → x = 17. Check: 92° + 88° = 180°.'
+    },
+    {
+      q: 'A triangle has interior angles measuring 52°, 68°, and (5x + 10)°. Solve for x.',
+      options: ['x = 10', 'x = 12', 'x = 14', 'x = 8'],
+      answer: 'x = 10',
+      explanation: 'By the Triangle Sum Theorem, all three angles add to 180°: 52 + 68 + 5x + 10 = 180 → 130 + 5x = 180 → 5x = 50 → x = 10. Check: 52 + 68 + 60 = 180°.'
+    },
+    {
+      q: 'Two vertical angles measure (8x - 12)° and (5x + 18)°. Solve for x.',
+      options: ['x = 10', 'x = 2', 'x = 14', 'x = 6'],
+      answer: 'x = 10',
+      explanation: 'Vertical angles are congruent (equal): 8x - 12 = 5x + 18. Subtract 5x → 3x - 12 = 18. Add 12 → 3x = 30 → x = 10. Check: 8(10)-12 = 68° and 5(10)+18 = 68°.'
+    },
+    {
+      q: 'Two vertical angles measure (7x + 5)° and (9x - 15)°. Find the MEASURE of each angle (don\'t stop at x!).',
+      options: ['75°', '10°', '65°', '85°'],
+      answer: '75°',
+      explanation: 'Step 1: Set vertical angles equal: 7x + 5 = 9x - 15 → 20 = 2x → x = 10. Step 2: Plug x = 10 back in! 7(10) + 5 = 75° (and 9(10) - 15 = 75°). Always check if the question asks for x or the angle!'
+    }
+  ],
+  parallel: [
+    {
+      q: 'Parallel lines are cut by a transversal. A pair of Corresponding Angles measure (5x + 15)° and 115°. Solve for x.',
+      options: ['x = 20', 'x = 10', 'x = 26', 'x = 13'],
+      answer: 'x = 20',
+      explanation: 'Corresponding angles on parallel lines are congruent (equal): 5x + 15 = 115 → 5x = 100 → x = 20.'
+    },
+    {
+      q: 'Parallel lines are cut by a transversal. Same-Side Interior Angles measure 72° and (4x + 8)°. Solve for x.',
+      options: ['x = 25', 'x = 16', 'x = 20', 'x = 27'],
+      answer: 'x = 25',
+      explanation: 'Same-Side Interior Angles are SUPPLEMENTARY (sum = 180°): 72 + (4x + 8) = 180 → 80 + 4x = 180 → 4x = 100 → x = 25. Check: 72° + 108° = 180°.'
+    },
+    {
+      q: 'Alternate Interior Angles measure (9x - 4)° and 122°. What value of x makes the lines parallel?',
+      options: ['x = 14', 'x = 13', 'x = 6', 'x = 18'],
+      answer: 'x = 14',
+      explanation: 'Alternate Interior Angles must be equal for the lines to be parallel: 9x - 4 = 122 → 9x = 126 → x = 14. Check: 9(14) - 4 = 126 - 4 = 122°.'
+    },
+    {
+      q: 'Alternate Exterior Angles measure (7x + 11)° and (10x - 16)°. Solve for x to make the lines parallel.',
+      options: ['x = 9', 'x = 11', 'x = 5', 'x = 7'],
+      answer: 'x = 9',
+      explanation: 'Alternate Exterior Angles are congruent: 7x + 11 = 10x - 16. Subtract 7x → 11 = 3x - 16. Add 16 → 27 = 3x → x = 9. Check: 7(9)+11 = 74° and 10(9)-16 = 74°.'
+    },
+    {
+      q: 'When two parallel lines are cut by a transversal, which angle pair is ALWAYS supplementary (adds to 180°)?',
+      options: ['Same-Side Interior Angles', 'Corresponding Angles', 'Alternate Interior Angles', 'Alternate Exterior Angles'],
+      answer: 'Same-Side Interior Angles',
+      explanation: 'Remember the "S" trick: Same-Side Interior Angles are Supplementary (180°). Corresponding, Alternate Interior, and Alternate Exterior angles are all congruent (equal)!'
+    }
+  ],
+  parallelograms: [
+    {
+      q: 'In parallelogram ABCD, m∠A = 112°. What is the measure of opposite angle ∠C?',
+      options: ['112°', '68°', '90°', '122°'],
+      answer: '112°',
+      explanation: 'In a parallelogram, opposite angles are congruent (equal). Since ∠C is opposite ∠A, m∠C = 112°.'
+    },
+    {
+      q: 'In parallelogram ABCD, m∠A = 112°. What is the measure of consecutive angle ∠B?',
+      options: ['68°', '112°', '78°', '58°'],
+      answer: '68°',
+      explanation: 'In a parallelogram, consecutive (same-side) angles are supplementary (add to 180°). So m∠B = 180° - 112° = 68°.'
+    },
+    {
+      q: 'In parallelogram PQRS, diagonals intersect at M. If full diagonal PR = 36 and half-segment PM = 3x + 3, solve for x.',
+      options: ['x = 5', 'x = 11', 'x = 6', 'x = 4'],
+      answer: 'x = 5',
+      explanation: 'Diagonals of a parallelogram bisect each other, so PM is half of PR (18). Set 3x + 3 = 18 (or 2(3x + 3) = 36) → 3x = 15 → x = 5.'
+    },
+    {
+      q: 'In parallelogram EFGH, opposite sides measure EF = 5x - 7 and HG = 3x + 9. Solve for x.',
+      options: ['x = 8', 'x = 1', 'x = 6', 'x = 16'],
+      answer: 'x = 8',
+      explanation: 'Opposite sides of a parallelogram are congruent: 5x - 7 = 3x + 9 → 2x - 7 = 9 → 2x = 16 → x = 8. Check: EF = 33 and HG = 33.'
+    },
+    {
+      q: 'In parallelogram WXYZ, consecutive angles are m∠W = (12x + 6)° and m∠X = (8x - 6)°. Find m∠Z (opposite ∠X)!',
+      options: ['66°', '9°', '114°', '72°'],
+      answer: '66°',
+      explanation: 'Step 1: Consecutive angles sum to 180°: (12x + 6) + (8x - 6) = 180 → 20x = 180 → x = 9. Step 2: Find m∠X = 8(9) - 6 = 66°. Step 3: Since ∠Z is opposite ∠X, opposite angles are congruent, so m∠Z = 66°!'
+    }
+  ]
+};
+
+// ============================================================
+// 5. FULL 20-QUESTION FINAL PRACTICE EXAM (4 PER UNIT)
+// ============================================================
+const FINAL_EXAM_QUESTIONS = [
+  // Transformations (1-4)
+  {
+    id: 'f1', unit: 'transformations',
+    q: 'Point P(4, -1) is rotated 90° counterclockwise (CCW) about the origin. What are the coordinates of P\'?',
+    options: ["P'(1, 4)", "P'(-1, -4)", "P'(4, 1)", "P'(-4, 1)"],
+    answer: "P'(1, 4)",
+    explanation: 'The 90° CCW rotation rule is (x, y) → (-y, x). Here x = 4 and y = -1, so -y = -(-1) = +1. That gives P\'(1, 4)!'
+  },
+  {
+    id: 'f2', unit: 'transformations',
+    q: 'If △ABC is reflected across the x-axis using R(x-axis), where does vertex A(-3, 5) move?',
+    options: ["A'(-3, -5)", "A'(3, 5)", "A'(3, -5)", "A'(5, -3)"],
+    answer: "A'(-3, -5)",
+    explanation: 'Reflection across the x-axis keeps x the same and flips the sign of y: (x, y) → (x, -y). So A(-3, 5) becomes A\'(-3, -5).'
+  },
+  {
+    id: 'f3', unit: 'transformations',
+    q: 'Point D(6, -2) is reflected across the y-axis. What are the coordinates of D\'?',
+    options: ["D'(-6, -2)", "D'(6, 2)", "D'(-6, 2)", "D'(-2, 6)"],
+    answer: "D'(-6, -2)",
+    explanation: 'Reflection across the y-axis flips the sign of x and keeps y the same: (x, y) → (-x, y). So D(6, -2) becomes D\'(-6, -2).'
+  },
+  {
+    id: 'f4', unit: 'transformations',
+    q: 'A translation maps K(-1, 3) to K\'(3, -2). Which function notation rule describes this translation?',
+    options: ['T<4, -5> (4 right, 5 down)', 'T<-4, 5> (4 left, 5 up)', 'T<2, 1> (2 right, 1 up)', 'T<4, 5> (4 right, 5 up)'],
+    answer: 'T<4, -5> (4 right, 5 down)',
+    explanation: 'Calculate the change: Δx = 3 - (-1) = +4 (4 units right) and Δy = -2 - 3 = -5 (5 units down). So the rule is T<4, -5>.'
+  },
+  // Congruent Triangles (5-8)
+  {
+    id: 'f5', unit: 'congruent',
+    q: 'Two right triangles have congruent hypotenuses and one pair of congruent legs. Which theorem proves them congruent?',
+    options: ['HL (Hypotenuse-Leg)', 'SAS (Side-Angle-Side)', 'AAS (Angle-Angle-Side)', 'Not enough information (SSA)'],
+    answer: 'HL (Hypotenuse-Leg)',
+    explanation: 'In right triangles, knowing the Hypotenuse (H) and one Leg (L) are congruent is always enough to prove triangle congruence by HL!'
+  },
+  {
+    id: 'f6', unit: 'congruent',
+    q: 'Triangles △ABD and △CBD share side BD. If ∠A ≅ ∠C and ∠ABD ≅ ∠CBD, which theorem proves △ABD ≅ △CBD?',
+    options: ['AAS (Angle-Angle-Side)', 'ASA (Angle-Side-Angle)', 'SAS (Side-Angle-Side)', 'SSS (Side-Side-Side)'],
+    answer: 'AAS (Angle-Angle-Side)',
+    explanation: 'Shared side BD ≅ BD by the Reflexive Property. We have two angles (∠A and ∠ABD) and a non-included side (BD, since AB is between ∠A and ∠ABD). That proves congruence by AAS!'
+  },
+  {
+    id: 'f7', unit: 'congruent',
+    q: 'In △XYZ and △PQR, XY ≅ PQ, YZ ≅ QR, and ∠Y ≅ ∠Q. Which theorem and congruence statement are correct?',
+    options: ['SAS, so △XYZ ≅ △PQR', 'SSS, so △XYZ ≅ △PQR', 'SAS, so △XYZ ≅ △QPR', 'AAS, so △XYZ ≅ △PQR'],
+    answer: 'SAS, so △XYZ ≅ △PQR',
+    explanation: '∠Y is sandwiched right between XY and YZ, and ∠Q is sandwiched between PQ and QR → SAS! Matching vertices: X↔P, Y↔Q, Z↔R gives △XYZ ≅ △PQR.'
+  },
+  {
+    id: 'f8', unit: 'congruent',
+    q: 'In a bowtie diagram, two pairs of outer angles are marked congruent, and vertical angles give a 3rd congruent angle pair. No sides are marked. Are the triangles congruent?',
+    options: ['No — AAA does not prove congruence', 'Yes — by AAA', 'Yes — by ASA', 'Yes — by HL'],
+    answer: 'No — AAA does not prove congruence',
+    explanation: 'Three pairs of congruent angles (AAA) only guarantee the triangles have the same shape (similar), not the same size (congruent). You need at least one side!'
+  },
+  // Angle Relationships (9-12)
+  {
+    id: 'f9', unit: 'angles',
+    q: 'Two complementary angles measure (4x + 5)° and (6x - 5)°. Solve for x.',
+    options: ['x = 9', 'x = 18', 'x = 10', 'x = 8'],
+    answer: 'x = 9',
+    explanation: 'Complementary angles add up to 90°: (4x + 5) + (6x - 5) = 90. The +5 and -5 cancel, leaving 10x = 90 → x = 9.'
+  },
+  {
+    id: 'f10', unit: 'angles',
+    q: 'Two supplementary angles form a straight line and measure (11x - 8)° and (7x + 8)°. Solve for x.',
+    options: ['x = 10', 'x = 5', 'x = 12', 'x = 9'],
+    answer: 'x = 10',
+    explanation: 'Supplementary angles add up to 180°: (11x - 8) + (7x + 8) = 180. The -8 and +8 cancel, leaving 18x = 180 → x = 10.'
+  },
+  {
+    id: 'f11', unit: 'angles',
+    q: 'A triangle has interior angles 63°, 42°, and (3x + 15)°. Solve for x.',
+    options: ['x = 20', 'x = 25', 'x = 15', 'x = 30'],
+    answer: 'x = 20',
+    explanation: 'By the Triangle Sum Theorem: 63 + 42 + 3x + 15 = 180 → 120 + 3x = 180 → 3x = 60 → x = 20. Check: 63 + 42 + 75 = 180°.'
+  },
+  {
+    id: 'f12', unit: 'angles',
+    q: 'Two vertical angles measure (13x - 7)° and (10x + 11)°. Solve for x.',
+    options: ['x = 6', 'x = 4', 'x = 8', 'x = 1.3'],
+    answer: 'x = 6',
+    explanation: 'Vertical angles are equal: 13x - 7 = 10x + 11 → 3x - 7 = 11 → 3x = 18 → x = 6. Check: 13(6)-7 = 71° and 10(6)+11 = 71°.'
+  },
+  // Parallel Lines (13-16)
+  {
+    id: 'f13', unit: 'parallel',
+    q: 'Parallel lines are cut by a transversal. Corresponding angles measure (8x + 6)° and 118°. Solve for x.',
+    options: ['x = 14', 'x = 15.5', 'x = 7', 'x = 12'],
+    answer: 'x = 14',
+    explanation: 'Corresponding angles are equal: 8x + 6 = 118 → 8x = 112 → x = 14.'
+  },
+  {
+    id: 'f14', unit: 'parallel',
+    q: 'Parallel lines are cut by a transversal. Same-Side Interior Angles measure 115° and (5x + 15)°. Solve for x.',
+    options: ['x = 10', 'x = 20', 'x = 13', 'x = 15'],
+    answer: 'x = 10',
+    explanation: 'Same-Side Interior Angles are supplementary (sum = 180°): 115 + (5x + 15) = 180 → 130 + 5x = 180 → 5x = 50 → x = 10.'
+  },
+  {
+    id: 'f15', unit: 'parallel',
+    q: 'Alternate Interior Angles measure (6x - 10)° and 80°. Find the value of x that makes the lines parallel.',
+    options: ['x = 15', 'x = 11.7', 'x = 18', 'x = 12'],
+    answer: 'x = 15',
+    explanation: 'Alternate Interior Angles must be congruent: 6x - 10 = 80 → 6x = 90 → x = 15.'
+  },
+  {
+    id: 'f16', unit: 'parallel',
+    q: 'Alternate Exterior Angles measure (9x + 2)° and 128°. Find the value of x that makes the lines parallel.',
+    options: ['x = 14', 'x = 16', 'x = 6', 'x = 12'],
+    answer: 'x = 14',
+    explanation: 'Alternate Exterior Angles must be congruent: 9x + 2 = 128 → 9x = 126 → x = 14.'
+  },
+  // Parallelograms (17-20)
+  {
+    id: 'f17', unit: 'parallelograms',
+    q: 'In parallelogram RSTU, m∠R = 82°. What is the measure of opposite angle ∠T?',
+    options: ['82°', '98°', '90°', '41°'],
+    answer: '82°',
+    explanation: 'In a parallelogram, opposite angles are congruent (equal). Since ∠T is opposite ∠R, m∠T = 82°.'
+  },
+  {
+    id: 'f18', unit: 'parallelograms',
+    q: 'In parallelogram ABCD, diagonals intersect at E. Full diagonal AC = 54 and half-segment AE = 4x - 1. Solve for x.',
+    options: ['x = 7', 'x = 13.75', 'x = 6.5', 'x = 8'],
+    answer: 'x = 7',
+    explanation: 'Diagonals bisect each other, so 2(AE) = AC → 2(4x - 1) = 54 → 8x - 2 = 54 → 8x = 56 → x = 7. (Or AE = 54 ÷ 2 = 27 → 4x - 1 = 27 → x = 7.)'
+  },
+  {
+    id: 'f19', unit: 'parallelograms',
+    q: 'In parallelogram ABCD, opposite sides are AB = 2x + 7 and DC = 19. Solve for x.',
+    options: ['x = 6', 'x = 13', 'x = 5', 'x = 7'],
+    answer: 'x = 6',
+    explanation: 'Opposite sides of a parallelogram are congruent: 2x + 7 = 19 → 2x = 12 → x = 6.'
+  },
+  {
+    id: 'f20', unit: 'parallelograms',
+    q: 'In parallelogram JKLM, consecutive angles are m∠J = (14x + 4)° and m∠K = (6x - 4)°. Find m∠L (opposite ∠J)!',
+    options: ['130°', '50°', '9°', '126°'],
+    answer: '130°',
+    explanation: 'Step 1: Consecutive angles add to 180°: (14x + 4) + (6x - 4) = 180 → 20x = 180 → x = 9. Step 2: Plug x = 9 into ∠J: 14(9) + 4 = 130°. Step 3: Since ∠L is opposite ∠J, m∠L = 130°!'
+  }
+];
+
+// ============================================================
+// 6. TAB NAVIGATION & RENDER ROUTER
+// ============================================================
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('#mainNav .tab-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === tab);
+  });
+  renderCurrentTab();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderCurrentTab() {
+  updateHeaderMastery();
+  const main = document.getElementById('appMain');
+  if (currentTab === 'dashboard') main.innerHTML = renderDashboard();
+  else if (currentTab === 'learn') main.innerHTML = renderLearn();
+  else if (currentTab === 'walkthrough') main.innerHTML = renderWalkthrough();
+  else if (currentTab === 'practice') main.innerHTML = renderPractice();
+  else if (currentTab === 'final') main.innerHTML = renderFinalExam();
+}
+
+// ============================================================
+// 7. VIEW 1: STUDY DASHBOARD
+// ============================================================
+function renderDashboard() {
+  const mastery = calculateMastery();
+  const lessonsCnt = Object.keys(state.lessonsDone).length;
+  const wtCnt = Object.keys(state.walkthroughDone).length;
+  const quizCnt = Object.keys(state.practiceBest).length;
+  const finalStr = state.finalBest ? `${state.finalBest.score}/${state.finalBest.total}` : 'Not taken yet';
+
+  const unitCards = UNITS.map(u => {
+    const lessonOk = !!state.lessonsDone[u.id];
+    const unitWts = WALKTHROUGH_QUESTIONS.filter(q => q.unit === u.id);
+    const unitWtDone = unitWts.filter(q => state.walkthroughDone[q.id]).length;
+    const prac = state.practiceBest[u.id];
+    return `
+      <div class="bg-white rounded-3xl border ${u.border} p-5 card-lift flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="w-11 h-11 rounded-2xl ${u.bgLight} flex items-center justify-center text-2xl">${u.icon}</span>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full ${lessonOk ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'}">
+              ${lessonOk ? '✓ Guide Read' : 'Guide Unread'}
+            </span>
+          </div>
+          <h3 class="text-lg font-extrabold text-slate-900 mt-3">${u.name}</h3>
+          <div class="mt-3 space-y-1.5 text-xs text-slate-600 font-medium">
+            <div class="flex justify-between">
+              <span>Worksheet Walkthroughs:</span>
+              <span class="font-bold text-slate-900">${unitWtDone} / ${unitWts.length}</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Best Practice Score:</span>
+              <span class="font-bold ${prac ? 'text-emerald-600' : 'text-slate-400'}">${prac ? `${prac.score}/${prac.total} (${Math.round(prac.score/prac.total*100)}%)` : '—'}</span>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2 mt-5">
+          <button onclick="openUnitGuide('${u.id}')" class="px-3 py-2 rounded-xl text-xs font-bold ${u.bgLight} ${u.text} hover:opacity-85 transition">
+            Learn Visuals
+          </button>
+          <button onclick="openUnitPractice('${u.id}')" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-700 transition">
+            Practice Test
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  return `
+    <div class="space-y-6 fade-in">
+      <!-- Welcome Hero -->
+      <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 text-white p-6 sm:p-8 shadow-lg">
+        <div class="relative z-10 max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-bold tracking-wide uppercase">
+            ✨ Personal Geometry Final Prep
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-3 leading-tight">
+            Hey Abby! Ready to crush your Geometry Final?
+          </h2>
+          <p class="text-indigo-100 text-sm sm:text-base mt-2 leading-relaxed">
+            Every single diagram, teacher trick, and problem from your 5 study guide pages is right here — broken down visually with step-by-step explanations, topic quizzes, and a 20-question Final Practice Exam.
+          </p>
+          <div class="flex flex-wrap gap-3 mt-6">
+            <button onclick="switchTab('learn')" class="px-5 py-3 rounded-2xl bg-white text-indigo-700 font-extrabold text-sm shadow-md hover:bg-indigo-50 transition">
+              1. Start Visual Guides →
+            </button>
+            <button onclick="switchTab('walkthrough')" class="px-5 py-3 rounded-2xl bg-indigo-950/40 border border-white/25 text-white font-bold text-sm hover:bg-indigo-950/60 transition">
+              2. Walk Through All 19 Worksheet Qs
+            </button>
+          </div>
+        </div>
+        <div class="hidden md:flex absolute right-8 top-1/2 -translate-y-1/2 flex-col items-center justify-center w-36 h-36 rounded-full bg-white/15 backdrop-blur-md border border-white/25">
+          <span class="text-3xl font-extrabold">${mastery}%</span>
+          <span class="text-xs font-bold text-indigo-100 uppercase tracking-wider mt-0.5">Mastery</span>
+        </div>
+      </section>
+
+      <!-- Stats Strip -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <div class="text-xs font-bold text-slate-500 uppercase">Visual Guides</div>
+          <div class="text-2xl font-extrabold text-indigo-600 mt-1">${lessonsCnt} / ${UNITS.length}</div>
+          <div class="text-xs text-slate-500 mt-0.5">Topics reviewed</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <div class="text-xs font-bold text-slate-500 uppercase">Worksheet Qs</div>
+          <div class="text-2xl font-extrabold text-emerald-600 mt-1">${wtCnt} / ${WALKTHROUGH_QUESTIONS.length}</div>
+          <div class="text-xs text-slate-500 mt-0.5">Walkthroughs completed</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <div class="text-xs font-bold text-slate-500 uppercase">Topic Quizzes</div>
+          <div class="text-2xl font-extrabold text-amber-600 mt-1">${quizCnt} / ${UNITS.length}</div>
+          <div class="text-xs text-slate-500 mt-0.5">Units tested</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <div class="text-xs font-bold text-slate-500 uppercase">Best Final Exam</div>
+          <div class="text-2xl font-extrabold text-rose-600 mt-1">${finalStr}</div>
+          <div class="text-xs text-slate-500 mt-0.5">${state.finalAttempts} attempt(s)</div>
+        </div>
+      </section>
+
+      <!-- 5 Units Grid -->
+      <section>
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-xl font-extrabold text-slate-900">Your 5 Final Exam Units</h3>
+          <span class="text-xs font-bold text-slate-500">Pick any unit to study or quiz</span>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${unitCards}
+          <!-- Final Exam Launch Card -->
+          <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-3xl p-5 card-lift flex flex-col justify-between">
+            <div>
+              <span class="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center text-2xl">🏆</span>
+              <h3 class="text-lg font-extrabold mt-3">Full Final Practice Exam</h3>
+              <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                20 exam-style questions covering all 5 units (4 per topic) with instant grading, topic breakdown, and descriptive explanations.
+              </p>
+            </div>
+            <button onclick="switchTab('final')" class="mt-5 w-full px-4 py-2.5 rounded-xl text-xs font-extrabold bg-amber-400 text-slate-950 hover:bg-amber-300 transition">
+              Launch Final Exam →
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+function openUnitGuide(unitId) {
+  currentLearnUnit = unitId;
+  switchTab('learn');
+}
+function openUnitPractice(unitId) {
+  activePracticeUnit = unitId;
+  practiceAnswers = {};
+  practiceSubmitted = false;
+  switchTab('practice');
+}
+
+// ============================================================
+// 8. VIEW 2: VISUAL GUIDES & INTERACTIVE EXPLORERS
+// ============================================================
+function renderLearn() {
+  const pills = UNITS.map(u => {
+    const active = currentLearnUnit === u.id;
+    const done = !!state.lessonsDone[u.id];
+    return `
+      <button onclick="selectLearnUnit('${u.id}')" class="px-4 py-2.5 rounded-2xl text-sm font-bold border transition flex items-center gap-2 ${
+        active ? 'bg-slate-900 text-white border-slate-900 shadow-md' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+      }">
+        <span>${u.icon}</span>
+        <span>${u.short}</span>
+        ${done ? '<span class="text-emerald-400 font-extrabold">✓</span>' : ''}
+      </button>
+    `;
+  }).join('');
+
+  let content = '';
+  if (currentLearnUnit === 'transformations') content = renderLearnTransformations();
+  else if (currentLearnUnit === 'congruent') content = renderLearnCongruent();
+  else if (currentLearnUnit === 'angles') content = renderLearnAngles();
+  else if (currentLearnUnit === 'parallel') content = renderLearnParallel();
+  else if (currentLearnUnit === 'parallelograms') content = renderLearnParallelograms();
+
+  const isDone = !!state.lessonsDone[currentLearnUnit];
+
+  return `
+    <div class="space-y-6 fade-in">
+      <div class="flex flex-wrap gap-2">${pills}</div>
+      ${content}
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h4 class="font-extrabold text-slate-900">Ready to try this unit's worksheet problems?</h4>
+          <p class="text-xs text-slate-500 mt-0.5">Mark this guide complete to update your Mastery bar, then jump into the Walkthrough!</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="toggleLessonDone('${currentLearnUnit}')" class="px-4 py-2.5 rounded-xl text-sm font-bold transition ${
+            isDone ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-emerald-600 text-white hover:bg-emerald-700'
+          }">
+            ${isDone ? '✓ Guide Completed!' : 'Mark Guide Complete'}
+          </button>
+          <button onclick="jumpToUnitWalkthrough('${currentLearnUnit}')" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition">
+            Walkthrough Questions →
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function selectLearnUnit(id) {
+  currentLearnUnit = id;
+  renderCurrentTab();
+}
+function toggleLessonDone(id) {
+  if (state.lessonsDone[id]) delete state.lessonsDone[id];
+  else state.lessonsDone[id] = true;
+  saveState();
+  renderCurrentTab();
+}
+function jumpToUnitWalkthrough(unitId) {
+  wtFilter = unitId;
+  wtIndex = 0;
+  wtRevealed = false;
+  wtUserPartA = '';
+  wtUserPartB = '';
+  switchTab('walkthrough');
+}
+
+// --- Unit 1 Visual Guide + Interactive Playground ---
+function getPlaygroundShapes() {
+  const orig = [
+    { x: 1, y: 4, label: 'A', dy: -8 },
+    { x: 4, y: 3, label: 'B', dx: 10, dy: 4 },
+    { x: 2, y: 1, label: 'C', dx: 8, dy: 12 }
+  ];
+  const shapes = [{ stroke: '#0f172a', fill: 'rgba(15,23,42,0.12)', points: orig }];
+  let desc = 'Original Preimage △ABC: A(1, 4), B(4, 3), C(2, 1). Click any transformation button to watch it move!';
+  if (playgroundTransform === 'rx') {
+    shapes.push({
+      stroke: '#e11d48', fill: 'rgba(225,29,72,0.18)', dashed: true,
+      points: orig.map(p => ({ x: p.x, y: -p.y, label: p.label + "'", dy: 14 }))
+    });
+    desc = "<strong>Reflection across x-axis</strong>: (x, y) → (x, -y). Notice x stays the same and y flips sign! A'(1, -4), B'(4, -3), C'(2, -1).";
+  } else if (playgroundTransform === 'ry') {
+    shapes.push({
+      stroke: '#0284c7', fill: 'rgba(2,132,199,0.18)', dashed: true,
+      points: orig.map(p => ({ x: -p.x, y: p.y, label: p.label + "'", dy: -8 }))
+    });
+    desc = "<strong>Reflection across y-axis</strong>: (x, y) → (-x, y). Notice x flips sign and y stays the same! A'(-1, 4), B'(-4, 3), C'(-2, 1).";
+  } else if (playgroundTransform === 'rot90') {
+    shapes.push({
+      stroke: '#7c3aed', fill: 'rgba(124,58,237,0.18)', dashed: true,
+      points: orig.map(p => ({ x: -p.y, y: p.x, label: p.label + "'", dy: -8 }))
+    });
+    desc = "<strong>Rotation 90° CCW about origin</strong>: (x, y) → (-y, x). Swap x and y, then negate the new first number! A'(-4, 1), B'(-3, 4), C'(-1, 2).";
+  } else if (playgroundTransform === 'trans') {
+    shapes.push({
+      stroke: '#059669', fill: 'rgba(5,150,105,0.18)', dashed: true,
+      points: orig.map(p => ({ x: p.x - 4, y: p.y - 3, label: p.label + "'", dy: -8 }))
+    });
+    desc = "<strong>Translation T<-4, -3></strong>: (x, y) → (x - 4, y - 3). Slide every point 4 units left and 3 units down! A'(-3, 1), B'(0, 0), C'(-2, -2).";
+  }
+  return { shapes, desc };
+}
+function setPlayground(mode) {
+  playgroundTransform = mode;
+  renderCurrentTab();
+}
+
+function renderLearnTransformations() {
+  const pg = getPlaygroundShapes();
+  return `
+    <div class="grid lg:grid-cols-12 gap-6">
+      <!-- Left: Cheat Sheet -->
+      <div class="lg:col-span-7 space-y-4">
+        <div class="bg-white rounded-3xl border border-indigo-200 p-6">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Unit 1 Visual Guide</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Transformations on the Coordinate Plane</h2>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            A <strong>transformation</strong> moves a shape (the <strong>preimage</strong>, like △ABC) to a new spot (the <strong>image</strong>, marked with prime symbols like △A'B'C'). Rigid transformations keep the exact same size and shape!
+          </p>
+
+          <div class="grid sm:grid-cols-2 gap-3 mt-5">
+            <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200">
+              <div class="text-xs font-extrabold text-rose-700 uppercase">Reflection (Flip) — Capital R</div>
+              <div class="font-mono-math text-sm font-bold text-slate-900 mt-1.5">R<sub>x-axis</sub>: (x, y) → (x, -y)</div>
+              <div class="font-mono-math text-sm font-bold text-slate-900 mt-0.5">R<sub>y-axis</sub>: (x, y) → (-x, y)</div>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">Whichever axis you jump OVER stays the SAME coordinate, and the OTHER coordinate flips its sign!</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-violet-50 border border-violet-200">
+              <div class="text-xs font-extrabold text-violet-700 uppercase">Rotation (Turn) — Lowercase r</div>
+              <div class="font-mono-math text-sm font-bold text-slate-900 mt-1.5">r<sub>90° CCW</sub>: (x, y) → (-y, x)</div>
+              <div class="font-mono-math text-sm font-bold text-slate-900 mt-0.5">r<sub>180°</sub>: (x, y) → (-x, -y)</div>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">90° CCW turns one quadrant counterclockwise (like going from 12 o'clock to 9 o'clock). Swap x &amp; y, negate the first!</p>
+            </div>
+            <div class="sm:col-span-2 p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+              <div class="text-xs font-extrabold text-emerald-700 uppercase">Translation (Slide) — Capital T</div>
+              <div class="font-mono-math text-sm font-bold text-slate-900 mt-1.5">T<sub>&lt;a, b&gt;</sub>: (x, y) → (x + a, y + b)</div>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                <strong>a</strong> moves left/right (+ right, - left). <strong>b</strong> moves up/down (+ up, - down). Example: T<sub>&lt;2, -1&gt;</sub> slides 2 right and 1 down!
+              </p>
+            </div>
+          </div>
+
+          <div class="teacher-note rounded-2xl p-4 mt-4 text-xs text-amber-950 leading-relaxed">
+            <strong>💡 Function Notation Reminder:</strong> Watch the capitalization! <span class="font-mono-math font-bold">r</span> = rotation, <span class="font-mono-math font-bold">R</span> = reflection, <span class="font-mono-math font-bold">T</span> = translation. Put the shape name inside parentheses right after the rule, like <span class="font-mono-math font-bold">T<sub>&lt;2,-1&gt;</sub>(ABCD)</span>.
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Interactive Transformation Playground -->
+      <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 p-5 flex flex-col justify-between">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">🎮 Live Transformation Playground</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Tap buttons to see how △ABC transforms!</p>
+          <div class="svg-box my-4">
+            ${svgCoordGrid(pg.shapes, { size: 260 })}
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="setPlayground('rx')" class="px-3 py-2 rounded-xl text-xs font-bold border ${playgroundTransform==='rx' ? 'bg-rose-600 text-white border-rose-600' : 'bg-rose-50 text-rose-700 border-rose-200'}">Reflect x-axis</button>
+            <button onclick="setPlayground('ry')" class="px-3 py-2 rounded-xl text-xs font-bold border ${playgroundTransform==='ry' ? 'bg-sky-600 text-white border-sky-600' : 'bg-sky-50 text-sky-700 border-sky-200'}">Reflect y-axis</button>
+            <button onclick="setPlayground('rot90')" class="px-3 py-2 rounded-xl text-xs font-bold border ${playgroundTransform==='rot90' ? 'bg-violet-600 text-white border-violet-600' : 'bg-violet-50 text-violet-700 border-violet-200'}">Rotate 90° CCW</button>
+            <button onclick="setPlayground('trans')" class="px-3 py-2 rounded-xl text-xs font-bold border ${playgroundTransform==='trans' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-emerald-50 text-emerald-700 border-emerald-200'}">Slide T&lt;-4,-3&gt;</button>
+          </div>
+        </div>
+        <div class="mt-4 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed">
+          ${pg.desc}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// --- Unit 2 Visual Guide: Congruent Triangles ---
+function renderLearnCongruent() {
+  const theorems = [
+    { code: 'SSS', name: 'Side-Side-Side', color: 'emerald', desc: 'All 3 pairs of corresponding sides are marked congruent.' },
+    { code: 'SAS', name: 'Side-Angle-Side', color: 'emerald', desc: '2 sides and the INCLUDED angle sandwiched right between them.' },
+    { code: 'ASA', name: 'Angle-Side-Angle', color: 'emerald', desc: '2 angles and the INCLUDED side connecting those two vertices.' },
+    { code: 'AAS', name: 'Angle-Angle-Side', color: 'emerald', desc: '2 angles and a NON-INCLUDED side (outside the two angles).' },
+    { code: 'HL', name: 'Hypotenuse-Leg', color: 'teal', desc: 'RIGHT TRIANGLES ONLY! Congruent hypotenuse (longest side across from 90°) + 1 congruent leg.' }
+  ];
+
+  return `
+    <div class="space-y-5">
+      <div class="bg-white rounded-3xl border border-emerald-200 p-6">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Unit 2 Visual Guide</span>
+        <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Congruent Triangles &amp; The 5 Legal Theorems</h2>
+        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+          Two triangles are <strong>congruent (≅)</strong> when all corresponding (matching) sides and angles are equal. Instead of checking all 6 parts, these <strong>5 shortcuts</strong> are enough to prove congruence!
+        </p>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-5">
+          ${theorems.map(t => `
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-mono-math font-extrabold text-xs">${t.code}</span>
+                <span class="font-bold text-sm text-slate-900">${t.name}</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">${t.desc}</p>
+            </div>
+          `).join('')}
+          <div class="p-4 rounded-2xl bg-rose-50 border-2 border-rose-300">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-mono-math font-extrabold text-xs">🚫 NEVER!</span>
+              <span class="font-bold text-sm text-rose-900">AAA &amp; SSA</span>
+            </div>
+            <p class="text-xs text-rose-800 mt-2 leading-relaxed">
+              <strong>AAA</strong> only proves similarity (same shape, different sizes). <strong>SSA</strong> fails unless it is a 90° right triangle (which upgrades to HL!).
+            </p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 mt-5">
+          <div class="teacher-note rounded-2xl p-4 text-xs text-amber-950 leading-relaxed">
+            <strong>🔍 2 Hidden Clues to ALWAYS Look For:</strong><br>
+            1. <strong>Shared Sides (Reflexive Property):</strong> If two triangles touch along a common side (like RS), that side equals itself! Mark it with a tick!<br>
+            2. <strong>Vertical Angles:</strong> If two triangles meet in an X-shape (bowtie), the opposite angles at the X are congruent!
+          </div>
+          <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs text-indigo-950 leading-relaxed">
+            <strong>✍️ Naming Angles &amp; Vertex Order Rules (From Your Notes!):</strong><br>
+            • <strong>Middle letter = the angle's elbow!</strong> (In ∠G<strong>H</strong>I, vertex H is the corner).<br>
+            • <strong>NEVER write ∠R ≅ ∠R</strong> when multiple angles share vertex R — use 3 letters like ∠GRS ≅ ∠QRS.<br>
+            • Matching order matters in △ABC ≅ △DEF: 1st matches 1st, 2nd matches 2nd, 3rd matches 3rd!
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// --- Unit 3 Visual Guide: Angle Relationships ---
+function renderLearnAngles() {
+  return `
+    <div class="bg-white rounded-3xl border border-amber-200 p-6">
+      <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">Unit 3 Visual Guide</span>
+      <h2 class="text-2xl font-extrabold text-slate-900 mt-1">The 4 Core Angle Relationships</h2>
+      <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+        Every angle algebra problem boils down to one question: <strong>Do I set them EQUAL, add them to 90°, or add them to 180°?</strong> Master these 4 visuals and you'll never guess again!
+      </p>
+
+      <div class="grid md:grid-cols-2 gap-5 mt-6">
+        <div class="rounded-2xl border border-amber-200 bg-amber-50/50 p-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-extrabold text-slate-900">1. Complementary Angles</h3>
+            <span class="px-2.5 py-1 rounded-full bg-amber-500 text-white text-xs font-extrabold">Sum = 90°</span>
+          </div>
+          <div class="svg-box my-3">${svgAngleDiagram('complementary', 'Angle 1', 'Angle 2')}</div>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            <strong>Memory Trick:</strong> Think of a <strong>C</strong>orner (90° right angle square)! Equation: <span class="font-mono-math font-bold">Angle 1 + Angle 2 = 90</span>.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-indigo-200 bg-indigo-50/50 p-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-extrabold text-slate-900">2. Supplementary Angles</h3>
+            <span class="px-2.5 py-1 rounded-full bg-indigo-600 text-white text-xs font-extrabold">Sum = 180°</span>
+          </div>
+          <div class="svg-box my-3">${svgAngleDiagram('supplementary', 'Angle 1', 'Angle 2')}</div>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            <strong>Memory Trick:</strong> <strong>S</strong>upplementary = <strong>S</strong>traight line (180°)! Equation: <span class="font-mono-math font-bold">Angle 1 + Angle 2 = 180</span>.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-rose-200 bg-rose-50/50 p-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-extrabold text-slate-900">3. Triangle Sum Theorem</h3>
+            <span class="px-2.5 py-1 rounded-full bg-rose-600 text-white text-xs font-extrabold">Sum = 180°</span>
+          </div>
+          <div class="svg-box my-3">${svgAngleDiagram('triangle', '∠A', '∠B', '∠C')}</div>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            All three interior angles inside any triangle ALWAYS add up to 180°! Equation: <span class="font-mono-math font-bold">∠A + ∠B + ∠C = 180</span>.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-extrabold text-slate-900">4. Vertical Angles</h3>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold">EQUAL (=)</span>
+          </div>
+          <div class="svg-box my-3">${svgAngleDiagram('vertical', 'Angle 1', 'Angle 2')}</div>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            <strong>Teacher's Trick:</strong> Big green <strong>V</strong>! Opposite angles across an X-intersection are congruent! Equation: <span class="font-mono-math font-bold">Angle 1 = Angle 2</span>.
+          </p>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// --- Unit 4 Visual Guide: Parallel Lines Sandwich Explorer ---
+function setSandwich(type) {
+  sandwichHighlight = type;
+  renderCurrentTab();
+}
+function renderLearnParallel() {
+  const infoMap = {
+    corresponding: {
+      title: 'Corresponding Angles',
+      rule: 'CONGRUENT (Equal: A = B)',
+      badge: 'bg-sky-600',
+      desc: 'Same relative corner at each intersection (like Copy-Paste!). One is inside the sandwich and one is outside, both on the same side of the transversal.'
+    },
+    sameSideInt: {
+      title: 'Same-Side Interior Angles',
+      rule: 'SUPPLEMENTARY (A + B = 180°)',
+      badge: 'bg-amber-500',
+      desc: 'BOTH angles are tucked INSIDE the green sandwich filling, and on the SAME side of the transversal. Remember the S-trick: Same-Side = Supplementary (180°)!'
+    },
+    altInt: {
+      title: 'Alternate Interior Angles',
+      rule: 'CONGRUENT (Equal: A = B)',
+      badge: 'bg-emerald-600',
+      desc: 'BOTH angles are INSIDE the sandwich, but on ALTERNATE (opposite) sides of the transversal (they form a Z-shape!). They are always equal when lines are parallel.'
+    },
+    altExt: {
+      title: 'Alternate Exterior Angles',
+      rule: 'CONGRUENT (Equal: A = B)',
+      badge: 'bg-violet-600',
+      desc: 'BOTH angles are OUTSIDE the sandwich (above the top bread and below the bottom bread) on ALTERNATE sides of the transversal. Always equal when lines are parallel!'
+    }
+  };
+  const info = infoMap[sandwichHighlight];
+
+  return `
+    <div class="grid lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-6 bg-white rounded-3xl border border-sky-200 p-6">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600">Unit 4 Visual Guide</span>
+        <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Parallel Lines &amp; The Sandwich Trick 🥪</h2>
+        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+          Think of two parallel lines like the <strong>two slices of bread</strong> in a sandwich, with a toothpick (the <strong>transversal</strong>) poking through them!
+        </p>
+        <ul class="mt-4 space-y-2.5 text-sm text-slate-700">
+          <li class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-xs mt-0.5">INTERIOR</span> <span>Everything <strong>between</strong> the two parallel lines (the lettuce &amp; cheese!).</span></li>
+          <li class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded-lg bg-slate-200 text-slate-800 font-bold text-xs mt-0.5">EXTERIOR</span> <span>Everything <strong>outside</strong> the two parallel lines (above top bread or below bottom bread).</span></li>
+          <li class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded-lg bg-sky-100 text-sky-800 font-bold text-xs mt-0.5">ALTERNATE</span> <span>Opposite sides of the transversal toothpick (one left, one right).</span></li>
+          <li class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded-lg bg-amber-100 text-amber-800 font-bold text-xs mt-0.5">SAME-SIDE</span> <span>Both on the same side of the toothpick.</span></li>
+        </ul>
+
+        <div class="teacher-note rounded-2xl p-4 mt-5 text-xs text-amber-950 leading-relaxed">
+          <strong>🌟 The Golden Shortcut:</strong> Out of the 4 parallel-line angle pairs, <strong>THREE are EQUAL (=)</strong> (Corresponding, Alternate Interior, Alternate Exterior), and ONLY <strong>ONE adds to 180°</strong> (Same-Side Interior)!
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 bg-white rounded-3xl border border-slate-200 p-6 flex flex-col justify-between">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">🥪 Interactive Parallel Lines Explorer</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Click each relationship to highlight it on the sandwich!</p>
+          <div class="grid grid-cols-2 gap-2 mt-4">
+            <button onclick="setSandwich('corresponding')" class="px-3 py-2 rounded-xl text-xs font-bold border ${sandwichHighlight==='corresponding' ? 'bg-sky-600 text-white border-sky-600' : 'bg-sky-50 text-sky-800 border-sky-200'}">Corresponding</button>
+            <button onclick="setSandwich('sameSideInt')" class="px-3 py-2 rounded-xl text-xs font-bold border ${sandwichHighlight==='sameSideInt' ? 'bg-amber-500 text-white border-amber-500' : 'bg-amber-50 text-amber-800 border-amber-200'}">Same-Side Interior</button>
+            <button onclick="setSandwich('altInt')" class="px-3 py-2 rounded-xl text-xs font-bold border ${sandwichHighlight==='altInt' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-emerald-50 text-emerald-800 border-emerald-200'}">Alternate Interior</button>
+            <button onclick="setSandwich('altExt')" class="px-3 py-2 rounded-xl text-xs font-bold border ${sandwichHighlight==='altExt' ? 'bg-violet-600 text-white border-violet-600' : 'bg-violet-50 text-violet-800 border-violet-200'}">Alternate Exterior</button>
+          </div>
+          <div class="svg-box my-4">
+            ${svgParallelDiagram(sandwichHighlight, 'Angle A', 'Angle B', true)}
+          </div>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-extrabold text-slate-900 text-sm">${info.title}</span>
+            <span class="px-2.5 py-1 rounded-full text-white text-xs font-extrabold ${info.badge}">${info.rule}</span>
+          </div>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">${info.desc}</p>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// --- Unit 5 Visual Guide: Parallelograms ---
+function setParaHighlight(type) {
+  paraHighlight = type;
+  renderCurrentTab();
+}
+function renderLearnParallelograms() {
+  const map = {
+    oppSides: { title: 'Opposite Sides are Congruent (≅)', eq: 'Top = Bottom,  Left = Right', desc: 'The parallel sides across from each other always have the exact same length.' },
+    oppAngles: { title: 'Opposite Angles are Congruent (≅)', eq: '∠K = ∠M,  ∠L = ∠N', desc: 'Angles diagonally across from each other are equal!' },
+    consecAngles: { title: 'Consecutive Angles are Supplementary (180°)', eq: '∠T + ∠S = 180°', desc: 'Any two neighboring angles along the same side add up to 180° (because parallel sides make them Same-Side Interior angles!).' },
+    diagonals: { title: 'Diagonals Bisect Each Other', eq: 'Half 1 = Half 2,  or  2 × Half = Whole', desc: 'The crossing point cuts each diagonal into two equal halves. Always check if the problem gives you a HALF or the WHOLE diagonal!' }
+  };
+  const info = map[paraHighlight];
+  return `
+    <div class="grid lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-6 bg-white rounded-3xl border border-rose-200 p-6">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-rose-600">Unit 5 Visual Guide</span>
+        <h2 class="text-2xl font-extrabold text-slate-900 mt-1">The 4 Superpowers of Parallelograms ▱</h2>
+        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+          A <strong>parallelogram</strong> is a 4-sided shape where both pairs of opposite sides are parallel. That automatically unlocks <strong>4 guaranteed properties</strong> you will use to justify every answer on your final:
+        </p>
+        <div class="space-y-2.5 mt-4">
+          <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-xs leading-relaxed">
+            <strong class="text-rose-800">1. Opposite Sides ≅</strong> — Top equals Bottom; Left equals Right.
+          </div>
+          <div class="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs leading-relaxed">
+            <strong class="text-indigo-800">2. Opposite Angles ≅</strong> — Diagonally across corners are equal!
+          </div>
+          <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs leading-relaxed">
+            <strong class="text-amber-800">3. Consecutive Angles = 180°</strong> — Next-door corners along any side add to 180°.
+          </div>
+          <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs leading-relaxed">
+            <strong class="text-emerald-800">4. Diagonals Bisect Each Other</strong> — Each diagonal gets cut neatly in half at the center.
+          </div>
+        </div>
+        <div class="teacher-note rounded-2xl p-4 mt-4 text-xs text-amber-950 leading-relaxed">
+          <strong>⚠️ Exam Trap Watchout (Like Worksheet #19!):</strong> Always re-read the bold prompt! Does it say <em>"Solve for x"</em> OR <em>"Find m∠U"</em>? If it asks for an angle or side length, solve for x FIRST, then plug x back in!
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 bg-white rounded-3xl border border-slate-200 p-6 flex flex-col justify-between">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">▱ Interactive Parallelogram Explorer</h3>
+          <div class="grid grid-cols-2 gap-2 mt-3">
+            <button onclick="setParaHighlight('oppAngles')" class="px-3 py-2 rounded-xl text-xs font-bold border ${paraHighlight==='oppAngles' ? 'bg-rose-600 text-white border-rose-600' : 'bg-rose-50 text-rose-800 border-rose-200'}">Opposite Angles</button>
+            <button onclick="setParaHighlight('diagonals')" class="px-3 py-2 rounded-xl text-xs font-bold border ${paraHighlight==='diagonals' ? 'bg-rose-600 text-white border-rose-600' : 'bg-rose-50 text-rose-800 border-rose-200'}">Diagonals Bisect</button>
+            <button onclick="setParaHighlight('oppSides')" class="px-3 py-2 rounded-xl text-xs font-bold border ${paraHighlight==='oppSides' ? 'bg-rose-600 text-white border-rose-600' : 'bg-rose-50 text-rose-800 border-rose-200'}">Opposite Sides</button>
+            <button onclick="setParaHighlight('consecAngles')" class="px-3 py-2 rounded-xl text-xs font-bold border ${paraHighlight==='consecAngles' ? 'bg-rose-600 text-white border-rose-600' : 'bg-rose-50 text-rose-800 border-rose-200'}">Consecutive Angles</button>
+          </div>
+          <div class="svg-box my-4">
+            ${svgParallelogramDiagram(paraHighlight)}
+          </div>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="font-extrabold text-slate-900 text-sm">${info.title}</div>
+          <div class="font-mono-math text-xs font-bold text-rose-600 mt-1">${info.eq}</div>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${info.desc}</p>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================
+// 9. VIEW 3: STEP-BY-STEP WORKSHEET WALKTHROUGH (ALL 19 Qs)
+// ============================================================
+function getFilteredWalkthroughs() {
+  if (wtFilter === 'all') return WALKTHROUGH_QUESTIONS;
+  return WALKTHROUGH_QUESTIONS.filter(q => q.unit === wtFilter);
+}
+
+function setWtFilter(unitId) {
+  wtFilter = unitId;
+  wtIndex = 0;
+  wtRevealed = false;
+  wtUserPartA = '';
+  wtUserPartB = '';
+  renderCurrentTab();
+}
+
+function goWtQuestion(idx) {
+  const list = getFilteredWalkthroughs();
+  wtIndex = Math.max(0, Math.min(list.length - 1, idx));
+  wtRevealed = false;
+  wtUserPartA = '';
+  wtUserPartB = '';
+  renderCurrentTab();
+}
+
+function selectWtPartA(val) {
+  wtUserPartA = val;
+  renderCurrentTab();
+}
+function selectWtPartB(val) {
+  wtUserPartB = val;
+  renderCurrentTab();
+}
+function updateWtNumberInput(val) {
+  wtUserPartB = val;
+}
+
+function checkWalkthroughAnswer() {
+  const list = getFilteredWalkthroughs();
+  const q = list[wtIndex];
+  const numInput = document.getElementById('wtNumInput');
+  if (numInput) wtUserPartB = numInput.value.trim();
+
+  wtRevealed = true;
+  state.walkthroughDone[q.id] = true;
+  saveState();
+  renderCurrentTab();
+}
+
+function renderWalkthrough() {
+  const list = getFilteredWalkthroughs();
+  if (wtIndex >= list.length) wtIndex = 0;
+  const q = list[wtIndex];
+  const unitMeta = UNITS.find(u => u.id === q.unit);
+
+  const filterBar = `
+    <div class="flex flex-wrap items-center gap-2">
+      <button onclick="setWtFilter('all')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ${wtFilter==='all' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
+        All 19 Worksheet Qs
+      </button>
+      ${UNITS.map(u => `
+        <button onclick="setWtFilter('${u.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ${wtFilter===u.id ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
+          ${u.icon} ${u.short}
+        </button>
+      `).join('')}
+    </div>
+  `;
+
+  // Question progress dots
+  const dots = list.map((item, idx) => {
+    const done = !!state.walkthroughDone[item.id];
+    const active = idx === wtIndex;
+    return `
+      <button onclick="goWtQuestion(${idx})" title="${item.worksheetNum}" class="w-8 h-8 rounded-xl text-xs font-extrabold transition flex items-center justify-center border ${
+        active ? 'bg-indigo-600 text-white border-indigo-600 scale-105 shadow' :
+        done ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'
+      }">
+        ${idx + 1}
+      </button>
+    `;
+  }).join('');
+
+  const partACorrect = wtUserPartA === q.partAAnswer;
+  let partBCorrect = false;
+  if (q.partBType === 'number') {
+    partBCorrect = wtUserPartB !== '' && Number(wtUserPartB) === Number(q.partBAnswer);
+  } else {
+    partBCorrect = wtUserPartB === q.partBAnswer;
+  }
+
+  return `
+    <div class="space-y-5 fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900">Step-by-Step Worksheet Walkthrough</h2>
+          <p class="text-sm text-slate-500">Try each question from your study guide first, then reveal the detailed breakdown!</p>
+        </div>
+        <span class="px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-extrabold self-start">
+          ${Object.keys(state.walkthroughDone).length} / ${WALKTHROUGH_QUESTIONS.length} Completed
+        </span>
+      </div>
+
+      ${filterBar}
+
+      <!-- Question Number Strip -->
+      <div class="flex flex-wrap gap-1.5">${dots}</div>
+
+      <!-- Main Question Card -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 ${unitMeta.bgLight}">
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold text-white ${unitMeta.badge}">${q.worksheetNum}</span>
+            <span class="text-xs font-bold ${unitMeta.text}">Question ${wtIndex + 1} of ${list.length}</span>
+          </div>
+          ${state.walkthroughDone[q.id] ? '<span class="text-xs font-extrabold text-emerald-700">✓ Checked Off</span>' : ''}
+        </div>
+
+        <div class="p-6 grid lg:grid-cols-12 gap-6 items-start">
+          <!-- Diagram Column -->
+          <div class="lg:col-span-5 space-y-3">
+            <div class="svg-box">${q.svg()}</div>
+            <div class="teacher-note rounded-2xl p-3.5 text-xs text-amber-950 leading-relaxed">
+              <strong>📌 Study Tip:</strong> ${q.tip}
+            </div>
+          </div>
+
+          <!-- Interaction Column -->
+          <div class="lg:col-span-7 space-y-5">
+            <p class="text-base font-bold text-slate-900 leading-relaxed">${q.prompt}</p>
+
+            <!-- Part A -->
+            <div class="space-y-2">
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500">${q.partALabel}</label>
+              <div class="space-y-2">
+                ${q.partAOptions.map(opt => {
+                  const sel = wtUserPartA === opt;
+                  let cls = 'border-slate-200 bg-white text-slate-800';
+                  if (wtRevealed) {
+                    if (opt === q.partAAnswer) cls = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-bold';
+                    else if (sel) cls = 'border-rose-400 bg-rose-50 text-rose-900';
+                  } else if (sel) {
+                    cls = 'border-indigo-600 bg-indigo-50 text-indigo-900 font-bold ring-2 ring-indigo-200';
+                  }
+                  const safeOpt = opt.replace(/'/g, "\\'");
+                  return `
+                    <button ${wtRevealed ? 'disabled' : ''} onclick="selectWtPartA('${safeOpt}')" class="option-btn w-full text-left px-4 py-3 rounded-xl border text-sm ${cls}">
+                      ${opt}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Part B -->
+            <div class="space-y-2">
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500">${q.partBLabel}</label>
+              ${q.partBType === 'number' ? `
+                <div class="flex items-center gap-3">
+                  <input id="wtNumInput" type="number" step="any" value="${wtUserPartB}" oninput="updateWtNumberInput(this.value)" ${wtRevealed ? 'disabled' : ''} placeholder="Enter number..." class="w-44 px-4 py-3 rounded-xl border border-slate-300 font-mono-math text-base font-bold focus:outline-none focus:ring-2 focus:ring-indigo-400 ${
+                    wtRevealed ? (partBCorrect ? 'bg-emerald-50 border-emerald-500 text-emerald-800' : 'bg-rose-50 border-rose-400 text-rose-800') : ''
+                  }" />
+                  ${wtRevealed ? `<span class="text-sm font-extrabold ${partBCorrect ? 'text-emerald-600' : 'text-rose-600'}">${partBCorrect ? '✓ Spot on!' : 'Answer: ' + q.partBAnswer}</span>` : ''}
+                </div>
+              ` : `
+                <div class="space-y-2">
+                  ${q.partBOptions.map(opt => {
+                    const sel = wtUserPartB === opt;
+                    let cls = 'border-slate-200 bg-white text-slate-800';
+                    if (wtRevealed) {
+                      if (opt === q.partBAnswer) cls = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-bold';
+                      else if (sel) cls = 'border-rose-400 bg-rose-50 text-rose-900';
+                    } else if (sel) {
+                      cls = 'border-indigo-600 bg-indigo-50 text-indigo-900 font-bold ring-2 ring-indigo-200';
+                    }
+                    const safeOpt = opt.replace(/'/g, "\\'");
+                    return `
+                      <button ${wtRevealed ? 'disabled' : ''} onclick="selectWtPartB('${safeOpt}')" class="option-btn w-full text-left px-4 py-3 rounded-xl border text-sm font-mono-math ${cls}">
+                        ${opt}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              `}
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <button onclick="goWtQuestion(${wtIndex - 1})" ${wtIndex === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl text-sm font-bold border border-slate-200 text-slate-700 hover:bg-slate-50 disabled:opacity-40 transition">
+                ← Previous
+              </button>
+              ${!wtRevealed ? `
+                <button onclick="checkWalkthroughAnswer()" class="px-6 py-3 rounded-xl text-sm font-extrabold bg-indigo-600 text-white hover:bg-indigo-700 shadow-md transition">
+                  Check &amp; Reveal Step-by-Step ✨
+                </button>
+              ` : `
+                <button onclick="goWtQuestion(${wtIndex + 1})" ${wtIndex === list.length - 1 ? 'disabled' : ''} class="px-6 py-3 rounded-xl text-sm font-extrabold bg-slate-900 text-white hover:bg-slate-700 disabled:opacity-40 transition">
+                  Next Question →
+                </button>
+              `}
+            </div>
+          </div>
+        </div>
+
+        <!-- Step-by-Step Explanation Drawer -->
+        ${wtRevealed ? `
+          <div class="border-t border-slate-200 bg-gradient-to-b from-slate-50 to-white p-6 fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <h4 class="text-lg font-extrabold text-slate-900">📖 Descriptive Step-by-Step Explanation</h4>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold ${
+                partACorrect && partBCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+              }">
+                ${partACorrect && partBCorrect ? '🎉 Nailed BOTH parts, Abby!' : '💡 Review the steps below — you got this!'}
+              </span>
+            </div>
+            <div class="space-y-3">
+              ${q.steps.map((step, i) => `
+                <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+                  <span class="step-badge rounded-full bg-indigo-600 text-white text-xs font-extrabold flex items-center justify-center mt-0.5">${i + 1}</span>
+                  <div class="text-sm text-slate-700 leading-relaxed">${step}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================
+// 10. VIEW 4: TOPIC PRACTICE TESTS (BY UNIT)
+// ============================================================
+function startPractice(unitId) {
+  activePracticeUnit = unitId;
+  practiceAnswers = {};
+  practiceSubmitted = false;
+  renderCurrentTab();
+}
+function pickPracticeOption(qIdx, opt) {
+  if (practiceSubmitted) return;
+  practiceAnswers[qIdx] = opt;
+  renderCurrentTab();
+}
+function submitPracticeTest() {
+  const qs = PRACTICE_TESTS[activePracticeUnit];
+  let score = 0;
+  qs.forEach((q, i) => {
+    if (practiceAnswers[i] === q.answer) score++;
+  });
+  practiceSubmitted = true;
+  const prev = state.practiceBest[activePracticeUnit];
+  if (!prev || score >= prev.score) {
+    state.practiceBest[activePracticeUnit] = { score, total: qs.length };
+  }
+  saveState();
+  renderCurrentTab();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderPractice() {
+  if (!activePracticeUnit) {
+    return `
+      <div class="space-y-6 fade-in">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900">Topic Practice Tests</h2>
+          <p class="text-sm text-slate-500 mt-1">Test yourself on fresh exam-style questions for each of the 5 units with instant grading &amp; explanations!</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${UNITS.map(u => {
+            const best = state.practiceBest[u.id];
+            const qs = PRACTICE_TESTS[u.id];
+            return `
+              <div class="bg-white rounded-3xl border ${u.border} p-5 card-lift flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between">
+                    <span class="w-11 h-11 rounded-2xl ${u.bgLight} flex items-center justify-center text-2xl">${u.icon}</span>
+                    ${best ? `<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">Best: ${best.score}/${best.total}</span>` : `<span class="px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-xs font-bold">${qs.length} Questions</span>`}
+                  </div>
+                  <h3 class="text-lg font-extrabold text-slate-900 mt-3">${u.name}</h3>
+                  <p class="text-xs text-slate-500 mt-1">Fresh practice quiz covering all key theorems, rules, and algebra equations in ${u.name}.</p>
+                </div>
+                <button onclick="startPractice('${u.id}')" class="mt-5 w-full py-2.5 rounded-xl text-sm font-bold bg-slate-900 text-white hover:bg-indigo-600 transition">
+                  ${best ? 'Retake Quiz →' : 'Start Practice Quiz →'}
+                </button>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  const u = UNITS.find(x => x.id === activePracticeUnit);
+  const qs = PRACTICE_TESTS[activePracticeUnit];
+  let score = 0;
+  if (practiceSubmitted) {
+    qs.forEach((q, i) => { if (practiceAnswers[i] === q.answer) score++; });
+  }
+  const answeredCount = Object.keys(practiceAnswers).length;
+
+  return `
+    <div class="space-y-6 fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button onclick="activePracticeUnit=null; renderCurrentTab();" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">
+          ← All Practice Tests
+        </button>
+        <span class="px-3.5 py-1.5 rounded-full text-xs font-extrabold text-white ${u.badge}">${u.icon} ${u.name} Quiz</span>
+      </div>
+
+      ${practiceSubmitted ? `
+        <div class="rounded-3xl p-6 text-white ${score >= 4 ? 'bg-gradient-to-r from-emerald-600 to-teal-600' : 'bg-gradient-to-r from-indigo-600 to-violet-600'} shadow-lg flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider opacity-85">Quiz Results</div>
+            <h3 class="text-2xl font-extrabold mt-1">You scored ${score} / ${qs.length} (${Math.round(score/qs.length*100)}%)!</h3>
+            <p class="text-sm opacity-90 mt-1">${score === qs.length ? 'Perfect score, Abby! You totally mastered this unit! 🌟' : score >= 4 ? 'Awesome job! Check any missed explanation below to make it 100%.' : 'Great practice! Read the descriptive explanations below and try again.'}</p>
+          </div>
+          <button onclick="startPractice('${u.id}')" class="px-5 py-2.5 rounded-xl bg-white text-slate-900 font-extrabold text-sm hover:bg-slate-100 transition">
+            Try Again 🔄
+          </button>
+        </div>
+      ` : ''}
+
+      <div class="space-y-4">
+        ${qs.map((item, idx) => {
+          const picked = practiceAnswers[idx];
+          const isRight = picked === item.answer;
+          return `
+            <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6">
+              <div class="flex items-start justify-between gap-3">
+                <h4 class="font-bold text-slate-900 text-base leading-relaxed">
+                  <span class="text-indigo-600 font-extrabold mr-1.5">Q${idx + 1}.</span>${item.q}
+                </h4>
+                ${practiceSubmitted ? `<span class="px-2.5 py-1 rounded-full text-xs font-extrabold whitespace-nowrap ${isRight ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${isRight ? '✓ Correct' : '✕ Review'}</span>` : ''}
+              </div>
+              <div class="grid sm:grid-cols-2 gap-2.5 mt-4">
+                ${item.options.map(opt => {
+                  const sel = picked === opt;
+                  let cls = 'border-slate-200 bg-white text-slate-700';
+                  if (practiceSubmitted) {
+                    if (opt === item.answer) cls = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-bold';
+                    else if (sel) cls = 'border-rose-400 bg-rose-50 text-rose-900';
+                  } else if (sel) {
+                    cls = 'border-indigo-600 bg-indigo-50 text-indigo-900 font-bold ring-2 ring-indigo-200';
+                  }
+                  const safeOpt = opt.replace(/'/g, "\\'");
+                  return `
+                    <button ${practiceSubmitted ? 'disabled' : ''} onclick="pickPracticeOption(${idx}, '${safeOpt}')" class="option-btn text-left px-4 py-3 rounded-xl border text-sm ${cls}">
+                      ${opt}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              ${practiceSubmitted ? `
+                <div class="mt-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  <strong class="text-indigo-700">Why?</strong> ${item.explanation}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      ${!practiceSubmitted ? `
+        <div class="flex items-center justify-between bg-white rounded-2xl border border-slate-200 p-4 sticky bottom-3 shadow-lg">
+          <span class="text-sm font-bold text-slate-600">Answered: <strong class="text-indigo-600">${answeredCount} / ${qs.length}</strong></span>
+          <button onclick="submitPracticeTest()" class="px-6 py-3 rounded-xl text-sm font-extrabold bg-indigo-600 text-white hover:bg-indigo-700 shadow transition">
+            Grade My Practice Test ✓
+          </button>
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+// ============================================================
+// 11. VIEW 5: FULL 20-QUESTION FINAL PRACTICE EXAM
+// ============================================================
+function startFinalExam(withTimer) {
+  finalStarted = true;
+  finalSubmitted = false;
+  finalAnswers = {};
+  finalCurrentQ = 0;
+  finalTimerOn = withTimer;
+  finalSeconds = 0;
+  if (finalTimerInterval) clearInterval(finalTimerInterval);
+  if (withTimer) {
+    finalTimerInterval = setInterval(() => {
+      finalSeconds++;
+      const el = document.getElementById('finalTimerDisplay');
+      if (el) el.textContent = formatTime(finalSeconds);
+    }, 1000);
+  }
+  renderCurrentTab();
+}
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+function pickFinalOption(qId, opt) {
+  if (finalSubmitted) return;
+  finalAnswers[qId] = opt;
+  renderCurrentTab();
+}
+function goFinalQ(idx) {
+  finalCurrentQ = Math.max(0, Math.min(FINAL_EXAM_QUESTIONS.length - 1, idx));
+  renderCurrentTab();
+}
+function submitFinalExam() {
+  if (finalTimerInterval) clearInterval(finalTimerInterval);
+  let score = 0;
+  FINAL_EXAM_QUESTIONS.forEach(q => {
+    if (finalAnswers[q.id] === q.answer) score++;
+  });
+  finalSubmitted = true;
+  state.finalAttempts = (state.finalAttempts || 0) + 1;
+  if (!state.finalBest || score >= state.finalBest.score) {
+    state.finalBest = { score, total: FINAL_EXAM_QUESTIONS.length, date: new Date().toLocaleDateString() };
+  }
+  saveState();
+  renderCurrentTab();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderFinalExam() {
+  if (!finalStarted) {
+    return `
+      <div class="max-w-3xl mx-auto bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm fade-in">
+        <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-3xl">🏆</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-4">Abby's Full Geometry Final Practice Exam</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
+          This 20-question comprehensive exam simulates your real Geometry Final — <strong>4 questions from every unit</strong> (Transformations, Congruent Triangles, Angle Relationships, Parallel Lines, and Parallelograms).
+        </p>
+
+        <div class="grid sm:grid-cols-3 gap-3 mt-6">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold text-slate-500 uppercase">Length</div>
+            <div class="text-lg font-extrabold text-slate-900 mt-0.5">20 Questions</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold text-slate-500 uppercase">Best Score</div>
+            <div class="text-lg font-extrabold text-emerald-600 mt-0.5">${state.finalBest ? `${state.finalBest.score}/${state.finalBest.total} (${Math.round(state.finalBest.score/state.finalBest.total*100)}%)` : 'No attempts yet'}</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold text-slate-500 uppercase">Feedback</div>
+            <div class="text-lg font-extrabold text-indigo-600 mt-0.5">Unit Breakdown</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 mt-7">
+          <button onclick="startFinalExam(false)" class="px-6 py-3.5 rounded-2xl bg-indigo-600 text-white font-extrabold text-sm hover:bg-indigo-700 shadow-md transition">
+            Start Exam (Untimed — Relaxed Mode) →
+          </button>
+          <button onclick="startFinalExam(true)" class="px-6 py-3.5 rounded-2xl bg-slate-900 text-white font-bold text-sm hover:bg-slate-700 transition">
+            ⏱️ Start Exam With Timer
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  if (finalSubmitted) {
+    let totalScore = 0;
+    const unitScores = {};
+    UNITS.forEach(u => unitScores[u.id] = { correct: 0, total: 0 });
+    FINAL_EXAM_QUESTIONS.forEach(q => {
+      unitScores[q.unit].total++;
+      if (finalAnswers[q.id] === q.answer) {
+        totalScore++;
+        unitScores[q.unit].correct++;
+      }
+    });
+    const pct = Math.round((totalScore / FINAL_EXAM_QUESTIONS.length) * 100);
+
+    return `
+      <div class="space-y-6 fade-in">
+        <!-- Score Banner -->
+        <div class="rounded-3xl p-6 sm:p-8 text-white ${pct >= 85 ? 'bg-gradient-to-r from-emerald-600 to-teal-600' : pct >= 70 ? 'bg-gradient-to-r from-indigo-600 to-violet-600' : 'bg-gradient-to-r from-amber-500 to-rose-500'} shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full">Final Practice Exam Complete</span>
+              <h2 class="text-3xl font-extrabold mt-3">${totalScore} / ${FINAL_EXAM_QUESTIONS.length} (${pct}%)</h2>
+              <p class="text-sm opacity-95 mt-1">
+                ${pct >= 90 ? 'Outstanding work, Abby! You are 100% ready to ace this final! 🏆' : pct >= 75 ? 'Strong score! Review the highlighted topics below to push this into an A+!' : 'Awesome practice run! Look at your unit breakdown below and revisit those Visual Guides.'}
+                ${finalTimerOn ? ` • Time: ${formatTime(finalSeconds)}` : ''}
+              </p>
+            </div>
+            <button onclick="startFinalExam(${finalTimerOn})" class="px-5 py-3 rounded-2xl bg-white text-slate-900 font-extrabold text-sm hover:bg-slate-100 shadow transition">
+              Retake Final Exam 🔄
+            </button>
+          </div>
+        </div>
+
+        <!-- Topic Breakdown -->
+        <div class="bg-white rounded-3xl border border-slate-200 p-6">
+          <h3 class="text-lg font-extrabold text-slate-900 mb-4">📊 Score Breakdown by Unit</h3>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            ${UNITS.map(u => {
+              const s = unitScores[u.id];
+              const upct = Math.round((s.correct / s.total) * 100);
+              return `
+                <div class="p-4 rounded-2xl border ${upct === 100 ? 'bg-emerald-50 border-emerald-200' : upct >= 75 ? 'bg-indigo-50 border-indigo-200' : 'bg-rose-50 border-rose-200'}">
+                  <div class="text-xs font-extrabold text-slate-600">${u.icon} ${u.short}</div>
+                  <div class="text-2xl font-extrabold text-slate-900 mt-1">${s.correct}/${s.total}</div>
+                  <div class="text-xs font-bold mt-0.5 ${upct === 100 ? 'text-emerald-700' : upct >= 75 ? 'text-indigo-700' : 'text-rose-700'}">
+                    ${upct === 100 ? 'Mastered!' : upct >= 75 ? 'Solid!' : 'Focus Here'}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- Full Review of All 20 Questions -->
+        <div class="space-y-4">
+          <h3 class="text-xl font-extrabold text-slate-900">📝 Full Answer Review &amp; Explanations</h3>
+          ${FINAL_EXAM_QUESTIONS.map((q, idx) => {
+            const picked = finalAnswers[q.id];
+            const ok = picked === q.answer;
+            const u = UNITS.find(x => x.id === q.unit);
+            return `
+              <div class="bg-white rounded-3xl border ${ok ? 'border-emerald-200' : 'border-rose-200'} p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <span class="text-xs font-extrabold px-2.5 py-1 rounded-full ${u.bgLight} ${u.text}">${u.icon} ${u.name}</span>
+                  <span class="text-xs font-extrabold px-2.5 py-1 rounded-full ${ok ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${ok ? '✓ Correct' : '✕ Missed'}</span>
+                </div>
+                <p class="font-bold text-slate-900 text-sm sm:text-base"><span class="text-indigo-600 font-extrabold">Q${idx + 1}.</span> ${q.q}</p>
+                <div class="mt-3 text-xs sm:text-sm space-y-1">
+                  <div>Your answer: <strong class="${ok ? 'text-emerald-700' : 'text-rose-600'}">${picked || 'Unanswered'}</strong></div>
+                  ${!ok ? `<div>Correct answer: <strong class="text-emerald-700">${q.answer}</strong></div>` : ''}
+                </div>
+                <div class="mt-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  <strong class="text-indigo-700">Explanation:</strong> ${q.explanation}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  // Active Exam Taking Screen
+  const q = FINAL_EXAM_QUESTIONS[finalCurrentQ];
+  const u = UNITS.find(x => x.id === q.unit);
+  const answeredCnt = Object.keys(finalAnswers).length;
+
+  return `
+    <div class="space-y-5 fade-in">
+      <!-- Exam Top Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 rounded-full text-xs font-extrabold text-white ${u.badge}">${u.icon} ${u.name}</span>
+          <span class="text-sm font-extrabold text-slate-900">Question ${finalCurrentQ + 1} of ${FINAL_EXAM_QUESTIONS.length}</span>
+        </div>
+        <div class="flex items-center gap-4">
+          ${finalTimerOn ? `<span class="font-mono-math text-sm font-bold text-slate-700">⏱️ <span id="finalTimerDisplay">${formatTime(finalSeconds)}</span></span>` : ''}
+          <span class="text-xs font-bold text-slate-500">Answered: <strong class="text-indigo-600">${answeredCnt}/20</strong></span>
+        </div>
+      </div>
+
+      <!-- Navigator Palette -->
+      <div class="flex flex-wrap gap-1.5">
+        ${FINAL_EXAM_QUESTIONS.map((item, idx) => {
+          const active = idx === finalCurrentQ;
+          const ans = !!finalAnswers[item.id];
+          return `
+            <button onclick="goFinalQ(${idx})" class="w-9 h-9 rounded-xl text-xs font-extrabold border transition ${
+              active ? 'bg-indigo-600 text-white border-indigo-600 scale-105 shadow' :
+              ans ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'
+            }">${idx + 1}</button>
+          `;
+        }).join('')}
+      </div>
+
+      <!-- Active Question Card -->
+      <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-relaxed">${q.q}</h3>
+        <div class="grid sm:grid-cols-2 gap-3 mt-6">
+          ${q.options.map(opt => {
+            const sel = finalAnswers[q.id] === opt;
+            const safeOpt = opt.replace(/'/g, "\\'");
+            return `
+              <button onclick="pickFinalOption('${q.id}', '${safeOpt}')" class="option-btn text-left px-5 py-4 rounded-2xl border text-sm font-semibold ${
+                sel ? 'border-indigo-600 bg-indigo-50 text-indigo-900 font-bold ring-2 ring-indigo-200' : 'border-slate-200 bg-white text-slate-800'
+              }">
+                ${opt}
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 mt-8 pt-5 border-t border-slate-100">
+          <button onclick="goFinalQ(${finalCurrentQ - 1})" ${finalCurrentQ === 0 ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl text-sm font-bold border border-slate-200 text-slate-700 hover:bg-slate-50 disabled:opacity-40">
+            ← Previous
+          </button>
+          <div class="flex items-center gap-3">
+            ${finalCurrentQ < FINAL_EXAM_QUESTIONS.length - 1 ? `
+              <button onclick="goFinalQ(${finalCurrentQ + 1})" class="px-5 py-2.5 rounded-xl text-sm font-extrabold bg-slate-900 text-white hover:bg-slate-700">
+                Next Question →
+              </button>
+            ` : ''}
+            <button onclick="submitFinalExam()" class="px-6 py-2.5 rounded-xl text-sm font-extrabold bg-emerald-600 text-white hover:bg-emerald-700 shadow">
+              Submit Final Exam (${answeredCnt}/20) ✓
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// Initialize App
+renderCurrentTab();
+</script>
+</body>
+</html>
