@@ -1,0 +1,2121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eli Zarabi's Western States Study Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-display: 'Fredoka', system-ui, -apple-system, sans-serif;
+      --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
+    }
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(160deg, #fffbeb 0%, #f0f9ff 45%, #ecfdf5 100%);
+      min-height: 100vh;
+      color: #1e293b;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: var(--font-display);
+    }
+    /* Map interactivity */
+    .state-shape {
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+      stroke: #ffffff;
+      stroke-width: 2.2;
+      stroke-linejoin: round;
+    }
+    .state-shape:hover {
+      filter: brightness(1.08) drop-shadow(0 4px 8px rgba(15, 23, 42, 0.22));
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .state-selected {
+      stroke: #0f172a !important;
+      stroke-width: 3.4 !important;
+      filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.7));
+    }
+    .state-pulse {
+      animation: pulseGlow 1.5s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.65)); }
+      50% { filter: drop-shadow(0 0 14px rgba(245, 158, 11, 1)); }
+    }
+    .state-correct {
+      fill: #10b981 !important;
+      stroke: #064e3b !important;
+      stroke-width: 3 !important;
+    }
+    .state-wrong {
+      fill: #ef4444 !important;
+      animation: shakeAnim 0.4s ease-in-out;
+    }
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    /* 3D Flashcard Flip */
+    .perspective-1000 { perspective: 1000px; }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+    /* Confetti */
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -12px;
+      z-index: 9999;
+      pointer-events: none;
+      animation: confettiFall 2.4s ease-out forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+    /* Smooth fade */
+    .tab-panel { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom scrollbar for pill nav */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="pb-16">
+
+  <!-- TOP HEADER & PROGRESS DASHBOARD -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand / Personalized Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 flex items-center justify-center shadow-md text-white shrink-0">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor" fill-opacity="0.3"></polygon>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">Eli Zarabi's Western States Hub</h1>
+              <span class="hidden sm:inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">13 States & Capitals</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 font-semibold">Master every Western state, capital & map spot!</p>
+          </div>
+        </div>
+
+        <!-- Live Stats + Reset -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 px-2.5 py-1.5 rounded-xl" title="States you marked as mastered">
+            <span class="text-base">⭐</span>
+            <div class="leading-none">
+              <div class="text-[10px] font-bold uppercase text-emerald-700">Mastered</div>
+              <div class="text-sm font-extrabold text-emerald-900"><span id="stat-mastered">0</span>/13</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-2.5 py-1.5 rounded-xl" title="Total XP earned studying & playing">
+            <span class="text-base">⚡</span>
+            <div class="leading-none">
+              <div class="text-[10px] font-bold uppercase text-amber-700">Eli's XP</div>
+              <div class="text-sm font-extrabold text-amber-900" id="stat-xp">0</div>
+            </div>
+          </div>
+          <div class="hidden md:flex items-center gap-1.5 bg-indigo-50 border border-indigo-200 px-2.5 py-1.5 rounded-xl" title="Best Final Exam Score">
+            <span class="text-base">🏆</span>
+            <div class="leading-none">
+              <div class="text-[10px] font-bold uppercase text-indigo-700">Best Exam</div>
+              <div class="text-sm font-extrabold text-indigo-900" id="stat-exam">--</div>
+            </div>
+          </div>
+          <button onclick="openResetModal()" class="text-xs font-bold px-2.5 py-2 rounded-xl border border-slate-200 text-slate-500 hover:text-rose-600 hover:border-rose-200 hover:bg-rose-50 transition" title="Reset saved progress">
+            ↺ Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Pills -->
+      <nav class="mt-3 flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="main-nav">
+        <button data-tab="explore" onclick="switchTab('explore')" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold transition flex items-center gap-1.5">
+          <span>🗺️</span> Explore & Learn
+        </button>
+        <button data-tab="games" onclick="switchTab('games')" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold transition flex items-center gap-1.5">
+          <span>🎮</span> Arcade Games
+        </button>
+        <button data-tab="walkthrough" onclick="switchTab('walkthrough')" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold transition flex items-center gap-1.5">
+          <span>🧭</span> Step-by-Step Guide
+        </button>
+        <button data-tab="flashcards" onclick="switchTab('flashcards')" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold transition flex items-center gap-1.5">
+          <span>🃏</span> Flashcards & Spelling
+        </button>
+        <button data-tab="unitquiz" onclick="switchTab('unitquiz')" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold transition flex items-center gap-1.5">
+          <span>📝</span> Unit Practice Tests
+        </button>
+        <button data-tab="finalexam" onclick="switchTab('finalexam')" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold transition flex items-center gap-1.5">
+          <span>🏆</span> Final Practice Exam
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="max-w-6xl mx-auto px-3 sm:px-6 pt-5">
+
+    <!-- ==================== TAB 1: EXPLORE & LEARN ==================== -->
+    <section id="tab-explore" class="tab-panel space-y-6">
+      <!-- Welcome / Mission Banner -->
+      <div class="bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 rounded-3xl p-5 sm:p-6 text-white shadow-lg relative overflow-hidden">
+        <div class="absolute -right-8 -top-8 w-40 h-40 bg-white/10 rounded-full blur-xl"></div>
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-1.5 bg-white/20 backdrop-blur px-3 py-1 rounded-full text-xs font-bold mb-2">
+              <span>🚀</span> Eli's Mission: Conquer All 13 Western States!
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold">Tap Any State on the Map to Unlock Its Secrets</h2>
+            <p class="text-sky-100 text-sm sm:text-base mt-1 max-w-2xl">
+              We split the West into <strong>3 easy teams</strong>: <span class="underline decoration-sky-300">Pacific Coast & Islands (5)</span>, <span class="underline decoration-emerald-300">Northern Mountains (4)</span>, and the famous <span class="underline decoration-amber-300">Four Corners (4)</span>. Learn the memory trick for each one!
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button onclick="switchTab('games')" class="px-4 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-sm shadow transition">
+              🎮 Play Map Game
+            </button>
+            <button onclick="switchTab('walkthrough')" class="px-4 py-2.5 rounded-2xl bg-white/20 hover:bg-white/30 text-white font-bold text-sm border border-white/30 transition">
+              🧭 Start Walkthrough
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Map + Selected State Visual Dossier -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Map Card -->
+        <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-lg font-bold text-slate-800">Interactive Western States Map</h3>
+              <p class="text-xs text-slate-500 font-semibold">Click any state to learn its capital, memory hook & trap alert!</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="inline-flex items-center gap-1.5 text-xs font-bold bg-slate-100 px-2.5 py-1.5 rounded-xl cursor-pointer select-none">
+                <input type="checkbox" id="toggle-map-abbr" checked onchange="renderExploreMap()" class="rounded text-blue-600">
+                <span>State Codes</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 text-xs font-bold bg-slate-100 px-2.5 py-1.5 rounded-xl cursor-pointer select-none">
+                <input type="checkbox" id="toggle-map-cap" onchange="renderExploreMap()" class="rounded text-blue-600">
+                <span>Show Capitals</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- SVG Map Container -->
+          <div id="explore-map-container" class="w-full bg-gradient-to-b from-sky-50/70 to-blue-50/40 rounded-2xl border border-sky-100 p-2"></div>
+
+          <!-- Color Legend -->
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-sky-400 inline-block"></span> Pacific & Islands (5)</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-emerald-400 inline-block"></span> Northern Mountains (4)</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-amber-400 inline-block"></span> Four Corners (4)</span>
+            </div>
+            <span class="text-amber-700 bg-amber-50 px-2 py-0.5 rounded-lg border border-amber-200">⭐ Gold Star = Four Corners Point!</span>
+          </div>
+        </div>
+
+        <!-- Selected State Card -->
+        <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 shadow-sm p-5" id="explore-detail-card">
+          <!-- Dynamically rendered -->
+        </div>
+      </div>
+
+      <!-- 3 Color-Coded Visual Unit Guides -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-xl font-bold text-slate-800">Study by Team (3 Easy Units)</h3>
+            <p class="text-sm text-slate-500 font-semibold">Click any state card to jump to it on the map or mark it as mastered!</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button onclick="filterExploreUnit('all')" id="unit-filter-all" class="unit-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-white">All (13)</button>
+            <button onclick="filterExploreUnit('pacific')" id="unit-filter-pacific" class="unit-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-100 text-sky-800">🌊 Pacific (5)</button>
+            <button onclick="filterExploreUnit('mountain')" id="unit-filter-mountain" class="unit-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-800">🏔️ Mountains (4)</button>
+            <button onclick="filterExploreUnit('fourcorners')" id="unit-filter-fourcorners" class="unit-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-100 text-amber-800">🌵 Four Corners (4)</button>
+          </div>
+        </div>
+        <div id="explore-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: ARCADE GAMES ==================== -->
+    <section id="tab-games" class="tab-panel hidden space-y-5">
+      <!-- Game Selector Pills -->
+      <div class="bg-white rounded-3xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">🎮 Eli's Western States Arcade</h2>
+          <p class="text-xs sm:text-sm text-slate-500 font-semibold">Play games to lock every state & capital into your brain!</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="selectGame('mapblitz')" id="game-btn-mapblitz" class="game-mode-btn px-4 py-2 rounded-2xl text-sm font-bold transition">🗺️ Map Blitz</button>
+          <button onclick="selectGame('matchrace')" id="game-btn-matchrace" class="game-mode-btn px-4 py-2 rounded-2xl text-sm font-bold transition">⚡ Capital Match Race</button>
+          <button onclick="selectGame('trapbuster')" id="game-btn-trapbuster" class="game-mode-btn px-4 py-2 rounded-2xl text-sm font-bold transition">🚨 Beat the City Trap</button>
+        </div>
+      </div>
+
+      <!-- GAME 1: MAP BLITZ -->
+      <div id="game-mapblitz" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-800">🗺️ Map Blitz: Find It on the Map!</h3>
+            <p class="text-xs sm:text-sm text-slate-500 font-semibold">Read the mission below and click the right state on the map!</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="mapblitz-mode" onchange="startMapBlitz()" class="text-xs sm:text-sm font-bold bg-slate-100 border border-slate-200 rounded-xl px-3 py-2">
+              <option value="mixed">Mode: Mixed (States & Capitals)</option>
+              <option value="capital">Mode: Capital → Click State</option>
+              <option value="state">Mode: State Name → Click State</option>
+            </select>
+            <button onclick="startMapBlitz()" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm">🔄 New Round</button>
+          </div>
+        </div>
+
+        <!-- Scoreboard -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
+          <div class="bg-blue-50 border border-blue-200 rounded-2xl p-3 text-center">
+            <div class="text-[11px] font-bold uppercase text-blue-600">Progress</div>
+            <div class="text-lg font-extrabold text-blue-900"><span id="mb-progress">1</span> / 13</div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-center">
+            <div class="text-[11px] font-bold uppercase text-emerald-600">Score</div>
+            <div class="text-lg font-extrabold text-emerald-900" id="mb-score">0</div>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-center">
+            <div class="text-[11px] font-bold uppercase text-amber-600">Streak 🔥</div>
+            <div class="text-lg font-extrabold text-amber-900" id="mb-streak">0</div>
+          </div>
+          <div class="bg-purple-50 border border-purple-200 rounded-2xl p-3 text-center">
+            <div class="text-[11px] font-bold uppercase text-purple-600">Best Score</div>
+            <div class="text-lg font-extrabold text-purple-900" id="mb-best">0</div>
+          </div>
+        </div>
+
+        <!-- Prompt Banner -->
+        <div id="mb-prompt-box" class="bg-gradient-to-r from-indigo-600 to-blue-600 text-white rounded-2xl p-4 mb-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-indigo-200" id="mb-prompt-label">TARGET MISSION</div>
+            <div class="text-xl sm:text-2xl font-extrabold" id="mb-prompt-text">Loading...</div>
+          </div>
+          <button onclick="showMapBlitzHint()" class="px-3.5 py-2 rounded-xl bg-white/20 hover:bg-white/30 text-xs font-bold border border-white/30 shrink-0">💡 Need a Hint?</button>
+        </div>
+        <div id="mb-feedback" class="hidden rounded-2xl p-3 mb-4 text-sm font-bold"></div>
+
+        <!-- Game Map -->
+        <div class="max-w-3xl mx-auto bg-gradient-to-b from-sky-50/80 to-indigo-50/40 rounded-2xl border border-sky-100 p-2" id="mapblitz-svg-wrap"></div>
+      </div>
+
+      <!-- GAME 2: CAPITAL MATCH RACE -->
+      <div id="game-matchrace" class="hidden bg-white rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-800">⚡ Capital Match Race</h3>
+            <p class="text-xs sm:text-sm text-slate-500 font-semibold">Tap a <strong>State</strong> card and then tap its matching <strong>Capital</strong> card as fast as you can!</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="match-unit-select" onchange="startMatchRace()" class="text-xs sm:text-sm font-bold bg-slate-100 border border-slate-200 rounded-xl px-3 py-2">
+              <option value="random6">Quick Round (6 Pairs)</option>
+              <option value="pacific">Pacific & Islands (5 Pairs)</option>
+              <option value="mountain">Northern Mountains (4 Pairs)</option>
+              <option value="fourcorners">Four Corners (4 Pairs)</option>
+              <option value="all13">Boss Round (All 13 Pairs!)</option>
+            </select>
+            <button onclick="startMatchRace()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm">🔄 Restart Race</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5 mb-4">
+          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3 text-center">
+            <div class="text-[11px] font-bold uppercase text-sky-600">Pairs Found</div>
+            <div class="text-lg font-extrabold text-sky-900" id="mr-pairs">0 / 6</div>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-center">
+            <div class="text-[11px] font-bold uppercase text-amber-600">Timer ⏱️</div>
+            <div class="text-lg font-extrabold text-amber-900" id="mr-timer">0.0s</div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-center">
+            <div class="text-[11px] font-bold uppercase text-emerald-600">Accuracy</div>
+            <div class="text-lg font-extrabold text-emerald-900" id="mr-acc">100%</div>
+          </div>
+        </div>
+
+        <div id="mr-banner" class="hidden rounded-2xl p-4 mb-4 bg-emerald-50 border border-emerald-200 text-emerald-900 text-center"></div>
+        <div id="mr-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+      </div>
+
+      <!-- GAME 3: BEAT THE CITY TRAP -->
+      <div id="game-trapbuster" class="hidden bg-white rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-800">🚨 Beat the Big-City Trap!</h3>
+            <p class="text-xs sm:text-sm text-slate-500 font-semibold">Teachers LOVE putting famous cities like Las Vegas or Seattle as fake answers. Can Eli spot the REAL capital every time?</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="bg-rose-50 border border-rose-200 px-3 py-1.5 rounded-xl text-xs font-extrabold text-rose-800">Streak: <span id="tb-streak">0</span> 🔥 (Best: <span id="tb-best">0</span>)</div>
+            <button onclick="startTrapBuster()" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold">🔄 New Run</button>
+          </div>
+        </div>
+
+        <div id="tb-stage" class="max-w-xl mx-auto"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: STEP-BY-STEP WALKTHROUGH ==================== -->
+    <section id="tab-walkthrough" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">🧭 Step-by-Step Guided Walkthrough</h2>
+            <p class="text-xs sm:text-sm text-slate-500 font-semibold">Walk through all 13 Western States + 2 bonus geography challenges one by one. Answer first, then unlock the visual step-by-step explanation!</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200 px-3 py-1.5 rounded-xl">
+              Completed: <span id="wt-done-count">0</span> / 15
+            </span>
+          </div>
+        </div>
+
+        <!-- Question Progress Dots -->
+        <div id="wt-dots" class="flex flex-wrap gap-1.5 mb-5"></div>
+
+        <!-- Main Walkthrough Stage -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Left: Question & Answer Area -->
+          <div class="lg:col-span-7 space-y-4">
+            <div id="wt-question-card" class="bg-slate-50 rounded-2xl border border-slate-200 p-5"></div>
+            <div id="wt-explanation-card" class="hidden bg-gradient-to-br from-emerald-50 to-teal-50 rounded-2xl border border-emerald-200 p-5 space-y-3"></div>
+            <div class="flex items-center justify-between pt-1">
+              <button onclick="wtMove(-1)" id="wt-prev-btn" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-sm font-bold text-slate-700 disabled:opacity-40">← Previous</button>
+              <span class="text-xs font-bold text-slate-500" id="wt-counter">Question 1 of 15</span>
+              <button onclick="wtMove(1)" id="wt-next-btn" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-sm">Next Question →</button>
+            </div>
+          </div>
+
+          <!-- Right: Live Visual Map Spotlight -->
+          <div class="lg:col-span-5 bg-sky-50/60 rounded-2xl border border-sky-100 p-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-700 mb-2 flex items-center justify-between">
+              <span>📍 Map Spotlight</span>
+              <span id="wt-map-badge" class="bg-white px-2 py-0.5 rounded-lg border border-sky-200 text-sky-800">Visual Clue</span>
+            </div>
+            <div id="wt-map-container"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: FLASHCARDS & SPELLING DRILL ==================== -->
+    <section id="tab-flashcards" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Flashcards Column -->
+        <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 shadow-sm p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-xl font-bold text-slate-900">🃏 Interactive 3D Flashcards</h2>
+              <p class="text-xs text-slate-500 font-semibold">Tap the card (or press Space) to flip & see the memory trick!</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <select id="fc-unit" onchange="initFlashcards()" class="text-xs font-bold bg-slate-100 border border-slate-200 rounded-xl px-2.5 py-1.5">
+                <option value="all">All 13 States</option>
+                <option value="learning">Still Learning Only</option>
+                <option value="pacific">Pacific & Islands (5)</option>
+                <option value="mountain">Northern Mountains (4)</option>
+                <option value="fourcorners">Four Corners (4)</option>
+              </select>
+              <select id="fc-mode" onchange="renderFlashcard()" class="text-xs font-bold bg-slate-100 border border-slate-200 rounded-xl px-2.5 py-1.5">
+                <option value="s2c">State → Capital</option>
+                <option value="c2s">Capital → State</option>
+                <option value="map">Map Shape → Both</option>
+              </select>
+              <button onclick="shuffleFlashcards()" class="text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 px-2.5 py-1.5 rounded-xl">🔀 Shuffle</button>
+            </div>
+          </div>
+
+          <!-- 3D Flip Card -->
+          <div class="perspective-1000 w-full h-80 sm:h-84 cursor-pointer select-none" onclick="flipCard()" id="fc-wrapper">
+            <div class="flip-card w-full h-full" id="fc-card">
+              <div class="flip-card-inner">
+                <div class="flip-card-front rounded-3xl border-2 border-blue-200 bg-gradient-to-br from-white via-sky-50 to-blue-50 p-6 flex flex-col items-center justify-center text-center shadow-inner" id="fc-front"></div>
+                <div class="flip-card-back rounded-3xl border-2 border-emerald-300 bg-gradient-to-br from-emerald-50 via-white to-amber-50 p-6 flex flex-col items-center justify-center text-center shadow-inner" id="fc-back"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
+            <button onclick="fcMove(-1)" class="px-4 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-sm font-bold">← Prev</button>
+            <div class="flex items-center gap-2">
+              <button onclick="markFlashcardMastery(false)" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs sm:text-sm font-bold">🔁 Still Learning</button>
+              <button onclick="markFlashcardMastery(true)" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold">✅ I Know This!</button>
+            </div>
+            <button onclick="fcMove(1)" class="px-4 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-sm font-bold">Next →</button>
+          </div>
+          <div class="mt-3 text-center text-xs font-bold text-slate-400" id="fc-progress">Card 1 of 13</div>
+        </div>
+
+        <!-- Capital Spelling Drill Column -->
+        <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <h2 class="text-xl font-bold text-slate-900">✍️ Capital Spelling Gym</h2>
+                <p class="text-xs text-slate-500 font-semibold">Practice spelling tricky ones like <em>Cheyenne</em>, <em>Juneau</em> & <em>Phoenix</em>!</p>
+              </div>
+              <span class="text-xs font-extrabold bg-purple-100 text-purple-800 px-2.5 py-1 rounded-xl">Streak: <span id="sp-streak">0</span></span>
+            </div>
+
+            <div id="spelling-card" class="bg-gradient-to-b from-purple-50/80 to-indigo-50/50 rounded-2xl border border-purple-200 p-5 text-center space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-purple-600">Type the Capital of</div>
+              <div class="text-3xl font-extrabold text-slate-900" id="sp-state-name">Wyoming</div>
+              <div class="text-xs font-bold text-slate-500" id="sp-state-clue">The Equality State • Hint: 8 letters</div>
+              <div class="text-lg font-mono tracking-widest font-bold text-indigo-600 min-h-[28px]" id="sp-hint-letters"></div>
+
+              <div class="flex gap-2">
+                <input type="text" id="sp-input" autocomplete="off" placeholder="Type capital here..." class="w-full px-4 py-3 rounded-xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none font-bold text-center text-base bg-white" onkeydown="if(event.key==='Enter') checkSpelling()">
+              </div>
+              <div class="flex gap-2 justify-center">
+                <button onclick="checkSpelling()" class="flex-1 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm shadow-sm">Check Spelling</button>
+                <button onclick="revealSpellingLetter()" class="px-3.5 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs">💡 Hint</button>
+                <button onclick="nextSpellingWord()" class="px-3.5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs">Skip →</button>
+              </div>
+              <div id="sp-feedback" class="hidden rounded-xl p-2.5 text-sm font-bold"></div>
+            </div>
+          </div>
+
+          <!-- Quick Reference Tricky Spellings -->
+          <div class="mt-4 bg-amber-50/80 border border-amber-200 rounded-2xl p-3.5">
+            <div class="text-xs font-extrabold text-amber-900 uppercase mb-1.5">🧠 Eli's Tricky Spelling Cheat Sheet</div>
+            <div class="grid grid-cols-2 gap-1.5 text-xs font-bold text-slate-700">
+              <div>• <strong>Chey-enne</strong> (WY)</div>
+              <div>• <strong>Jun-eau</strong> (AK)</div>
+              <div>• <strong>Phoe-nix</strong> (AZ)</div>
+              <div>• <strong>Sac-ra-men-to</strong> (CA)</div>
+              <div>• <strong>Ho-no-lu-lu</strong> (HI)</div>
+              <div>• <strong>O-lym-pi-a</strong> (WA)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: UNIT PRACTICE TESTS ==================== -->
+    <section id="tab-unitquiz" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">📝 Practice Tests by Unit</h2>
+        <p class="text-xs sm:text-sm text-slate-500 font-semibold mt-0.5">Master one Western team at a time with instant grading and explanations!</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+          <!-- Unit 1 Card -->
+          <div class="rounded-2xl border-2 border-sky-200 bg-sky-50/60 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-2xl">🌊</span>
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-white text-sky-800 border border-sky-200">Best: <span id="best-unit-pacific">--</span></span>
+              </div>
+              <h3 class="text-lg font-bold text-sky-950 mt-2">Unit 1: Pacific & Islands</h3>
+              <p class="text-xs font-semibold text-sky-800/80 mt-1">Washington, Oregon, California, Alaska, Hawaii (8 Questions)</p>
+            </div>
+            <button onclick="startUnitQuiz('pacific')" class="mt-4 w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-sm">Start Pacific Quiz →</button>
+          </div>
+
+          <!-- Unit 2 Card -->
+          <div class="rounded-2xl border-2 border-emerald-200 bg-emerald-50/60 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-2xl">🏔️</span>
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-white text-emerald-800 border border-emerald-200">Best: <span id="best-unit-mountain">--</span></span>
+              </div>
+              <h3 class="text-lg font-bold text-emerald-950 mt-2">Unit 2: Northern Mountains</h3>
+              <p class="text-xs font-semibold text-emerald-800/80 mt-1">Idaho, Montana, Wyoming, Nevada (8 Questions)</p>
+            </div>
+            <button onclick="startUnitQuiz('mountain')" class="mt-4 w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm">Start Mountains Quiz →</button>
+          </div>
+
+          <!-- Unit 3 Card -->
+          <div class="rounded-2xl border-2 border-amber-200 bg-amber-50/60 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-2xl">🌵</span>
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-white text-amber-800 border border-amber-200">Best: <span id="best-unit-fourcorners">--</span></span>
+              </div>
+              <h3 class="text-lg font-bold text-amber-950 mt-2">Unit 3: Four Corners</h3>
+              <p class="text-xs font-semibold text-amber-800/80 mt-1">Utah, Colorado, Arizona, New Mexico (8 Questions)</p>
+            </div>
+            <button onclick="startUnitQuiz('fourcorners')" class="mt-4 w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-sm">Start Four Corners Quiz →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Unit Quiz Stage -->
+      <div id="unit-quiz-stage" class="hidden bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6"></div>
+    </section>
+
+    <!-- ==================== TAB 6: FULL FINAL PRACTICE EXAM ==================== -->
+    <section id="tab-finalexam" class="tab-panel hidden space-y-5">
+      <div id="final-exam-intro" class="bg-gradient-to-br from-indigo-700 via-purple-700 to-fuchsia-700 rounded-3xl p-6 sm:p-8 text-white shadow-lg">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-1.5 bg-white/20 px-3 py-1 rounded-full text-xs font-bold mb-3">
+            <span>🏆</span> Official Practice Test Mode
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold">Eli's Full Western States Final Exam</h2>
+          <p class="text-indigo-100 text-sm sm:text-base mt-2">
+            Ready to crush the real test? This <strong>20-question Final Practice Exam</strong> tests every single one of the 13 Western States — including State → Capital, Capital → State, Visual Map Identification, and Spelling!
+          </p>
+          <div class="mt-4 grid grid-cols-3 gap-3 max-w-md text-center">
+            <div class="bg-white/15 rounded-2xl p-2.5">
+              <div class="text-xl font-extrabold">20</div>
+              <div class="text-[11px] font-bold text-indigo-100">Questions</div>
+            </div>
+            <div class="bg-white/15 rounded-2xl p-2.5">
+              <div class="text-xl font-extrabold">13/13</div>
+              <div class="text-[11px] font-bold text-indigo-100">States Covered</div>
+            </div>
+            <div class="bg-white/15 rounded-2xl p-2.5">
+              <div class="text-xl font-extrabold" id="exam-intro-best">--</div>
+              <div class="text-[11px] font-bold text-indigo-100">Best Score</div>
+            </div>
+          </div>
+          <button onclick="startFinalExam()" class="mt-6 px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-base shadow-lg transition">
+            🚀 Start Final Practice Exam
+          </button>
+        </div>
+      </div>
+
+      <div id="final-exam-stage" class="hidden bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6"></div>
+    </section>
+
+  </main>
+
+  <!-- RESET CONFIRMATION MODAL -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 text-center space-y-4">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-3xl">↺</div>
+      <h3 class="text-xl font-bold text-slate-900">Reset Eli's Progress?</h3>
+      <p class="text-sm text-slate-600 font-semibold">This will clear mastered states, XP, high scores, and quiz history so you can start fresh.</p>
+      <div class="flex gap-2 pt-2">
+        <button onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 font-bold text-sm text-slate-700 hover:bg-slate-50">Cancel</button>
+        <button onclick="confirmResetProgress()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT APPLICATION -->
+  <script>
+    // =========================================================================
+    // 1. MASTER DATASET: ALL 13 WESTERN STATES & CAPITALS
+    // =========================================================================
+    const STATES_DATA = [
+      {
+        code: 'WA', name: 'Washington', capital: 'Olympia', unit: 'pacific', unitName: 'Pacific & Islands',
+        pronunciation: 'oh-LIM-pee-uh', nickname: 'The Evergreen State', emoji: '🌲',
+        trapCity: 'Seattle',
+        mnemonic: 'WASH your hands before winning gold at the OLYMPics! (Washington → Olympia)',
+        fact: 'Top-left corner of the contiguous U.S.! Famous for giant evergreen forests and Mt. Rainier. Don’t fall for Seattle!',
+        polygon: '185,25 265,25 265,102 225,98 180,95',
+        lx: 223, ly: 63
+      },
+      {
+        code: 'OR', name: 'Oregon', capital: 'Salem', unit: 'pacific', unitName: 'Pacific & Islands',
+        pronunciation: 'SAY-lum', nickname: 'The Beaver State', emoji: '🦫',
+        trapCity: 'Portland',
+        mnemonic: 'SAIL on down the Oregon Trail! SAIL ’em → SALEM!',
+        fact: 'Right beneath Washington along the Pacific Ocean. Home to Crater Lake, the deepest lake in America.',
+        polygon: '180,95 225,98 265,102 258,138 265,185 225,185 162,185',
+        lx: 215, ly: 145
+      },
+      {
+        code: 'CA', name: 'California', capital: 'Sacramento', unit: 'pacific', unitName: 'Pacific & Islands',
+        pronunciation: 'sak-ruh-MEN-toh', nickname: 'The Golden State', emoji: '🌉',
+        trapCity: 'Los Angeles',
+        mnemonic: 'Pack a SACK of California Gold! SACK → SACramento!',
+        fact: 'Long curved coastline on the Pacific! The 1849 Gold Rush happened right near Sacramento (not LA or San Francisco!).',
+        polygon: '162,185 225,185 225,240 310,335 296,378 245,375 192,325 162,255',
+        lx: 215, ly: 294
+      },
+      {
+        code: 'AK', name: 'Alaska', capital: 'Juneau', unit: 'pacific', unitName: 'Pacific & Islands',
+        pronunciation: 'JOO-noh', nickname: 'The Last Frontier', emoji: '🐻‍❄️',
+        trapCity: 'Anchorage',
+        mnemonic: 'Do YOU KNOW the biggest state in the U.S.? JUNEAU!',
+        fact: 'The largest U.S. state! You can’t even drive to Juneau — you have to take a boat or an airplane to reach it!',
+        isInset: 'AK',
+        polygon: '52,282 78,274 102,282 104,322 128,342 120,348 100,330 88,325 74,330 56,338 38,344 48,332 60,324 52,314 36,314 34,300 48,296',
+        lx: 78, ly: 308
+      },
+      {
+        code: 'HI', name: 'Hawaii', capital: 'Honolulu', unit: 'pacific', unitName: 'Pacific & Islands',
+        pronunciation: 'hon-oh-LOO-loo', nickname: 'The Aloha State', emoji: '🌺',
+        trapCity: 'Maui',
+        mnemonic: 'Say HI at a Hawaiian LUAU → Hono-LU-LU!',
+        fact: 'The only U.S. state made completely of islands in the Pacific Ocean! Honolulu sits on the island of Oahu.',
+        isInset: 'HI',
+        lx: 80, ly: 394
+      },
+      {
+        code: 'ID', name: 'Idaho', capital: 'Boise', unit: 'mountain', unitName: 'Northern Mountains',
+        pronunciation: 'BOY-see', nickname: 'The Gem State', emoji: '🥔',
+        trapCity: 'Idaho Falls',
+        mnemonic: 'BOYS love Idaho french fries! BOYS → BOISE!',
+        fact: 'Easy to spot because of its tall chimney-shaped panhandle tucked right between Washington and Montana.',
+        polygon: '265,25 288,25 288,72 312,105 318,128 365,128 365,185 265,185 258,138 265,102',
+        lx: 306, ly: 155
+      },
+      {
+        code: 'MT', name: 'Montana', capital: 'Helena', unit: 'mountain', unitName: 'Northern Mountains',
+        pronunciation: 'HEL-eh-nuh', nickname: 'Big Sky Country', emoji: '🏔️',
+        trapCity: 'Billings',
+        mnemonic: 'A hiker named HELEN climbed a MONTain in Montana! HELEN → HELENA!',
+        fact: 'Huge northern state right on the Canadian border! Its name comes from the Spanish word montaña (mountain).',
+        polygon: '288,25 495,25 495,128 365,128 318,128 312,105 288,72',
+        lx: 404, ly: 78
+      },
+      {
+        code: 'WY', name: 'Wyoming', capital: 'Cheyenne', unit: 'mountain', unitName: 'Northern Mountains',
+        pronunciation: 'shy-ANN', nickname: 'The Equality State', emoji: '🦬',
+        trapCity: 'Casper',
+        mnemonic: 'WHY is ANNE so SHY? WHY-oming → SHY-ANNE (Cheyenne)!',
+        fact: 'A nearly perfect rectangle right below Montana! Home to Yellowstone National Park and Old Faithful geyser.',
+        polygon: '365,128 495,128 495,222 365,222',
+        lx: 430, ly: 178
+      },
+      {
+        code: 'NV', name: 'Nevada', capital: 'Carson City', unit: 'mountain', unitName: 'Northern Mountains',
+        pronunciation: 'KAR-sun SIT-ee', nickname: 'The Silver State', emoji: '🏜️',
+        trapCity: 'Las Vegas',
+        mnemonic: 'Drive a silver CAR across the Nevada desert → CARson City! (NOT Las Vegas!)',
+        fact: 'Shaped like a giant home plate pointing south next to California. Named after frontier scout Kit Carson.',
+        polygon: '225,185 325,185 325,318 310,335 225,240',
+        lx: 278, ly: 246
+      },
+      {
+        code: 'UT', name: 'Utah', capital: 'Salt Lake City', unit: 'fourcorners', unitName: 'Four Corners',
+        pronunciation: 'sawlt layk SIT-ee', nickname: 'The Beehive State', emoji: '🐝',
+        trapCity: 'Provo',
+        mnemonic: 'YOU (Utah) can float in the Great SALT LAKE → SALT LAKE CITY!',
+        fact: 'Spot Utah by the neat bite-sized notch cut out of its top-right corner for Wyoming! Part of the Four Corners.',
+        polygon: '325,185 365,185 365,222 412,222 412,318 325,318',
+        lx: 368, ly: 266
+      },
+      {
+        code: 'CO', name: 'Colorado', capital: 'Denver', unit: 'fourcorners', unitName: 'Four Corners',
+        pronunciation: 'DEN-ver', nickname: 'The Centennial State', emoji: '⛷️',
+        trapCity: 'Colorado Springs',
+        mnemonic: 'A bear naps in a DEN high in the Colorado Rockies → DENver!',
+        fact: 'Another big rectangle right below Wyoming! Denver is the "Mile-High City" because it sits 5,280 feet above sea level.',
+        polygon: '412,222 548,222 548,318 412,318',
+        lx: 480, ly: 272
+      },
+      {
+        code: 'AZ', name: 'Arizona', capital: 'Phoenix', unit: 'fourcorners', unitName: 'Four Corners',
+        pronunciation: 'FEE-niks', nickname: 'The Grand Canyon State', emoji: '🌵',
+        trapCity: 'Tucson',
+        mnemonic: 'A fiery PHOENIX rises from the hot Arizona desert!',
+        fact: 'Home to the Grand Canyon! Phoenix is one of the sunniest, warmest state capitals in the whole United States.',
+        polygon: '325,318 412,318 412,425 355,425 296,378 310,335',
+        lx: 364, ly: 372
+      },
+      {
+        code: 'NM', name: 'New Mexico', capital: 'Santa Fe', unit: 'fourcorners', unitName: 'Four Corners',
+        pronunciation: 'SAN-tuh FAY', nickname: 'The Land of Enchantment', emoji: '🎈',
+        trapCity: 'Albuquerque',
+        mnemonic: 'SANTA brings a NEW present → NEW Mexico = SANTA Fe!',
+        fact: 'Founded in 1610, Santa Fe is the OLDEST state capital in America — and sits directly below Colorado at the Four Corners!',
+        polygon: '412,318 530,318 530,422 432,422 432,434 412,434',
+        lx: 472, ly: 372
+      }
+    ];
+
+    const STATE_BY_CODE = Object.fromEntries(STATES_DATA.map(s => [s.code, s]));
+
+    const UNIT_COLORS = {
+      pacific:     { fill: '#38bdf8', hover: '#0ea5e9', badge: 'bg-sky-100 text-sky-800 border-sky-200', border: 'border-sky-200', bg: 'bg-sky-50/70' },
+      mountain:    { fill: '#34d399', hover: '#10b981', badge: 'bg-emerald-100 text-emerald-800 border-emerald-200', border: 'border-emerald-200', bg: 'bg-emerald-50/70' },
+      fourcorners: { fill: '#fbbf24', hover: '#f59e0b', badge: 'bg-amber-100 text-amber-900 border-amber-200', border: 'border-amber-200', bg: 'bg-amber-50/70' }
+    };
+
+    // =========================================================================
+    // 2. LOCAL STORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'eli_zarabi_west_states_hub_v1';
+    const DEFAULT_PROGRESS = {
+      mastered: [],
+      xp: 0,
+      walkthrough: {},
+      unitScores: { pacific: null, mountain: null, fourcorners: null },
+      finalExamBest: null,
+      mapBlitzBest: 0,
+      trapBest: 0
+    };
+
+    let progress = loadProgress();
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_PROGRESS);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_PROGRESS),
+          ...parsed,
+          unitScores: { ...DEFAULT_PROGRESS.unitScores, ...(parsed.unitScores || {}) },
+          walkthrough: parsed.walkthrough || {}
+        };
+      } catch (e) {
+        return structuredClone(DEFAULT_PROGRESS);
+      }
+    }
+
+    function saveProgress() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (e) {}
+      updateHeaderStats();
+    }
+
+    function addXP(amount) {
+      progress.xp += amount;
+      saveProgress();
+    }
+
+    function toggleMastered(code) {
+      const idx = progress.mastered.indexOf(code);
+      if (idx === -1) {
+        progress.mastered.push(code);
+        addXP(20);
+      } else {
+        progress.mastered.splice(idx, 1);
+        saveProgress();
+      }
+      renderExploreDetail();
+      renderExploreCards();
+      renderExploreMap();
+    }
+
+    function updateHeaderStats() {
+      document.getElementById('stat-mastered').textContent = progress.mastered.length;
+      document.getElementById('stat-xp').textContent = progress.xp;
+      const examText = progress.finalExamBest !== null ? `${progress.finalExamBest}%` : '--';
+      document.getElementById('stat-exam').textContent = examText;
+      const introBest = document.getElementById('exam-intro-best');
+      if (introBest) introBest.textContent = examText;
+
+      ['pacific', 'mountain', 'fourcorners'].forEach(u => {
+        const el = document.getElementById(`best-unit-${u}`);
+        if (el) el.textContent = progress.unitScores[u] !== null ? `${progress.unitScores[u]}%` : '--';
+      });
+      const mbBest = document.getElementById('mb-best');
+      if (mbBest) mbBest.textContent = progress.mapBlitzBest;
+      const tbBest = document.getElementById('tb-best');
+      if (tbBest) tbBest.textContent = progress.trapBest;
+    }
+
+    function openResetModal() { document.getElementById('reset-modal').classList.remove('hidden'); }
+    function closeResetModal() { document.getElementById('reset-modal').classList.add('hidden'); }
+    function confirmResetProgress() {
+      progress = structuredClone(DEFAULT_PROGRESS);
+      saveProgress();
+      closeResetModal();
+      renderExploreMap();
+      renderExploreDetail();
+      renderExploreCards();
+      renderWalkthrough();
+      initFlashcards();
+    }
+
+    // =========================================================================
+    // 3. CONFETTI & HELPERS
+    // =========================================================================
+    function launchConfetti(count = 40) {
+      const colors = ['#f59e0b', '#10b981', '#3b82f6', '#ec4899', '#8b5cf6', '#ef4444'];
+      for (let i = 0; i < count; i++) {
+        const div = document.createElement('div');
+        div.className = 'confetti-piece';
+        div.style.left = Math.random() * 100 + 'vw';
+        div.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        div.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        div.style.animationDuration = (1.6 + Math.random() * 1.4) + 's';
+        div.style.animationDelay = (Math.random() * 0.35) + 's';
+        document.body.appendChild(div);
+        setTimeout(() => div.remove(), 3200);
+      }
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function normalizeText(str) {
+      return (str || '').toLowerCase().replace(/[^a-z]/g, '');
+    }
+
+    // =========================================================================
+    // 4. REUSABLE INTERACTIVE WESTERN STATES SVG MAP RENDERER
+    // =========================================================================
+    function buildWestMapSVG({
+      idPrefix = 'map',
+      selectedCode = null,
+      highlightCodes = [],
+      dimOthers = false,
+      showAbbr = true,
+      showCapitals = false,
+      showFourCorners = true,
+      completedCodes = [],
+      wrongCode = null,
+      onClickFnName = null,
+      interactive = true
+    } = {}) {
+      const statesMarkup = STATES_DATA.map(st => {
+        const isSel = selectedCode === st.code;
+        const isHigh = highlightCodes.includes(st.code);
+        const isDone = completedCodes.includes(st.code);
+        const isWrong = wrongCode === st.code;
+        const isMastered = progress.mastered.includes(st.code);
+
+        let fill = UNIT_COLORS[st.unit].fill;
+        if (dimOthers && !isHigh && !isSel) fill = '#cbd5e1';
+        if (isHigh) fill = '#f59e0b';
+        if (isDone) fill = '#10b981';
+
+        const classes = [
+          interactive ? 'state-shape' : '',
+          isSel ? 'state-selected' : '',
+          isHigh ? 'state-pulse' : '',
+          isWrong ? 'state-wrong' : ''
+        ].filter(Boolean).join(' ');
+
+        const clickAttr = (interactive && onClickFnName) ? `onclick="${onClickFnName}('${st.code}')"` : '';
+
+        let shapeEl = '';
+        if (st.code === 'HI') {
+          shapeEl = `
+            <g class="${classes}" ${clickAttr} data-code="HI">
+              <rect x="14" y="376" width="134" height="64" rx="10" fill="transparent" />
+              <circle cx="38" cy="408" r="5" fill="${fill}" stroke="#fff" stroke-width="1.5"/>
+              <ellipse cx="58" cy="412" rx="7" ry="4.5" fill="${fill}" stroke="#fff" stroke-width="1.5"/>
+              <ellipse cx="77" cy="414" rx="6" ry="3" fill="${fill}" stroke="#fff" stroke-width="1.5"/>
+              <ellipse cx="95" cy="418" rx="8" ry="5" fill="${fill}" stroke="#fff" stroke-width="1.5"/>
+              <polygon points="112,412 126,416 128,430 116,434 108,424" fill="${fill}" stroke="#fff" stroke-width="1.5"/>
+            </g>`;
+        } else {
+          shapeEl = `<polygon class="${classes}" ${clickAttr} data-code="${st.code}" points="${st.polygon}" fill="${fill}" />`;
+        }
+
+        let labelEl = '';
+        if (showAbbr || showCapitals) {
+          const textColor = (dimOthers && !isHigh && !isSel) ? '#64748b' : '#0f172a';
+          const abbrLine = showAbbr ? `<tspan x="${st.lx}" dy="0" font-weight="800" font-size="${st.code === 'HI' ? 11 : 12.5}">${st.code}${isMastered && idPrefix === 'explore' ? '★' : ''}</tspan>` : '';
+          const capLine = showCapitals ? `<tspan x="${st.lx}" dy="${showAbbr ? 12 : 0}" font-weight="700" font-size="8.8" fill="#1e293b">${st.capital}</tspan>` : '';
+          labelEl = `<text x="${st.lx}" y="${st.ly}" text-anchor="middle" fill="${textColor}" style="pointer-events:none; font-family:var(--font-body); paint-order:stroke; stroke:#ffffff; stroke-width:2.6px; stroke-linejoin:round;">${abbrLine}${capLine}</text>`;
+        }
+
+        return shapeEl + labelEl;
+      }).join('');
+
+      const fourCornersStar = showFourCorners ? `
+        <g style="pointer-events:none;">
+          <circle cx="412" cy="318" r="6.5" fill="#fef08a" stroke="#b45309" stroke-width="1.8" />
+          <circle cx="412" cy="318" r="2.4" fill="#b45309" />
+        </g>` : '';
+
+      return `
+        <svg viewBox="0 0 568 450" class="w-full h-auto select-none" role="img" aria-label="Map of the 13 Western United States">
+          <!-- Ocean subtle waves -->
+          <text x="82" y="135" fill="#7dd3fc" font-size="11" font-weight="800" letter-spacing="2" text-anchor="middle" opacity="0.85">PACIFIC</text>
+          <text x="82" y="150" fill="#7dd3fc" font-size="11" font-weight="800" letter-spacing="2" text-anchor="middle" opacity="0.85">OCEAN</text>
+
+          <!-- Inset Box: Alaska -->
+          <rect x="14" y="256" width="134" height="108" rx="12" fill="#e0f2fe" stroke="#bae6fd" stroke-width="1.8" stroke-dasharray="4 3" />
+          <text x="24" y="271" fill="#0369a1" font-size="9" font-weight="800">ALASKA (Inset)</text>
+
+          <!-- Inset Box: Hawaii -->
+          <rect x="14" y="376" width="134" height="64" rx="12" fill="#e0f2fe" stroke="#bae6fd" stroke-width="1.8" stroke-dasharray="4 3" />
+          <text x="24" y="390" fill="#0369a1" font-size="9" font-weight="800">HAWAII (Inset)</text>
+
+          ${statesMarkup}
+          ${fourCornersStar}
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION TABS
+    // =========================================================================
+    let currentTab = 'explore';
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tab}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = active
+          ? 'nav-btn shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold transition flex items-center gap-1.5 bg-slate-900 text-white shadow-sm'
+          : 'nav-btn shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold transition flex items-center gap-1.5 bg-slate-100 text-slate-600 hover:bg-slate-200';
+      });
+
+      if (tab === 'games' && !mbQueue.length) selectGame('mapblitz');
+      if (tab === 'walkthrough') renderWalkthrough();
+      if (tab === 'flashcards') { renderFlashcard(); }
+    }
+
+    // =========================================================================
+    // 6. TAB 1: EXPLORE & LEARN
+    // =========================================================================
+    let selectedExploreCode = 'CA';
+    let currentExploreFilter = 'all';
+
+    function selectExploreState(code) {
+      selectedExploreCode = code;
+      renderExploreMap();
+      renderExploreDetail();
+    }
+
+    function renderExploreMap() {
+      const showAbbr = document.getElementById('toggle-map-abbr')?.checked ?? true;
+      const showCap = document.getElementById('toggle-map-cap')?.checked ?? false;
+      document.getElementById('explore-map-container').innerHTML = buildWestMapSVG({
+        idPrefix: 'explore',
+        selectedCode: selectedExploreCode,
+        showAbbr,
+        showCapitals: showCap,
+        showFourCorners: true,
+        onClickFnName: 'selectExploreState'
+      });
+    }
+
+    function renderExploreDetail() {
+      const st = STATE_BY_CODE[selectedExploreCode];
+      const uc = UNIT_COLORS[st.unit];
+      const isMastered = progress.mastered.includes(st.code);
+
+      document.getElementById('explore-detail-card').innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-14 rounded-2xl ${uc.bg} border ${uc.border} flex items-center justify-center text-3xl shadow-inner">${st.emoji}</div>
+            <div>
+              <span class="inline-block text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${uc.badge}">${st.unitName}</span>
+              <h3 class="text-2xl font-extrabold text-slate-900 leading-tight mt-0.5">${st.name} <span class="text-slate-400 text-lg">(${st.code})</span></h3>
+              <div class="text-xs font-bold text-slate-500">${st.nickname}</div>
+            </div>
+          </div>
+          <button onclick="toggleMastered('${st.code}')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition shrink-0 ${isMastered ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-600 border-slate-200 hover:border-emerald-400 hover:text-emerald-700'}">
+            ${isMastered ? '⭐ Mastered!' : '☆ Mark Learned'}
+          </button>
+        </div>
+
+        <!-- Capital Spotlight -->
+        <div class="mt-4 bg-gradient-to-r from-indigo-50 to-sky-50 border border-indigo-200 rounded-2xl p-4">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600">State Capital</div>
+          <div class="flex items-baseline justify-between flex-wrap gap-2 mt-0.5">
+            <div class="text-3xl font-extrabold text-indigo-950">${st.capital}</div>
+            <div class="text-xs font-bold text-indigo-700 bg-white px-2.5 py-1 rounded-lg border border-indigo-100">🗣️ ${st.pronunciation}</div>
+          </div>
+        </div>
+
+        <!-- Memory Trick -->
+        <div class="mt-3 bg-amber-50 border border-amber-200 rounded-2xl p-4">
+          <div class="text-xs font-extrabold uppercase text-amber-800 flex items-center gap-1.5"><span>🧠</span> Eli's Memory Trick</div>
+          <p class="text-sm font-bold text-amber-950 mt-1">${st.mnemonic}</p>
+        </div>
+
+        <!-- Trap Alert + Fun Fact -->
+        <div class="mt-3 grid grid-cols-1 gap-2.5">
+          <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3.5">
+            <div class="text-xs font-extrabold text-rose-700">🚨 Test Trap Alert!</div>
+            <p class="text-xs sm:text-sm font-bold text-rose-950 mt-0.5">Don't get tricked by <strong>${st.trapCity}</strong> — it's famous, but the real capital is <strong>${st.capital}</strong>!</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+            <div class="text-xs font-extrabold text-slate-600">🌎 Map Clue & Fun Fact</div>
+            <p class="text-xs sm:text-sm font-semibold text-slate-700 mt-0.5">${st.fact}</p>
+          </div>
+        </div>
+
+        <!-- Quick Next/Prev State -->
+        <div class="mt-4 flex justify-between gap-2">
+          <button onclick="cycleExploreState(-1)" class="flex-1 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">← Previous State</button>
+          <button onclick="cycleExploreState(1)" class="flex-1 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs font-bold text-white">Next State →</button>
+        </div>
+      `;
+    }
+
+    function cycleExploreState(dir) {
+      const idx = STATES_DATA.findIndex(s => s.code === selectedExploreCode);
+      const next = (idx + dir + STATES_DATA.length) % STATES_DATA.length;
+      selectExploreState(STATES_DATA[next].code);
+    }
+
+    function filterExploreUnit(unit) {
+      currentExploreFilter = unit;
+      ['all', 'pacific', 'mountain', 'fourcorners'].forEach(u => {
+        const b = document.getElementById(`unit-filter-${u}`);
+        if (!b) return;
+        b.classList.toggle('ring-2', u === unit);
+        b.classList.toggle('ring-offset-1', u === unit);
+        b.classList.toggle('ring-slate-800', u === unit);
+      });
+      renderExploreCards();
+    }
+
+    function renderExploreCards() {
+      const list = currentExploreFilter === 'all'
+        ? STATES_DATA
+        : STATES_DATA.filter(s => s.unit === currentExploreFilter);
+
+      document.getElementById('explore-cards-grid').innerHTML = list.map(st => {
+        const uc = UNIT_COLORS[st.unit];
+        const mastered = progress.mastered.includes(st.code);
+        return `
+          <div onclick="selectExploreState('${st.code}'); document.getElementById('explore-map-container').scrollIntoView({behavior:'smooth', block:'nearest'});"
+               class="cursor-pointer rounded-2xl border-2 ${uc.border} bg-white hover:shadow-md transition p-4 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-2xl">${st.emoji}</span>
+                  <div>
+                    <div class="font-extrabold text-slate-900 group-hover:text-blue-700 transition">${st.name} (${st.code})</div>
+                    <div class="text-xs font-bold text-slate-400">${st.nickname}</div>
+                  </div>
+                </div>
+                ${mastered ? '<span class="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">⭐ Learned</span>' : `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${uc.badge}">${st.unit === 'pacific' ? 'Pacific' : st.unit === 'mountain' ? 'Mountain' : '4 Corners'}</span>`}
+              </div>
+              <div class="mt-3 bg-slate-50 rounded-xl px-3 py-2 flex items-center justify-between border border-slate-100">
+                <span class="text-xs font-bold text-slate-500">Capital:</span>
+                <span class="text-base font-extrabold text-indigo-700">${st.capital}</span>
+              </div>
+              <p class="mt-2.5 text-xs font-semibold text-slate-600 leading-relaxed">💡 ${st.mnemonic}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 7. TAB 2: ARCADE GAMES (MAP BLITZ, MATCH RACE, BEAT THE CITY TRAP)
+    // =========================================================================
+    let activeGame = 'mapblitz';
+    function selectGame(game) {
+      activeGame = game;
+      ['mapblitz', 'matchrace', 'trapbuster'].forEach(g => {
+        document.getElementById(`game-${g}`).classList.toggle('hidden', g !== game);
+        const btn = document.getElementById(`game-btn-${g}`);
+        btn.className = g === game
+          ? 'game-mode-btn px-4 py-2 rounded-2xl text-sm font-bold transition bg-slate-900 text-white shadow'
+          : 'game-mode-btn px-4 py-2 rounded-2xl text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+      if (game === 'mapblitz') startMapBlitz();
+      if (game === 'matchrace') startMatchRace();
+      if (game === 'trapbuster') startTrapBuster();
+    }
+
+    // --- GAME 1: MAP BLITZ ---
+    let mbQueue = [], mbIdx = 0, mbScore = 0, mbStreak = 0, mbCompleted = [], mbWrongCode = null, mbAttemptsOnCurrent = 0, mbLocked = false;
+
+    function startMapBlitz() {
+      const mode = document.getElementById('mapblitz-mode').value;
+      mbQueue = shuffle(STATES_DATA).map(st => {
+        const askType = mode === 'mixed' ? (Math.random() > 0.45 ? 'capital' : 'state') : mode;
+        return { state: st, askType };
+      });
+      mbIdx = 0; mbScore = 0; mbStreak = 0; mbCompleted = []; mbWrongCode = null; mbAttemptsOnCurrent = 0; mbLocked = false;
+      document.getElementById('mb-feedback').classList.add('hidden');
+      renderMapBlitz();
+    }
+
+    function renderMapBlitz() {
+      document.getElementById('mb-score').textContent = mbScore;
+      document.getElementById('mb-streak').textContent = mbStreak;
+      document.getElementById('mb-best').textContent = progress.mapBlitzBest;
+
+      if (mbIdx >= mbQueue.length) {
+        document.getElementById('mb-progress').textContent = '13';
+        document.getElementById('mb-prompt-label').textContent = 'MISSION COMPLETE!';
+        document.getElementById('mb-prompt-text').innerHTML = `🎉 Awesome job, Eli! Final Score: ${mbScore} pts!`;
+        if (mbScore > progress.mapBlitzBest) {
+          progress.mapBlitzBest = mbScore;
+          saveProgress();
+        }
+        launchConfetti(55);
+      } else {
+        const item = mbQueue[mbIdx];
+        document.getElementById('mb-progress').textContent = mbIdx + 1;
+        if (item.askType === 'capital') {
+          document.getElementById('mb-prompt-label').textContent = 'FIND THE STATE BY ITS CAPITAL';
+          document.getElementById('mb-prompt-text').innerHTML = `Click the state whose capital is <span class="underline decoration-amber-300 text-amber-200">${item.state.capital}</span>!`;
+        } else {
+          document.getElementById('mb-prompt-label').textContent = 'FIND THE STATE ON THE MAP';
+          document.getElementById('mb-prompt-text').innerHTML = `Where is <span class="underline decoration-amber-300 text-amber-200">${item.state.name}</span>? Click it!`;
+        }
+      }
+
+      document.getElementById('mapblitz-svg-wrap').innerHTML = buildWestMapSVG({
+        idPrefix: 'mb',
+        showAbbr: false,
+        showCapitals: false,
+        showFourCorners: true,
+        completedCodes: mbCompleted,
+        wrongCode: mbWrongCode,
+        onClickFnName: 'handleMapBlitzClick',
+        interactive: mbIdx < mbQueue.length
+      });
+    }
+
+    function showMapBlitzHint() {
+      if (mbIdx >= mbQueue.length) return;
+      const st = mbQueue[mbIdx].state;
+      const fb = document.getElementById('mb-feedback');
+      fb.className = 'rounded-2xl p-3 mb-4 text-sm font-bold bg-amber-50 border border-amber-200 text-amber-900';
+      fb.innerHTML = `💡 <strong>Hint:</strong> Team <em>${st.unitName}</em>! ${st.mnemonic}`;
+      fb.classList.remove('hidden');
+    }
+
+    function handleMapBlitzClick(code) {
+      if (mbLocked || mbIdx >= mbQueue.length) return;
+      const target = mbQueue[mbIdx].state;
+      const fb = document.getElementById('mb-feedback');
+
+      if (code === target.code) {
+        mbLocked = true;
+        const pts = mbAttemptsOnCurrent === 0 ? (100 + mbStreak * 15) : 50;
+        mbScore += pts;
+        mbStreak = mbAttemptsOnCurrent === 0 ? mbStreak + 1 : 1;
+        mbCompleted.push(target.code);
+        mbWrongCode = null;
+        addXP(15);
+
+        fb.className = 'rounded-2xl p-3 mb-4 text-sm font-bold bg-emerald-50 border border-emerald-200 text-emerald-900';
+        fb.innerHTML = `✅ BOOM! That's <strong>${target.name}</strong> — Capital: <strong>${target.capital}</strong>! (+${pts} pts)`;
+        fb.classList.remove('hidden');
+        renderMapBlitz();
+
+        setTimeout(() => {
+          mbIdx++;
+          mbAttemptsOnCurrent = 0;
+          mbLocked = false;
+          renderMapBlitz();
+        }, 1050);
+      } else {
+        mbAttemptsOnCurrent++;
+        mbStreak = 0;
+        mbWrongCode = code;
+        const clicked = STATE_BY_CODE[code];
+        fb.className = 'rounded-2xl p-3 mb-4 text-sm font-bold bg-rose-50 border border-rose-200 text-rose-900';
+        fb.innerHTML = `❌ Oops! You clicked <strong>${clicked.name}</strong> (${clicked.capital}). Try again — look in the <strong>${target.unitName}</strong> area!`;
+        fb.classList.remove('hidden');
+        renderMapBlitz();
+        setTimeout(() => { mbWrongCode = null; renderMapBlitz(); }, 450);
+      }
+    }
+
+    // --- GAME 2: CAPITAL MATCH RACE ---
+    let mrCards = [], mrSelected = null, mrMatched = 0, mrTotalPairs = 6, mrTries = 0, mrTimerInt = null, mrStartTime = null;
+
+    function startMatchRace() {
+      clearInterval(mrTimerInt);
+      const mode = document.getElementById('match-unit-select').value;
+      let pool = [];
+      if (mode === 'random6') pool = shuffle(STATES_DATA).slice(0, 6);
+      else if (mode === 'all13') pool = shuffle(STATES_DATA);
+      else pool = STATES_DATA.filter(s => s.unit === mode);
+
+      mrTotalPairs = pool.length;
+      mrMatched = 0; mrTries = 0; mrSelected = null; mrStartTime = Date.now();
+      document.getElementById('mr-banner').classList.add('hidden');
+
+      mrCards = shuffle([
+        ...pool.map(s => ({ id: s.code + '-s', code: s.code, type: 'state', label: `${s.emoji} ${s.name}`, matched: false })),
+        ...pool.map(s => ({ id: s.code + '-c', code: s.code, type: 'capital', label: `⭐ ${s.capital}`, matched: false }))
+      ]);
+
+      mrTimerInt = setInterval(() => {
+        const sec = ((Date.now() - mrStartTime) / 1000).toFixed(1);
+        document.getElementById('mr-timer').textContent = `${sec}s`;
+      }, 100);
+
+      renderMatchRace();
+    }
+
+    function renderMatchRace() {
+      document.getElementById('mr-pairs').textContent = `${mrMatched} / ${mrTotalPairs}`;
+      const acc = mrTries === 0 ? 100 : Math.round((mrMatched / mrTries) * 100);
+      document.getElementById('mr-acc').textContent = `${acc}%`;
+
+      document.getElementById('mr-grid').innerHTML = mrCards.map((c, idx) => {
+        const isSel = mrSelected === idx;
+        let cls = 'p-3.5 rounded-2xl border-2 text-center font-extrabold text-sm transition cursor-pointer select-none min-h-[72px] flex flex-col items-center justify-center ';
+        if (c.matched) {
+          cls += 'bg-emerald-50 border-emerald-300 text-emerald-700 opacity-55 cursor-default';
+        } else if (isSel) {
+          cls += 'bg-indigo-600 border-indigo-700 text-white scale-[1.03] shadow-md';
+        } else if (c.type === 'state') {
+          cls += 'bg-sky-50/70 border-sky-200 text-slate-900 hover:border-sky-400 hover:shadow-sm';
+        } else {
+          cls += 'bg-amber-50/70 border-amber-200 text-slate-900 hover:border-amber-400 hover:shadow-sm';
+        }
+        return `
+          <button onclick="clickMatchCard(${idx})" ${c.matched ? 'disabled' : ''} class="${cls}">
+            <span class="text-[10px] uppercase tracking-wider font-bold ${isSel ? 'text-indigo-200' : 'text-slate-400'}">${c.type === 'state' ? 'STATE' : 'CAPITAL'}</span>
+            <span class="mt-0.5">${c.label}</span>
+          </button>`;
+      }).join('');
+    }
+
+    function clickMatchCard(idx) {
+      const card = mrCards[idx];
+      if (card.matched) return;
+      if (mrSelected === null) {
+        mrSelected = idx;
+        renderMatchRace();
+        return;
+      }
+      if (mrSelected === idx) {
+        mrSelected = null;
+        renderMatchRace();
+        return;
+      }
+      const first = mrCards[mrSelected];
+      mrTries++;
+      if (first.code === card.code && first.type !== card.type) {
+        first.matched = true;
+        card.matched = true;
+        mrMatched++;
+        mrSelected = null;
+        addXP(12);
+        renderMatchRace();
+        if (mrMatched === mrTotalPairs) {
+          clearInterval(mrTimerInt);
+          const finalTime = ((Date.now() - mrStartTime) / 1000).toFixed(1);
+          const b = document.getElementById('mr-banner');
+          b.innerHTML = `<div class="text-lg font-extrabold">🏁 Race Finished in ${finalTime} seconds!</div><div class="text-sm font-bold mt-1">Great speed, Eli! Want to try the Boss Round (All 13 Pairs)?</div>`;
+          b.classList.remove('hidden');
+          launchConfetti(45);
+        }
+      } else {
+        const prevIdx = mrSelected;
+        mrSelected = null;
+        renderMatchRace();
+        const btns = document.getElementById('mr-grid').children;
+        if (btns[idx]) btns[idx].classList.add('border-rose-500', 'bg-rose-50');
+        if (btns[prevIdx]) btns[prevIdx].classList.add('border-rose-500', 'bg-rose-50');
+        setTimeout(renderMatchRace, 450);
+      }
+    }
+
+    // --- GAME 3: BEAT THE CITY TRAP ---
+    let tbStreak = 0, tbCurrent = null, tbAnswered = false;
+
+    function startTrapBuster() {
+      tbStreak = 0;
+      document.getElementById('tb-streak').textContent = 0;
+      nextTrapQuestion();
+    }
+
+    function nextTrapQuestion() {
+      tbAnswered = false;
+      tbCurrent = STATES_DATA[Math.floor(Math.random() * STATES_DATA.length)];
+      const otherCaps = shuffle(STATES_DATA.filter(s => s.code !== tbCurrent.code)).slice(0, 1).map(s => s.capital);
+      const options = shuffle([
+        { text: tbCurrent.capital, isReal: true, tag: 'Real Capital' },
+        { text: tbCurrent.trapCity, isReal: false, tag: 'Famous City Trap!' },
+        { text: otherCaps[0], isReal: false, tag: 'Wrong State Capital' }
+      ]);
+
+      document.getElementById('tb-stage').innerHTML = `
+        <div class="bg-gradient-to-br from-rose-50 via-white to-amber-50 border-2 border-rose-200 rounded-3xl p-6 text-center space-y-4">
+          <div class="text-5xl">${tbCurrent.emoji}</div>
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-rose-600">DON'T FALL FOR THE TRAP!</div>
+            <h4 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Which one is the REAL capital of ${tbCurrent.name}?</h4>
+          </div>
+          <div class="grid grid-cols-1 gap-2.5 pt-2" id="tb-options">
+            ${options.map((opt, i) => `
+              <button onclick="answerTrap(${opt.isReal}, '${opt.text.replace(/'/g, "\\'")}', this)"
+                      class="w-full py-3.5 px-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 font-extrabold text-base text-slate-800 transition shadow-sm">
+                ${opt.text}
+              </button>`).join('')}
+          </div>
+          <div id="tb-fb" class="hidden rounded-2xl p-3.5 text-sm font-bold"></div>
+        </div>
+      `;
+    }
+
+    function answerTrap(isReal, picked, btn) {
+      if (tbAnswered) return;
+      tbAnswered = true;
+      const fb = document.getElementById('tb-fb');
+      if (isReal) {
+        tbStreak++;
+        if (tbStreak > progress.trapBest) { progress.trapBest = tbStreak; }
+        addXP(15);
+        btn.classList.add('!bg-emerald-500', '!border-emerald-600', '!text-white');
+        fb.className = 'rounded-2xl p-3.5 text-sm font-bold bg-emerald-100 text-emerald-900';
+        fb.innerHTML = `🛡️ TRAP DODGED! <strong>${tbCurrent.capital}</strong> is the real capital (not ${tbCurrent.trapCity})! <br><button onclick="nextTrapQuestion()" class="mt-2 px-4 py-1.5 rounded-xl bg-emerald-700 text-white text-xs font-bold">Next Trap →</button>`;
+        if (tbStreak % 5 === 0) launchConfetti(30);
+      } else {
+        tbStreak = 0;
+        btn.classList.add('!bg-rose-500', '!border-rose-600', '!text-white');
+        fb.className = 'rounded-2xl p-3.5 text-sm font-bold bg-rose-100 text-rose-900';
+        fb.innerHTML = `🚨 Caught in the trap! <strong>${picked}</strong> is NOT the capital — <strong>${tbCurrent.name}</strong>'s capital is <strong>${tbCurrent.capital}</strong>! 💡 ${tbCurrent.mnemonic} <br><button onclick="nextTrapQuestion()" class="mt-2 px-4 py-1.5 rounded-xl bg-rose-700 text-white text-xs font-bold">Try Next One →</button>`;
+      }
+      document.getElementById('tb-streak').textContent = tbStreak;
+      document.getElementById('tb-best').textContent = progress.trapBest;
+      fb.classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 8. TAB 3: STEP-BY-STEP WALKTHROUGH (ALL 13 STATES + 2 BONUS = 15)
+    // =========================================================================
+    const WALKTHROUGH_QUESTIONS = [
+      ...STATES_DATA.map((st, i) => ({
+        id: `wt-${st.code}`,
+        stateCode: st.code,
+        highlightCodes: [st.code],
+        badge: `State #${i + 1} • ${st.unitName}`,
+        prompt: i % 3 === 1
+          ? `Look at the glowing gold state on the map (${st.name}). What is its capital?`
+          : `What is the capital of ${st.name} (${st.code})?`,
+        choices: shuffle([
+          st.capital,
+          st.trapCity,
+          ...shuffle(STATES_DATA.filter(x => x.code !== st.code)).slice(0, 2).map(x => x.capital)
+        ]),
+        correctAnswer: st.capital,
+        allowTyping: true,
+        steps: [
+          `<strong>Step 1 — Spot It on the Map:</strong> Find the glowing gold state — that's <strong>${st.name} (${st.code})</strong> in the <em>${st.unitName}</em> team. ${st.fact}`,
+          `<strong>Step 2 — Lock In the Capital:</strong> The capital of ${st.name} is <strong>${st.capital}</strong> (pronounced <em>${st.pronunciation}</em>). Watch out for the trap city <em>${st.trapCity}</em>!`,
+          `<strong>Step 3 — Remember Forever:</strong> 🧠 ${st.mnemonic}`
+        ]
+      })),
+      {
+        id: 'wt-fourcorners',
+        stateCode: 'UT',
+        highlightCodes: ['UT', 'CO', 'AZ', 'NM'],
+        badge: 'Bonus #14 • Famous Geography',
+        prompt: 'Look at the 4 glowing states meeting at the gold star! Which group of 4 capitals belongs to the "Four Corners" states?',
+        choices: [
+          'Salt Lake City, Denver, Phoenix, Santa Fe',
+          'Boise, Helena, Cheyenne, Carson City',
+          'Olympia, Salem, Sacramento, Juneau',
+          'Denver, Boise, Phoenix, Las Vegas'
+        ],
+        correctAnswer: 'Salt Lake City, Denver, Phoenix, Santa Fe',
+        allowTyping: false,
+        steps: [
+          '<strong>Step 1 — Find the Gold Star:</strong> The Four Corners is the ONLY spot in America where four states touch at one exact point!',
+          '<strong>Step 2 — Name the 4 States Clockwise:</strong> Top-left = <strong>Utah</strong>, Top-right = <strong>Colorado</strong>, Bottom-right = <strong>New Mexico</strong>, Bottom-left = <strong>Arizona</strong>.',
+          '<strong>Step 3 — Match All 4 Capitals:</strong> Utah → <strong>Salt Lake City</strong>, Colorado → <strong>Denver</strong>, New Mexico → <strong>Santa Fe</strong>, Arizona → <strong>Phoenix</strong>!'
+        ]
+      },
+      {
+        id: 'wt-traps',
+        stateCode: 'NV',
+        highlightCodes: ['WA', 'CA', 'NV', 'AK'],
+        badge: 'Bonus #15 • Boss Trap Check',
+        prompt: 'Which of these Western capitals is ACTUALLY a real state capital (and NOT a famous trap city)?',
+        choices: ['Carson City', 'Seattle', 'Las Vegas', 'Anchorage'],
+        correctAnswer: 'Carson City',
+        allowTyping: false,
+        steps: [
+          '<strong>Step 1 — Eliminate the Famous Traps:</strong> Seattle is in Washington (real capital: <em>Olympia</em>), Las Vegas is in Nevada, and Anchorage is in Alaska (real capital: <em>Juneau</em>).',
+          '<strong>Step 2 — Identify the Real Capital:</strong> <strong>Carson City</strong> is the real capital of <strong>Nevada</strong>!',
+          '<strong>Step 3 — Test-Day Superpower:</strong> Whenever you see a giant tourist city on a test, pause and check if the real capital is a smaller city!'
+        ]
+      }
+    ];
+
+    let wtIndex = 0;
+
+    function renderWalkthrough() {
+      const q = WALKTHROUGH_QUESTIONS[wtIndex];
+      const saved = progress.walkthrough[q.id];
+      const doneCount = Object.keys(progress.walkthrough).length;
+      document.getElementById('wt-done-count').textContent = doneCount;
+      document.getElementById('wt-counter').textContent = `Question ${wtIndex + 1} of ${WALKTHROUGH_QUESTIONS.length}`;
+      document.getElementById('wt-prev-btn').disabled = wtIndex === 0;
+      document.getElementById('wt-next-btn').textContent = wtIndex === WALKTHROUGH_QUESTIONS.length - 1 ? '🎉 Finish & Take Quiz' : 'Next Question →';
+
+      // Progress Dots
+      document.getElementById('wt-dots').innerHTML = WALKTHROUGH_QUESTIONS.map((item, idx) => {
+        const st = progress.walkthrough[item.id];
+        let cls = 'w-8 h-8 rounded-xl text-xs font-extrabold transition flex items-center justify-center border ';
+        if (idx === wtIndex) cls += 'bg-slate-900 text-white border-slate-900 scale-105 shadow';
+        else if (st?.correct) cls += 'bg-emerald-100 text-emerald-800 border-emerald-300';
+        else if (st) cls += 'bg-amber-100 text-amber-800 border-amber-300';
+        else cls += 'bg-white text-slate-500 border-slate-200 hover:bg-slate-100';
+        return `<button onclick="wtJump(${idx})" class="${cls}">${idx + 1}</button>`;
+      }).join('');
+
+      // Map Spotlight
+      document.getElementById('wt-map-badge').textContent = q.badge;
+      document.getElementById('wt-map-container').innerHTML = buildWestMapSVG({
+        idPrefix: 'wt',
+        highlightCodes: q.highlightCodes,
+        dimOthers: true,
+        showAbbr: Boolean(saved),
+        showCapitals: Boolean(saved),
+        showFourCorners: true,
+        interactive: false
+      });
+
+      // Question Card
+      const typingBlock = q.allowTyping && !saved ? `
+        <div class="pt-3 border-t border-slate-200 mt-3">
+          <label class="text-xs font-bold text-slate-500 block mb-1.5">Or challenge yourself — type the capital directly:</label>
+          <div class="flex gap-2">
+            <input id="wt-type-input" type="text" placeholder="Type capital name..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold focus:outline-none focus:border-blue-500" onkeydown="if(event.key==='Enter') submitWalkthroughTyped()">
+            <button onclick="submitWalkthroughTyped()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Submit</button>
+          </div>
+        </div>` : '';
+
+      document.getElementById('wt-question-card').innerHTML = `
+        <div class="inline-block text-xs font-extrabold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 mb-2">${q.badge}</div>
+        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">${q.prompt}</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4">
+          ${q.choices.map(ch => {
+            let btnCls = 'p-3.5 rounded-xl border-2 text-left font-bold text-sm transition ';
+            if (!saved) {
+              btnCls += 'bg-white border-slate-200 hover:border-blue-500 hover:bg-blue-50/50 text-slate-800';
+            } else if (ch === q.correctAnswer) {
+              btnCls += 'bg-emerald-500 border-emerald-600 text-white shadow';
+            } else if (saved.picked === ch) {
+              btnCls += 'bg-rose-100 border-rose-400 text-rose-900';
+            } else {
+              btnCls += 'bg-white border-slate-200 text-slate-400';
+            }
+            return `<button ${saved ? 'disabled' : ''} onclick="submitWalkthroughChoice('${ch.replace(/'/g, "\\'")}')" class="${btnCls}">${ch}</button>`;
+          }).join('')}
+        </div>
+        ${typingBlock}
+      `;
+
+      // Explanation Card
+      const expCard = document.getElementById('wt-explanation-card');
+      if (saved) {
+        expCard.classList.remove('hidden');
+        expCard.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-base font-extrabold ${saved.correct ? 'text-emerald-800' : 'text-amber-900'}">
+              ${saved.correct ? '🎉 Spot on, Eli! You got it right!' : `💡 Good try! You answered "${saved.picked}", and the right answer is "${q.correctAnswer}".`}
+            </div>
+            <button onclick="retryWalkthroughQ()" class="text-xs font-bold text-slate-500 hover:text-slate-800 underline">Try Again</button>
+          </div>
+          <div class="space-y-2 pt-1">
+            ${q.steps.map(s => `<div class="bg-white/90 rounded-xl p-3 border border-emerald-200/80 text-xs sm:text-sm font-semibold text-slate-700">${s}</div>`).join('')}
+          </div>
+        `;
+      } else {
+        expCard.classList.add('hidden');
+      }
+    }
+
+    function submitWalkthroughChoice(choice) {
+      const q = WALKTHROUGH_QUESTIONS[wtIndex];
+      const correct = normalizeText(choice) === normalizeText(q.correctAnswer);
+      progress.walkthrough[q.id] = { correct, picked: choice };
+      if (correct) addXP(20);
+      else saveProgress();
+      renderWalkthrough();
+    }
+
+    function submitWalkthroughTyped() {
+      const input = document.getElementById('wt-type-input');
+      if (!input || !input.value.trim()) return;
+      submitWalkthroughChoice(input.value.trim());
+    }
+
+    function retryWalkthroughQ() {
+      const q = WALKTHROUGH_QUESTIONS[wtIndex];
+      delete progress.walkthrough[q.id];
+      saveProgress();
+      renderWalkthrough();
+    }
+
+    function wtJump(idx) { wtIndex = idx; renderWalkthrough(); }
+    function wtMove(dir) {
+      if (wtIndex + dir >= WALKTHROUGH_QUESTIONS.length) {
+        switchTab('unitquiz');
+        return;
+      }
+      wtIndex = Math.max(0, Math.min(WALKTHROUGH_QUESTIONS.length - 1, wtIndex + dir));
+      renderWalkthrough();
+    }
+
+    // =========================================================================
+    // 9. TAB 4: FLASHCARDS & SPELLING DRILL
+    // =========================================================================
+    let fcDeck = [...STATES_DATA], fcIndex = 0, fcFlipped = false;
+
+    function initFlashcards() {
+      const filter = document.getElementById('fc-unit').value;
+      if (filter === 'all') fcDeck = [...STATES_DATA];
+      else if (filter === 'learning') {
+        fcDeck = STATES_DATA.filter(s => !progress.mastered.includes(s.code));
+        if (!fcDeck.length) fcDeck = [...STATES_DATA];
+      } else {
+        fcDeck = STATES_DATA.filter(s => s.unit === filter);
+      }
+      fcIndex = 0;
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function shuffleFlashcards() {
+      fcDeck = shuffle(fcDeck);
+      fcIndex = 0;
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function flipCard() {
+      fcFlipped = !fcFlipped;
+      document.getElementById('fc-card').classList.toggle('flipped', fcFlipped);
+    }
+
+    function fcMove(dir) {
+      fcIndex = (fcIndex + dir + fcDeck.length) % fcDeck.length;
+      fcFlipped = false;
+      document.getElementById('fc-card').classList.remove('flipped');
+      renderFlashcard();
+    }
+
+    function markFlashcardMastery(known) {
+      const st = fcDeck[fcIndex];
+      if (!st) return;
+      const has = progress.mastered.includes(st.code);
+      if (known && !has) { progress.mastered.push(st.code); addXP(15); }
+      if (!known && has) { progress.mastered = progress.mastered.filter(c => c !== st.code); saveProgress(); }
+      renderExploreMap();
+      renderExploreCards();
+      fcMove(1);
+    }
+
+    function renderFlashcard() {
+      if (!fcDeck.length) fcDeck = [...STATES_DATA];
+      const st = fcDeck[fcIndex];
+      const mode = document.getElementById('fc-mode').value;
+      const isMastered = progress.mastered.includes(st.code);
+      document.getElementById('fc-card').classList.toggle('flipped', fcFlipped);
+      document.getElementById('fc-progress').textContent = `Card ${fcIndex + 1} of ${fcDeck.length} ${isMastered ? '• ⭐ Mastered' : '• 📖 Learning'}`;
+
+      let frontHTML = '';
+      if (mode === 's2c') {
+        frontHTML = `
+          <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 bg-sky-100 px-3 py-1 rounded-full">${st.unitName}</span>
+          <div class="text-5xl my-3">${st.emoji}</div>
+          <div class="text-3xl sm:text-4xl font-extrabold text-slate-900">${st.name}</div>
+          <div class="text-sm font-bold text-slate-400 mt-1">(${st.code}) • ${st.nickname}</div>
+          <div class="mt-5 text-xs font-bold text-blue-600">👆 Tap to reveal the Capital</div>
+        `;
+      } else if (mode === 'c2s') {
+        frontHTML = `
+          <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 bg-indigo-100 px-3 py-1 rounded-full">Capital City</span>
+          <div class="text-3xl sm:text-4xl font-extrabold text-indigo-950 mt-4">${st.capital}</div>
+          <div class="text-sm font-bold text-indigo-500 mt-1">🗣️ ${st.pronunciation}</div>
+          <div class="mt-6 text-xs font-bold text-blue-600">👆 Tap to see which State!</div>
+        `;
+      } else {
+        frontHTML = `
+          <div class="w-48 mx-auto">${buildWestMapSVG({ idPrefix: 'fc', highlightCodes: [st.code], dimOthers: true, showAbbr: false, showCapitals: false, interactive: false })}</div>
+          <div class="mt-2 text-xs font-bold text-blue-600">👆 Which State & Capital is glowing gold? Tap to flip!</div>
+        `;
+      }
+
+      document.getElementById('fc-front').innerHTML = frontHTML;
+      document.getElementById('fc-back').innerHTML = `
+        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">${st.name} (${st.code})</span>
+        <div class="text-3xl sm:text-4xl font-extrabold text-emerald-950 mt-2">${st.capital}</div>
+        <div class="text-xs font-bold text-emerald-700">🗣️ ${st.pronunciation}</div>
+        <div class="mt-3 bg-amber-50 border border-amber-200 rounded-2xl p-3 text-xs sm:text-sm font-bold text-amber-950 max-w-md">
+          🧠 ${st.mnemonic}
+        </div>
+        <div class="mt-2 text-xs font-bold text-rose-700">🚨 Not ${st.trapCity}!</div>
+      `;
+    }
+
+    // Keyboard shortcut: Space flips flashcard on flashcards tab
+    document.addEventListener('keydown', e => {
+      if (currentTab === 'flashcards' && e.code === 'Space' && document.activeElement.tagName !== 'INPUT') {
+        e.preventDefault();
+        flipCard();
+      }
+    });
+
+    // --- SPELLING GYM ---
+    let spQueue = shuffle(STATES_DATA), spIdx = 0, spStreak = 0, spRevealedCount = 0;
+
+    function renderSpellingWord() {
+      const st = spQueue[spIdx];
+      spRevealedCount = 0;
+      document.getElementById('sp-state-name').textContent = `${st.emoji} ${st.name}`;
+      document.getElementById('sp-state-clue').textContent = `${st.nickname} • ${st.capital.replace(/\s/g, '').length} letters`;
+      document.getElementById('sp-hint-letters').textContent = '';
+      document.getElementById('sp-input').value = '';
+      document.getElementById('sp-feedback').classList.add('hidden');
+      document.getElementById('sp-streak').textContent = spStreak;
+    }
+
+    function revealSpellingLetter() {
+      const cap = spQueue[spIdx].capital;
+      spRevealedCount = Math.min(cap.length, spRevealedCount + 2);
+      const masked = cap.split('').map((ch, i) => ch === ' ' ? '  ' : (i < spRevealedCount ? ch : '_')).join(' ');
+      document.getElementById('sp-hint-letters').textContent = masked;
+    }
+
+    function checkSpelling() {
+      const st = spQueue[spIdx];
+      const val = document.getElementById('sp-input').value.trim();
+      const fb = document.getElementById('sp-feedback');
+      if (!val) return;
+
+      if (normalizeText(val) === normalizeText(st.capital)) {
+        spStreak++;
+        addXP(15);
+        fb.className = 'rounded-xl p-2.5 text-sm font-bold bg-emerald-100 text-emerald-900';
+        fb.innerHTML = `✅ Nailed it! <strong>${st.capital}</strong>!`;
+        fb.classList.remove('hidden');
+        document.getElementById('sp-streak').textContent = spStreak;
+        setTimeout(nextSpellingWord, 950);
+      } else {
+        spStreak = 0;
+        document.getElementById('sp-streak').textContent = 0;
+        fb.className = 'rounded-xl p-2.5 text-sm font-bold bg-rose-100 text-rose-900';
+        fb.innerHTML = `❌ Close! Correct spelling: <strong>${st.capital}</strong>. Try typing it once!`;
+        fb.classList.remove('hidden');
+      }
+    }
+
+    function nextSpellingWord() {
+      spIdx++;
+      if (spIdx >= spQueue.length) { spQueue = shuffle(STATES_DATA); spIdx = 0; }
+      renderSpellingWord();
+    }
+
+    // =========================================================================
+    // 10. TAB 5: UNIT PRACTICE TESTS (INSTANT GRADING & EXPLANATIONS)
+    // =========================================================================
+    let activeUnitQuiz = null;
+
+    function buildQuizQuestionsForStates(statesList, totalCount = 8) {
+      const qs = [];
+      // 1) State -> Capital for every state in the unit
+      shuffle(statesList).forEach(st => {
+        const distractors = [st.trapCity, ...shuffle(STATES_DATA.filter(x => x.code !== st.code)).slice(0, 2).map(x => x.capital)];
+        qs.push({
+          type: 'mc',
+          state: st,
+          prompt: `What is the capital of ${st.name} (${st.code})?`,
+          choices: shuffle([st.capital, ...distractors]),
+          answer: st.capital,
+          explanation: `${st.name}'s capital is ${st.capital}. 🧠 ${st.mnemonic}`
+        });
+      });
+      // 2) Map Visual ID questions
+      shuffle(statesList).slice(0, 2).forEach(st => {
+        const otherStates = shuffle(STATES_DATA.filter(x => x.code !== st.code)).slice(0, 3);
+        qs.push({
+          type: 'map-mc',
+          state: st,
+          prompt: `Which state is glowing gold on the map, and what is its capital?`,
+          choices: shuffle([
+            `${st.name} — ${st.capital}`,
+            ...otherStates.map(o => `${o.name} — ${o.capital}`)
+          ]),
+          answer: `${st.name} — ${st.capital}`,
+          explanation: `That glowing state is ${st.name} (${st.code}), whose capital is ${st.capital}. ${st.fact}`
+        });
+      });
+      // 3) Capital -> State questions to fill up to totalCount
+      const remaining = Math.max(0, totalCount - qs.length);
+      shuffle(statesList).slice(0, remaining).forEach(st => {
+        const otherNames = shuffle(STATES_DATA.filter(x => x.code !== st.code)).slice(0, 3).map(x => x.name);
+        qs.push({
+          type: 'mc',
+          state: st,
+          prompt: `${st.capital} is the capital of which Western state?`,
+          choices: shuffle([st.name, ...otherNames]),
+          answer: st.name,
+          explanation: `${st.capital} is the capital of ${st.name}! 🧠 ${st.mnemonic}`
+        });
+      });
+      return shuffle(qs).slice(0, totalCount);
+    }
+
+    function startUnitQuiz(unitKey) {
+      const unitStates = STATES_DATA.filter(s => s.unit === unitKey);
+      const titles = { pacific: 'Unit 1: Pacific & Islands', mountain: 'Unit 2: Northern Mountains', fourcorners: 'Unit 3: Four Corners' };
+      activeUnitQuiz = {
+        unitKey,
+        title: titles[unitKey],
+        questions: buildQuizQuestionsForStates(unitStates, 8),
+        answers: {},
+        submitted: false
+      };
+      const stage = document.getElementById('unit-quiz-stage');
+      stage.classList.remove('hidden');
+      renderUnitQuiz();
+      stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderUnitQuiz() {
+      const qz = activeUnitQuiz;
+      const stage = document.getElementById('unit-quiz-stage');
+      const answeredCount = Object.keys(qz.answers).length;
+
+      let summaryBanner = '';
+      if (qz.submitted) {
+        const correctCount = qz.questions.filter((q, i) => qz.answers[i] === q.answer).length;
+        const pct = Math.round((correctCount / qz.questions.length) * 100);
+        summaryBanner = `
+          <div class="mb-6 rounded-2xl p-5 border-2 ${pct >= 80 ? 'bg-emerald-50 border-emerald-300 text-emerald-950' : 'bg-amber-50 border-amber-300 text-amber-950'} flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div class="text-xs font-extrabold uppercase">UNIT QUIZ REPORT CARD</div>
+              <div class="text-2xl sm:text-3xl font-extrabold mt-0.5">Eli Scored ${correctCount}/${qz.questions.length} (${pct}%) ${pct === 100 ? '🏆' : pct >= 80 ? '🌟' : '💪'}</div>
+              <div class="text-sm font-bold mt-1">${pct === 100 ? 'PERFECT SCORE! You crushed this unit!' : pct >= 80 ? 'Awesome job! Review any missed items below.' : 'Great practice! Read the memory tricks below and try once more!'}</div>
+            </div>
+            <button onclick="startUnitQuiz('${qz.unitKey}')" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm">🔄 Retake Unit Quiz</button>
+          </div>`;
+      }
+
+      stage.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200 mb-5">
+          <div>
+            <h3 class="text-xl font-extrabold text-slate-900">${qz.title}</h3>
+            <p class="text-xs font-bold text-slate-500">Answered ${answeredCount} of ${qz.questions.length}</p>
+          </div>
+          ${!qz.submitted ? `<button onclick="gradeUnitQuiz()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow">✅ Grade My Quiz</button>` : ''}
+        </div>
+        ${summaryBanner}
+        <div class="space-y-4">
+          ${qz.questions.map((q, idx) => renderQuizQuestionBlock(q, idx, qz.answers[idx], qz.submitted, 'selectUnitAnswer')).join('')}
+        </div>
+        ${!qz.submitted ? `
+          <div class="mt-6 text-center">
+            <button onclick="gradeUnitQuiz()" class="px-8 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-base shadow-lg">✅ Submit & Grade Quiz</button>
+          </div>` : ''}
+      `;
+    }
+
+    function renderQuizQuestionBlock(q, idx, picked, submitted, handlerName) {
+      const isCorrect = submitted && (q.type === 'type' ? normalizeText(picked) === normalizeText(q.answer) : picked === q.answer);
+      const mapVisual = q.type === 'map-mc' ? `
+        <div class="max-w-xs mx-auto my-3 bg-sky-50/70 rounded-2xl border border-sky-100 p-2">
+          ${buildWestMapSVG({ idPrefix: `q-${idx}`, highlightCodes: [q.state.code], dimOthers: true, showAbbr: false, showCapitals: false, interactive: false })}
+        </div>` : '';
+
+      let inputUI = '';
+      if (q.type === 'type') {
+        inputUI = `
+          <div class="mt-3">
+            <input type="text" ${submitted ? 'disabled' : ''} value="${picked || ''}" oninput="${handlerName}(${idx}, this.value)"
+                   placeholder="Type the capital city here..."
+                   class="w-full sm:max-w-md px-4 py-3 rounded-xl border-2 font-bold text-sm ${submitted ? (isCorrect ? 'border-emerald-500 bg-emerald-50 text-emerald-900' : 'border-rose-400 bg-rose-50 text-rose-900') : 'border-slate-300 bg-white focus:border-indigo-500 focus:outline-none'}">
+          </div>`;
+      } else {
+        inputUI = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3">
+            ${q.choices.map(ch => {
+              let cls = 'p-3 rounded-xl border-2 text-left text-sm font-bold transition ';
+              if (!submitted) {
+                cls += picked === ch ? 'bg-indigo-600 border-indigo-700 text-white shadow-sm' : 'bg-white border-slate-200 hover:border-indigo-300 text-slate-800';
+              } else if (ch === q.answer) {
+                cls += 'bg-emerald-500 border-emerald-600 text-white';
+              } else if (picked === ch) {
+                cls += 'bg-rose-100 border-rose-400 text-rose-900';
+              } else {
+                cls += 'bg-white border-slate-200 text-slate-400';
+              }
+              return `<button ${submitted ? 'disabled' : ''} onclick="${handlerName}(${idx}, '${ch.replace(/'/g, "\\'")}')" class="${cls}">${ch}</button>`;
+            }).join('')}
+          </div>`;
+      }
+
+      const expBox = submitted ? `
+        <div class="mt-3 rounded-xl p-3 text-xs sm:text-sm font-bold ${isCorrect ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : 'bg-rose-50 border border-rose-200 text-rose-900'}">
+          ${isCorrect ? '✅ Correct!' : `❌ Correct Answer: <strong>${q.answer}</strong>.`} ${q.explanation}
+        </div>` : '';
+
+      return `
+        <div class="rounded-2xl border ${submitted ? (isCorrect ? 'border-emerald-200 bg-emerald-50/20' : 'border-rose-200 bg-rose-50/20') : 'border-slate-200 bg-slate-50/60'} p-4">
+          <div class="flex items-start gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-slate-900 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+            <div class="flex-1">
+              <div class="font-extrabold text-slate-900 text-sm sm:text-base">${q.prompt}</div>
+              ${mapVisual}
+              ${inputUI}
+              ${expBox}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectUnitAnswer(idx, val) {
+      if (!activeUnitQuiz || activeUnitQuiz.submitted) return;
+      activeUnitQuiz.answers[idx] = val;
+      renderUnitQuiz();
+    }
+
+    function gradeUnitQuiz() {
+      if (!activeUnitQuiz) return;
+      activeUnitQuiz.submitted = true;
+      const correctCount = activeUnitQuiz.questions.filter((q, i) => activeUnitQuiz.answers[i] === q.answer).length;
+      const pct = Math.round((correctCount / activeUnitQuiz.questions.length) * 100);
+      if (progress.unitScores[activeUnitQuiz.unitKey] === null || pct > progress.unitScores[activeUnitQuiz.unitKey]) {
+        progress.unitScores[activeUnitQuiz.unitKey] = pct;
+      }
+      addXP(correctCount * 10 + (pct === 100 ? 40 : 0));
+      if (pct >= 80) launchConfetti(45);
+      renderUnitQuiz();
+      document.getElementById('unit-quiz-stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // =========================================================================
+    // 11. TAB 6: FULL FINAL PRACTICE EXAM (20 COMPREHENSIVE QUESTIONS)
+    // =========================================================================
+    let finalExam = null;
+
+    function buildFinalExamQuestions(onlyStates = null) {
+      const pool = onlyStates || STATES_DATA;
+      const qs = [];
+
+      if (onlyStates) {
+        // Retry missed states mode
+        onlyStates.forEach(st => {
+          const distractors = [st.trapCity, ...shuffle(STATES_DATA.filter(x => x.code !== st.code)).slice(0, 2).map(x => x.capital)];
+          qs.push({
+            type: 'mc', state: st,
+            prompt: `What is the capital of ${st.name} (${st.code})?`,
+            choices: shuffle([st.capital, ...distractors]),
+            answer: st.capital,
+            explanation: `${st.name} → ${st.capital}. 🧠 ${st.mnemonic}`
+          });
+        });
+        return qs;
+      }
+
+      // Section A: All 13 States covered! (10 Multiple-Choice State→Capital + 3 Typing Capital Challenge)
+      const shuffledAll = shuffle(STATES_DATA);
+      shuffledAll.slice(0, 10).forEach(st => {
+        const distractors = [st.trapCity, ...shuffle(STATES_DATA.filter(x => x.code !== st.code)).slice(0, 2).map(x => x.capital)];
+        qs.push({
+          type: 'mc', state: st,
+          prompt: `What is the capital of ${st.name} (${st.code})?`,
+          choices: shuffle([st.capital, ...distractors]),
+          answer: st.capital,
+          explanation: `${st.name}'s capital is ${st.capital} (watch out for ${st.trapCity}!). 🧠 ${st.mnemonic}`
+        });
+      });
+
+      shuffledAll.slice(10, 13).forEach(st => {
+        qs.push({
+          type: 'type', state: st,
+          prompt: `✍️ Spelling Challenge: Type the capital of ${st.name} (${st.code}):`,
+          answer: st.capital,
+          explanation: `${st.name}'s capital is spelled ${st.capital}. 🧠 ${st.mnemonic}`
+        });
+      });
+
+      // Section B: 4 Visual Map ID Questions
+      shuffle(STATES_DATA).slice(0, 4).forEach(st => {
+        const others = shuffle(STATES_DATA.filter(x => x.code !== st.code)).slice(0, 3);
+        qs.push({
+          type: 'map-mc', state: st,
+          prompt: `🗺️ Look at the glowing gold state on the map. Which state & capital is it?`,
+          choices: shuffle([`${st.name} — ${st.capital}`, ...others.map(o => `${o.name} — ${o.capital}`)]),
+          answer: `${st.name} — ${st.capital}`,
+          explanation: `That state is ${st.name} (${st.code}), capital ${st.capital}. ${st.fact}`
+        });
+      });
+
+      // Section C: 3 Reverse (Capital → State) Questions
+      shuffle(STATES_DATA).slice(0, 3).forEach(st => {
+        const others = shuffle(STATES_DATA.filter(x => x.code !== st.code)).slice(0, 3).map(o => o.name);
+        qs.push({
+          type: 'mc', state: st,
+          prompt: `🔄 Reverse Check: ${st.capital} is the capital of which state?`,
+          choices: shuffle([st.name, ...others]),
+          answer: st.name,
+          explanation: `${st.capital} is the capital of ${st.name}! 🧠 ${st.mnemonic}`
+        });
+      });
+
+      return qs;
+    }
+
+    function startFinalExam(retryStates = null) {
+      finalExam = {
+        questions: buildFinalExamQuestions(retryStates),
+        answers: {},
+        submitted: false,
+        isRetry: Boolean(retryStates)
+      };
+      document.getElementById('final-exam-intro').classList.add('hidden');
+      const stage = document.getElementById('final-exam-stage');
+      stage.classList.remove('hidden');
+      renderFinalExam();
+      stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderFinalExam() {
+      const ex = finalExam;
+      const stage = document.getElementById('final-exam-stage');
+      const answeredCount = Object.keys(ex.answers).filter(k => (ex.answers[k] || '').trim() !== '').length;
+      const pctDone = Math.round((answeredCount / ex.questions.length) * 100);
+
+      let reportHTML = '';
+      if (ex.submitted) {
+        let correctCount = 0;
+        const missedStatesMap = new Map();
+        ex.questions.forEach((q, i) => {
+          const ok = q.type === 'type'
+            ? normalizeText(ex.answers[i]) === normalizeText(q.answer)
+            : ex.answers[i] === q.answer;
+          if (ok) correctCount++;
+          else missedStatesMap.set(q.state.code, q.state);
+        });
+        const scorePct = Math.round((correctCount / ex.questions.length) * 100);
+        const grade = scorePct >= 97 ? 'A+' : scorePct >= 93 ? 'A' : scorePct >= 90 ? 'A-' : scorePct >= 83 ? 'B' : scorePct >= 75 ? 'C+' : 'Keep Practicing!';
+        const missedList = Array.from(missedStatesMap.values());
+
+        reportHTML = `
+          <div class="mb-6 rounded-3xl p-6 border-2 ${scorePct >= 85 ? 'bg-gradient-to-r from-emerald-50 to-teal-50 border-emerald-300' : 'bg-gradient-to-r from-amber-50 to-orange-50 border-amber-300'}">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <div class="w-16 h-16 rounded-2xl bg-slate-900 text-amber-300 font-display text-2xl font-extrabold flex items-center justify-center shadow">${grade}</div>
+                <div>
+                  <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">FINAL EXAM RESULTS FOR ELI ZARABI</div>
+                  <div class="text-2xl sm:text-3xl font-extrabold text-slate-900">${correctCount} / ${ex.questions.length} Correct (${scorePct}%)</div>
+                  <div class="text-sm font-bold text-slate-700 mt-0.5">
+                    ${scorePct >= 90 ? '🏆 TEST READY! Eli is going to crush the Western States test!' : scorePct >= 75 ? '🌟 Strong work! Practice the few missed states below to hit 100%!' : '💪 Great warm-up! Review the explanations below and retry!'}
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${missedList.length > 0 ? `<button onclick="retryMissedExamStates()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow">🎯 Practice ${missedList.length} Missed State${missedList.length > 1 ? 's' : ''}</button>` : ''}
+                <button onclick="startFinalExam()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow">🔄 New Full Exam</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      stage.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 mb-5">
+          <div>
+            <h3 class="text-xl font-extrabold text-slate-900">${ex.isRetry ? '🎯 Practice Missed States' : '🏆 Eli\'s Full Western States Final Exam'}</h3>
+            <p class="text-xs font-bold text-slate-500">${answeredCount} of ${ex.questions.length} answered</p>
+          </div>
+          <div class="flex items-center gap-2">
+            ${!ex.submitted ? `<button onclick="gradeFinalExam()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow">✅ Grade Exam</button>` : ''}
+          </div>
+        </div>
+
+        ${!ex.submitted ? `
+          <div class="w-full bg-slate-100 rounded-full h-2.5 mb-5 overflow-hidden">
+            <div class="bg-gradient-to-r from-indigo-500 to-purple-500 h-2.5 rounded-full transition-all duration-300" style="width:${pctDone}%"></div>
+          </div>` : ''}
+
+        ${reportHTML}
+
+        <div class="space-y-4">
+          ${ex.questions.map((q, idx) => renderQuizQuestionBlock(q, idx, ex.answers[idx], ex.submitted, 'selectExamAnswer')).join('')}
+        </div>
+
+        ${!ex.submitted ? `
+          <div class="mt-6 text-center">
+            <button onclick="gradeFinalExam()" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-extrabold text-base shadow-lg">🏆 Finish & Grade Final Exam</button>
+          </div>` : ''}
+      `;
+    }
+
+    function selectExamAnswer(idx, val) {
+      if (!finalExam || finalExam.submitted) return;
+      finalExam.answers[idx] = val;
+      if (finalExam.questions[idx].type !== 'type') {
+        renderFinalExam();
+      }
+    }
+
+    function gradeFinalExam() {
+      if (!finalExam) return;
+      finalExam.submitted = true;
+      let correctCount = 0;
+      finalExam.questions.forEach((q, i) => {
+        const ok = q.type === 'type'
+          ? normalizeText(finalExam.answers[i]) === normalizeText(q.answer)
+          : finalExam.answers[i] === q.answer;
+        if (ok) correctCount++;
+      });
+      const pct = Math.round((correctCount / finalExam.questions.length) * 100);
+      if (!finalExam.isRetry && (progress.finalExamBest === null || pct > progress.finalExamBest)) {
+        progress.finalExamBest = pct;
+      }
+      addXP(correctCount * 12 + (pct >= 90 ? 75 : 0));
+      if (pct >= 85) launchConfetti(70);
+      renderFinalExam();
+      document.getElementById('final-exam-stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function retryMissedExamStates() {
+      const missedMap = new Map();
+      finalExam.questions.forEach((q, i) => {
+        const ok = q.type === 'type'
+          ? normalizeText(finalExam.answers[i]) === normalizeText(q.answer)
+          : finalExam.answers[i] === q.answer;
+        if (!ok) missedMap.set(q.state.code, q.state);
+      });
+      startFinalExam(Array.from(missedMap.values()));
+    }
+
+    // =========================================================================
+    // 12. INITIALIZE STUDY HUB ON LOAD
+    // =========================================================================
+    function initApp() {
+      updateHeaderStats();
+      switchTab('explore');
+      renderExploreMap();
+      renderExploreDetail();
+      filterExploreUnit('all');
+      initFlashcards();
+      renderSpellingWord();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
