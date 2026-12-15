@@ -1,0 +1,2149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ethan Torkian | Grade 7 Science Unit 1 Retake Study Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #f0f9ff 0%, #f5f3ff 50%, #ecfdf5 100%);
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', system-ui, sans-serif;
+    }
+
+    /* 3D Flashcard Flip */
+    .perspective {
+      perspective: 1200px;
+    }
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .card-inner.flipped {
+      transform: rotateY(180deg);
+    }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Fun SVG Animations */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-blades {
+      transform-origin: 70px 62px;
+      animation: spinSlow 4s linear infinite;
+    }
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .float-soft {
+      animation: floatSoft 3s ease-in-out infinite;
+    }
+    @keyframes dripPulse {
+      0%, 100% { opacity: 0.7; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+    .drip-pulse {
+      animation: dripPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes magnetSlideLeft {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(-14px); }
+    }
+    @keyframes magnetSlideRight {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(14px); }
+    }
+    .repel-left { animation: magnetSlideLeft 1.4s ease-in-out infinite; }
+    .repel-right { animation: magnetSlideRight 1.4s ease-in-out infinite; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #e2e8f0; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb { background: #6366f1; border-radius: 99px; }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+      color: white;
+      box-shadow: 0 6px 16px -4px rgba(79, 70, 229, 0.45);
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased pb-16">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 via-sky-500 to-emerald-400 flex items-center justify-center text-white shadow-md">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">Ethan's Science Retake Hub</h1>
+            <span class="hidden sm:inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700">Unit 1 • Grade 7</span>
+          </div>
+          <p class="text-xs text-slate-500 font-medium">Goal: Level up 65/76 → 76/76 (100%!)</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="hidden md:flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
+          <span class="text-xs font-semibold text-slate-600">Mastery:</span>
+          <div class="w-24 h-2.5 bg-slate-200 rounded-full overflow-hidden">
+            <div id="header-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <span id="header-progress-text" class="text-xs font-extrabold text-indigo-700">0%</span>
+        </div>
+        <button onclick="openResetModal()" class="text-xs font-semibold px-3 py-2 rounded-xl border border-rose-200 bg-rose-50 text-rose-600 hover:bg-rose-100 transition flex items-center gap-1.5" title="Reset all saved progress">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-6xl mx-auto px-4 pb-3 overflow-x-auto">
+      <nav class="flex items-center gap-2 min-w-max">
+        <button onclick="switchTab('home')" id="tab-home" class="tab-btn active px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
+          <span>🎯</span> Dashboard
+        </button>
+        <button onclick="switchTab('learn')" id="tab-learn" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
+          <span>🔬</span> Visual Lessons
+        </button>
+        <button onclick="switchTab('walkthrough')" id="tab-walkthrough" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
+          <span>🧭</span> Test Walkthrough (19 Qs)
+        </button>
+        <button onclick="switchTab('flashcards')" id="tab-flashcards" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
+          <span>⚡</span> Flashcards & Match
+        </button>
+        <button onclick="switchTab('quizzes')" id="tab-quizzes" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
+          <span>🧪</span> Topic Quizzes
+        </button>
+        <button onclick="switchTab('exam')" id="tab-exam" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
+          <span>🏆</span> Final Practice Exam
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-6xl mx-auto px-4 pt-6">
+
+    <!-- ==================== TAB 1: DASHBOARD ==================== -->
+    <section id="panel-home" class="space-y-6">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-blue-600 to-teal-500 text-white p-6 sm:p-8 shadow-xl">
+        <div class="grid md:grid-cols-3 gap-6 items-center relative z-10">
+          <div class="md:col-span-2 space-y-3">
+            <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold">
+              <span>🚀</span> Personalized Retake Game Plan for Ethan Torkian
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-bold leading-tight">You already scored 86%! Let's lock in that 100%!</h2>
+            <p class="text-blue-100 text-sm sm:text-base max-w-xl">
+              On your Unit 1 Test (Version D), you scored <strong class="text-white">65/76</strong>—crushing particles, condensation, fill-in-the-blank (5/5!), and engineering! Fix just <strong class="text-amber-300">2 quick concept traps</strong> and you'll ace the retake.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button onclick="switchTab('learn')" class="px-5 py-2.5 rounded-xl bg-white text-indigo-700 font-extrabold text-sm shadow-lg hover:bg-indigo-50 transition">
+                Start Visual Lessons →
+              </button>
+              <button onclick="openMissedWalkthrough()" class="px-5 py-2.5 rounded-xl bg-amber-400 text-slate-900 font-extrabold text-sm shadow-lg hover:bg-amber-300 transition">
+                ⚡ Fix My 3 Missed Questions
+              </button>
+            </div>
+          </div>
+
+          <!-- Score Gauge SVG -->
+          <div class="flex flex-col items-center justify-center bg-white/15 backdrop-blur-md rounded-2xl p-5 border border-white/25">
+            <svg viewBox="0 0 140 140" class="w-32 h-32">
+              <circle cx="70" cy="70" r="56" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="12"/>
+              <circle cx="70" cy="70" r="56" fill="none" stroke="#fde047" stroke-width="12" stroke-linecap="round"
+                stroke-dasharray="351.85" stroke-dashoffset="51" transform="rotate(-90 70 70)"/>
+              <text x="70" y="65" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="800" font-family="Fredoka">65/76</text>
+              <text x="70" y="86" text-anchor="middle" fill="#e0f2fe" font-size="11" font-weight="700">ORIGINAL TEST</text>
+              <text x="70" y="102" text-anchor="middle" fill="#fde047" font-size="11" font-weight="800">TARGET: 76/76</text>
+            </svg>
+            <p class="text-xs text-center text-blue-50 mt-2 font-semibold">Only 3 questions kept you from a perfect score!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Your 2 Priority Retake Targets -->
+      <div>
+        <h3 class="text-xl font-bold text-slate-800 mb-3 flex items-center gap-2">
+          <span>🎯</span> Your 2 Priority Targets (From Your Graded Test)
+        </h3>
+        <div class="grid md:grid-cols-2 gap-5">
+          <!-- Target 1 -->
+          <div class="bg-white rounded-2xl p-5 border-2 border-amber-300 shadow-sm hover:shadow-md transition">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="inline-block text-xs font-extrabold uppercase tracking-wide px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 mb-2">Priority #1 • Missed Q4 (1/4)</span>
+                <h4 class="text-lg font-bold text-slate-900">Physical vs. Chemical Properties</h4>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-amber-100 flex items-center justify-center text-2xl shrink-0">🪵</div>
+            </div>
+            <p class="text-sm text-slate-600 mt-2">
+              On Q4 you listed <strong>flammability</strong> as a physical property of wood—even though on Q7 you knew flammability is a <strong class="text-rose-600">chemical property</strong>!
+            </p>
+            <div class="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-1">
+              <div><strong>Quick Fix:</strong> Physical properties of wood = <strong>hardness, strength, density, color, texture, grain</strong> (no burning/new substance!).</div>
+            </div>
+            <button onclick="jumpToLesson(0)" class="mt-4 w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm transition">
+              Master Physical vs. Chemical →
+            </button>
+          </div>
+
+          <!-- Target 2 -->
+          <div class="bg-white rounded-2xl p-5 border-2 border-rose-300 shadow-sm hover:shadow-md transition">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="inline-block text-xs font-extrabold uppercase tracking-wide px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 mb-2">Priority #2 • Missed Q8 & Q19</span>
+                <h4 class="text-lg font-bold text-slate-900">Renewable vs. Nonrenewable (Petroleum!)</h4>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-rose-100 flex items-center justify-center text-2xl shrink-0">🛢️</div>
+            </div>
+            <p class="text-sm text-slate-600 mt-2">
+              Both Q8 and Q19 tripped on the exact same word: <strong class="text-rose-600">Petroleum</strong>! Petroleum (crude oil) is a <strong>fossil fuel</strong>—just like coal and natural gas.
+            </p>
+            <div class="mt-3 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900 space-y-1">
+              <div><strong>Quick Fix:</strong> Petroleum = <strong>NONRENEWABLE</strong> (millions of years). <strong>Wind, Solar, Water, Managed Forests</strong> = <strong>RENEWABLE</strong>!</div>
+            </div>
+            <button onclick="jumpToLesson(1)" class="mt-4 w-full py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm transition">
+              Master Resources & Fossil Fuels →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Stats Grid -->
+      <div>
+        <h3 class="text-xl font-bold text-slate-800 mb-3 flex items-center gap-2">
+          <span>📊</span> Your Study Progress (Auto-Saved)
+        </h3>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <div class="text-xs font-bold text-slate-500 uppercase">Visual Lessons</div>
+            <div class="text-2xl font-extrabold text-indigo-600 mt-1"><span id="stat-lessons">0</span> / 4</div>
+            <div class="text-xs text-slate-500 mt-1">Topics completed</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <div class="text-xs font-bold text-slate-500 uppercase">Test Walkthrough</div>
+            <div class="text-2xl font-extrabold text-sky-600 mt-1"><span id="stat-walkthrough">0</span> / 19</div>
+            <div class="text-xs text-slate-500 mt-1">Original Qs reviewed</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <div class="text-xs font-bold text-slate-500 uppercase">Flashcards Mastered</div>
+            <div class="text-2xl font-extrabold text-emerald-600 mt-1"><span id="stat-flashcards">0</span> / 16</div>
+            <div class="text-xs text-slate-500 mt-1">Key terms locked in</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <div class="text-xs font-bold text-slate-500 uppercase">Best Final Exam</div>
+            <div class="text-2xl font-extrabold text-amber-600 mt-1" id="stat-exam">--</div>
+            <div class="text-xs text-slate-500 mt-1">Retake readiness score</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Strengths Banner -->
+      <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-start gap-3">
+          <div class="text-2xl">💪</div>
+          <div>
+            <h4 class="font-bold text-emerald-900">What You Already Crushed on Unit 1!</h4>
+            <p class="text-sm text-emerald-800 mt-0.5">
+              5/5 Fill-in-the-blank (repel, physical, evidence, solid, prototype), Condensation explanation (Q2 & Q17), Particle motion (Q3), Copper patina (Q15), Constraints (Q16), and Iron rusting (Q6 & Q18)! We'll keep these sharp too.
+            </p>
+          </div>
+        </div>
+        <button onclick="switchTab('exam')" class="shrink-0 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">
+          Try Final Exam 🏆
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: VISUAL LESSONS ==================== -->
+    <section id="panel-learn" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">🔬 Interactive Visual Lesson Lab</h2>
+          <p class="text-sm text-slate-600">Explore every Unit 1 concept with interactive visuals, animations, and quick mini-labs.</p>
+        </div>
+      </div>
+
+      <!-- Lesson Selector Pills -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <button onclick="selectLesson(0)" id="lesson-pill-0" class="lesson-pill text-left p-3.5 rounded-2xl border-2 border-indigo-500 bg-indigo-50 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase text-amber-700 bg-amber-100 px-2 py-0.5 rounded-md">⚡ Priority</span>
+            <span id="lesson-check-0" class="text-lg">⭕</span>
+          </div>
+          <div class="font-bold text-slate-900 mt-1.5 text-sm">1. Physical vs. Chemical</div>
+          <div class="text-xs text-slate-500">Wood, Rust, Patina, Density</div>
+        </button>
+        <button onclick="selectLesson(1)" id="lesson-pill-1" class="lesson-pill text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-300 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase text-rose-700 bg-rose-100 px-2 py-0.5 rounded-md">⚡ Priority</span>
+            <span id="lesson-check-1" class="text-lg">⭕</span>
+          </div>
+          <div class="font-bold text-slate-900 mt-1.5 text-sm">2. Renewable Resources</div>
+          <div class="text-xs text-slate-500">Fossil Fuels vs. Wind & Wood</div>
+        </button>
+        <button onclick="selectLesson(2)" id="lesson-pill-2" class="lesson-pill text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-300 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase text-sky-700 bg-sky-100 px-2 py-0.5 rounded-md">Interactive</span>
+            <span id="lesson-check-2" class="text-lg">⭕</span>
+          </div>
+          <div class="font-bold text-slate-900 mt-1.5 text-sm">3. Particles & Condensation</div>
+          <div class="text-xs text-slate-500">Solid, Liquid, Gas & Cold Cup</div>
+        </button>
+        <button onclick="selectLesson(3)" id="lesson-pill-3" class="lesson-pill text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-300 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-md">Interactive</span>
+            <span id="lesson-check-3" class="text-lg">⭕</span>
+          </div>
+          <div class="font-bold text-slate-900 mt-1.5 text-sm">4. Engineering & Magnets</div>
+          <div class="text-xs text-slate-500">Prototypes, Constraints, Poles</div>
+        </button>
+      </div>
+
+      <!-- LESSON 0: Physical vs Chemical -->
+      <div id="lesson-content-0" class="lesson-pane space-y-6">
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <span class="text-xs font-extrabold uppercase text-amber-700 bg-amber-100 px-2.5 py-1 rounded-lg">Retake Target #1 (Fixes Q4!)</span>
+              <h3 class="text-2xl font-bold text-slate-900 mt-1">Physical vs. Chemical Properties & Changes</h3>
+            </div>
+            <button onclick="toggleLessonMastered(0)" id="master-btn-0" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-700 transition">
+              Mark Topic Mastered ✓
+            </button>
+          </div>
+
+          <!-- Golden Rule Visual Comparison -->
+          <div class="grid md:grid-cols-2 gap-5">
+            <!-- Physical Box -->
+            <div class="rounded-2xl bg-gradient-to-br from-sky-50 to-indigo-50 border-2 border-sky-200 p-5">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-xl bg-sky-500 text-white flex items-center justify-center font-extrabold text-lg">P</div>
+                <div>
+                  <h4 class="font-bold text-lg text-sky-950">Physical Properties & Changes</h4>
+                  <p class="text-xs font-semibold text-sky-700">SAME substance — identity does NOT change!</p>
+                </div>
+              </div>
+              <!-- Visual SVG of Wood Physical Properties -->
+              <svg viewBox="0 0 340 135" class="w-full rounded-xl bg-white border border-sky-100 mb-3">
+                <rect x="20" y="38" width="130" height="58" rx="12" fill="#a16207"/>
+                <rect x="20" y="38" width="130" height="16" rx="8" fill="#ca8a04"/>
+                <ellipse cx="150" cy="67" rx="12" ry="29" fill="#fde68a" stroke="#92400e" stroke-width="3"/>
+                <ellipse cx="150" cy="67" rx="6" ry="15" fill="none" stroke="#b45309" stroke-width="2"/>
+                <path d="M35 65 Q75 58 125 66" stroke="#78350f" stroke-width="2" fill="none"/>
+                <path d="M38 80 Q80 86 128 78" stroke="#78350f" stroke-width="2" fill="none"/>
+                <!-- Labels -->
+                <rect x="176" y="14" width="150" height="24" rx="8" fill="#e0f2fe"/>
+                <text x="251" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">✓ Hardness & Strength</text>
+                <rect x="176" y="44" width="150" height="24" rx="8" fill="#e0f2fe"/>
+                <text x="251" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">✓ Color & Rough Texture</text>
+                <rect x="176" y="74" width="150" height="24" rx="8" fill="#e0f2fe"/>
+                <text x="251" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">✓ Density (Mass ÷ Vol)</text>
+                <rect x="176" y="104" width="150" height="24" rx="8" fill="#e0f2fe"/>
+                <text x="251" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">✓ Solubility & Melting Pt</text>
+              </svg>
+              <ul class="text-sm text-slate-700 space-y-1.5">
+                <li><strong>Ask yourself:</strong> "If I measure or do this, is it STILL the exact same stuff?"</li>
+                <li><strong>Examples of Physical Changes:</strong> Ice melting, water freezing, cutting paper, dissolving salt.</li>
+                <li><strong>Identifying Mystery Powders (Q14):</strong> Compare <em>multiple physical properties</em> like <strong>density</strong> and <strong>solubility</strong> (not just color or container size!).</li>
+              </ul>
+            </div>
+
+            <!-- Chemical Box -->
+            <div class="rounded-2xl bg-gradient-to-br from-rose-50 to-orange-50 border-2 border-rose-200 p-5">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-xl bg-rose-500 text-white flex items-center justify-center font-extrabold text-lg">C</div>
+                <div>
+                  <h4 class="font-bold text-lg text-rose-950">Chemical Properties & Changes</h4>
+                  <p class="text-xs font-semibold text-rose-700">NEW substance is formed! Identity CHANGES!</p>
+                </div>
+              </div>
+              <!-- Visual SVG of Burning Wood + Rusting Iron + Copper Patina -->
+              <svg viewBox="0 0 340 135" class="w-full rounded-xl bg-white border border-rose-100 mb-3">
+                <!-- Burning Wood -->
+                <g transform="translate(15,12)">
+                  <rect x="0" y="0" width="96" height="110" rx="12" fill="#fff7ed" stroke="#fed7aa"/>
+                  <path d="M48 18 C62 34 65 50 48 64 C31 50 34 34 48 18 Z" fill="#f97316"/>
+                  <path d="M48 34 C56 44 56 54 48 62 C40 54 40 44 48 34 Z" fill="#fde047"/>
+                  <rect x="22" y="64" width="52" height="12" rx="4" fill="#44403c"/>
+                  <text x="48" y="92" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9a3412">Flammability</text>
+                  <text x="48" y="104" text-anchor="middle" font-size="9" font-weight="600" fill="#c2410c">Wood → Ash/Smoke</text>
+                </g>
+                <!-- Rusting Iron -->
+                <g transform="translate(122,12)">
+                  <rect x="0" y="0" width="96" height="110" rx="12" fill="#fef2f2" stroke="#fecaca"/>
+                  <rect x="41" y="22" width="14" height="52" rx="3" fill="#94a3b8"/>
+                  <rect x="31" y="18" width="34" height="8" rx="3" fill="#64748b"/>
+                  <circle cx="44" cy="42" r="5" fill="#c2410c"/>
+                  <circle cx="51" cy="54" r="6" fill="#ea580c"/>
+                  <circle cx="46" cy="64" r="4" fill="#9a3412"/>
+                  <text x="48" y="92" text-anchor="middle" font-size="10.5" font-weight="800" fill="#991b1b">Rusting Iron</text>
+                  <text x="48" y="104" text-anchor="middle" font-size="9" font-weight="600" fill="#b91c1c">Iron + O₂ → Rust</text>
+                </g>
+                <!-- Copper Patina -->
+                <g transform="translate(229,12)">
+                  <rect x="0" y="0" width="96" height="110" rx="12" fill="#ecfdf5" stroke="#a7f3d0"/>
+                  <polygon points="48,18 62,36 58,72 38,72 34,36" fill="#10b981"/>
+                  <line x1="48" y1="18" x2="48" y2="8" stroke="#059669" stroke-width="3"/>
+                  <circle cx="48" cy="8" r="4" fill="#fbbf24"/>
+                  <text x="48" y="92" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">Copper Patina</text>
+                  <text x="48" y="104" text-anchor="middle" font-size="9" font-weight="600" fill="#047857">Statue of Liberty!</text>
+                </g>
+              </svg>
+              <ul class="text-sm text-slate-700 space-y-1.5">
+                <li><strong>Memory Trick:</strong> Chemical properties describe how a substance <strong>REACTS</strong> (flammability, rusting/reactivity, forming patina, tarnishing).</li>
+                <li><strong>Watch out on Q4!</strong> "Weather resistant" wasn't specific enough and "flammability" is <em>chemical</em>. Always give classic wood physical properties: <strong>hardness, strength, density, color, texture</strong>!</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Interactive Mini-Lab: Physical vs Chemical Sorter -->
+          <div class="rounded-2xl bg-slate-900 text-white p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h4 class="font-bold text-lg text-amber-300">🎮 Mini-Lab: Sort Physical vs. Chemical!</h4>
+                <p class="text-xs text-slate-300">Click the right button for each item. Get 8/8 to prove you've got Q4 locked down!</p>
+              </div>
+              <div class="text-sm font-extrabold bg-white/10 px-3 py-1 rounded-xl">
+                Score: <span id="sorter-score" class="text-emerald-400">0</span> / 8
+              </div>
+            </div>
+            <div id="sorter-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LESSON 1: Renewable vs Nonrenewable -->
+      <div id="lesson-content-1" class="lesson-pane hidden space-y-6">
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <span class="text-xs font-extrabold uppercase text-rose-700 bg-rose-100 px-2.5 py-1 rounded-lg">Retake Target #2 (Fixes Q8 & Q19!)</span>
+              <h3 class="text-2xl font-bold text-slate-900 mt-1">Renewable vs. Nonrenewable Resources</h3>
+            </div>
+            <button onclick="toggleLessonMastered(1)" id="master-btn-1" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-700 transition">
+              Mark Topic Mastered ✓
+            </button>
+          </div>
+
+          <!-- Big Visual Comparison -->
+          <div class="grid md:grid-cols-2 gap-5">
+            <!-- Renewable -->
+            <div class="rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-300 p-5">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <h4 class="font-bold text-xl text-emerald-950">♻️ Renewable Resources</h4>
+                  <p class="text-xs font-bold text-emerald-700">Naturally replenished in a SHORT time!</p>
+                </div>
+              </div>
+              <!-- Animated Wind Turbine + Sun + Sustainable Trees SVG -->
+              <svg viewBox="0 0 340 140" class="w-full rounded-xl bg-gradient-to-b from-sky-100 to-emerald-100 border border-emerald-200 mb-3">
+                <!-- Sun -->
+                <circle cx="285" cy="34" r="20" fill="#fbbf24" class="float-soft"/>
+                <!-- Ground -->
+                <path d="M0 118 Q170 100 340 118 L340 140 L0 140 Z" fill="#10b981"/>
+                <!-- Wind Turbine Pole -->
+                <rect x="67" y="62" width="6" height="58" fill="#f8fafc" stroke="#94a3b8"/>
+                <!-- Spinning Blades -->
+                <g class="spin-blades">
+                  <path d="M70 62 L66 22 L74 22 Z" fill="#ffffff" stroke="#64748b" stroke-width="1"/>
+                  <path d="M70 62 L105 82 L101 89 Z" fill="#ffffff" stroke="#64748b" stroke-width="1"/>
+                  <path d="M70 62 L35 82 L39 89 Z" fill="#ffffff" stroke="#64748b" stroke-width="1"/>
+                  <circle cx="70" cy="62" r="5" fill="#0ea5e9"/>
+                </g>
+                <!-- Sustainable Forest -->
+                <g transform="translate(155,60)">
+                  <rect x="16" y="34" width="8" height="22" fill="#78350f"/>
+                  <polygon points="20,4 2,38 38,38" fill="#059669"/>
+                  <rect x="52" y="38" width="7" height="18" fill="#78350f"/>
+                  <polygon points="55,14 40,42 70,42" fill="#047857"/>
+                </g>
+                <!-- Water Wave -->
+                <path d="M240 116 Q255 106 270 116 T300 116 T330 116" stroke="#0284c7" stroke-width="5" fill="none" stroke-linecap="round"/>
+                <!-- Badges -->
+                <text x="70" y="133" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">WIND (Q19!)</text>
+                <text x="190" y="133" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">MANAGED WOOD</text>
+                <text x="285" y="133" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">SUN & WATER</text>
+              </svg>
+              <ul class="text-sm text-slate-700 space-y-1.5">
+                <li><strong>Examples:</strong> <strong>Wind</strong>, Sunlight (Solar), Moving Water (Hydro), Sustainably Managed Forests (Wood/Timber).</li>
+                <li><strong>Why?</strong> Nature keeps refilling them continuously or within a human lifetime!</li>
+              </ul>
+            </div>
+
+            <!-- Nonrenewable -->
+            <div class="rounded-2xl bg-gradient-to-br from-slate-100 to-rose-50 border-2 border-rose-300 p-5">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <h4 class="font-bold text-xl text-rose-950">⏳ Nonrenewable Resources</h4>
+                  <p class="text-xs font-bold text-rose-700">Takes MILLIONS of years! Once gone, it's gone!</p>
+                </div>
+              </div>
+              <!-- Fossil Fuels Vault SVG -->
+              <svg viewBox="0 0 340 140" class="w-full rounded-xl bg-slate-800 border border-slate-700 mb-3">
+                <!-- Underground layers -->
+                <rect x="0" y="0" width="340" height="28" fill="#334155"/>
+                <text x="170" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#fca5a5">THE BIG 3 FOSSIL FUELS (ALL NONRENEWABLE!)</text>
+                <!-- Coal -->
+                <g transform="translate(18,38)">
+                  <rect width="92" height="88" rx="10" fill="#1e293b" stroke="#475569"/>
+                  <polygon points="30,48 46,28 65,38 58,56 34,58" fill="#0f172a" stroke="#64748b" stroke-width="2"/>
+                  <text x="46" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#f8fafc">COAL</text>
+                </g>
+                <!-- Petroleum Highlight -->
+                <g transform="translate(124,38)">
+                  <rect width="92" height="88" rx="10" fill="#450a0a" stroke="#f87171" stroke-width="2"/>
+                  <path d="M46 20 C58 36 60 48 46 58 C32 48 34 36 46 20 Z" fill="#09090b" stroke="#fbbf24" stroke-width="2"/>
+                  <text x="46" y="72" text-anchor="middle" font-size="11" font-weight="800" fill="#fde047">PETROLEUM</text>
+                  <text x="46" y="83" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fca5a5">(Crude Oil → Plastic)</text>
+                </g>
+                <!-- Natural Gas -->
+                <g transform="translate(230,38)">
+                  <rect width="92" height="88" rx="10" fill="#1e293b" stroke="#475569"/>
+                  <path d="M46 22 C58 36 56 48 46 56 C36 48 34 36 46 22 Z" fill="#38bdf8"/>
+                  <path d="M46 34 C51 42 50 48 46 54 C42 48 41 42 46 34 Z" fill="#bae6fd"/>
+                  <text x="46" y="76" text-anchor="middle" font-size="10.5" font-weight="800" fill="#f8fafc">NATURAL GAS</text>
+                </g>
+              </svg>
+              <ul class="text-sm text-slate-700 space-y-1.5">
+                <li><strong>Memory Phrase: "C-P-N = Can't Produce Now!"</strong> → <strong>C</strong>oal, <strong>P</strong>etroleum, <strong>N</strong>atural Gas.</li>
+                <li><strong>The Petroleum Trap (Q8 & Q19):</strong> Conventional plastic is made from <strong>petroleum</strong> (crude oil) → so it is <strong>NONRENEWABLE</strong>!</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Interactive Resource Classifier -->
+          <div class="rounded-2xl bg-indigo-950 text-white p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h4 class="font-bold text-lg text-emerald-300">⚡ Mini-Lab: Renewable or Nonrenewable?</h4>
+                <p class="text-xs text-indigo-200">Test yourself so petroleum can NEVER trick you again!</p>
+              </div>
+              <div class="text-sm font-extrabold bg-white/10 px-3 py-1 rounded-xl">
+                Score: <span id="resource-score" class="text-emerald-400">0</span> / 6
+              </div>
+            </div>
+            <div id="resource-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LESSON 2: Particles & Condensation -->
+      <div id="lesson-content-2" class="lesson-pane hidden space-y-6">
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <span class="text-xs font-extrabold uppercase text-sky-700 bg-sky-100 px-2.5 py-1 rounded-lg">Live Particle Simulator</span>
+              <h3 class="text-2xl font-bold text-slate-900 mt-1">States of Matter, Particles & Condensation</h3>
+            </div>
+            <button onclick="toggleLessonMastered(2)" id="master-btn-2" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-700 transition">
+              Mark Topic Mastered ✓
+            </button>
+          </div>
+
+          <div class="grid lg:grid-cols-2 gap-6">
+            <!-- Interactive Animated Particle Box -->
+            <div class="rounded-2xl bg-slate-900 text-white p-5 flex flex-col justify-between">
+              <div>
+                <h4 class="font-bold text-lg text-sky-300 mb-1">🔬 Live Particle Motion Simulator</h4>
+                <p class="text-xs text-slate-300 mb-3">Click a state of matter to watch how particles actually move!</p>
+                <div class="flex gap-2 mb-4">
+                  <button onclick="setParticleState('solid')" id="btn-state-solid" class="flex-1 py-2 rounded-xl font-bold text-xs bg-sky-500 text-white transition">🧊 Solid</button>
+                  <button onclick="setParticleState('liquid')" id="btn-state-liquid" class="flex-1 py-2 rounded-xl font-bold text-xs bg-slate-700 text-slate-200 hover:bg-slate-600 transition">💧 Liquid</button>
+                  <button onclick="setParticleState('gas')" id="btn-state-gas" class="flex-1 py-2 rounded-xl font-bold text-xs bg-slate-700 text-slate-200 hover:bg-slate-600 transition">☁️ Gas</button>
+                </div>
+                <canvas id="particle-canvas" width="380" height="200" class="w-full rounded-xl bg-slate-800 border border-slate-700"></canvas>
+              </div>
+              <div id="particle-desc" class="mt-3 p-3 rounded-xl bg-white/10 text-xs leading-relaxed text-sky-100">
+                <strong>SOLID:</strong> Definite shape & definite volume (Q12). Particles are tightly packed and <strong>vibrate in fixed positions</strong> (Q3).
+              </div>
+            </div>
+
+            <!-- Visual Cold Cup Condensation Diagram -->
+            <div class="rounded-2xl bg-gradient-to-br from-sky-50 to-cyan-50 border-2 border-sky-200 p-5 flex flex-col justify-between">
+              <div>
+                <h4 class="font-bold text-lg text-sky-950 mb-1">🥤 Why Do Droplets Form on a Cold Cup? (Q2 & Q17)</h4>
+                <p class="text-xs text-sky-800 mb-3">Water does NOT leak through the glass! Here is what happens step-by-step:</p>
+                <svg viewBox="0 0 360 190" class="w-full rounded-xl bg-white border border-sky-100">
+                  <!-- Warm Air Vapor Arrows -->
+                  <g fill="#0284c7" font-size="10" font-weight="700">
+                    <text x="15" y="34">1. Warm water vapor</text>
+                    <text x="15" y="47">(gas) in the air</text>
+                  </g>
+                  <path d="M105 56 Q130 56 142 74" stroke="#38bdf8" stroke-width="3" fill="none" stroke-dasharray="4 3" marker-end="url(#arrowBlue)"/>
+                  <defs>
+                    <marker id="arrowBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 0 L 10 5 L 0 10 z" fill="#38bdf8"/>
+                    </marker>
+                  </defs>
+
+                  <!-- Cold Cup -->
+                  <polygon points="145,45 215,45 205,165 155,165" fill="#bae6fd" stroke="#0284c7" stroke-width="3"/>
+                  <!-- Ice Cubes -->
+                  <rect x="158" y="58" width="20" height="18" rx="4" fill="#ffffff" stroke="#7dd3fc" stroke-width="2" transform="rotate(-10 168 67)"/>
+                  <rect x="182" y="64" width="20" height="18" rx="4" fill="#ffffff" stroke="#7dd3fc" stroke-width="2" transform="rotate(12 192 73)"/>
+                  <rect x="167" y="88" width="20" height="18" rx="4" fill="#ffffff" stroke="#7dd3fc" stroke-width="2" transform="rotate(-5 177 97)"/>
+                  <text x="180" y="142" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">COLD CUP</text>
+
+                  <!-- Droplets on OUTSIDE -->
+                  <circle cx="143" cy="92" r="5" fill="#0ea5e9" class="drip-pulse"/>
+                  <circle cx="146" cy="118" r="6" fill="#0284c7" class="drip-pulse"/>
+                  <circle cx="216" cy="86" r="5.5" fill="#0ea5e9" class="drip-pulse"/>
+                  <circle cx="213" cy="114" r="6" fill="#0284c7" class="drip-pulse"/>
+                  <circle cx="210" cy="142" r="4.5" fill="#0ea5e9" class="drip-pulse"/>
+
+                  <!-- Right labels -->
+                  <g fill="#0f172a" font-size="10" font-weight="700">
+                    <text x="232" y="66" fill="#0369a1">2. Hits cold surface</text>
+                    <text x="232" y="79" fill="#0369a1">& loses thermal energy</text>
+                    <text x="232" y="114" fill="#047857">3. CONDENSATION:</text>
+                    <text x="232" y="127" fill="#047857">Gas → Liquid droplets</text>
+                    <text x="232" y="140" fill="#047857">on the OUTSIDE!</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="mt-3 p-3 rounded-xl bg-sky-100/80 text-xs text-sky-950 font-medium">
+                <strong>Pro Tip:</strong> You nailed this on your first test! Remember the 3 magic words: <strong>water vapor</strong> + <strong>loses thermal energy (cools)</strong> + <strong>condenses (gas → liquid)</strong>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LESSON 3: Engineering, Criteria vs Constraints & Magnets -->
+      <div id="lesson-content-3" class="lesson-pane hidden space-y-6">
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <span class="text-xs font-extrabold uppercase text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg">Engineering & Forces</span>
+              <h3 class="text-2xl font-bold text-slate-900 mt-1">Prototypes, Criteria vs. Constraints & Magnets</h3>
+            </div>
+            <button onclick="toggleLessonMastered(3)" id="master-btn-3" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-700 transition">
+              Mark Topic Mastered ✓
+            </button>
+          </div>
+
+          <div class="grid lg:grid-cols-2 gap-6">
+            <!-- Engineering Cycle & Criteria vs Constraints -->
+            <div class="rounded-2xl bg-indigo-50 border-2 border-indigo-200 p-5 space-y-4">
+              <h4 class="font-bold text-lg text-indigo-950">🛠️ Engineering Design & Criteria vs. Constraints</h4>
+              <svg viewBox="0 0 350 135" class="w-full rounded-xl bg-white border border-indigo-100">
+                <!-- Steps -->
+                <rect x="10" y="38" width="76" height="58" rx="12" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
+                <text x="48" y="62" text-anchor="middle" font-size="10" font-weight="800" fill="#312e81">1. BUILD</text>
+                <text x="48" y="77" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4338ca">Prototype</text>
+
+                <path d="M90 67 L110 67" stroke="#6366f1" stroke-width="3"/>
+                <polygon points="114,67 106,62 106,72" fill="#6366f1"/>
+
+                <rect x="118" y="38" width="96" height="58" rx="12" fill="#dbeafe" stroke="#0284c7" stroke-width="2"/>
+                <text x="166" y="62" text-anchor="middle" font-size="10" font-weight="800" fill="#0c4a6e">2. TEST &amp; DATA</text>
+                <text x="166" y="77" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">Collect Evidence</text>
+
+                <path d="M218 67 L238 67" stroke="#0284c7" stroke-width="3"/>
+                <polygon points="242,67 234,62 234,72" fill="#0284c7"/>
+
+                <rect x="246" y="38" width="94" height="58" rx="12" fill="#d1fae5" stroke="#10b981" stroke-width="2"/>
+                <text x="293" y="62" text-anchor="middle" font-size="10" font-weight="800" fill="#064e3b">3. REVISE</text>
+                <text x="293" y="77" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">Improve Design</text>
+
+                <!-- Loop back arrow -->
+                <path d="M293 98 Q293 122 170 122 Q48 122 48 100" stroke="#10b981" stroke-width="2.5" fill="none" stroke-dasharray="5 3"/>
+                <polygon points="48,96 43,104 53,104" fill="#10b981"/>
+                <text x="170" y="116" text-anchor="middle" font-size="9" font-weight="800" fill="#059669">Repeat to make it even better!</text>
+              </svg>
+
+              <div class="grid grid-cols-2 gap-3 text-xs">
+                <div class="p-3 rounded-xl bg-white border border-indigo-200">
+                  <div class="font-extrabold text-indigo-700 mb-1">✅ CRITERIA (Goals)</div>
+                  <p class="text-slate-600">What the design MUST DO to succeed. Example: <em>"Bridge must hold 5 kg."</em></p>
+                </div>
+                <div class="p-3 rounded-xl bg-white border border-rose-200">
+                  <div class="font-extrabold text-rose-700 mb-1">🚧 CONSTRAINTS (Limits)</div>
+                  <p class="text-slate-600">Limits on budget, time, or materials. Example: <em>"Cost less than $10"</em> (Q16!).</p>
+                </div>
+              </div>
+              <p class="text-xs text-indigo-900 bg-indigo-100/70 p-3 rounded-xl">
+                <strong>Remember Q1 (Outdoor Bench):</strong> When choosing a material, always include <strong>2 properties</strong> (e.g., durable, strong, weather-resistant) + <strong>1 resource consideration</strong> (e.g., wood from sustainably managed forests or recycled plastic).
+              </p>
+            </div>
+
+            <!-- Interactive Magnet Visualizer -->
+            <div class="rounded-2xl bg-slate-900 text-white p-5 flex flex-col justify-between">
+              <div>
+                <h4 class="font-bold text-lg text-rose-300 mb-1">🧲 Interactive Magnet Pole Lab (Q9)</h4>
+                <p class="text-xs text-slate-300 mb-3">Click "Flip Right Magnet" to see LIKE poles repel and OPPOSITE poles attract!</p>
+                <div class="bg-slate-800 rounded-2xl p-4 border border-slate-700 flex flex-col items-center">
+                  <svg id="magnet-svg" viewBox="0 0 320 110" class="w-full max-w-sm">
+                    <!-- Left Magnet -->
+                    <g id="mag-left" class="repel-left">
+                      <rect x="25" y="34" width="52" height="40" rx="6" fill="#3b82f6"/>
+                      <rect x="77" y="34" width="52" height="40" rx="6" fill="#ef4444"/>
+                      <text x="51" y="60" text-anchor="middle" fill="white" font-size="18" font-weight="800">S</text>
+                      <text x="103" y="60" text-anchor="middle" fill="white" font-size="18" font-weight="800">N</text>
+                    </g>
+                    <!-- Force Arrows in center -->
+                    <g id="mag-arrows">
+                      <text x="160" y="22" text-anchor="middle" fill="#fde047" font-size="13" font-weight="800" id="mag-force-label">← REPEL! →</text>
+                    </g>
+                    <!-- Right Magnet -->
+                    <g id="mag-right" class="repel-right">
+                      <rect id="mag-r1" x="191" y="34" width="52" height="40" rx="6" fill="#ef4444"/>
+                      <rect id="mag-r2" x="243" y="34" width="52" height="40" rx="6" fill="#3b82f6"/>
+                      <text id="mag-t1" x="217" y="60" text-anchor="middle" fill="white" font-size="18" font-weight="800">N</text>
+                      <text id="mag-t2" x="269" y="60" text-anchor="middle" fill="white" font-size="18" font-weight="800">S</text>
+                    </g>
+                  </svg>
+                  <button onclick="flipMagnet()" class="mt-3 px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-xs transition">
+                    🔄 Flip Right Magnet
+                  </button>
+                </div>
+              </div>
+              <div class="mt-4 space-y-2 text-xs text-slate-200">
+                <div class="p-3 rounded-xl bg-white/10">
+                  <strong>Same poles (N-N or S-S):</strong> Push apart → <span class="text-amber-300 font-bold">REPEL</span> (Q9!)
+                </div>
+                <div class="p-3 rounded-xl bg-white/10">
+                  <strong>Opposite poles (N-S):</strong> Pull together → <span class="text-emerald-300 font-bold">ATTRACT</span>
+                </div>
+                <div class="p-3 rounded-xl bg-white/10">
+                  <strong>Scientific Evidence (Q11):</strong> Scientists collect data and <span class="text-sky-300 font-bold">evidence</span> to explain the natural world.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: STEP-BY-STEP WALKTHROUGH ==================== -->
+    <section id="panel-walkthrough" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">🧭 Step-by-Step Test Walkthrough</h2>
+          <p class="text-sm text-slate-600">Every single question from your Unit 1 Test (Version D). Answer first, then unlock the step-by-step explanation!</p>
+        </div>
+        <div class="flex items-center gap-2 bg-white p-1.5 rounded-xl border border-slate-200 shadow-sm">
+          <button onclick="setWalkthroughFilter('all')" id="wt-filter-all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">All 19 Qs</button>
+          <button onclick="setWalkthroughFilter('missed')" id="wt-filter-missed" class="px-3 py-1.5 rounded-lg text-xs font-bold text-rose-600 hover:bg-rose-50">⚡ Missed Only (3)</button>
+        </div>
+      </div>
+
+      <!-- Question Navigator Pills -->
+      <div id="wt-nav-pills" class="flex flex-wrap gap-1.5 bg-white p-3 rounded-2xl border border-slate-200 shadow-sm"></div>
+
+      <!-- Active Walkthrough Card -->
+      <div id="wt-card" class="bg-white rounded-3xl p-6 border border-slate-200 shadow-md space-y-5"></div>
+    </section>
+
+    <!-- ==================== TAB 4: FLASHCARDS & MATCH DRILL ==================== -->
+    <section id="panel-flashcards" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">⚡ Interactive Flashcards & Speed Match</h2>
+          <p class="text-sm text-slate-600">Click cards to flip, mark what you know, or play the Speed Match vocab drill!</p>
+        </div>
+        <div class="flex gap-2 bg-white p-1.5 rounded-xl border border-slate-200 shadow-sm">
+          <button onclick="setFlashMode('cards')" id="fc-mode-cards" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">🃏 Flashcards</button>
+          <button onclick="setFlashMode('match')" id="fc-mode-match" class="px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100">🎮 Speed Match</button>
+        </div>
+      </div>
+
+      <!-- Flashcards View -->
+      <div id="fc-cards-view" class="space-y-5">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterFlashcards('all')" class="fc-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white">All (16)</button>
+          <button onclick="filterFlashcards('properties')" class="fc-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700">Properties & Changes</button>
+          <button onclick="filterFlashcards('resources')" class="fc-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700">Resources</button>
+          <button onclick="filterFlashcards('matter')" class="fc-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700">Matter & Particles</button>
+          <button onclick="filterFlashcards('engineering')" class="fc-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700">Engineering & Forces</button>
+        </div>
+
+        <div class="max-w-xl mx-auto">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-500 mb-2">
+            <span id="fc-counter">Card 1 of 16</span>
+            <span id="fc-mastered-badge" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">Not mastered yet</span>
+          </div>
+
+          <div class="perspective h-72 cursor-pointer" onclick="flipFlashcard()">
+            <div id="fc-inner" class="card-inner">
+              <!-- Front -->
+              <div class="card-face rounded-3xl bg-gradient-to-br from-indigo-600 to-sky-500 text-white p-8 flex flex-col items-center justify-center text-center shadow-xl border-4 border-white">
+                <span id="fc-cat-tag" class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-white/20 mb-4">Category</span>
+                <div id="fc-icon" class="text-5xl mb-3">🧪</div>
+                <h3 id="fc-front-text" class="text-2xl sm:text-3xl font-bold">Term</h3>
+                <p class="text-xs text-sky-100 mt-5 font-semibold">Tap or click card to flip ↻</p>
+              </div>
+              <!-- Back -->
+              <div class="card-face card-back rounded-3xl bg-white text-slate-800 p-8 flex flex-col items-center justify-center text-center shadow-xl border-4 border-indigo-200">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 mb-2">Definition & Example</span>
+                <p id="fc-back-text" class="text-base sm:text-lg font-bold text-slate-900 leading-snug"></p>
+                <p id="fc-example-text" class="text-xs sm:text-sm text-slate-600 mt-3 bg-indigo-50 px-4 py-2 rounded-xl border border-indigo-100"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="flex items-center justify-between gap-3 mt-5">
+            <button onclick="prevFlashcard()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 font-bold text-sm text-slate-700 hover:bg-slate-50">← Prev</button>
+            <div class="flex gap-2">
+              <button onclick="markFlashcard(false)" class="px-4 py-2.5 rounded-xl bg-amber-100 text-amber-800 font-bold text-sm hover:bg-amber-200">Need Review</button>
+              <button onclick="markFlashcard(true)" class="px-4 py-2.5 rounded-xl bg-emerald-500 text-white font-bold text-sm hover:bg-emerald-600 shadow">Got It! ✓</button>
+            </div>
+            <button onclick="nextFlashcard()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 font-bold text-sm text-slate-700 hover:bg-slate-50">Next →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Speed Match View -->
+      <div id="fc-match-view" class="hidden bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-xl font-bold text-slate-900">🎮 Vocab Speed Match</h3>
+            <p class="text-xs text-slate-600">Tap a Term on the left, then tap its matching Clue on the right!</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-sm font-extrabold text-indigo-700">Matches: <span id="match-count">0</span> / 6</span>
+            <button onclick="initMatchGame()" class="px-3 py-1.5 rounded-xl bg-indigo-100 text-indigo-700 font-bold text-xs hover:bg-indigo-200">New Round ↻</button>
+          </div>
+        </div>
+        <div id="match-feedback" class="hidden text-center p-3 rounded-xl font-bold text-sm"></div>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div id="match-terms" class="space-y-2.5"></div>
+          <div id="match-defs" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: TOPIC PRACTICE QUIZZES ==================== -->
+    <section id="panel-quizzes" class="hidden space-y-6">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">🧪 Topic Practice Quizzes</h2>
+        <p class="text-sm text-slate-600">Brand-new retake-style questions grouped by topic—with instant grading and clear explanations!</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4" id="topic-quiz-cards"></div>
+
+      <div id="active-topic-quiz" class="hidden bg-white rounded-3xl p-6 border border-slate-200 shadow-md space-y-5"></div>
+    </section>
+
+    <!-- ==================== TAB 6: FINAL PRACTICE EXAM ==================== -->
+    <section id="panel-exam" class="hidden space-y-6">
+      <div class="bg-gradient-to-r from-indigo-600 to-emerald-500 rounded-3xl p-6 text-white shadow-lg flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/20 mb-2">Retake Simulation</span>
+          <h2 class="text-2xl sm:text-3xl font-bold">🏆 Full Unit 1 Retake Practice Exam</h2>
+          <p class="text-sm text-indigo-100 mt-1">20 brand-new questions covering every Unit 1 skill (extra focus on Physical/Chemical & Resources!). Instant grading & score breakdown.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="bg-white/15 backdrop-blur-sm px-4 py-2 rounded-2xl text-center">
+            <div class="text-xs font-bold text-indigo-100">BEST SCORE</div>
+            <div id="exam-best-banner" class="text-xl font-extrabold">--</div>
+          </div>
+          <button onclick="startFinalExam()" id="exam-start-btn" class="px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-sm shadow-lg transition">
+            Start New Exam →
+          </button>
+        </div>
+      </div>
+
+      <!-- Exam Container -->
+      <div id="exam-container" class="hidden space-y-5"></div>
+    </section>
+
+  </main>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl space-y-4 text-center">
+      <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-600 mx-auto flex items-center justify-center text-3xl">🔄</div>
+      <h3 class="text-xl font-bold text-slate-900">Reset All Progress?</h3>
+      <p class="text-sm text-slate-600">This clears your saved lessons, walkthrough checks, flashcard mastery, quiz scores, and exam history.</p>
+      <div class="flex gap-3 pt-2">
+        <button onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 font-bold text-sm text-slate-700 hover:bg-slate-50">Cancel</button>
+        <button onclick="confirmResetProgress()" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-white font-bold text-sm hover:bg-rose-700">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // STORAGE & STATE MANAGEMENT
+    // =========================================================
+    const STORAGE_KEY = 'ethan_science_unit1_hub_v1';
+
+    const defaultState = {
+      lessonsMastered: [false, false, false, false],
+      walkthroughDone: {}, // { qNum: true }
+      flashcardsMastered: {}, // { id: true }
+      topicQuizBest: {}, // { topicId: pct }
+      examBestScore: null, // percentage
+      examAttempts: 0
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        return { ...JSON.parse(JSON.stringify(defaultState)), ...JSON.parse(raw) };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateAllProgressUI();
+    }
+
+    function openResetModal() { document.getElementById('reset-modal').classList.remove('hidden'); }
+    function closeResetModal() { document.getElementById('reset-modal').classList.add('hidden'); }
+    function confirmResetProgress() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(defaultState));
+      closeResetModal();
+      updateAllProgressUI();
+      renderWalkthrough();
+      renderFlashcard();
+      renderTopicQuizCards();
+      document.getElementById('exam-container').classList.add('hidden');
+      switchTab('home');
+    }
+
+    function updateAllProgressUI() {
+      const lCount = state.lessonsMastered.filter(Boolean).length;
+      const wCount = Object.keys(state.walkthroughDone).length;
+      const fCount = Object.values(state.flashcardsMastered).filter(Boolean).length;
+      const qCount = Object.keys(state.topicQuizBest).length;
+
+      document.getElementById('stat-lessons').textContent = lCount;
+      document.getElementById('stat-walkthrough').textContent = wCount;
+      document.getElementById('stat-flashcards').textContent = fCount;
+      document.getElementById('stat-exam').textContent = state.examBestScore !== null ? `${state.examBestScore}%` : '--';
+      document.getElementById('exam-best-banner').textContent = state.examBestScore !== null ? `${state.examBestScore}%` : '--';
+
+      // Lesson pills checkmarks
+      state.lessonsMastered.forEach((done, idx) => {
+        const el = document.getElementById(`lesson-check-${idx}`);
+        const btn = document.getElementById(`master-btn-${idx}`);
+        if (el) el.textContent = done ? '✅' : '⭕';
+        if (btn) {
+          btn.textContent = done ? 'Mastered! ✅' : 'Mark Topic Mastered ✓';
+          btn.className = done
+            ? 'px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 transition'
+            : 'px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-700 transition';
+        }
+      });
+
+      // Overall mastery percentage (weighted)
+      const totalPts = (lCount / 4) * 25 + (wCount / 19) * 25 + (fCount / 16) * 20 + (qCount / 4) * 15 + ((state.examBestScore || 0) / 100) * 15;
+      const pct = Math.min(100, Math.round(totalPts));
+      document.getElementById('header-progress-bar').style.width = `${pct}%`;
+      document.getElementById('header-progress-text').textContent = `${pct}%`;
+    }
+
+    // =========================================================
+    // NAVIGATION
+    // =========================================================
+    function switchTab(tabId) {
+      ['home', 'learn', 'walkthrough', 'flashcards', 'quizzes', 'exam'].forEach(id => {
+        document.getElementById(`panel-${id}`).classList.toggle('hidden', id !== tabId);
+        const btn = document.getElementById(`tab-${id}`);
+        btn.classList.toggle('active', id === tabId);
+      });
+      if (tabId === 'learn') {
+        startParticleAnimation();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function jumpToLesson(idx) {
+      switchTab('learn');
+      selectLesson(idx);
+    }
+
+    function openMissedWalkthrough() {
+      switchTab('walkthrough');
+      setWalkthroughFilter('missed');
+    }
+
+    // =========================================================
+    // VISUAL LESSONS + INTERACTIVE MINI-LABS
+    // =========================================================
+    function selectLesson(idx) {
+      for (let i = 0; i < 4; i++) {
+        document.getElementById(`lesson-content-${i}`).classList.toggle('hidden', i !== idx);
+        const pill = document.getElementById(`lesson-pill-${i}`);
+        if (i === idx) {
+          pill.classList.add('border-indigo-500', 'bg-indigo-50');
+          pill.classList.remove('border-slate-200', 'bg-white');
+        } else {
+          pill.classList.remove('border-indigo-500', 'bg-indigo-50');
+          pill.classList.add('border-slate-200', 'bg-white');
+        }
+      }
+      if (idx === 2) startParticleAnimation();
+    }
+
+    function toggleLessonMastered(idx) {
+      state.lessonsMastered[idx] = !state.lessonsMastered[idx];
+      saveState();
+    }
+
+    // Mini-Lab 1: Physical vs Chemical Sorter
+    const sorterItems = [
+      { label: 'Hardness of wood', ans: 'Physical', why: 'You can feel/measure hardness without changing wood into a new substance!' },
+      { label: 'Flammability of wood', ans: 'Chemical', why: 'Burning wood creates ash and smoke — NEW substances!' },
+      { label: 'Iron nail rusting', ans: 'Chemical', why: 'Iron reacts with oxygen to form rust (iron oxide) — a new substance!' },
+      { label: 'Density of a powder', ans: 'Physical', why: 'Measuring mass ÷ volume does NOT change the substance\'s identity!' },
+      { label: 'Copper turning green (patina)', ans: 'Chemical', why: 'Copper chemically reacts with air/moisture to form green patina!' },
+      { label: 'Ice melting into liquid water', ans: 'Physical', why: 'State change only — it is still H₂O water!' },
+      { label: 'Strength & color of wood', ans: 'Physical', why: 'Strength and color are observable physical traits of wood (Q4!).' },
+      { label: 'Cutting paper with scissors', ans: 'Physical', why: 'Smaller pieces, but it is still paper — no new substance!' }
+    ];
+    const sorterAnswers = {};
+
+    function renderSorter() {
+      const grid = document.getElementById('sorter-grid');
+      grid.innerHTML = sorterItems.map((item, i) => {
+        const picked = sorterAnswers[i];
+        const isCorrect = picked === item.ans;
+        return `
+          <div class="rounded-xl p-3.5 ${picked ? (isCorrect ? 'bg-emerald-900/60 border border-emerald-400' : 'bg-rose-900/60 border border-rose-400') : 'bg-slate-800 border border-slate-700'} flex flex-col justify-between gap-2">
+            <div class="font-bold text-sm text-white">${item.label}</div>
+            <div class="flex gap-1.5">
+              <button onclick="answerSorter(${i},'Physical')" class="flex-1 py-1.5 rounded-lg text-xs font-extrabold transition ${picked==='Physical' ? (isCorrect?'bg-emerald-500 text-white':'bg-rose-500 text-white') : 'bg-sky-600/80 hover:bg-sky-500 text-white'}">Physical</button>
+              <button onclick="answerSorter(${i},'Chemical')" class="flex-1 py-1.5 rounded-lg text-xs font-extrabold transition ${picked==='Chemical' ? (isCorrect?'bg-emerald-500 text-white':'bg-rose-500 text-white') : 'bg-orange-600/80 hover:bg-orange-500 text-white'}">Chemical</button>
+            </div>
+            ${picked ? `<div class="text-[11px] leading-snug ${isCorrect ? 'text-emerald-200' : 'text-rose-200'}">${isCorrect ? '✓ ' : '✗ '}${item.why}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+      const score = Object.keys(sorterAnswers).filter(k => sorterAnswers[k] === sorterItems[k].ans).length;
+      document.getElementById('sorter-score').textContent = score;
+    }
+
+    function answerSorter(idx, choice) {
+      sorterAnswers[idx] = choice;
+      renderSorter();
+    }
+
+    // Mini-Lab 2: Renewable vs Nonrenewable
+    const resourceItems = [
+      { label: '🛢️ Petroleum (Crude Oil)', ans: 'Nonrenewable', why: 'Fossil fuel formed over millions of years! Used to make conventional plastic.' },
+      { label: '💨 Wind Energy', ans: 'Renewable', why: 'Naturally replenished continuously in a short time (Q19!).' },
+      { label: '🪨 Coal', ans: 'Nonrenewable', why: 'Fossil fuel — takes millions of years to form.' },
+      { label: '🌲 Sustainably Managed Forest', ans: 'Renewable', why: 'Trees can be replanted and regrown within a relatively short time.' },
+      { label: '🔥 Natural Gas', ans: 'Nonrenewable', why: 'One of the Big 3 Fossil Fuels (Coal, Petroleum, Natural Gas).' },
+      { label: '🧴 Petroleum-Based Plastic', ans: 'Nonrenewable', why: 'Made from petroleum (crude oil) → Nonrenewable (Q8 = False!).' }
+    ];
+    const resourceAnswers = {};
+
+    function renderResourceLab() {
+      const grid = document.getElementById('resource-grid');
+      grid.innerHTML = resourceItems.map((item, i) => {
+        const picked = resourceAnswers[i];
+        const isCorrect = picked === item.ans;
+        return `
+          <div class="rounded-xl p-3.5 ${picked ? (isCorrect ? 'bg-emerald-900/60 border border-emerald-400' : 'bg-rose-900/60 border border-rose-400') : 'bg-indigo-900/80 border border-indigo-700'} flex flex-col justify-between gap-2">
+            <div class="font-bold text-sm text-white">${item.label}</div>
+            <div class="flex gap-1.5">
+              <button onclick="answerResource(${i},'Renewable')" class="flex-1 py-1.5 rounded-lg text-xs font-extrabold transition ${picked==='Renewable' ? (isCorrect?'bg-emerald-500 text-white':'bg-rose-500 text-white') : 'bg-emerald-600/80 hover:bg-emerald-500 text-white'}">Renewable</button>
+              <button onclick="answerResource(${i},'Nonrenewable')" class="flex-1 py-1.5 rounded-lg text-xs font-extrabold transition ${picked==='Nonrenewable' ? (isCorrect?'bg-emerald-500 text-white':'bg-rose-500 text-white') : 'bg-rose-600/80 hover:bg-rose-500 text-white'}">Nonrenewable</button>
+            </div>
+            ${picked ? `<div class="text-[11px] leading-snug ${isCorrect ? 'text-emerald-200' : 'text-rose-200'}">${isCorrect ? '✓ ' : '✗ '}${item.why}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+      const score = Object.keys(resourceAnswers).filter(k => resourceAnswers[k] === resourceItems[k].ans).length;
+      document.getElementById('resource-score').textContent = score;
+    }
+
+    function answerResource(idx, choice) {
+      resourceAnswers[idx] = choice;
+      renderResourceLab();
+    }
+
+    // Mini-Lab 3: Animated Particle Canvas
+    let particleState = 'solid';
+    let particles = [];
+    let animFrame = null;
+
+    function initParticles(mode) {
+      particles = [];
+      if (mode === 'solid') {
+        const cols = 6, rows = 4;
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const bx = 115 + c * 30;
+            const by = 80 + r * 28;
+            particles.push({ x: bx, y: by, bx, by, vx: 0, vy: 0, phase: Math.random() * 6.28 });
+          }
+        }
+      } else if (mode === 'liquid') {
+        for (let i = 0; i < 24; i++) {
+          particles.push({
+            x: 60 + (i % 8) * 36 + Math.random() * 10,
+            y: 115 + Math.floor(i / 8) * 26 + Math.random() * 8,
+            vx: (Math.random() - 0.5) * 1.8,
+            vy: (Math.random() - 0.5) * 1.1
+          });
+        }
+      } else {
+        for (let i = 0; i < 16; i++) {
+          particles.push({
+            x: 30 + Math.random() * 320,
+            y: 25 + Math.random() * 150,
+            vx: (Math.random() - 0.5) * 5.2 || 2,
+            vy: (Math.random() - 0.5) * 5.2 || -2
+          });
+        }
+      }
+    }
+
+    function setParticleState(mode) {
+      particleState = mode;
+      ['solid', 'liquid', 'gas'].forEach(s => {
+        const btn = document.getElementById(`btn-state-${s}`);
+        btn.className = s === mode
+          ? 'flex-1 py-2 rounded-xl font-bold text-xs bg-sky-500 text-white transition shadow'
+          : 'flex-1 py-2 rounded-xl font-bold text-xs bg-slate-700 text-slate-200 hover:bg-slate-600 transition';
+      });
+      const desc = {
+        solid: '<strong>SOLID:</strong> Definite shape & definite volume (Q12). Particles are tightly packed and <strong>vibrate in fixed spots</strong> (Q3).',
+        liquid: '<strong>LIQUID:</strong> Definite volume, takes container shape. Particles <strong>stay close together, but slide past each other</strong> (Q3).',
+        gas: '<strong>GAS:</strong> No definite shape or volume. Particles are far apart and <strong>zoom fast in all directions</strong>! Cooling gas → liquid is condensation!'
+      };
+      document.getElementById('particle-desc').innerHTML = desc[mode];
+      initParticles(mode);
+    }
+
+    function startParticleAnimation() {
+      const canvas = document.getElementById('particle-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (particles.length === 0) initParticles(particleState);
+      if (animFrame) cancelAnimationFrame(animFrame);
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        // Draw beaker outline for liquid/solid
+        if (particleState === 'liquid') {
+          ctx.fillStyle = 'rgba(14, 165, 233, 0.14)';
+          ctx.fillRect(10, 100, 360, 92);
+        }
+        particles.forEach(p => {
+          if (particleState === 'solid') {
+            p.phase += 0.35;
+            p.x = p.bx + Math.sin(p.phase) * 2.2;
+            p.y = p.by + Math.cos(p.phase * 1.3) * 2.2;
+          } else if (particleState === 'liquid') {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 22 || p.x > 358) p.vx *= -1;
+            if (p.y < 108 || p.y > 184) p.vy *= -1;
+          } else {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 16 || p.x > 364) p.vx *= -1;
+            if (p.y < 16 || p.y > 184) p.vy *= -1;
+          }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 10, 0, Math.PI * 2);
+          ctx.fillStyle = particleState === 'solid' ? '#38bdf8' : particleState === 'liquid' ? '#2dd4bf' : '#fbbf24';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.6)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        });
+        animFrame = requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    // Mini-Lab 4: Interactive Magnet Flip
+    let magnetRepel = true;
+    function flipMagnet() {
+      magnetRepel = !magnetRepel;
+      const l = document.getElementById('mag-left');
+      const r = document.getElementById('mag-right');
+      const r1 = document.getElementById('mag-r1');
+      const r2 = document.getElementById('mag-r2');
+      const t1 = document.getElementById('mag-t1');
+      const t2 = document.getElementById('mag-t2');
+      const lbl = document.getElementById('mag-force-label');
+
+      if (magnetRepel) {
+        l.setAttribute('class', 'repel-left');
+        r.setAttribute('class', 'repel-right');
+        r1.setAttribute('fill', '#ef4444');
+        r2.setAttribute('fill', '#3b82f6');
+        t1.textContent = 'N';
+        t2.textContent = 'S';
+        lbl.textContent = '← REPEL! →';
+        lbl.setAttribute('fill', '#fde047');
+        l.setAttribute('transform', '');
+        r.setAttribute('transform', '');
+      } else {
+        l.setAttribute('class', '');
+        r.setAttribute('class', '');
+        l.setAttribute('transform', 'translate(26,0)');
+        r.setAttribute('transform', 'translate(-26,0)');
+        r1.setAttribute('fill', '#3b82f6');
+        r2.setAttribute('fill', '#ef4444');
+        t1.textContent = 'S';
+        t2.textContent = 'N';
+        lbl.textContent = '→ ATTRACT! ←';
+        lbl.setAttribute('fill', '#34d399');
+      }
+    }
+
+    // =========================================================
+    // STEP-BY-STEP WALKTHROUGH (ALL 19 EXACT TEST QUESTIONS)
+    // =========================================================
+    const walkthroughQuestions = [
+      {
+        num: 1, type: 'short', missed: false, section: 'Short Answer',
+        prompt: 'Choose a material for an outdoor bench. Support your choice with two properties and one resource consideration.',
+        originalNote: 'You nailed this on the original test! (Wood: weather-resistant, durable, sourced from sustainably managed forests.)',
+        checklist: [
+          'Named a clear material (e.g., wood, recycled plastic, or coated metal)',
+          'Included TWO useful properties (e.g., durable, strong, weather-resistant)',
+          'Included ONE resource consideration (e.g., sustainably managed forest / renewable / recycled)'
+        ],
+        modelAnswer: 'I would use wood (or recycled plastic) because it is strong/durable and weather-resistant. For a resource consideration, wood can be sourced from sustainably managed forests, making it a renewable resource.',
+        steps: [
+          'Step 1: Pick a sensible outdoor material (wood, recycled plastic, or treated metal).',
+          'Step 2: Give TWO properties that help it survive outdoors (e.g., strong, durable, weather-resistant, doesn\'t rust).',
+          'Step 3: Add ONE resource consideration (renewable sustainably managed forests, or recycling waste plastic so less petroleum is used).'
+        ]
+      },
+      {
+        num: 2, type: 'short', missed: false, section: 'Short Answer',
+        prompt: 'What is condensation? Explain why droplets form on the outside of a cold cup.',
+        originalNote: 'You got full credit on this! Great job mentioning thermal energy loss!',
+        checklist: [
+          'Defined condensation as gas turning into a liquid',
+          'Mentioned water vapor in the air cooling on the cold cup surface',
+          'Explained that losing thermal energy makes the vapor condense into liquid droplets'
+        ],
+        modelAnswer: 'Condensation is the phase change where a gas turns into a liquid. Warm water vapor in the surrounding air touches the cold outside surface of the cup, loses thermal energy (cools down), and condenses into liquid water droplets.',
+        steps: [
+          'Step 1: Define condensation: gas → liquid.',
+          'Step 2: Identify the water source: invisible water vapor gas in the air (NOT leaking through the cup!).',
+          'Step 3: Explain the energy transfer: water vapor hits the cold cup, loses thermal energy, slows down, and forms liquid droplets.'
+        ]
+      },
+      {
+        num: 3, type: 'short', missed: false, section: 'Short Answer',
+        prompt: 'How do particles move in a liquid compared with a solid?',
+        originalNote: 'Spot-on answer on your original test!',
+        checklist: [
+          'Solid particles are tightly packed and vibrate in fixed positions',
+          'Liquid particles stay close together, but can slide/flow past each other'
+        ],
+        modelAnswer: 'In a solid, particles are tightly packed and vibrate in fixed positions. In a liquid, particles stay close together, but have enough energy to slide and flow past one another.',
+        steps: [
+          'Step 1: Describe solid particle motion: vibrate in place (fixed spots).',
+          'Step 2: Describe liquid particle motion: stay close together, yet slide past each other freely.'
+        ]
+      },
+      {
+        num: 4, type: 'short', missed: true, section: 'Short Answer',
+        prompt: 'Name two physical properties of wood.',
+        originalNote: '⚡ RETAKE FOCUS! On your test (1/4), you wrote "flammability" (which is CHEMICAL!) and "weather resistant" (too vague). Your teacher wrote: "looking for hardness, strength, etc."',
+        checklist: [
+          'Named physical property #1 (e.g., hardness, strength, density, color, texture, grain, flexibility)',
+          'Named physical property #2 (must be observable/measurable WITHOUT burning or changing wood into a new substance!)'
+        ],
+        modelAnswer: 'Two physical properties of wood are hardness and strength (other great answers: density, brown color, rough texture, floats in water/buoyancy, solid state).',
+        steps: [
+          'Step 1: Remember the rule — a PHYSICAL property can be observed or measured WITHOUT turning wood into a new substance.',
+          'Step 2: Avoid chemical properties like flammability (burning turns wood into ash and smoke!).',
+          'Step 3: Give two clear physical properties of wood: Hardness, Strength, Density, Color, or Texture.'
+        ]
+      },
+      {
+        num: 5, type: 'short', missed: false, section: 'Short Answer',
+        prompt: 'Why should engineers test and revise a prototype?',
+        originalNote: 'Great job on your test! You clearly mentioned improving it using evidence.',
+        checklist: [
+          'To find out if the prototype works and meets criteria/constraints',
+          'To collect data/evidence about weaknesses and improve the design'
+        ],
+        modelAnswer: 'Engineers test a prototype to see if it works and meets the criteria and constraints. Then they use the test data and evidence to find weaknesses and revise the prototype to make it better.',
+        steps: [
+          'Step 1: Testing checks whether the early model (prototype) actually works.',
+          'Step 2: Revising uses evidence from those tests to fix flaws and improve performance.'
+        ]
+      },
+      {
+        num: 6, type: 'short', missed: false, section: 'Short Answer',
+        prompt: 'Name one chemical property of iron.',
+        originalNote: 'You nailed this on your original test (rusting / reactivity with oxygen)!',
+        checklist: [
+          'Named rusting / ability to rust / reactivity with oxygen and moisture'
+        ],
+        modelAnswer: 'One chemical property of iron is its ability to rust (reactivity with oxygen and water to form iron oxide/rust).',
+        steps: [
+          'Step 1: Chemical properties describe how a material reacts to form a NEW substance.',
+          'Step 2: Iron reacts with oxygen in air/water to form rust — so rusting (reactivity) is a chemical property of iron!'
+        ]
+      },
+      {
+        num: 7, type: 'short', missed: false, section: 'Short Answer',
+        prompt: 'Name one chemical property of wood.',
+        originalNote: 'You got this 100% right on your test! Remember: flammability belongs HERE (chemical), NOT on Q4 (physical)!',
+        checklist: [
+          'Named flammability (ability to burn / combust)'
+        ],
+        modelAnswer: 'Flammability (the ability to burn) is a chemical property of wood because burning changes wood into new substances like ash and smoke.',
+        steps: [
+          'Step 1: When wood burns, it changes into ash, carbon dioxide, and smoke — completely new substances.',
+          'Step 2: Therefore, flammability is a chemical property of wood!'
+        ]
+      },
+      {
+        num: 8, type: 'tf', missed: true, section: 'True or False',
+        prompt: 'Conventional petroleum-based plastic is made from a renewable resource.',
+        options: ['True', 'False'],
+        correct: 'False',
+        originalNote: '⚡ RETAKE FOCUS! On your test you circled True. Remember: Petroleum (crude oil) is a NONRENEWABLE fossil fuel!',
+        steps: [
+          'Step 1: Spot the keyword: "petroleum-based."',
+          'Step 2: What is petroleum? Crude oil — one of the Big 3 Fossil Fuels (Coal, Petroleum, Natural Gas).',
+          'Step 3: Fossil fuels take millions of years to form, so they are NONRENEWABLE. Therefore, the statement is FALSE!'
+        ]
+      },
+      {
+        num: 9, type: 'fill', missed: false, section: 'Fill in the Blank',
+        prompt: 'Two magnets with the same poles facing each other will __________.',
+        wordBank: ['prototype', 'solid', 'evidence', 'physical', 'repel'],
+        correct: 'repel',
+        originalNote: 'Correct on your test! (Part of your 5/5 fill-in-the-blank streak!)',
+        steps: [
+          'Step 1: Like poles (North-North or South-South) push away from each other.',
+          'Step 2: Pushing apart = REPEL.'
+        ]
+      },
+      {
+        num: 10, type: 'fill', missed: false, section: 'Fill in the Blank',
+        prompt: 'Density is a __________ property because measuring it does not change a substance\'s identity.',
+        wordBank: ['prototype', 'solid', 'evidence', 'physical', 'repel'],
+        correct: 'physical',
+        originalNote: 'Correct on your test! Notice how this exact sentence gives you the golden definition of a physical property!',
+        steps: [
+          'Step 1: Read the clue: "measuring it does not change a substance\'s identity."',
+          'Step 2: That is the exact definition of a PHYSICAL property!'
+        ]
+      },
+      {
+        num: 11, type: 'fill', missed: false, section: 'Fill in the Blank',
+        prompt: 'Scientists collect data and __________ to explain the natural world.',
+        wordBank: ['prototype', 'solid', 'evidence', 'physical', 'repel'],
+        correct: 'evidence',
+        originalNote: 'Correct on your test!',
+        steps: [
+          'Step 1: Scientific explanations must be backed up by observations, data, and EVIDENCE.'
+        ]
+      },
+      {
+        num: 12, type: 'fill', missed: false, section: 'Fill in the Blank',
+        prompt: 'A __________ has a definite shape and a definite volume.',
+        wordBank: ['prototype', 'solid', 'evidence', 'physical', 'repel'],
+        correct: 'solid',
+        originalNote: 'Correct on your test!',
+        steps: [
+          'Step 1: Solids keep both their shape AND volume because their particles are locked in fixed positions.',
+          'Step 2: Liquids have definite volume but NO definite shape; gases have neither.'
+        ]
+      },
+      {
+        num: 13, type: 'fill', missed: false, section: 'Fill in the Blank',
+        prompt: 'An early model of an engineering design that can be tested is called a __________.',
+        wordBank: ['prototype', 'solid', 'evidence', 'physical', 'repel'],
+        correct: 'prototype',
+        originalNote: 'Correct on your test!',
+        steps: [
+          'Step 1: Engineers build an early testable model called a PROTOTYPE, then test and revise it.'
+        ]
+      },
+      {
+        num: 14, type: 'mc', missed: false, section: 'Multiple Choice',
+        prompt: 'Two white powders look alike. What would best help determine whether they are the same substance?',
+        options: [
+          'A. Compare their container sizes.',
+          'B. Measure the amounts of each powder.',
+          'C. Assume they are identical because of their color.',
+          'D. Compare several properties, such as solubility and density.'
+        ],
+        correct: 'D. Compare several properties, such as solubility and density.',
+        originalNote: 'Correct on your test!',
+        steps: [
+          'Step 1: Container size and amount do NOT identify a substance (you can have a cup of sugar or a cup of salt).',
+          'Step 2: Many substances share the same color (sugar, salt, baking soda are all white!).',
+          'Step 3: Characteristic properties like density and solubility stay the same for a substance — Answer D!'
+        ]
+      },
+      {
+        num: 15, type: 'mc', missed: false, section: 'Multiple Choice',
+        prompt: 'Why does the copper outer surface of the Statue of Liberty develop a green coating rather than iron rust?',
+        options: [
+          'A. It is magical.',
+          'B. Copper reacts to form a patina rather than iron rust.',
+          'C. Its surface is coated in wax.',
+          'D. Copper rusts in exactly the same way as iron.'
+        ],
+        correct: 'B. Copper reacts to form a patina rather than iron rust.',
+        originalNote: 'Correct on your test!',
+        steps: [
+          'Step 1: Different metals have different chemical properties.',
+          'Step 2: Iron forms reddish-orange rust, while copper reacts with air/moisture to form a green protective coating called patina — Answer B!'
+        ]
+      },
+      {
+        num: 16, type: 'mc', missed: false, section: 'Multiple Choice',
+        prompt: 'A student designs a bridge that must hold 5 kilograms and cost less than $10. Which is a constraint?',
+        options: [
+          'A. The bridge must support weight.',
+          'B. The bridge must cost less than $10.',
+          'C. The bridge must be tested.',
+          'D. The bridge must have a prototype.'
+        ],
+        correct: 'B. The bridge must cost less than $10.',
+        originalNote: 'Correct on your test!',
+        steps: [
+          'Step 1: Remember: Criteria = goals (holding 5 kg). Constraints = LIMITS (budget, time, materials).',
+          'Step 2: "Cost less than $10" is a budget limit → Constraint = Answer B!'
+        ]
+      },
+      {
+        num: 17, type: 'mc', missed: false, section: 'Multiple Choice',
+        prompt: 'Why do water droplets form on the outside of a cold glass?',
+        options: [
+          'A. Water leaks through the glass.',
+          'B. The glass produces water when it cools.',
+          'C. Water vapor in the air cools and condenses.',
+          'D. Ice passes through the glass and melts.'
+        ],
+        correct: 'C. Water vapor in the air cools and condenses.',
+        originalNote: 'Correct on your test!',
+        steps: [
+          'Step 1: Glass is waterproof — water cannot leak through solid glass.',
+          'Step 2: Invisible water vapor gas in the air cools when it touches the cold glass and condenses into liquid droplets — Answer C!'
+        ]
+      },
+      {
+        num: 18, type: 'mc', missed: false, section: 'Multiple Choice',
+        prompt: 'Which example is a chemical change?',
+        options: [
+          'A. An iron nail rusting',
+          'B. Ice melting',
+          'C. Paper being cut',
+          'D. Water freezing'
+        ],
+        correct: 'A. An iron nail rusting',
+        originalNote: 'Correct on your test!',
+        steps: [
+          'Step 1: Check each choice: Ice melting (still water = physical), Paper cut (still paper = physical), Water freezing (still water = physical).',
+          'Step 2: An iron nail rusting forms a brand-new substance (rust / iron oxide) → Chemical change = Answer A!'
+        ]
+      },
+      {
+        num: 19, type: 'mc', missed: true, section: 'Multiple Choice',
+        prompt: 'Which resource can be naturally replenished over a relatively short time?',
+        options: [
+          'A. Coal',
+          'B. Petroleum',
+          'C. Wind',
+          'D. Natural gas'
+        ],
+        correct: 'C. Wind',
+        originalNote: '⚡ RETAKE FOCUS! On your test you circled B (Petroleum). Remember "C-P-N = Can\'t Produce Now": Coal, Petroleum, and Natural Gas are ALL nonrenewable fossil fuels!',
+        steps: [
+          'Step 1: "Naturally replenished over a relatively short time" is the definition of a RENEWABLE resource.',
+          'Step 2: Eliminate the 3 Fossil Fuels: Coal (Nonrenewable), Petroleum (Nonrenewable), Natural Gas (Nonrenewable).',
+          'Step 3: WIND is constantly replenished by nature → Answer C!'
+        ]
+      }
+    ];
+
+    let wtFilter = 'all';
+    let wtCurrentIdx = 0; // index into filtered list
+    let wtRevealed = false;
+    let wtUserChoice = '';
+
+    function getFilteredWT() {
+      return wtFilter === 'missed' ? walkthroughQuestions.filter(q => q.missed) : walkthroughQuestions;
+    }
+
+    function setWalkthroughFilter(mode) {
+      wtFilter = mode;
+      wtCurrentIdx = 0;
+      wtRevealed = false;
+      wtUserChoice = '';
+      document.getElementById('wt-filter-all').className = mode === 'all'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100';
+      document.getElementById('wt-filter-missed').className = mode === 'missed'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold text-rose-600 hover:bg-rose-50';
+      renderWalkthrough();
+    }
+
+    function jumpToWT(idx) {
+      wtCurrentIdx = idx;
+      wtRevealed = false;
+      wtUserChoice = '';
+      renderWalkthrough();
+    }
+
+    function renderWalkthrough() {
+      const list = getFilteredWT();
+      if (wtCurrentIdx >= list.length) wtCurrentIdx = 0;
+      const q = list[wtCurrentIdx];
+
+      // Nav Pills
+      const pills = document.getElementById('wt-nav-pills');
+      pills.innerHTML = list.map((item, i) => {
+        const done = !!state.walkthroughDone[item.num];
+        const active = i === wtCurrentIdx;
+        let cls = 'px-2.5 py-1.5 rounded-lg text-xs font-extrabold border transition ';
+        if (active) cls += 'bg-indigo-600 text-white border-indigo-600 shadow';
+        else if (item.missed && !done) cls += 'bg-rose-50 text-rose-700 border-rose-300 hover:bg-rose-100';
+        else if (done) cls += 'bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100';
+        else cls += 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100';
+        return `<button onclick="jumpToWT(${i})" class="${cls}">Q${item.num}${item.missed ? '⚡' : ''}${done ? '✓' : ''}</button>`;
+      }).join('');
+
+      // Main Card
+      const card = document.getElementById('wt-card');
+      let inputHTML = '';
+
+      if (q.type === 'short') {
+        inputHTML = `
+          <div class="space-y-2">
+            <label class="text-xs font-bold text-slate-600 uppercase">Type your answer first (just like the real test!):</label>
+            <textarea id="wt-short-input" rows="3" placeholder="Write your explanation here..." class="w-full p-3.5 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:outline-none text-sm">${wtUserChoice}</textarea>
+          </div>
+        `;
+      } else if (q.type === 'tf' || q.type === 'mc') {
+        inputHTML = `
+          <div class="space-y-2.5">
+            ${q.options.map(opt => {
+              const selected = wtUserChoice === opt;
+              let btnCls = 'w-full text-left p-3.5 rounded-2xl border-2 font-semibold text-sm transition ';
+              if (wtRevealed) {
+                if (opt === q.correct) btnCls += 'bg-emerald-50 border-emerald-500 text-emerald-900';
+                else if (selected) btnCls += 'bg-rose-50 border-rose-500 text-rose-900';
+                else btnCls += 'bg-slate-50 border-slate-200 text-slate-400';
+              } else {
+                btnCls += selected
+                  ? 'bg-indigo-50 border-indigo-500 text-indigo-900 shadow-sm'
+                  : 'bg-white border-slate-200 hover:border-indigo-300 text-slate-700';
+              }
+              return `<button onclick="pickWTOption('${opt.replace(/'/g, "\\'")}')" ${wtRevealed ? 'disabled' : ''} class="${btnCls}">${opt}</button>`;
+            }).join('')}
+          </div>
+        `;
+      } else if (q.type === 'fill') {
+        inputHTML = `
+          <div class="space-y-2.5">
+            <div class="text-xs font-bold text-slate-500 uppercase">Pick from the Word Bank:</div>
+            <div class="flex flex-wrap gap-2">
+              ${q.wordBank.map(word => {
+                const selected = wtUserChoice === word;
+                let btnCls = 'px-4 py-2.5 rounded-xl border-2 font-bold text-sm transition ';
+                if (wtRevealed) {
+                  if (word === q.correct) btnCls += 'bg-emerald-500 border-emerald-500 text-white';
+                  else if (selected) btnCls += 'bg-rose-500 border-rose-500 text-white';
+                  else btnCls += 'bg-slate-50 border-slate-200 text-slate-400';
+                } else {
+                  btnCls += selected
+                    ? 'bg-indigo-600 border-indigo-600 text-white'
+                    : 'bg-white border-slate-200 hover:border-indigo-400 text-slate-700';
+                }
+                return `<button onclick="pickWTOption('${word}')" ${wtRevealed ? 'disabled' : ''} class="${btnCls}">${word}</button>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      let revealHTML = '';
+      if (wtRevealed) {
+        const isCorrectAuto = q.type !== 'short' && wtUserChoice === q.correct;
+        revealHTML = `
+          <div class="rounded-2xl p-5 border-2 ${q.type === 'short' ? 'bg-indigo-50 border-indigo-200' : (isCorrectAuto ? 'bg-emerald-50 border-emerald-300' : 'bg-amber-50 border-amber-300')} space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h4 class="font-extrabold text-base ${q.type === 'short' ? 'text-indigo-900' : (isCorrectAuto ? 'text-emerald-800' : 'text-amber-900')}">
+                ${q.type === 'short' ? '✨ Step-by-Step Model Answer & Rubric' : (isCorrectAuto ? '🎉 Spot On! You nailed it!' : `💡 Good try! Correct Answer: ${q.correct}`)}
+              </h4>
+            </div>
+
+            ${q.type === 'short' ? `
+              <div class="p-3.5 rounded-xl bg-white border border-indigo-200 text-sm text-slate-800">
+                <div class="text-xs font-extrabold text-indigo-600 uppercase mb-1">A+ Model Answer:</div>
+                ${q.modelAnswer}
+              </div>
+              <div class="space-y-1.5">
+                <div class="text-xs font-extrabold text-indigo-800 uppercase">Did your answer include:</div>
+                ${q.checklist.map(c => `<div class="text-xs text-slate-700 flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span>${c}</span></div>`).join('')}
+              </div>
+            ` : ''}
+
+            <div class="space-y-1.5">
+              <div class="text-xs font-extrabold uppercase text-slate-600">Step-by-Step Walkthrough:</div>
+              ${q.steps.map(s => `<div class="text-sm text-slate-800 bg-white/80 px-3.5 py-2 rounded-xl border border-slate-200/70">${s}</div>`).join('')}
+            </div>
+
+            <div class="text-xs font-semibold p-3 rounded-xl ${q.missed ? 'bg-rose-100 text-rose-900 border border-rose-200' : 'bg-white/70 text-slate-700 border border-slate-200'}">
+              📝 <strong>Your Original Test Note:</strong> ${q.originalNote}
+            </div>
+          </div>
+        `;
+      }
+
+      card.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1 rounded-xl bg-indigo-100 text-indigo-800 font-extrabold text-xs">Question ${q.num} of 19</span>
+            <span class="px-3 py-1 rounded-xl bg-slate-100 text-slate-600 font-bold text-xs">${q.section}</span>
+            ${q.missed ? '<span class="px-3 py-1 rounded-xl bg-rose-100 text-rose-700 font-extrabold text-xs">⚡ Missed on Test — Retake Focus!</span>' : '<span class="px-3 py-1 rounded-xl bg-emerald-100 text-emerald-700 font-bold text-xs">✓ Correct on Original</span>'}
+          </div>
+          <span class="text-xs font-bold text-slate-400">${wtCurrentIdx + 1} / ${list.length} in view</span>
+        </div>
+
+        <h3 class="text-xl font-bold text-slate-900 leading-snug">${q.prompt}</h3>
+
+        ${inputHTML}
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button onclick="prevWT()" ${wtCurrentIdx === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl border border-slate-200 font-bold text-sm text-slate-700 hover:bg-slate-50 disabled:opacity-40">← Previous</button>
+          <div class="flex gap-2">
+            ${!wtRevealed ? `
+              <button onclick="checkWT()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-500 text-white font-extrabold text-sm shadow-md hover:opacity-95 transition">
+                Check Answer & Reveal Steps ✓
+              </button>
+            ` : `
+              <button onclick="nextWT()" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md transition">
+                ${wtCurrentIdx < list.length - 1 ? 'Next Question →' : 'Walkthrough Complete! 🎉'}
+              </button>
+            `}
+          </div>
+        </div>
+
+        ${revealHTML}
+      `;
+    }
+
+    function pickWTOption(val) {
+      wtUserChoice = val;
+      renderWalkthrough();
+    }
+
+    function checkWT() {
+      const list = getFilteredWT();
+      const q = list[wtCurrentIdx];
+      if (q.type === 'short') {
+        const ta = document.getElementById('wt-short-input');
+        wtUserChoice = ta ? ta.value : '';
+      } else if (!wtUserChoice) {
+        alert('Pick an answer first before revealing the explanation!');
+        return;
+      }
+      wtRevealed = true;
+      state.walkthroughDone[q.num] = true;
+      saveState();
+      renderWalkthrough();
+    }
+
+    function prevWT() {
+      if (wtCurrentIdx > 0) {
+        wtCurrentIdx--;
+        wtRevealed = false;
+        wtUserChoice = '';
+        renderWalkthrough();
+      }
+    }
+
+    function nextWT() {
+      const list = getFilteredWT();
+      if (wtCurrentIdx < list.length - 1) {
+        wtCurrentIdx++;
+        wtRevealed = false;
+        wtUserChoice = '';
+        renderWalkthrough();
+      }
+    }
+
+    // =========================================================
+    // FLASHCARDS & SPEED MATCH
+    // =========================================================
+    const flashcards = [
+      { id: 1, cat: 'properties', icon: '🪵', term: 'Physical Property', def: 'A characteristic that can be observed or measured WITHOUT changing the substance\'s identity.', ex: 'Wood: hardness, strength, density, color, texture.' },
+      { id: 2, cat: 'properties', icon: '🔥', term: 'Chemical Property', def: 'Describes a substance\'s ability to react and change into a brand-new substance.', ex: 'Flammability of wood; rusting/reactivity of iron.' },
+      { id: 3, cat: 'properties', icon: '⚖️', term: 'Density', def: 'A physical property measuring how much mass is packed into a given volume (Mass ÷ Volume).', ex: 'Used with solubility to identify mystery white powders!' },
+      { id: 4, cat: 'properties', icon: '🧂', term: 'Solubility', def: 'A physical property describing how well a substance dissolves in a liquid like water.', ex: 'Sugar dissolves easily in water; chalk powder does not.' },
+      { id: 5, cat: 'properties', icon: '🗽', term: 'Patina', def: 'A green chemical coating that forms when copper reacts with air and moisture.', ex: 'Why the Statue of Liberty is green instead of orange iron rust!' },
+      { id: 6, cat: 'properties', icon: '🔩', term: 'Chemical Change', def: 'A change that produces one or more NEW substances with different properties.', ex: 'Iron nail rusting, wood burning into ash & smoke.' },
+      { id: 7, cat: 'properties', icon: '🧊', term: 'Physical Change', def: 'A change in size, shape, or state of matter that keeps the SAME substance.', ex: 'Ice melting, water freezing, cutting paper.' },
+      { id: 8, cat: 'resources', icon: '💨', term: 'Renewable Resource', def: 'A natural resource that can be naturally replenished over a relatively short time.', ex: 'Wind, solar, water, and sustainably managed forests.' },
+      { id: 9, cat: 'resources', icon: '🛢️', term: 'Nonrenewable Resource', def: 'A resource that takes millions of years to form and cannot be quickly replaced.', ex: 'Coal, PETROLEUM (oil), and Natural Gas!' },
+      { id: 10, cat: 'resources', icon: '🧴', term: 'Petroleum (Crude Oil)', def: 'A NONRENEWABLE fossil fuel used to make gasoline and conventional plastics.', ex: 'Remember Q8 & Q19: Petroleum is NEVER renewable!' },
+      { id: 11, cat: 'matter', icon: '💧', term: 'Condensation', def: 'The phase change when a GAS cools, loses thermal energy, and turns into a LIQUID.', ex: 'Water vapor in the air forming droplets on a cold cup.' },
+      { id: 12, cat: 'matter', icon: '🧱', term: 'Solid', def: 'State of matter with a DEFINITE shape and DEFINITE volume. Particles vibrate in fixed spots.', ex: 'Ice cube, wooden bench, iron nail.' },
+      { id: 13, cat: 'matter', icon: '🌊', term: 'Liquid', def: 'State of matter with definite volume, no definite shape. Particles stay close and slide past each other.', ex: 'Liquid water, milk, melted wax.' },
+      { id: 14, cat: 'engineering', icon: '🛠️', term: 'Prototype', def: 'An early model of an engineering design built so it can be tested and revised.', ex: 'Testing a model bridge and using evidence to improve it.' },
+      { id: 15, cat: 'engineering', icon: '🚧', term: 'Constraint vs. Criteria', def: 'Constraints are LIMITS (cost < $10, time); Criteria are GOALS for success (hold 5 kg).', ex: 'Q16: "Cost less than $10" is a constraint!' },
+      { id: 16, cat: 'engineering', icon: '🧲', term: 'Repel & Evidence', def: 'Same magnet poles (N-N or S-S) REPEL (push apart). Scientists collect data and EVIDENCE.', ex: 'Both were part of your 5/5 Fill-in-the-blank!' }
+    ];
+
+    let fcFilter = 'all';
+    let fcIndex = 0;
+
+    function setFlashMode(mode) {
+      document.getElementById('fc-cards-view').classList.toggle('hidden', mode !== 'cards');
+      document.getElementById('fc-match-view').classList.toggle('hidden', mode !== 'match');
+      document.getElementById('fc-mode-cards').className = mode === 'cards' ? 'px-4 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white' : 'px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100';
+      document.getElementById('fc-mode-match').className = mode === 'match' ? 'px-4 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white' : 'px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100';
+      if (mode === 'match') initMatchGame();
+    }
+
+    function filterFlashcards(cat) {
+      fcFilter = cat;
+      fcIndex = 0;
+      document.querySelectorAll('.fc-cat-btn').forEach(b => {
+        const active = b.getAttribute('onclick').includes(`'${cat}'`);
+        b.className = active
+          ? 'fc-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white'
+          : 'fc-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50';
+      });
+      renderFlashcard();
+    }
+
+    function getFilteredFC() {
+      return fcFilter === 'all' ? flashcards : flashcards.filter(c => c.cat === fcFilter);
+    }
+
+    function renderFlashcard() {
+      const list = getFilteredFC();
+      if (fcIndex >= list.length) fcIndex = 0;
+      const card = list[fcIndex];
+      document.getElementById('fc-inner').classList.remove('flipped');
+      document.getElementById('fc-counter').textContent = `Card ${fcIndex + 1} of ${list.length}`;
+      document.getElementById('fc-cat-tag').textContent = card.cat.toUpperCase();
+      document.getElementById('fc-icon').textContent = card.icon;
+      document.getElementById('fc-front-text').textContent = card.term;
+      document.getElementById('fc-back-text').textContent = card.def;
+      document.getElementById('fc-example-text').textContent = `💡 ${card.ex}`;
+
+      const mastered = !!state.flashcardsMastered[card.id];
+      const badge = document.getElementById('fc-mastered-badge');
+      badge.textContent = mastered ? 'Mastered ✅' : 'Reviewing';
+      badge.className = mastered ? 'px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold' : 'px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 font-bold';
+    }
+
+    function flipFlashcard() { document.getElementById('fc-inner').classList.toggle('flipped'); }
+    function nextFlashcard() { const l = getFilteredFC(); fcIndex = (fcIndex + 1) % l.length; renderFlashcard(); }
+    function prevFlashcard() { const l = getFilteredFC(); fcIndex = (fcIndex - 1 + l.length) % l.length; renderFlashcard(); }
+    function markFlashcard(gotIt) {
+      const card = getFilteredFC()[fcIndex];
+      state.flashcardsMastered[card.id] = gotIt;
+      saveState();
+      nextFlashcard();
+    }
+
+    // Speed Match Game
+    let matchPairs = [], selectedTerm = null, matchedIds = new Set();
+
+    function initMatchGame() {
+      const shuffled = [...flashcards].sort(() => Math.random() - 0.5).slice(0, 6);
+      matchPairs = shuffled;
+      selectedTerm = null;
+      matchedIds = new Set();
+      document.getElementById('match-feedback').classList.add('hidden');
+      renderMatchBoard();
+    }
+
+    function renderMatchBoard() {
+      document.getElementById('match-count').textContent = matchedIds.size;
+      const termsEl = document.getElementById('match-terms');
+      const defsEl = document.getElementById('match-defs');
+
+      termsEl.innerHTML = matchPairs.map(p => {
+        const done = matchedIds.has(p.id);
+        const sel = selectedTerm === p.id;
+        return `<button onclick="pickMatchTerm(${p.id})" ${done ? 'disabled' : ''} class="w-full text-left p-3.5 rounded-2xl border-2 font-bold text-sm transition ${done ? 'bg-emerald-50 border-emerald-300 text-emerald-700 opacity-60' : sel ? 'bg-indigo-600 border-indigo-600 text-white shadow' : 'bg-white border-slate-200 hover:border-indigo-400 text-slate-800'}">${p.icon} ${p.term} ${done ? '✓' : ''}</button>`;
+      }).join('');
+
+      // Stable shuffle for defs using id sort twist
+      const defsOrder = [...matchPairs].sort((a, b) => ((a.id * 7) % 13) - ((b.id * 7) % 13));
+      defsEl.innerHTML = defsOrder.map(p => {
+        const done = matchedIds.has(p.id);
+        return `<button onclick="pickMatchDef(${p.id})" ${done ? 'disabled' : ''} class="w-full text-left p-3.5 rounded-2xl border-2 text-xs sm:text-sm font-medium transition ${done ? 'bg-emerald-50 border-emerald-300 text-emerald-700 opacity-60' : 'bg-slate-50 border-slate-200 hover:border-sky-400 text-slate-700'}">${p.def}</button>`;
+      }).join('');
+    }
+
+    function pickMatchTerm(id) { selectedTerm = id; renderMatchBoard(); }
+    function pickMatchDef(id) {
+      if (selectedTerm === null) return;
+      const fb = document.getElementById('match-feedback');
+      fb.classList.remove('hidden');
+      if (selectedTerm === id) {
+        matchedIds.add(id);
+        selectedTerm = null;
+        fb.className = 'text-center p-2.5 rounded-xl font-bold text-sm bg-emerald-100 text-emerald-800';
+        fb.textContent = matchedIds.size === matchPairs.length ? '🎉 Perfect Round! Click "New Round" to play again!' : '✅ Great match!';
+      } else {
+        fb.className = 'text-center p-2.5 rounded-xl font-bold text-sm bg-rose-100 text-rose-800';
+        fb.textContent = '❌ Not quite — try another clue!';
+      }
+      renderMatchBoard();
+    }
+
+    // =========================================================
+    // TOPIC PRACTICE QUIZZES (4 TOPICS × 5 FRESH QUESTIONS)
+    // =========================================================
+    const topicQuizzes = [
+      {
+        id: 'props', title: 'Physical vs. Chemical', icon: '🪵', badge: '⚡ Priority #1', color: 'amber',
+        questions: [
+          { q: 'Which pair lists TWO physical properties of wood?', opts: ['Flammability and rusting', 'Hardness and density', 'Burning and strength', 'Reactivity and color'], ans: 1, exp: 'Hardness and density can both be measured without changing wood into a new substance! Flammability and reactivity are chemical.' },
+          { q: 'Which property of an iron gate is a CHEMICAL property?', opts: ['Its silver-gray color', 'Its hardness', 'Its ability to rust in rain', 'Its mass in kilograms'], ans: 2, exp: 'Rusting creates iron oxide, a brand-new substance, so ability to rust is a chemical property.' },
+          { q: 'A student melts a block of solid butter in a pan. What kind of change happened?', opts: ['Chemical change, because it changed shape', 'Physical change, because it is still butter', 'Chemical change, because heat was added', 'Neither physical nor chemical'], ans: 1, exp: 'Melting is a state change (solid → liquid). The substance is still butter, so it is a physical change!' },
+          { q: 'You have two clear liquids that look identical. What is the BEST way to test if they are the same substance?', opts: ['Compare their characteristic properties like density and boiling point', 'Pour them into matching cups', 'Measure 50 mL of each', 'Assume they are both water because they are clear'], ans: 0, exp: 'Comparing multiple characteristic properties (density, boiling point, solubility) identifies a substance.' },
+          { q: 'Why does a copper roof turn green over many years?', opts: ['Paint washes off', 'Copper chemically reacts with air to form a green patina', 'Copper freezes into green ice', 'Copper turns into iron rust'], ans: 1, exp: 'Copper undergoes a chemical reaction with air/moisture to form green patina.' }
+        ]
+      },
+      {
+        id: 'resources', title: 'Renewable vs. Nonrenewable', icon: '🛢️', badge: '⚡ Priority #2', color: 'rose',
+        questions: [
+          { q: 'True or False: Petroleum (crude oil) is a renewable resource.', opts: ['True', 'False'], ans: 1, exp: 'FALSE! Petroleum is a fossil fuel formed over millions of years — it is NONRENEWABLE.' },
+          { q: 'Which of the following is a RENEWABLE resource?', opts: ['Natural gas', 'Coal', 'Petroleum', 'Wind'], ans: 3, exp: 'Wind is naturally replenished continuously! Coal, petroleum, and natural gas are all nonrenewable fossil fuels.' },
+          { q: 'Conventional water bottles are made from petroleum-based plastic. Why is this a resource concern?', opts: ['Petroleum is nonrenewable and takes millions of years to form', 'Petroleum grows too quickly on trees', 'Plastic is made from wind energy', 'Petroleum turns into fresh water'], ans: 0, exp: 'Conventional plastics come from nonrenewable petroleum (crude oil).' },
+          { q: 'Why is lumber from a sustainably managed forest considered a renewable resource?', opts: ['Wood is a fossil fuel', 'New trees are replanted and regrown over a relatively short time', 'Wood cannot burn', 'Trees form over millions of years underground'], ans: 1, exp: 'Replanting managed forests allows wood to be replenished within a human lifetime.' },
+          { q: 'Which group contains ONLY nonrenewable fossil fuels?', opts: ['Wind, solar, water', 'Coal, petroleum, natural gas', 'Wood, wind, coal', 'Petroleum, solar, managed trees'], ans: 1, exp: 'Remember C-P-N: Coal, Petroleum, Natural Gas = all nonrenewable fossil fuels!' }
+        ]
+      },
+      {
+        id: 'matter', title: 'Particles & Condensation', icon: '💧', badge: 'Matter Lab', color: 'sky',
+        questions: [
+          { q: 'How do particles move inside a solid rock?', opts: ['They fly far apart at high speed', 'They vibrate in fixed positions', 'They slide freely past each other', 'They stop moving completely'], ans: 1, exp: 'Solid particles are tightly packed and vibrate in fixed positions.' },
+          { q: 'Which state of matter has a definite volume, but takes the shape of its container?', opts: ['Solid', 'Liquid', 'Gas', 'Plasma'], ans: 1, exp: 'Liquids have definite volume, and their particles stay close while sliding past each other to take the container\'s shape.' },
+          { q: 'What happens to thermal energy during condensation?', opts: ['Gas particles gain thermal energy and speed up', 'Gas particles lose thermal energy, cool down, and become liquid', 'Liquid freezes into a solid', 'Water leaks through a cold glass'], ans: 1, exp: 'Condensation happens when water vapor (gas) loses thermal energy (cools) and turns into liquid droplets.' },
+          { q: 'On a humid summer day, droplets appear on a cold soda can. Where did that water come from?', opts: ['Soda leaked through the aluminum', 'Water vapor in the surrounding air condensed on the cold can', 'Ice melted through the metal', 'The can created water from aluminum'], ans: 1, exp: 'Invisible water vapor gas in the air cools on the cold can surface and condenses into droplets!' },
+          { q: 'Which state of matter has BOTH a definite shape and a definite volume?', opts: ['Gas', 'Liquid', 'Solid', 'Water vapor'], ans: 2, exp: 'A solid has a definite shape and definite volume.' }
+        ]
+      },
+      {
+        id: 'eng', title: 'Engineering & Magnets', icon: '🛠️', badge: 'Design Lab', color: 'emerald',
+        questions: [
+          { q: 'A team must build a helmet that protects an egg from a 3-meter drop using only $5 of materials. Which is a CONSTRAINT?', opts: ['Must protect the egg', 'Must survive a 3-meter drop', 'Must cost $5 or less', 'Must look cool'], ans: 2, exp: 'A constraint is a LIMIT (like a $5 budget, time limit, or restricted materials). Protecting the egg is a criterion (goal).' },
+          { q: 'What is a prototype?', opts: ['The final store-bought product', 'An early model of a design built to be tested and revised', 'A type of fossil fuel', 'A chemical property of iron'], ans: 1, exp: 'A prototype is an early testable model engineers evaluate and improve using evidence.' },
+          { q: 'Why do engineers revise a prototype after testing it?', opts: ['To use test evidence to fix weaknesses and improve performance', 'Because engineers are not allowed to use data', 'To make the prototype more expensive', 'To skip testing'], ans: 0, exp: 'Engineers use evidence from testing to make targeted improvements!' },
+          { q: 'Ethan holds the South pole of one magnet near the South pole of another magnet. What will happen?', opts: ['They will attract and snap together', 'They will repel (push apart)', 'They will melt', 'Nothing at all'], ans: 1, exp: 'Same/like poles (S-S or N-N) always REPEL each other!' },
+          { q: 'Scientists collect data and _________ to support explanations about the natural world.', opts: ['guesses', 'evidence', 'rumors', 'plastics'], ans: 1, exp: 'Scientific explanations rely on data and evidence!' }
+        ]
+      }
+    ];
+
+    let activeQuiz = null;
+    let activeQuizAnswers = {};
+    let activeQuizSubmitted = false;
+
+    function renderTopicQuizCards() {
+      const wrap = document.getElementById('topic-quiz-cards');
+      wrap.innerHTML = topicQuizzes.map(qz => {
+        const best = state.topicQuizBest[qz.id];
+        return `
+          <div class="bg-white rounded-2xl p-5 border-2 border-slate-200 hover:border-indigo-400 shadow-sm transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-2xl">${qz.icon}</span>
+                <span class="text-xs font-extrabold px-2 py-0.5 rounded-lg bg-${qz.color}-100 text-${qz.color}-800">${qz.badge}</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-base">${qz.title}</h3>
+              <p class="text-xs text-slate-500 mt-1">5 Retake-Style Questions</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-extrabold ${best >= 80 ? 'text-emerald-600' : 'text-slate-500'}">Best: ${best !== undefined ? best + '%' : '--'}</span>
+              <button onclick="openTopicQuiz('${qz.id}')" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition">Start Quiz →</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openTopicQuiz(id) {
+      activeQuiz = topicQuizzes.find(q => q.id === id);
+      activeQuizAnswers = {};
+      activeQuizSubmitted = false;
+      renderActiveTopicQuiz();
+      document.getElementById('active-topic-quiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderActiveTopicQuiz() {
+      const box = document.getElementById('active-topic-quiz');
+      if (!activeQuiz) return;
+      box.classList.remove('hidden');
+
+      let scoreHTML = '';
+      if (activeQuizSubmitted) {
+        const correct = activeQuiz.questions.filter((q, i) => activeQuizAnswers[i] === q.ans).length;
+        const pct = Math.round((correct / activeQuiz.questions.length) * 100);
+        scoreHTML = `
+          <div class="p-4 rounded-2xl ${pct >= 80 ? 'bg-emerald-50 border-2 border-emerald-300 text-emerald-900' : 'bg-amber-50 border-2 border-amber-300 text-amber-900'} flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-xl font-extrabold">${pct >= 80 ? '🎉 Awesome Work, Ethan!' : '💡 Good Practice — Review the Explanations Below!'} Score: ${correct}/${activeQuiz.questions.length} (${pct}%)</div>
+            </div>
+            <button onclick="openTopicQuiz('${activeQuiz.id}')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs hover:bg-indigo-700">Retake Quiz ↻</button>
+          </div>
+        `;
+      }
+
+      box.innerHTML = `
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h3 class="text-xl font-bold text-slate-900">${activeQuiz.icon} ${activeQuiz.title} Quiz</h3>
+          <button onclick="document.getElementById('active-topic-quiz').classList.add('hidden')" class="text-xs font-bold text-slate-500 hover:text-slate-800">Close ✕</button>
+        </div>
+        ${scoreHTML}
+        <div class="space-y-5">
+          ${activeQuiz.questions.map((q, qi) => `
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+              <div class="font-bold text-slate-900 text-sm sm:text-base">${qi + 1}. ${q.q}</div>
+              <div class="grid gap-2">
+                ${q.opts.map((opt, oi) => {
+                  const picked = activeQuizAnswers[qi] === oi;
+                  let cls = 'text-left p-3 rounded-xl border-2 text-sm font-semibold transition ';
+                  if (activeQuizSubmitted) {
+                    if (oi === q.ans) cls += 'bg-emerald-100 border-emerald-500 text-emerald-900';
+                    else if (picked) cls += 'bg-rose-100 border-rose-500 text-rose-900';
+                    else cls += 'bg-white border-slate-200 text-slate-400';
+                  } else {
+                    cls += picked ? 'bg-indigo-600 border-indigo-600 text-white' : 'bg-white border-slate-200 hover:border-indigo-400 text-slate-700';
+                  }
+                  return `<button onclick="pickTopicAns(${qi},${oi})" ${activeQuizSubmitted ? 'disabled' : ''} class="${cls}">${opt}</button>`;
+                }).join('')}
+              </div>
+              ${activeQuizSubmitted ? `<div class="text-xs p-3 rounded-xl bg-white border border-slate-200 text-slate-700"><strong>Explanation:</strong> ${q.exp}</div>` : ''}
+            </div>
+          `).join('')}
+        </div>
+        ${!activeQuizSubmitted ? `
+          <button onclick="submitTopicQuiz()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-sky-500 text-white font-extrabold text-base shadow-lg hover:opacity-95 transition">
+            Grade My Quiz ✓
+          </button>
+        ` : ''}
+      `;
+    }
+
+    function pickTopicAns(qi, oi) {
+      activeQuizAnswers[qi] = oi;
+      renderActiveTopicQuiz();
+    }
+
+    function submitTopicQuiz() {
+      if (Object.keys(activeQuizAnswers).length < activeQuiz.questions.length) {
+        alert('Answer all 5 questions before grading!');
+        return;
+      }
+      activeQuizSubmitted = true;
+      const correct = activeQuiz.questions.filter((q, i) => activeQuizAnswers[i] === q.ans).length;
+      const pct = Math.round((correct / activeQuiz.questions.length) * 100);
+      if (state.topicQuizBest[activeQuiz.id] === undefined || pct > state.topicQuizBest[activeQuiz.id]) {
+        state.topicQuizBest[activeQuiz.id] = pct;
+      }
+      saveState();
+      renderTopicQuizCards();
+      renderActiveTopicQuiz();
+    }
+
+    // =========================================================
+    // FULL 20-QUESTION RETAKE FINAL PRACTICE EXAM
+    // =========================================================
+    const finalExamQuestions = [
+      { topic: 'Physical vs. Chemical', q: 'Which of the following lists TWO physical properties of wood?', opts: ['Flammability and ability to rot', 'Hardness and strength', 'Burning and reactivity', 'Rusting and texture'], ans: 1, exp: 'Hardness and strength are observable/measurable physical properties without forming a new substance.' },
+      { topic: 'Resources', q: 'True or False: Conventional petroleum-based plastic comes from a renewable resource.', opts: ['True', 'False'], ans: 1, exp: 'FALSE! Petroleum (crude oil) is a NONRENEWABLE fossil fuel.' },
+      { topic: 'Resources', q: 'Which natural resource can be replenished naturally over a relatively short time?', opts: ['Petroleum', 'Coal', 'Wind', 'Natural gas'], ans: 2, exp: 'Wind is renewable! Coal, petroleum, and natural gas are nonrenewable fossil fuels.' },
+      { topic: 'Physical vs. Chemical', q: 'Why is flammability considered a CHEMICAL property of wood?', opts: ['Because wood is hard and brown', 'Because burning changes wood into new substances like ash and smoke', 'Because you can measure wood with a ruler', 'Because wood floats in water'], ans: 1, exp: 'Chemical properties describe changes that create brand-new substances.' },
+      { topic: 'Physical vs. Chemical', q: 'Density is a ________ property because measuring it does not change a substance\'s identity.', opts: ['chemical', 'physical', 'nonrenewable', 'magnetic'], ans: 1, exp: 'Measuring density (mass ÷ volume) leaves the substance unchanged → physical property.' },
+      { topic: 'Matter & Particles', q: 'How do particles move in a solid compared to a liquid?', opts: ['Solid particles slide past each other; liquid particles vibrate in place', 'Solid particles vibrate in fixed spots; liquid particles stay close and slide past each other', 'Both solid and liquid particles fly far apart rapidly', 'Solid particles do not move at all'], ans: 1, exp: 'Solids vibrate in fixed spots; liquids stay close while sliding past each other.' },
+      { topic: 'Matter & Particles', q: 'What is condensation?', opts: ['A solid turning directly into a gas', 'A liquid freezing into a solid', 'A gas losing thermal energy and turning into a liquid', 'Water leaking through a cold cup'], ans: 2, exp: 'Condensation = gas cools (loses thermal energy) and becomes a liquid.' },
+      { topic: 'Matter & Particles', q: 'Why do water droplets appear on the outside of a glass of ice water?', opts: ['Water seeps through tiny holes in the glass', 'Water vapor in the air cools on the cold surface and condenses', 'The ice melts and jumps over the rim', 'Glass creates water when cold'], ans: 1, exp: 'Warm water vapor in the air touches the cold glass, loses thermal energy, and condenses into liquid droplets.' },
+      { topic: 'Physical vs. Chemical', q: 'Which example is a CHEMICAL change?', opts: ['Ice melting in a glass', 'Cutting a wooden board in half', 'An iron bicycle chain rusting', 'Freezing juice into a popsicle'], ans: 2, exp: 'Rusting creates iron oxide, a new substance → chemical change.' },
+      { topic: 'Physical vs. Chemical', q: 'Why does the copper exterior of the Statue of Liberty turn green instead of orange iron rust?', opts: ['Copper chemically reacts to form a green patina rather than iron rust', 'Workers paint it green every week', 'Copper rusts in the exact same way as iron', 'It is made of green plastic'], ans: 0, exp: 'Each metal reacts differently — copper forms a green patina.' },
+      { topic: 'Physical vs. Chemical', q: 'Two white powders look identical. What is the BEST way to determine if they are the same substance?', opts: ['Compare their container sizes', 'Weigh equal piles of each', 'Compare several properties, such as density and solubility', 'Assume they are identical because both are white'], ans: 2, exp: 'Characteristic properties like density and solubility identify whether two substances are the same.' },
+      { topic: 'Resources', q: 'Which resource consideration best supports choosing wood for an outdoor bench?', opts: ['Wood is a nonrenewable fossil fuel', 'Wood can be sourced from sustainably managed forests', 'Wood is made from crude oil', 'Wood can never be replaced'], ans: 1, exp: 'Sustainably managed forests replant trees, making wood a renewable resource choice.' },
+      { topic: 'Resources', q: 'Which of the following is NOT a fossil fuel?', opts: ['Coal', 'Petroleum', 'Natural gas', 'Solar (sunlight)'], ans: 3, exp: 'Sunlight is renewable! Coal, petroleum, and natural gas are the 3 nonrenewable fossil fuels.' },
+      { topic: 'Engineering & Forces', q: 'A student designs a model boat that must carry 100 pennies and be built in under 30 minutes. Which is a CONSTRAINT?', opts: ['The boat must float', 'The boat must carry 100 pennies', 'The boat must be built in under 30 minutes', 'The boat must look sleek'], ans: 2, exp: 'A time limit (under 30 minutes) is a constraint! Carrying 100 pennies is a criterion (goal).' },
+      { topic: 'Engineering & Forces', q: 'An early model of an engineering design that can be tested is called a:', opts: ['patina', 'prototype', 'constraint', 'mineral'], ans: 1, exp: 'A prototype is an early model built for testing and revising.' },
+      { topic: 'Engineering & Forces', q: 'Why should engineers test and revise a prototype?', opts: ['To find out if it works and use evidence to improve the design', 'To prove that no changes are ever needed', 'To avoid collecting any data', 'To use up extra supplies'], ans: 0, exp: 'Testing gathers evidence about what works and what needs improvement.' },
+      { topic: 'Engineering & Forces', q: 'Two magnets with their North poles facing each other will:', opts: ['attract', 'repel', 'rust', 'condense'], ans: 1, exp: 'Like poles (North-North or South-South) repel (push apart).' },
+      { topic: 'Engineering & Forces', q: 'Scientists collect data and __________ to explain the natural world.', opts: ['opinions', 'evidence', 'constraints', 'fossil fuels'], ans: 1, exp: 'Data and evidence back up scientific explanations.' },
+      { topic: 'Matter & Particles', q: 'A __________ has a definite shape and a definite volume.', opts: ['gas', 'liquid', 'solid', 'vapor'], ans: 2, exp: 'Solids keep both definite shape and definite volume.' },
+      { topic: 'Physical vs. Chemical', q: 'Which property of iron is a CHEMICAL property?', opts: ['Silver color', 'High density', 'Reactivity with oxygen (rusting)', 'Solid at room temperature'], ans: 2, exp: 'Reactivity with oxygen (forming rust) creates a new substance → chemical property!' }
+    ];
+
+    let examAnswers = {};
+    let examSubmitted = false;
+
+    function startFinalExam() {
+      examAnswers = {};
+      examSubmitted = false;
+      renderFinalExam();
+      document.getElementById('exam-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderFinalExam() {
+      const box = document.getElementById('exam-container');
+      box.classList.remove('hidden');
+
+      let resultsBanner = '';
+      if (examSubmitted) {
+        const correct = finalExamQuestions.filter((q, i) => examAnswers[i] === q.ans).length;
+        const pct = Math.round((correct / finalExamQuestions.length) * 100);
+
+        // Topic breakdown
+        const topics = {};
+        finalExamQuestions.forEach((q, i) => {
+          if (!topics[q.topic]) topics[q.topic] = { right: 0, total: 0 };
+          topics[q.topic].total++;
+          if (examAnswers[i] === q.ans) topics[q.topic].right++;
+        });
+
+        resultsBanner = `
+          <div class="bg-white rounded-3xl p-6 border-2 ${pct >= 90 ? 'border-emerald-400' : 'border-amber-400'} shadow-lg space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span class="text-xs font-extrabold uppercase px-2.5 py-1 rounded-lg ${pct >= 90 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                  ${pct === 100 ? '🏆 PERFECT 100% — RETAKE READY!' : pct >= 90 ? '🎉 AWESOME! RETAKE READY!' : '💪 GOOD RUN — CHECK MISSED QUESTIONS BELOW!'}
+                </span>
+                <h3 class="text-3xl font-extrabold text-slate-900 mt-1">Final Score: ${correct} / 20 (${pct}%)</h3>
+              </div>
+              <button onclick="startFinalExam()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">Take Exam Again ↻</button>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              ${Object.entries(topics).map(([t, d]) => {
+                const tp = Math.round((d.right / d.total) * 100);
+                return `
+                  <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                    <div class="text-xs font-bold text-slate-500">${t}</div>
+                    <div class="text-lg font-extrabold ${tp === 100 ? 'text-emerald-600' : tp >= 80 ? 'text-sky-600' : 'text-rose-600'}">${d.right}/${d.total} (${tp}%)</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      const answeredCount = Object.keys(examAnswers).length;
+
+      box.innerHTML = `
+        ${resultsBanner}
+        ${!examSubmitted ? `
+          <div class="sticky top-28 z-20 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div class="text-sm font-bold text-slate-700">Progress: <span class="text-indigo-600">${answeredCount} / 20</span> answered</div>
+            <button onclick="submitFinalExam()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow">Submit & Grade Exam ✓</button>
+          </div>
+        ` : ''}
+
+        <div class="space-y-4">
+          ${finalExamQuestions.map((q, qi) => `
+            <div class="bg-white rounded-2xl p-5 border ${examSubmitted ? (examAnswers[qi] === q.ans ? 'border-emerald-300' : 'border-rose-300') : 'border-slate-200'} shadow-sm space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700">Q${qi + 1} • ${q.topic}</span>
+                ${examSubmitted ? (examAnswers[qi] === q.ans ? '<span class="text-xs font-extrabold text-emerald-600">✓ Correct</span>' : '<span class="text-xs font-extrabold text-rose-600">✗ Missed</span>') : ''}
+              </div>
+              <div class="font-bold text-slate-900 text-base">${q.q}</div>
+              <div class="grid sm:grid-cols-2 gap-2">
+                ${q.opts.map((opt, oi) => {
+                  const picked = examAnswers[qi] === oi;
+                  let cls = 'text-left p-3 rounded-xl border-2 text-sm font-semibold transition ';
+                  if (examSubmitted) {
+                    if (oi === q.ans) cls += 'bg-emerald-50 border-emerald-500 text-emerald-900';
+                    else if (picked) cls += 'bg-rose-50 border-rose-500 text-rose-900';
+                    else cls += 'bg-slate-50 border-slate-200 text-slate-400';
+                  } else {
+                    cls += picked ? 'bg-indigo-600 border-indigo-600 text-white shadow-sm' : 'bg-slate-50 border-slate-200 hover:border-indigo-400 text-slate-700';
+                  }
+                  return `<button onclick="pickExamAns(${qi},${oi})" ${examSubmitted ? 'disabled' : ''} class="${cls}">${opt}</button>`;
+                }).join('')}
+              </div>
+              ${examSubmitted ? `<div class="text-xs p-3 rounded-xl bg-indigo-50/70 border border-indigo-100 text-slate-700"><strong>Explanation:</strong> ${q.exp}</div>` : ''}
+            </div>
+          `).join('')}
+        </div>
+
+        ${!examSubmitted ? `
+          <button onclick="submitFinalExam()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-indigo-600 via-sky-500 to-emerald-500 text-white font-extrabold text-lg shadow-xl hover:opacity-95 transition">
+            Submit Final Practice Exam & See Score 🏆
+          </button>
+        ` : ''}
+      `;
+    }
+
+    function pickExamAns(qi, oi) {
+      examAnswers[qi] = oi;
+      renderFinalExam();
+    }
+
+    function submitFinalExam() {
+      const answered = Object.keys(examAnswers).length;
+      if (answered < finalExamQuestions.length) {
+        if (!confirm(`You have answered ${answered}/20 questions. Submit anyway?`)) return;
+      }
+      examSubmitted = true;
+      const correct = finalExamQuestions.filter((q, i) => examAnswers[i] === q.ans).length;
+      const pct = Math.round((correct / finalExamQuestions.length) * 100);
+      state.examAttempts = (state.examAttempts || 0) + 1;
+      if (state.examBestScore === null || pct > state.examBestScore) {
+        state.examBestScore = pct;
+      }
+      saveState();
+      renderFinalExam();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================
+    // INITIALIZE ON LOAD
+    // =========================================================
+    renderSorter();
+    renderResourceLab();
+    renderWalkthrough();
+    renderFlashcard();
+    renderTopicQuizCards();
+    updateAllProgressUI();
+  </script>
+</body>
+</html>
