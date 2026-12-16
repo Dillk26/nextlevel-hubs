@@ -1,0 +1,40 @@
+name: Build Next Level Study Hub (Tester)
+
+on:
+  repository_dispatch:
+    types: [build-study-hub]
+
+permissions:
+  contents: write
+
+jobs:
+  build-hub:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Generate Branded Study Hub via Gemini 4 Neon
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLIENT_PAYLOAD: ${{ toJson(github.event.client_payload) }}
+        run: node scripts/build_hub.js
+
+      - name: Commit and Push Study Hub to GitHub Pages
+        run: |
+          git config user.name "Next Level Study Hub Bot"
+          git config user.email "bot@nextleveleducate.com"
+          git add drafts/
+          COMMIT_MSG=$(node -e "console.log(JSON.parse(require('fs').readFileSync('.build_result.json','utf8')).commitMessage)")
+          git commit -m "$COMMIT_MSG" || echo "No changes to commit"
+          git push
+
+      - name: Log Pricing to Google Sheet & Send Review Email
+        run: node scripts/build_hub.js --callback
