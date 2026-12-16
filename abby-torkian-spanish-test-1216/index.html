@@ -1,0 +1,2571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Centro de Estudio de Español — Abby Torkian</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-warm: #FFFBF5;
+      --coral: #F97316;
+      --rose: #F43F5E;
+      --teal: #0D9488;
+      --indigo: #4F46E5;
+      --amber: #F59E0B;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-warm);
+      background-image:
+        radial-gradient(at 0% 0%, rgba(254, 215, 170, 0.35) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(167, 243, 208, 0.3) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(199, 210, 254, 0.28) 0px, transparent 50%);
+      background-attachment: fixed;
+      color: #1E293B;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+    }
+    /* 3D Flashcard Flip */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flashcard-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+    }
+    /* Animations */
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-slide {
+      animation: fadeSlide 0.3s ease-out forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: fixed;
+      top: -12px;
+      z-index: 9999;
+      pointer-events: none;
+      animation: confettiFall 2.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+    /* Custom scrollbars for pill tabs */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Confetti Container -->
+  <div id="confetti-container" class="fixed inset-0 pointer-events-none z-50 overflow-hidden"></div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-orange-100 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-orange-500 via-rose-500 to-amber-500 flex items-center justify-center text-white text-xl font-bold shadow-md shadow-orange-200">
+          ¡Ñ!
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">Español con Abby Torkian</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">100% en Español</span>
+          </div>
+          <p class="text-xs text-slate-500 font-medium">Guía Interactiva • Semestre 1</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 sm:gap-4">
+        <!-- Global Readiness Pill -->
+        <div class="flex items-center gap-2.5 bg-slate-50 border border-slate-200 rounded-2xl px-3 py-1.5">
+          <div class="text-right">
+            <div class="text-[11px] uppercase tracking-wider font-bold text-slate-400 leading-none">Preparación</div>
+            <div id="global-progress-text" class="text-sm font-extrabold text-teal-600 leading-tight">0%</div>
+          </div>
+          <div class="w-16 sm:w-24 h-2.5 bg-slate-200 rounded-full overflow-hidden">
+            <div id="global-progress-bar" class="h-full bg-gradient-to-r from-teal-400 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <button onclick="openResetModal()" title="Reiniciar progreso" class="px-3 py-2 rounded-xl text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+          <span class="hidden sm:inline">Reiniciar</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-6xl mx-auto px-4 pb-2.5">
+      <div class="flex gap-2 overflow-x-auto no-scrollbar py-0.5" id="main-nav">
+        <button data-tab="learn" onclick="switchTab('learn')" class="nav-tab flex-shrink-0 px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2">
+          <span>🎨</span> Aprender
+        </button>
+        <button data-tab="walkthrough" onclick="switchTab('walkthrough')" class="nav-tab flex-shrink-0 px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2">
+          <span>🧭</span> Guía Paso a Paso <span id="nav-wt-badge" class="text-xs px-1.5 py-0.5 rounded-full bg-white/25">0/20</span>
+        </button>
+        <button data-tab="topics" onclick="switchTab('topics')" class="nav-tab flex-shrink-0 px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2">
+          <span>🎯</span> Pruebas por Tema
+        </button>
+        <button data-tab="exam" onclick="switchTab('exam')" class="nav-tab flex-shrink-0 px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2">
+          <span>🏆</span> Examen Final
+        </button>
+        <button data-tab="flashcards" onclick="switchTab('flashcards')" class="nav-tab flex-shrink-0 px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2">
+          <span>🃏</span> Tarjetas y Juego
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+
+    <!-- Welcome Hero Banner (Compact & Collapsible or Visible on Learn) -->
+    <section id="hero-banner" class="mb-6 rounded-3xl bg-gradient-to-r from-indigo-600 via-purple-600 to-rose-500 text-white p-5 sm:p-7 shadow-lg shadow-indigo-200/60 relative overflow-hidden">
+      <div class="absolute -right-10 -top-10 w-44 h-44 bg-white/10 rounded-full blur-xl"></div>
+      <div class="absolute right-16 -bottom-12 w-32 h-32 bg-amber-300/20 rounded-full blur-lg"></div>
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-bold mb-2">
+            ✨ Modo Examen Real: Todas las preguntas están 100% en español
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold mb-1">¡Hola, Abby! Vamos a dominar tu examen de español 🚀</h2>
+          <p class="text-white/90 text-sm sm:text-base max-w-2xl">
+            Aquí tienes tus 5 temas explicados con gráficos, las 20 preguntas de tu guía paso a paso (todas traducidas al español como en el examen), pruebas por tema, tarjetas y un examen final completo.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="switchTab('walkthrough')" class="px-4 py-2.5 rounded-xl bg-white text-indigo-700 font-extrabold text-sm hover:bg-amber-50 transition shadow-md">
+            Empezar Guía (1–20) →
+          </button>
+          <button onclick="switchTab('exam')" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold text-sm transition">
+            Ir al Examen Final
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 1: LEARN (VISUAL LESSONS)
+    ========================================================== -->
+    <section id="view-learn" class="tab-view animate-fade-slide">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Aprende los 5 Temas con Gráficos</h2>
+          <p class="text-sm text-slate-600">Lee cada unidad visual, prueba el mini-chequeo y márcala como dominada.</p>
+        </div>
+        <div class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2 shadow-sm">
+          <span class="text-xs font-bold text-slate-500">Lecciones dominadas:</span>
+          <span id="learn-count-badge" class="text-sm font-extrabold text-indigo-600">0 / 5</span>
+        </div>
+      </div>
+
+      <!-- Lesson Unit Selector Pills -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-6" id="lesson-pills"></div>
+
+      <!-- Active Lesson Container -->
+      <div id="lesson-content" class="bg-white rounded-3xl border border-slate-200/80 shadow-md p-5 sm:p-8"></div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 2: STEP-BY-STEP WALKTHROUGH (ALL 20 GUIDE QUESTIONS)
+    ========================================================== -->
+    <section id="view-walkthrough" class="tab-view hidden animate-fade-slide">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Guía Paso a Paso (Preguntas 1–20)</h2>
+          <p class="text-sm text-slate-600">Todas las preguntas de tu hoja de estudio, 100% en español. Responde primero para ver la explicación paso a paso.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="wt-score-pill" class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold">
+            Aciertos: 0 / 20
+          </span>
+        </div>
+      </div>
+
+      <!-- Question Number Bubble Map -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-3.5 mb-5 shadow-sm">
+        <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Mapa de la Guía (haz clic para saltar a cualquier pregunta)</div>
+        <div id="wt-bubbles" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Active Walkthrough Card -->
+      <div id="wt-card" class="bg-white rounded-3xl border border-slate-200 shadow-lg p-5 sm:p-8"></div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 3: TOPIC PRACTICE TESTS
+    ========================================================== -->
+    <section id="view-topics" class="tab-view hidden animate-fade-slide">
+      <div id="topics-hub">
+        <div class="mb-5">
+          <h2 class="text-2xl font-bold text-slate-900">Pruebas de Práctica por Tema</h2>
+          <p class="text-sm text-slate-600">Elige un tema para practicar con preguntas nuevas 100% en español y calificación instantánea.</p>
+        </div>
+        <div id="topic-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <div id="topic-quiz-runner" class="hidden"></div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 4: FULL FINAL PRACTICE EXAM
+    ========================================================== -->
+    <section id="view-exam" class="tab-view hidden animate-fade-slide">
+      <div id="exam-container"></div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 5: FLASHCARDS & VOCAB DRILL
+    ========================================================== -->
+    <section id="view-flashcards" class="tab-view hidden animate-fade-slide">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Tarjetas Interactivas y Juego Rápido</h2>
+          <p class="text-sm text-slate-600">Repasa vocabulario clave y pon a prueba tu velocidad en español.</p>
+        </div>
+        <div class="inline-flex bg-white p-1 rounded-2xl border border-slate-200 shadow-sm">
+          <button id="submode-cards-btn" onclick="switchFlashSubmode('cards')" class="px-4 py-2 rounded-xl text-xs font-extrabold transition bg-indigo-600 text-white">
+            🃏 Tarjetas (3D)
+          </button>
+          <button id="submode-drill-btn" onclick="switchFlashSubmode('drill')" class="px-4 py-2 rounded-xl text-xs font-extrabold transition text-slate-600 hover:bg-slate-100">
+            ⚡ Juego de Parejas
+          </button>
+        </div>
+      </div>
+
+      <!-- Flashcards Submode -->
+      <div id="flashcards-panel"></div>
+
+      <!-- Match Blitz Submode -->
+      <div id="drill-panel" class="hidden"></div>
+    </section>
+
+  </main>
+
+  <footer class="mt-auto py-6 text-center text-xs text-slate-400">
+    Hecho especialmente para <span class="font-bold text-slate-600">Abby Torkian</span> • ¡Mucho éxito en tu examen de español! 🌟
+  </footer>
+
+  <!-- Custom Reset Modal -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 animate-fade-slide">
+      <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mb-4">🔄</div>
+      <h3 class="text-xl font-bold text-slate-900 mb-2">¿Reiniciar todo tu progreso?</h3>
+      <p class="text-sm text-slate-600 mb-6">Esto borrará tus respuestas de la guía, puntajes de pruebas, tarjetas dominadas y examen final guardados en este navegador.</p>
+      <div class="flex justify-end gap-2.5">
+        <button onclick="closeResetModal()" class="px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">Cancelar</button>
+        <button onclick="confirmResetProgress()" class="px-4 py-2.5 rounded-xl text-sm font-bold text-white bg-rose-600 hover:bg-rose-700 transition shadow-md shadow-rose-200">Sí, reiniciar todo</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ============================================================================
+   1. DATA MODEL — 100% SPANISH QUESTIONS TAILORED TO ABBY TORKIAN'S STUDY GUIDE
+============================================================================ */
+
+const STORAGE_KEY = 'abby_torkian_spanish_hub_v1';
+
+const LESSONS = [
+  {
+    id: 'formalidad',
+    num: 1,
+    shortTitle: 'Formalidad y Pronombres',
+    title: 'Unidad 1: Saludos, Tú vs. Usted y Pronombres',
+    color: 'indigo',
+    emoji: '🤝',
+    summary: 'Aprende cuándo usar «tú» o «usted», cómo dirigirte a los adultos (Sr., Sra., Srta.) y la regla de oro de «... y yo = nosotros».',
+    svg: `
+      <svg viewBox="0 0 680 230" class="w-full h-auto rounded-2xl bg-indigo-50/70 border border-indigo-100">
+        <!-- Left Box: TÚ -->
+        <rect x="20" y="20" width="205" height="190" rx="18" fill="#FFFFFF" stroke="#6366F1" stroke-width="2.5"/>
+        <rect x="20" y="20" width="205" height="42" rx="18" fill="#4F46E5"/>
+        <text x="122" y="47" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka, sans-serif" font-size="18" font-weight="700">TÚ (Informal)</text>
+        <text x="40" y="88" fill="#334155" font-size="14" font-weight="700">✓ Amigos</text>
+        <text x="40" y="116" fill="#334155" font-size="14" font-weight="700">✓ Compañeros de clase</text>
+        <text x="40" y="144" fill="#334155" font-size="14" font-weight="700">✓ Animales / mascotas</text>
+        <text x="40" y="172" fill="#334155" font-size="14" font-weight="700">✓ Bebés y niños</text>
+        <text x="122" y="198" text-anchor="middle" fill="#4F46E5" font-size="12" font-weight="800">¡NUNCA «usted» aquí!</text>
+
+        <!-- Middle Box: USTED -->
+        <rect x="242" y="20" width="205" height="190" rx="18" fill="#FFFFFF" stroke="#0D9488" stroke-width="2.5"/>
+        <rect x="242" y="20" width="205" height="42" rx="18" fill="#0D9488"/>
+        <text x="344" y="47" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka, sans-serif" font-size="18" font-weight="700">USTED (Formal)</text>
+        <text x="262" y="88" fill="#334155" font-size="14" font-weight="700">✓ Adultos y mayores</text>
+        <text x="262" y="116" fill="#334155" font-size="14" font-weight="700">✓ Profesores / directores</text>
+        <rect x="258" y="132" width="172" height="62" rx="12" fill="#F0FDFA" stroke="#99F6E4"/>
+        <text x="344" y="154" text-anchor="middle" fill="#0F766E" font-size="13" font-weight="800">Títulos de respeto:</text>
+        <text x="344" y="176" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="700">Sr. • Sra. • Srta.</text>
+        <text x="344" y="190" text-anchor="middle" fill="#64748B" font-size="10.5">(señor, señora, señorita)</text>
+
+        <!-- Right Box: NOSOTROS RULE -->
+        <rect x="464" y="20" width="196" height="190" rx="18" fill="#FFF7ED" stroke="#F97316" stroke-width="2.5"/>
+        <rect x="464" y="20" width="196" height="42" rx="18" fill="#F97316"/>
+        <text x="562" y="47" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka, sans-serif" font-size="16" font-weight="700">¡REGLA DE ORO!</text>
+        <text x="562" y="92" text-anchor="middle" fill="#1E293B" font-size="14" font-weight="800">Mis amigos + YO</text>
+        <text x="562" y="122" text-anchor="middle" fill="#EA580C" font-size="22" font-weight="800">=</text>
+        <rect x="488" y="132" width="148" height="36" rx="10" fill="#10B981"/>
+        <text x="562" y="156" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800">NOSOTROS</text>
+        <text x="562" y="194" text-anchor="middle" fill="#E11D48" font-size="12.5" font-weight="800">✗ ¡NO es «ellos»!</text>
+      </svg>
+    `,
+    keyPoints: [
+      { title: 'Títulos para adultos', text: 'Para dirigirte a los adultos usas <strong>señor (Sr.)</strong>, <strong>señora (Sra.)</strong> y <strong>señorita (Srta.)</strong>.' },
+      { title: 'Tú vs. Usted', text: 'Usa <strong>tú</strong> con amigos, compañeros de clase, animales y bebés. Usa <strong>usted</strong> con adultos y autoridades.' },
+      { title: 'Trampa clásica del examen', text: 'Siempre que veas <strong>«... y yo»</strong> (por ejemplo: <em>Mis amigos y yo</em>), el pronombre es <strong>nosotros / nosotras</strong>. <em>Ellos</em> es solo cuando tú NO estás en el grupo.' }
+    ],
+    miniCheck: {
+      question: 'Mini-chequeo: «Sofía, Luis y yo» equivale al pronombre...',
+      options: ['ellos', 'nosotros', 'ustedes', 'tú'],
+      correct: 1,
+      explain: '¡Exacto! Como incluye «y yo», el pronombre siempre es «nosotros».'
+    }
+  },
+  {
+    id: 'calendario',
+    num: 2,
+    shortTitle: 'Calendario y Ordinales',
+    title: 'Unidad 2: Días, Estaciones, Meses y Números Ordinales',
+    color: 'amber',
+    emoji: '☀️',
+    summary: 'Domina los 7 días de la semana, qué meses pertenecen a cada estación y el orden exacto de los números ordinales.',
+    svg: `
+      <svg viewBox="0 0 680 235" class="w-full h-auto rounded-2xl bg-amber-50/70 border border-amber-100">
+        <!-- 4 Seasons Grid -->
+        <text x="190" y="28" text-anchor="middle" fill="#92400E" font-family="Fredoka, sans-serif" font-size="16" font-weight="700">Las 4 Estaciones y sus Meses</text>
+
+        <rect x="20" y="40" width="165" height="82" rx="14" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+        <text x="102" y="64" text-anchor="middle" fill="#B45309" font-size="14" font-weight="800">☀️ VERANO</text>
+        <text x="102" y="85" text-anchor="middle" fill="#1E293B" font-size="12.5" font-weight="700">junio • julio • agosto</text>
+        <text x="102" y="108" text-anchor="middle" fill="#D97706" font-size="12" font-weight="800">¡Hace mucho calor!</text>
+
+        <rect x="198" y="40" width="165" height="82" rx="14" fill="#DCFCE7" stroke="#22C55E" stroke-width="2"/>
+        <text x="280" y="64" text-anchor="middle" fill="#15803D" font-size="14" font-weight="800">🌸 PRIMAVERA</text>
+        <text x="280" y="85" text-anchor="middle" fill="#1E293B" font-size="12.5" font-weight="700">marzo • abril • mayo</text>
+        <text x="280" y="108" text-anchor="middle" fill="#16A34A" font-size="11.5" font-weight="700">(¡NO son del verano!)</text>
+
+        <rect x="20" y="134" width="165" height="82" rx="14" fill="#FFEDD5" stroke="#EA580C" stroke-width="2"/>
+        <text x="102" y="158" text-anchor="middle" fill="#C2410C" font-size="14" font-weight="800">🍂 OTOÑO</text>
+        <text x="102" y="179" text-anchor="middle" fill="#1E293B" font-size="12" font-weight="700">sept. • oct. • nov.</text>
+        <text x="102" y="201" text-anchor="middle" fill="#EA580C" font-size="12" font-weight="700">Hace fresco / viento</text>
+
+        <rect x="198" y="134" width="165" height="82" rx="14" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+        <text x="280" y="158" text-anchor="middle" fill="#0369A1" font-size="14" font-weight="800">❄️ INVIERNO</text>
+        <text x="280" y="179" text-anchor="middle" fill="#1E293B" font-size="12" font-weight="700">dic. • enero • feb.</text>
+        <text x="280" y="201" text-anchor="middle" fill="#0284C7" font-size="12" font-weight="800">¡Hace mucho frío!</text>
+
+        <!-- Ordinal Staircase -->
+        <rect x="385" y="20" width="275" height="196" rx="18" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="2"/>
+        <text x="522" y="46" text-anchor="middle" fill="#6D28D9" font-family="Fredoka, sans-serif" font-size="15.5" font-weight="700">Orden de Números Ordinales</text>
+
+        <rect x="405" y="60" width="235" height="24" rx="8" fill="#EDE9FE"/>
+        <text x="420" y="77" fill="#5B21B6" font-size="13" font-weight="800">1.ª — primera (primero)</text>
+
+        <rect x="405" y="90" width="235" height="24" rx="8" fill="#DDD6FE"/>
+        <text x="420" y="107" fill="#5B21B6" font-size="13" font-weight="800">2.ª — segunda (segundo)</text>
+
+        <rect x="405" y="120" width="235" height="24" rx="8" fill="#C4B5FD"/>
+        <text x="420" y="137" fill="#4C1D95" font-size="13" font-weight="800">3.ª — tercera (tercero)</text>
+
+        <rect x="405" y="150" width="235" height="24" rx="8" fill="#A78BFA"/>
+        <text x="420" y="167" fill="#FFFFFF" font-size="13" font-weight="800">4.ª — cuarta (cuarto)</text>
+
+        <rect x="405" y="180" width="235" height="24" rx="8" fill="#7C3AED"/>
+        <text x="420" y="197" fill="#FFFFFF" font-size="13" font-weight="800">5.ª — quinta (quinto)</text>
+      </svg>
+    `,
+    keyPoints: [
+      { title: 'La semana tiene 7 días', text: '<strong>lunes, martes, miércoles, jueves, viernes, sábado, domingo</strong> (¡7 días en total!).' },
+      { title: '¡Cuidado con el verano!', text: 'En el <strong>verano</strong> hace <strong>calor</strong> (NO frío) y sus meses son <strong>junio, julio y agosto</strong>. Marzo y abril son de la <strong>primavera</strong>.' },
+      { title: 'Números ordinales en orden', text: 'Revisa bien el orden: <strong>1.ª primera → 2.ª segunda → 3.ª tercera → 4.ª cuarta → 5.ª quinta</strong>. ¡No confundas segunda con tercera!' }
+    ],
+    miniCheck: {
+      question: 'Mini-chequeo: ¿En qué estación están marzo y abril?',
+      options: ['El verano', 'La primavera', 'El invierno', 'El otoño'],
+      correct: 1,
+      explain: '¡Muy bien! Marzo, abril y mayo son meses de la primavera.'
+    }
+  },
+  {
+    id: 'escuela',
+    num: 3,
+    shortTitle: 'La Escuela y Clases',
+    title: 'Unidad 3: Clases, Buenos Hábitos y Útiles Escolares',
+    color: 'teal',
+    emoji: '🎒',
+    summary: 'Distingue las ciencias naturales de las matemáticas, identifica los útiles para escribir y recuerda qué hace un buen estudiante.',
+    svg: `
+      <svg viewBox="0 0 680 220" class="w-full h-auto rounded-2xl bg-teal-50/70 border border-teal-100">
+        <!-- Ciencias vs Matematicas -->
+        <rect x="20" y="20" width="205" height="180" rx="18" fill="#FFFFFF" stroke="#0D9488" stroke-width="2.5"/>
+        <rect x="20" y="20" width="205" height="40" rx="18" fill="#0D9488"/>
+        <text x="122" y="45" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka, sans-serif" font-size="15" font-weight="700">🔬 Ciencias Naturales</text>
+        <text x="42" y="88" fill="#0F766E" font-size="14" font-weight="800">✓ Biología</text>
+        <text x="42" y="114" fill="#0F766E" font-size="14" font-weight="800">✓ Química</text>
+        <text x="42" y="140" fill="#0F766E" font-size="14" font-weight="800">✓ Física</text>
+        <rect x="34" y="156" width="177" height="32" rx="10" fill="#FFE4E6"/>
+        <text x="122" y="177" text-anchor="middle" fill="#BE123C" font-size="12.5" font-weight="800">✗ Álgebra = Matemáticas</text>
+
+        <!-- Utiles para escribir -->
+        <rect x="242" y="20" width="195" height="180" rx="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="2.5"/>
+        <rect x="242" y="20" width="195" height="40" rx="18" fill="#F59E0B"/>
+        <text x="339" y="45" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka, sans-serif" font-size="15" font-weight="700">✏️ Para Escribir</text>
+        <text x="339" y="96" text-anchor="middle" fill="#1E293B" font-size="16" font-weight="800">un lápiz</text>
+        <text x="339" y="122" text-anchor="middle" fill="#D97706" font-size="13" font-weight="700">o</text>
+        <text x="339" y="148" text-anchor="middle" fill="#1E293B" font-size="16" font-weight="800">un bolígrafo</text>
+        <text x="339" y="180" text-anchor="middle" fill="#64748B" font-size="12">(y un cuaderno / papel)</text>
+
+        <!-- Buen Estudiante -->
+        <rect x="454" y="20" width="206" height="180" rx="18" fill="#FFFFFF" stroke="#10B981" stroke-width="2.5"/>
+        <rect x="454" y="20" width="206" height="40" rx="18" fill="#10B981"/>
+        <text x="557" y="45" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka, sans-serif" font-size="15" font-weight="700">⭐ Buen Estudiante</text>
+        <text x="472" y="88" fill="#1E293B" font-size="13.5" font-weight="700">✓ Presta atención</text>
+        <text x="472" y="116" fill="#1E293B" font-size="13.5" font-weight="700">✓ Participa en clase</text>
+        <text x="472" y="144" fill="#1E293B" font-size="13.5" font-weight="700">✓ Estudia mucho</text>
+        <text x="472" y="172" fill="#1E293B" font-size="13.5" font-weight="700">✓ Saca buenas notas (A)</text>
+      </svg>
+    `,
+    keyPoints: [
+      { title: 'Ciencias Naturales vs. Matemáticas', text: '<strong>Biología</strong> y <strong>química</strong> son ciencias naturales, pero <strong>álgebra</strong> es una clase de <strong>matemáticas</strong>.' },
+      { title: 'Útiles para escribir', text: 'Para escribir necesitas <strong>un lápiz</strong> o <strong>un bolígrafo</strong>.' },
+      { title: 'Hábitos de éxito', text: 'Para ser un buen estudiante <strong>SÍ es muy importante</strong> prestar atención en clase y participar.' }
+    ],
+    miniCheck: {
+      question: 'Mini-chequeo: ¿Cuál de estas materias es de matemáticas y NO de ciencias naturales?',
+      options: ['Biología', 'Química', 'Álgebra', 'Física'],
+      correct: 2,
+      explain: '¡Correcto! Álgebra pertenece a las matemáticas.'
+    }
+  },
+  {
+    id: 'personalidad',
+    num: 4,
+    shortTitle: 'Personalidad y Gustos',
+    title: 'Unidad 4: Adjetivos de Personalidad y «Me gusta»',
+    color: 'rose',
+    emoji: '🎭',
+    summary: 'Conecta las acciones y gustos con el adjetivo correcto, y detecta los opuestos engañosos en el examen.',
+    svg: `
+      <svg viewBox="0 0 680 235" class="w-full h-auto rounded-2xl bg-rose-50/70 border border-rose-100">
+        <!-- Row 1: Opposites -->
+        <rect x="20" y="18" width="310" height="92" rx="16" fill="#FFFFFF" stroke="#F43F5E" stroke-width="2"/>
+        <text x="175" y="42" text-anchor="middle" fill="#BE123C" font-family="Fredoka, sans-serif" font-size="14.5" font-weight="700">⚠️ ¡OJO CON LOS OPUESTOS!</text>
+        <text x="38" y="70" fill="#0F766E" font-size="13" font-weight="800">Dice «gracias / por favor» → educado</text>
+        <text x="38" y="95" fill="#E11D48" font-size="13" font-weight="800">✗ NO es grosero</text>
+
+        <rect x="350" y="18" width="310" height="92" rx="16" fill="#FFFFFF" stroke="#F43F5E" stroke-width="2"/>
+        <text x="505" y="42" text-anchor="middle" fill="#BE123C" font-family="Fredoka, sans-serif" font-size="14.5" font-weight="700">⚠️ ¡OTRO OPUESTO CLAVE!</text>
+        <text x="368" y="70" fill="#0F766E" font-size="13" font-weight="800">Habla mucho → habladora / extrovertida</text>
+        <text x="368" y="95" fill="#E11D48" font-size="13" font-weight="800">✗ NO es tímida ni introvertida</text>
+
+        <!-- Row 2: Positive Matches -->
+        <rect x="20" y="126" width="202" height="92" rx="16" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+        <text x="121" y="152" text-anchor="middle" fill="#047857" font-size="15" font-weight="800">🎸 TALENTOSA</text>
+        <text x="121" y="178" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">Me gusta tocar la</text>
+        <text x="121" y="196" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">guitarra y cantar.</text>
+
+        <rect x="239" y="126" width="202" height="92" rx="16" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+        <text x="340" y="152" text-anchor="middle" fill="#1D4ED8" font-size="15" font-weight="800">📚 TRABAJADOR</text>
+        <text x="340" y="178" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">Me gusta estudiar y</text>
+        <text x="340" y="196" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">sacar A en mis clases.</text>
+
+        <rect x="458" y="126" width="202" height="92" rx="16" fill="#FEFCE8" stroke="#EAB308" stroke-width="2"/>
+        <text x="559" y="152" text-anchor="middle" fill="#A16207" font-size="15" font-weight="800">🎉 SOCIABLE</text>
+        <text x="559" y="178" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">Me gusta mucho salir</text>
+        <text x="559" y="196" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="600">con mis amigos.</text>
+      </svg>
+    `,
+    keyPoints: [
+      { title: 'Educado vs. Grosero', text: 'Quien siempre dice <strong>«gracias»</strong> y <strong>«por favor»</strong> es <strong>educado / amable</strong>, ¡nunca <em>grosero</em>!' },
+      { title: 'Habladora vs. Tímida', text: 'Si alguien <strong>habla mucho</strong>, es <strong>hablador(a)</strong> o <strong>sociable</strong>, NO <em>tímido(a)</em> ni <em>introvertido(a)</em>.' },
+      { title: 'Pistas de «Me gusta...»', text: '<strong>Tocar la guitarra y cantar</strong> → talentoso/a • <strong>Estudiar y sacar A</strong> → trabajador/a • <strong>Salir con amigos</strong> → sociable.' }
+    ],
+    miniCheck: {
+      question: 'Mini-chequeo: Mateo habla muchísimo y hace amigos en todas partes. Él es...',
+      options: ['tímido', 'grosero', 'sociable y hablador', 'introvertido'],
+      correct: 2,
+      explain: '¡Excelente! Hablar mucho y hacer amigos describe a una persona sociable y habladora.'
+    }
+  },
+  {
+    id: 'gramatica',
+    num: 5,
+    shortTitle: 'Infinitivos y Plural',
+    title: 'Unidad 5: Los Infinitivos y el Efecto Dominó del Plural',
+    color: 'purple',
+    emoji: '🚀',
+    summary: 'Entiende qué es un infinitivo (-ar, -er, -ir) y cómo transformar cada parte de una oración al plural sin olvidar ninguna palabra.',
+    svg: `
+      <svg viewBox="0 0 680 245" class="w-full h-auto rounded-2xl bg-purple-50/70 border border-purple-100">
+        <!-- Top: Infinitives -->
+        <rect x="20" y="16" width="640" height="84" rx="16" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="2"/>
+        <text x="38" y="42" fill="#6D28D9" font-family="Fredoka, sans-serif" font-size="15.5" font-weight="700">1. ¿Qué es un INFINITIVO? → El verbo completo ANTES de conjugarse.</text>
+        <rect x="42" y="54" width="180" height="34" rx="10" fill="#EDE9FE"/>
+        <text x="132" y="76" text-anchor="middle" fill="#5B21B6" font-size="14" font-weight="800">-AR (cantar, hablar)</text>
+        <rect x="250" y="54" width="180" height="34" rx="10" fill="#FCE7F3"/>
+        <text x="340" y="76" text-anchor="middle" fill="#9D174D" font-size="14" font-weight="800">-ER (comer, leer)</text>
+        <rect x="458" y="54" width="180" height="34" rx="10" fill="#CCFBF1"/>
+        <text x="548" y="76" text-anchor="middle" fill="#115E59" font-size="14" font-weight="800">-IR (escribir, salir)</text>
+
+        <!-- Bottom: Plural Domino Effect -->
+        <rect x="20" y="114" width="640" height="116" rx="16" fill="#FFFFFF" stroke="#F97316" stroke-width="2"/>
+        <text x="38" y="139" fill="#C2410C" font-family="Fredoka, sans-serif" font-size="15.5" font-weight="700">2. El Efecto Dominó del Plural (¡cambia TODA la oración!)</text>
+
+        <!-- Domino 1 -->
+        <rect x="38" y="152" width="165" height="64" rx="12" fill="#FFF7ED" stroke="#FDBA74"/>
+        <text x="120" y="173" text-anchor="middle" fill="#9A3412" font-size="11.5" font-weight="800">SUJETO / POSESIVO</text>
+        <text x="120" y="193" text-anchor="middle" fill="#1E293B" font-size="12.5" font-weight="700">Él → Ellos</text>
+        <text x="120" y="209" text-anchor="middle" fill="#1E293B" font-size="12.5" font-weight="700">Mi amiga → Mis amigas</text>
+
+        <text x="218" y="190" text-anchor="middle" fill="#F97316" font-size="20" font-weight="800">+</text>
+
+        <!-- Domino 2 -->
+        <rect x="234" y="152" width="135" height="64" rx="12" fill="#FEF2F2" stroke="#FCA5A5"/>
+        <text x="301" y="173" text-anchor="middle" fill="#991B1B" font-size="11.5" font-weight="800">VERBO «SER»</text>
+        <text x="301" y="198" text-anchor="middle" fill="#1E293B" font-size="16" font-weight="800">es → son</text>
+
+        <text x="384" y="190" text-anchor="middle" fill="#F97316" font-size="20" font-weight="800">+</text>
+
+        <!-- Domino 3 -->
+        <rect x="400" y="152" width="242" height="64" rx="12" fill="#F0FDF4" stroke="#86EFAC"/>
+        <text x="521" y="173" text-anchor="middle" fill="#166534" font-size="11.5" font-weight="800">ADJETIVOS</text>
+        <text x="521" y="193" text-anchor="middle" fill="#1E293B" font-size="12.5" font-weight="700">Vocal + s: cariñosa → cariñosas</text>
+        <text x="521" y="209" text-anchor="middle" fill="#1E293B" font-size="12.5" font-weight="700">Consonante + es: trabajador → trabajadores</text>
+      </svg>
+    `,
+    keyPoints: [
+      { title: 'Definición de Infinitivo', text: 'Es el <strong>verbo completo antes de conjugarse</strong>. En español siempre termina en <strong>-ar</strong>, <strong>-er</strong> o <strong>-ir</strong>.' },
+      { title: 'Regla 1 del plural (sujeto y verbo)', text: '<strong>Él → Ellos</strong>, <strong>Ella → Ellas</strong>, <strong>Mi → Mis</strong>, <strong>El → Los</strong>, <strong>La → Las</strong> y <strong>es → son</strong>.' },
+      { title: 'Regla 2 del plural (adjetivos)', text: 'Si el adjetivo termina en <strong>vocal</strong> añade <strong>-s</strong> (<em>introvertidos, habladoras, sociables, cariñosas</em>). Si termina en <strong>consonante</strong> añade <strong>-es</strong> (<em>trabajadores</em>).' }
+    ],
+    miniCheck: {
+      question: 'Mini-chequeo: ¿Cómo cambia «Ella es simpática» al plural?',
+      options: ['Ellas es simpáticas.', 'Ellos son simpática.', 'Ellas son simpáticas.', 'Ella son simpáticas.'],
+      correct: 2,
+      explain: '¡Bravo! Cambian las 3 palabras: Ella → Ellas, es → son, simpática → simpáticas.'
+    }
+  }
+];
+
+/* ALL 20 QUESTIONS FROM ABBY'S UPLOADED STUDY GUIDE — 100% IN SPANISH */
+const WALKTHROUGH_QUESTIONS = [
+  {
+    id: 1,
+    type: 'tf',
+    topic: 'Formalidad',
+    prompt: 'En español, los términos que se usan para dirigirse a los adultos son «señor», «señora» y «señorita», abreviados Sr., Sra. y Srta.',
+    answer: 'Cierto',
+    steps: [
+      'Identifica las palabras clave: «adultos», «señor (Sr.)», «señora (Sra.)» y «señorita (Srta.)».',
+      'Recuerda la regla de formalidad: en español usamos estos títulos para mostrar respeto a personas adultas.',
+      'Conclusión: La afirmación y las tres abreviaturas son completamente correctas → CIERTO.'
+    ],
+    hintEn: 'In Spanish, terms for adults are señor (Sr.), señora (Sra.), and señorita (Srta.).'
+  },
+  {
+    id: 2,
+    type: 'tf',
+    topic: 'Formalidad',
+    prompt: 'Cuando hablas con tus amigos, compañeros de clase, animales y bebés, usas «usted».',
+    answer: 'Falso',
+    steps: [
+      'Observa con quién hablas: amigos, compañeros de clase, animales y bebés.',
+      'Todas estas son situaciones INFORMALES o cercanas, por lo tanto se usa «tú».',
+      'Corrección: «Usted» es solo para trato formal (adultos, profesores). Respuesta → FALSO (se usa «tú»).'
+    ],
+    hintEn: 'With friends, classmates, pets, and babies you use informal «tú», not «usted».'
+  },
+  {
+    id: 3,
+    type: 'tf',
+    topic: 'Calendario y Tiempo',
+    prompt: 'Es normal que hace mucho frío en el verano.',
+    answer: 'Falso',
+    steps: [
+      'Palabras clave: «mucho frío» y «en el verano».',
+      'Piensa en el clima de cada estación: en el verano hace mucho CALOR; hace mucho frío en el invierno.',
+      'Conclusión: La frase dice lo contrario de lo normal → FALSO.'
+    ],
+    hintEn: 'It is normally very hot in summer (verano), not cold (frío).'
+  },
+  {
+    id: 4,
+    type: 'tf',
+    topic: 'Calendario y Tiempo',
+    prompt: 'Hay siete días en una semana.',
+    answer: 'Cierto',
+    steps: [
+      'Cuenta los días de la semana en español: 1. lunes, 2. martes, 3. miércoles, 4. jueves, 5. viernes, 6. sábado, 7. domingo.',
+      'Total: exactamente 7 (siete) días.',
+      'Conclusión: Correcto → CIERTO.'
+    ],
+    hintEn: 'There are seven (siete) days in a week.'
+  },
+  {
+    id: 5,
+    type: 'tf',
+    topic: 'La Escuela',
+    prompt: 'Biología, química y álgebra son clases de ciencias naturales.',
+    answer: 'Falso',
+    steps: [
+      'Revisa las tres materias una por una: biología (✓ ciencia natural) y química (✓ ciencia natural).',
+      '¡Atención a la tercera! «Álgebra» NO es una ciencia natural; es una clase de MATEMÁTICAS.',
+      'Conclusión: Como álgebra no pertenece al grupo → FALSO.'
+    ],
+    hintEn: 'Biology and chemistry are natural sciences, but algebra is math!'
+  },
+  {
+    id: 6,
+    type: 'tf',
+    topic: 'Pronombres',
+    prompt: 'Mis amigos y yo = ellos.',
+    answer: 'Falso',
+    steps: [
+      'Busca la pista clave: «... y yo». Eso significa que TÚ estás incluido en el grupo.',
+      'Regla de oro: cualquier persona/grupo + «y yo» SIEMPRE equivale a «nosotros» (o «nosotras»).',
+      'Conclusión: «Ellos» excluye a «yo» → FALSO (es «nosotros»).'
+    ],
+    hintEn: '«My friends and I» = nosotros (we), NOT ellos (they).'
+  },
+  {
+    id: 7,
+    type: 'tf',
+    topic: 'Calendario y Tiempo',
+    prompt: 'Junio, julio, marzo y abril son meses del verano.',
+    answer: 'Falso',
+    steps: [
+      'Comprueba cada mes: junio (✓ verano) y julio (✓ verano).',
+      'Ahora revisa «marzo» y «abril»: son meses de la PRIMAVERA (marzo, abril, mayo), no del verano.',
+      'Conclusión: Los meses del verano son junio, julio y agosto → FALSO.'
+    ],
+    hintEn: 'June and July are summer, but March and April are spring (primavera).'
+  },
+  {
+    id: 8,
+    type: 'tf',
+    topic: 'La Escuela',
+    prompt: 'Para ser un buen estudiante, no es importante prestar atención en clase o participar.',
+    answer: 'Falso',
+    steps: [
+      'Lee con cuidado el «no» en la frase: dice que «NO es importante» prestar atención o participar.',
+      'En realidad, prestar atención y participar SÍ son esenciales para ser un buen estudiante.',
+      'Conclusión: La negación vuelve incorrecta la oración → FALSO.'
+    ],
+    hintEn: 'Watch out for «no es importante» — paying attention and participating ARE important!'
+  },
+  {
+    id: 9,
+    type: 'tf',
+    topic: 'La Escuela',
+    prompt: 'Para escribir necesito un lápiz o un bolígrafo.',
+    answer: 'Cierto',
+    steps: [
+      'Verbo clave: «escribir».',
+      'Útiles mencionados: «un lápiz» y «un bolígrafo». Ambos sirven directamente para escribir.',
+      'Conclusión: Totalmente lógico y correcto → CIERTO.'
+    ],
+    hintEn: 'To write (escribir), you need a pencil (lápiz) or a pen (bolígrafo).'
+  },
+  {
+    id: 10,
+    type: 'tf',
+    topic: 'Personalidad',
+    prompt: 'Miguel siempre dice «gracias» y «por favor» porque él es grosero.',
+    answer: 'Falso',
+    steps: [
+      'Analiza la acción de Miguel: siempre dice «gracias» y «por favor» (buenos modales).',
+      'Compara con el adjetivo «grosero»: alguien grosero es maleducado y no tiene respeto.',
+      'Conclusión: Miguel es educado/amable, NO grosero → FALSO.'
+    ],
+    hintEn: 'Saying please and thank you means polite (educado), not rude (grosero).'
+  },
+  {
+    id: 11,
+    type: 'tf',
+    topic: 'Personalidad',
+    prompt: 'Me gusta tocar la guitarra y cantar. Soy muy talentosa.',
+    answer: 'Cierto',
+    steps: [
+      'Actividades descritas: tocar la guitarra y cantar (habilidades musicales/artísticas).',
+      'Adjetivo: «talentosa» (tiene mucho talento o habilidad especial).',
+      'Conclusión: Las actividades coinciden perfectamente con el adjetivo → CIERTO.'
+    ],
+    hintEn: 'Playing guitar and singing match being talented (talentosa).'
+  },
+  {
+    id: 12,
+    type: 'tf',
+    topic: 'Personalidad',
+    prompt: 'Me gusta mucho estudiar y sacar A en mis clases porque soy muy trabajador.',
+    answer: 'Cierto',
+    steps: [
+      'Actividades descritas: estudiar mucho y sacar las mejores notas (A).',
+      'Adjetivo: «trabajador» (dedicado y esforzado).',
+      'Conclusión: Estudiar mucho y sacar A describe a alguien trabajador → CIERTO.'
+    ],
+    hintEn: 'Studying hard and getting A’s describes someone hardworking (trabajador).'
+  },
+  {
+    id: 13,
+    type: 'tf',
+    topic: 'Infinitivos',
+    prompt: 'Un infinitivo es el verbo completo antes de conjugarse.',
+    answer: 'Cierto',
+    steps: [
+      'Recuerda la definición gramatical de infinitivo: es la forma base o completa del verbo.',
+      'Aún no se ha cambiado para ningún sujeto (yo, tú, él...); por ejemplo: hablar, comer, escribir.',
+      'Conclusión: La definición es exacta → CIERTO.'
+    ],
+    hintEn: 'An infinitive is the whole verb before it is conjugated.'
+  },
+  {
+    id: 14,
+    type: 'tf',
+    topic: 'Infinitivos',
+    prompt: 'En español, un infinitivo es una forma verbal que termina en las letras -ar, -er o -ir.',
+    answer: 'Cierto',
+    steps: [
+      'Revisa las tres terminaciones posibles de todos los verbos en infinitivo en español: -ar, -er, -ir.',
+      'Ejemplos: cant-ar, le-er, escrib-ir.',
+      'Conclusión: Exacto, solo existen esas tres terminaciones → CIERTO.'
+    ],
+    hintEn: 'Spanish infinitives always end in -ar, -er, or -ir.'
+  },
+  {
+    id: 15,
+    type: 'tf',
+    topic: 'Números Ordinales',
+    prompt: 'Estos números están en orden: primera, tercera, segunda, quinta.',
+    answer: 'Falso',
+    steps: [
+      'Convierte cada palabra en número: primera (1.ª), tercera (3.ª), segunda (2.ª), quinta (5.ª).',
+      '¡Mira el orden!: 1, 3, 2, 5 está mezclado (además falta «cuarta»).',
+      'Corrección: El orden correcto es primera, segunda, tercera, cuarta, quinta → FALSO.'
+    ],
+    hintEn: '1st, 3rd, 2nd, 5th is out of order!'
+  },
+  {
+    id: 16,
+    type: 'tf',
+    topic: 'Personalidad',
+    prompt: 'Mónica habla mucho. Ella es muy tímida.',
+    answer: 'Falso',
+    steps: [
+      'Pista principal: «Mónica habla mucho».',
+      'Una persona que habla mucho es «habladora» o «extrovertida». Alguien «tímido» casi no habla.',
+      'Conclusión: «Habla mucho» contradice a «tímida» → FALSO.'
+    ],
+    hintEn: 'Someone who talks a lot is talkative (habladora), not shy (tímida).'
+  },
+  {
+    id: 17,
+    type: 'tf',
+    topic: 'Personalidad',
+    prompt: 'Me gusta mucho salir con amigos porque soy muy sociable.',
+    answer: 'Cierto',
+    steps: [
+      'Actividad favorita: salir con amigos y compartir con otras personas.',
+      'Adjetivo: «sociable» (disfruta estar rodeado de gente y amigos).',
+      'Conclusión: La acción y el adjetivo concuerdan totalmente → CIERTO.'
+    ],
+    hintEn: 'Liking to go out with friends matches being sociable.'
+  },
+  {
+    id: 18,
+    type: 'tf',
+    topic: 'Pronombres',
+    prompt: 'Mis amigos y yo = ellos.',
+    answer: 'Falso',
+    steps: [
+      '¡Ojo, Abby! Esta pregunta aparece DOS veces en tu guía (n.º 6 y n.º 18) porque es súper importante para el examen.',
+      'Recuerda: siempre que aparezca «... y yo», tú estás en el grupo → «nosotros».',
+      'Conclusión: Nunca es «ellos» → FALSO.'
+    ],
+    hintEn: 'Repeated on your guide for emphasis! «... y yo» is always nosotros.'
+  },
+  {
+    id: 19,
+    type: 'plural',
+    topic: 'Oraciones en Plural',
+    prompt: 'Cambia la oración al plural:',
+    sentence: 'Él es introvertido.',
+    example: 'Ejemplo: Ella es simpática → Ellas son simpáticas.',
+    answer: 'Ellos son introvertidos.',
+    steps: [
+      'Paso 1 (Sujeto): Cambia «Él» a su plural → «Ellos» (¡sin tilde!).',
+      'Paso 2 (Verbo ser): Cambia «es» a su plural → «son».',
+      'Paso 3 (Adjetivo): «introvertido» termina en vocal, así que añade -s → «introvertidos».',
+      'Oración final: Ellos son introvertidos.'
+    ],
+    hintEn: 'Change subject (Él→Ellos), verb (es→son), and adjective (introvertido→introvertidos).'
+  },
+  {
+    id: 20,
+    type: 'plural',
+    topic: 'Oraciones en Plural',
+    prompt: 'Cambia la oración al plural:',
+    sentence: 'Mi amiga es habladora, sociable y cariñosa.',
+    example: 'Ejemplo: Ella es simpática → Ellas son simpáticas.',
+    answer: 'Mis amigas son habladoras, sociables y cariñosas.',
+    steps: [
+      'Paso 1 (Posesivo y sustantivo): «Mi amiga» → «Mis amigas».',
+      'Paso 2 (Verbo ser): «es» → «son».',
+      'Paso 3 (Los 3 adjetivos terminan en vocal, añade -s a cada uno): «habladora» → «habladoras», «sociable» → «sociables», «cariñosa» → «cariñosas».',
+      'Oración final: Mis amigas son habladoras, sociables y cariñosas.'
+    ],
+    hintEn: 'Make EVERY word plural: Mis amigas son habladoras, sociables y cariñosas.'
+  }
+];
+
+/* TOPIC PRACTICE TESTS (5 UNITS — 100% SPANISH QUESTIONS & CHOICES) */
+const TOPIC_QUIZZES = [
+  {
+    id: 'formalidad',
+    title: 'Formalidad y Pronombres',
+    emoji: '🤝',
+    color: 'indigo',
+    desc: 'Tú vs. usted, Sr./Sra./Srta. y pronombres personales.',
+    questions: [
+      {
+        type: 'tf',
+        prompt: 'Cuando hablas con el director de tu escuela, debes usar «tú».',
+        answer: 'Falso',
+        explain: 'Con el director o cualquier adulto con autoridad se usa el trato formal «usted».'
+      },
+      {
+        type: 'tf',
+        prompt: 'Las abreviaturas Sr., Sra. y Srta. representan «señor», «señora» y «señorita».',
+        answer: 'Cierto',
+        explain: '¡Exacto! Son los títulos de cortesía para dirigirse a los adultos.'
+      },
+      {
+        type: 'mc',
+        prompt: '¿Qué pronombre reemplaza a «Sofía, Mateo y yo»?',
+        options: ['ellos', 'ustedes', 'nosotros', 'tú'],
+        answer: 'nosotros',
+        explain: 'Como incluye «y yo», el pronombre siempre es «nosotros».'
+      },
+      {
+        type: 'mc',
+        prompt: '¿En cuál situación debes usar «tú»?',
+        options: [
+          'Al hablar con la directora de la escuela',
+          'Al hablar con tu mejor amiga y tu cachorro',
+          'Al hablar con un médico adulto que no conoces',
+          'Al hablar con el Sr. García'
+        ],
+        answer: 'Al hablar con tu mejor amiga y tu cachorro',
+        explain: 'Con amigos, compañeros, animales y bebés siempre usamos «tú».'
+      },
+      {
+        type: 'tf',
+        prompt: '«Carlos y Lucía» equivale al pronombre «ellos».',
+        answer: 'Cierto',
+        explain: '¡Correcto! Como tú NO estás incluido en el grupo (no dice «y yo»), es «ellos».'
+      },
+      {
+        type: 'mc',
+        prompt: 'Si tú eres chica y hablas de «mi hermana y yo», ¿qué pronombre usas?',
+        options: ['ellas', 'nosotras', 'ustedes', 'ellos'],
+        answer: 'nosotras',
+        explain: 'Un grupo femenino que te incluye («y yo») usa «nosotras».'
+      }
+    ]
+  },
+  {
+    id: 'calendario',
+    title: 'Calendario, Clima y Ordinales',
+    emoji: '☀️',
+    color: 'amber',
+    desc: 'Días, meses, estaciones del año y números ordinales.',
+    questions: [
+      {
+        type: 'tf',
+        prompt: 'Hay doce días en una semana.',
+        answer: 'Falso',
+        explain: 'Una semana tiene 7 (siete) días. El año es el que tiene 12 meses.'
+      },
+      {
+        type: 'mc',
+        prompt: '¿Cuáles son los meses del verano?',
+        options: [
+          'marzo, abril y mayo',
+          'junio, julio y agosto',
+          'diciembre, enero y febrero',
+          'septiembre, octubre y noviembre'
+        ],
+        answer: 'junio, julio y agosto',
+        explain: 'El verano comprende junio, julio y agosto (en el hemisferio norte).'
+      },
+      {
+        type: 'tf',
+        prompt: 'Es normal que haga mucho frío en el invierno.',
+        answer: 'Cierto',
+        explain: '¡Cierto! El invierno es la estación fría del año.'
+      },
+      {
+        type: 'mc',
+        prompt: '¿Qué lista de números ordinales está en el orden correcto?',
+        options: [
+          'primera, tercera, segunda, cuarta, quinta',
+          'primera, segunda, cuarta, tercera, quinta',
+          'primera, segunda, tercera, cuarta, quinta',
+          'segunda, primera, tercera, cuarta, quinta'
+        ],
+        answer: 'primera, segunda, tercera, cuarta, quinta',
+        explain: 'El orden exacto es: 1.ª primera, 2.ª segunda, 3.ª tercera, 4.ª cuarta, 5.ª quinta.'
+      },
+      {
+        type: 'tf',
+        prompt: 'Marzo y abril son meses de la primavera.',
+        answer: 'Cierto',
+        explain: '¡Correcto! Marzo, abril y mayo pertenecen a la primavera.'
+      },
+      {
+        type: 'mc',
+        prompt: '¿Cuál es el día que viene después del miércoles?',
+        options: ['martes', 'jueves', 'viernes', 'lunes'],
+        answer: 'jueves',
+        explain: 'El orden es: lunes, martes, miércoles, jueves, viernes, sábado, domingo.'
+      }
+    ]
+  },
+  {
+    id: 'escuela',
+    title: 'La Escuela y los Útiles',
+    emoji: '🎒',
+    color: 'teal',
+    desc: 'Materias escolares, útiles para escribir y buenos hábitos.',
+    questions: [
+      {
+        type: 'mc',
+        prompt: '¿Cuál de estas materias NO es una clase de ciencias naturales?',
+        options: ['biología', 'química', 'álgebra', 'física'],
+        answer: 'álgebra',
+        explain: 'Álgebra es una clase de matemáticas, no de ciencias naturales.'
+      },
+      {
+        type: 'tf',
+        prompt: 'Para escribir mis apuntes necesito un lápiz o un bolígrafo.',
+        answer: 'Cierto',
+        explain: '¡Exacto! El lápiz y el bolígrafo son los útiles esenciales para escribir.'
+      },
+      {
+        type: 'tf',
+        prompt: 'Para ser un buen estudiante es importante prestar atención y participar en clase.',
+        answer: 'Cierto',
+        explain: '¡Cierto! Prestar atención y participar ayudan a aprender y sacar buenas notas.'
+      },
+      {
+        type: 'mc',
+        prompt: '¿Qué hace un buen estudiante para sacar A en sus clases?',
+        options: [
+          'Nunca presta atención ni estudia',
+          'Presta atención, participa y estudia mucho',
+          'Olvida sus lápices y cuadernos todos los días',
+          'Solo habla con sus amigos durante la explicación'
+        ],
+        answer: 'Presta atención, participa y estudia mucho',
+        explain: 'Un estudiante exitoso presta atención, participa y se esfuerza estudiando.'
+      },
+      {
+        type: 'tf',
+        prompt: 'Álgebra y geometría son clases de ciencias naturales.',
+        answer: 'Falso',
+        explain: 'Ambas son clases de matemáticas.'
+      },
+      {
+        type: 'mc',
+        prompt: '¿Qué par de clases SÍ son de ciencias naturales?',
+        options: [
+          'álgebra y arte',
+          'biología y química',
+          'historia y español',
+          'música y educación física'
+        ],
+        answer: 'biología y química',
+        explain: 'Biología y química son dos materias clásicas de ciencias naturales.'
+      }
+    ]
+  },
+  {
+    id: 'personalidad',
+    title: 'Personalidad y «Me gusta»',
+    emoji: '🎭',
+    color: 'rose',
+    desc: 'Adjetivos de personalidad, opuestos y gustos.',
+    questions: [
+      {
+        type: 'mc',
+        prompt: 'Diego siempre dice «por favor» y «gracias». Él es muy...',
+        options: ['grosero', 'educado', 'tímido', 'perezoso'],
+        answer: 'educado',
+        explain: 'Usar palabras de cortesía demuestra que alguien es educado, nunca grosero.'
+      },
+      {
+        type: 'tf',
+        prompt: 'A Valeria le encanta salir con amigos y conocer gente nueva. Ella es muy sociable.',
+        answer: 'Cierto',
+        explain: '¡Exacto! Disfrutar la compañía de amigos define a una persona sociable.'
+      },
+      {
+        type: 'mc',
+        prompt: 'Si Camila habla muchísimo con todos en la clase, ella NO es...',
+        options: ['habladora', 'sociable', 'tímida', 'extrovertida'],
+        answer: 'tímida',
+        explain: 'Una persona tímida habla poco; alguien que habla mucho es habladora.'
+      },
+      {
+        type: 'tf',
+        prompt: '«Me gusta tocar la guitarra, pintar y cantar. Soy muy talentosa.»',
+        answer: 'Cierto',
+        explain: 'Las habilidades musicales y artísticas corresponden a alguien talentosa.'
+      },
+      {
+        type: 'mc',
+        prompt: '¿Qué oración describe mejor a un estudiante trabajador?',
+        options: [
+          'No me gusta hacer la tarea.',
+          'Me gusta mucho estudiar y sacar A en mis clases.',
+          'Nunca digo gracias ni por favor.',
+          'Me gusta dormir durante el examen.'
+        ],
+        answer: 'Me gusta mucho estudiar y sacar A en mis clases.',
+        explain: 'Un estudiante trabajador se esfuerza, estudia mucho y busca sacar buenas notas.'
+      },
+      {
+        type: 'tf',
+        prompt: 'Una persona grosera siempre trata a los demás con mucha cortesía y amabilidad.',
+        answer: 'Falso',
+        explain: 'Es al revés: alguien grosero es maleducado y poco respetuoso.'
+      }
+    ]
+  },
+  {
+    id: 'gramatica',
+    title: 'Infinitivos y Plural',
+    emoji: '🚀',
+    color: 'purple',
+    desc: 'Verbos en -ar, -er, -ir y cambio de oraciones al plural.',
+    questions: [
+      {
+        type: 'tf',
+        prompt: 'En español, todos los infinitivos terminan en -ar, -er o -ir.',
+        answer: 'Cierto',
+        explain: '¡Correcto! Ejemplos: hablar (-ar), comer (-er), vivir (-ir).'
+      },
+      {
+        type: 'mc',
+        prompt: '¿Cuál de las siguientes palabras es un verbo en infinitivo?',
+        options: ['soy', 'estudiar', 'habla', 'son'],
+        answer: 'estudiar',
+        explain: '«Estudiar» termina en -ar y no está conjugado; las demás sí están conjugadas.'
+      },
+      {
+        type: 'tf',
+        prompt: 'Un infinitivo es un verbo que ya está conjugado para «yo» o «tú».',
+        answer: 'Falso',
+        explain: 'Un infinitivo es el verbo completo ANTES de conjugarse.'
+      },
+      {
+        type: 'mc',
+        prompt: '¿Cuál es el plural correcto de «Ella es simpática»?',
+        options: [
+          'Ellas es simpáticas.',
+          'Ellas son simpática.',
+          'Ellas son simpáticas.',
+          'Ellos son simpáticas.'
+        ],
+        answer: 'Ellas son simpáticas.',
+        explain: 'Deben cambiar las tres palabras: Ella → Ellas, es → son, simpática → simpáticas.'
+      },
+      {
+        type: 'plural',
+        prompt: 'Cambia la oración al plural: «Él es trabajador y simpático.»',
+        answer: 'Ellos son trabajadores y simpáticos.',
+        explain: 'Él → Ellos, es → son, trabajador (+es) → trabajadores, simpático (+s) → simpáticos.'
+      },
+      {
+        type: 'plural',
+        prompt: 'Cambia la oración al plural: «Mi amigo es inteligente y cariñoso.»',
+        answer: 'Mis amigos son inteligentes y cariñosos.',
+        explain: 'Mi → Mis, amigo → amigos, es → son, inteligente → inteligentes, cariñoso → cariñosos.'
+      }
+    ]
+  }
+];
+
+/* FULL 25-QUESTION FINAL PRACTICE EXAM — 100% SPANISH */
+const FINAL_EXAM_QUESTIONS = [
+  // Parte 1: Cierto o Falso (15)
+  { id: 1, section: 'Parte 1: Cierto o Falso', type: 'tf', prompt: 'En español, Sr., Sra. y Srta. son abreviaturas que se usan para dirigirse a los adultos.', answer: 'Cierto', explain: 'Representan señor, señora y señorita, los títulos formales para adultos.' },
+  { id: 2, section: 'Parte 1: Cierto o Falso', type: 'tf', prompt: 'Cuando hablas con tus compañeros de clase, tus amigos o tu mascota, debes usar «usted».', answer: 'Falso', explain: 'Con amigos, compañeros, animales y bebés se usa «tú», no «usted».' },
+  { id: 3, section: 'Parte 1: Cierto o Falso', type: 'tf', prompt: 'Es normal que haga mucho frío en el verano.', answer: 'Falso', explain: 'En el verano hace mucho calor; el frío es propio del invierno.' },
+  { id: 4, section: 'Parte 1: Cierto o Falso', type: 'tf', prompt: 'Hay siete días en una semana.', answer: 'Cierto', explain: 'Lunes, martes, miércoles, jueves, viernes, sábado y domingo (7 días).' },
+  { id: 5, section: 'Parte 1: Cierto o Falso', type: 'tf', prompt: 'Biología, química y álgebra son todas clases de ciencias naturales.', answer: 'Falso', explain: 'Biología y química sí lo son, pero álgebra es de matemáticas.' },
+  { id: 6, section: 'Parte 1: Cierto o Falso', type: 'tf', prompt: '«Mis amigos y yo» equivale al pronombre «ellos».', answer: 'Falso', explain: 'Cualquier grupo + «y yo» siempre equivale a «nosotros» (o «nosotras»).' },
+  { id: 7, section: 'Parte 1: Cierto o Falso', type: 'tf', prompt: 'Junio, julio, marzo y abril son todos meses del verano.', answer: 'Falso', explain: 'Marzo y abril son de la primavera; el verano es junio, julio y agosto.' },
+  { id: 8, section: 'Parte 1: Cierto o Falso', type: 'tf', prompt: 'Para ser un buen estudiante, es importante prestar atención en clase y participar.', answer: 'Cierto', explain: '¡Muy bien leído! Aquí dice «es importante» (afirmativo), por lo tanto es Cierto.' },
+  { id: 9, section: 'Parte 1: Cierto o Falso', type: 'tf', prompt: 'Para escribir en clase necesito un lápiz o un bolígrafo.', answer: 'Cierto', explain: 'Tanto el lápiz como el bolígrafo se usan para escribir.' },
+  { id: 10, section: 'Parte 1: Cierto o Falso', type: 'tf', prompt: 'Sofía siempre dice «gracias» y «por favor» porque ella es grosera.', answer: 'Falso', explain: 'Decir «gracias» y «por favor» significa ser educada/amable, no grosera.' },
+  { id: 11, section: 'Parte 1: Cierto o Falso', type: 'tf', prompt: 'Me gusta tocar la guitarra y cantar porque soy muy talentosa.', answer: 'Cierto', explain: 'Tocar instrumentos y cantar son características de una persona talentosa.' },
+  { id: 12, section: 'Parte 1: Cierto o Falso', type: 'tf', prompt: 'Me gusta mucho estudiar y sacar A en mis clases porque soy muy trabajadora.', answer: 'Cierto', explain: 'Estudiar mucho y sacar buenas notas describe a una estudiante trabajadora.' },
+  { id: 13, section: 'Parte 1: Cierto o Falso', type: 'tf', prompt: 'Un infinitivo es la forma completa del verbo antes de conjugarse.', answer: 'Cierto', explain: 'Exacto: el infinitivo es el verbo sin conjugar.' },
+  { id: 14, section: 'Parte 1: Cierto o Falso', type: 'tf', prompt: 'En español, un infinitivo termina en las letras -ar, -er o -ir.', answer: 'Cierto', explain: 'Todas las formas en infinitivo terminan en -ar, -er o -ir.' },
+  { id: 15, section: 'Parte 1: Cierto o Falso', type: 'tf', prompt: 'Estos números ordinales están en orden correcto: primera, tercera, segunda, quinta.', answer: 'Falso', explain: 'Está desordenado; debe ser primera, segunda, tercera, cuarta, quinta.' },
+
+  // Parte 2: Selección Múltiple (5)
+  { id: 16, section: 'Parte 2: Selección Múltiple', type: 'mc', prompt: 'Mónica habla muchísimo con todo el mundo. Ella es muy...', options: ['tímida', 'habladora', 'grosera', 'introvertida'], answer: 'habladora', explain: 'Quien habla mucho es habladora (lo opuesto a tímida o introvertida).' },
+  { id: 17, section: 'Parte 2: Selección Múltiple', type: 'mc', prompt: 'Me gusta mucho salir con amigos los fines de semana porque soy muy...', options: ['sociable', 'tímido', 'grosero', 'serio'], answer: 'sociable', explain: 'Una persona sociable disfruta salir y convivir con amigos.' },
+  { id: 18, section: 'Parte 2: Selección Múltiple', type: 'mc', prompt: '¿Qué pronombre corresponde a «Mis hermanos y yo»?', options: ['ellos', 'ustedes', 'nosotros', 'él'], answer: 'nosotros', explain: 'Como te incluyes («y yo»), el pronombre correcto es «nosotros».' },
+  { id: 19, section: 'Parte 2: Selección Múltiple', type: 'mc', prompt: '¿Cuál grupo contiene SOLO verbos en infinitivo?', options: ['cantar, comer, escribir', 'soy, es, son', 'habla, estudia, dice', 'lápiz, bolígrafo, papel'], answer: 'cantar, comer, escribir', explain: 'Los tres terminan en -ar, -er, -ir y no están conjugados.' },
+  { id: 20, section: 'Parte 2: Selección Múltiple', type: 'mc', prompt: '¿Cuáles son los meses del verano?', options: ['marzo, abril y mayo', 'junio, julio y agosto', 'diciembre, enero y febrero', 'septiembre, octubre y noviembre'], answer: 'junio, julio y agosto', explain: 'Junio, julio y agosto forman el verano.' },
+
+  // Parte 3: Cambia al Plural (5)
+  { id: 21, section: 'Parte 3: Cambia la Oración al Plural', type: 'plural', prompt: 'Cambia al plural: «Él es introvertido.»', answer: 'Ellos son introvertidos.', explain: 'Él → Ellos • es → son • introvertido → introvertidos.' },
+  { id: 22, section: 'Parte 3: Cambia la Oración al Plural', type: 'plural', prompt: 'Cambia al plural: «Mi amiga es habladora, sociable y cariñosa.»', answer: 'Mis amigas son habladoras, sociables y cariñosas.', explain: 'Mi amiga → Mis amigas • es → son • habladoras, sociables y cariñosas.' },
+  { id: 23, section: 'Parte 3: Cambia la Oración al Plural', type: 'plural', prompt: 'Cambia al plural: «Ella es talentosa y simpática.»', answer: 'Ellas son talentosas y simpáticas.', explain: 'Ella → Ellas • es → son • talentosas y simpáticas.' },
+  { id: 24, section: 'Parte 3: Cambia la Oración al Plural', type: 'plural', prompt: 'Cambia al plural: «El estudiante es trabajador y educado.»', answer: 'Los estudiantes son trabajadores y educados.', explain: 'El estudiante → Los estudiantes • es → son • trabajador (+es) → trabajadores • educado → educados.' },
+  { id: 25, section: 'Parte 3: Cambia la Oración al Plural', type: 'plural', prompt: 'Cambia al plural: «Mi profesor es inteligente y paciente.»', answer: 'Mis profesores son inteligentes y pacientes.', explain: 'Mi profesor → Mis profesores (+es) • es → son • inteligentes y pacientes.' }
+];
+
+/* FLASHCARDS DECK */
+const FLASHCARDS = [
+  { id: 'f1', cat: 'Formalidad', front: 'Sr. / Sra. / Srta.', back: 'señor / señora / señorita — Títulos para dirigirse a los adultos.', en: 'Mr. / Mrs. / Miss' },
+  { id: 'f2', cat: 'Formalidad', front: 'tú', back: 'Pronombre informal: se usa con amigos, compañeros de clase, animales y bebés.', en: 'you (informal)' },
+  { id: 'f3', cat: 'Formalidad', front: 'usted', back: 'Pronombre formal: se usa con adultos, profesores y personas de respeto.', en: 'you (formal)' },
+  { id: 'f4', cat: 'Formalidad', front: 'Mis amigos y yo = ___', back: 'nosotros / nosotras (¡NUNCA «ellos»!)', en: 'we (nosotros)' },
+  { id: 'f5', cat: 'Calendario', front: 'el verano', back: 'Estación en que hace mucho calor (junio, julio y agosto).', en: 'summer' },
+  { id: 'f6', cat: 'Calendario', front: 'la primavera', back: 'Estación de marzo, abril y mayo.', en: 'spring' },
+  { id: 'f7', cat: 'Calendario', front: 'el invierno', back: 'Estación en que hace mucho frío (diciembre, enero y febrero).', en: 'winter' },
+  { id: 'f8', cat: 'Calendario', front: 'una semana', back: 'Tiene 7 días: lunes, martes, miércoles, jueves, viernes, sábado, domingo.', en: 'a week (7 days)' },
+  { id: 'f9', cat: 'Calendario', front: 'primera, segunda, tercera, cuarta, quinta', back: 'Números ordinales en orden: 1.ª, 2.ª, 3.ª, 4.ª, 5.ª.', en: '1st, 2nd, 3rd, 4th, 5th' },
+  { id: 'f10', cat: 'Escuela', front: 'ciencias naturales', back: 'Clases como biología, química y física (NO álgebra).', en: 'natural sciences' },
+  { id: 'f11', cat: 'Escuela', front: 'álgebra', back: 'Clase de matemáticas (NO es una ciencia natural).', en: 'algebra (math)' },
+  { id: 'f12', cat: 'Escuela', front: 'un lápiz / un bolígrafo', back: 'Útiles escolares que necesitas para escribir.', en: 'a pencil / a pen' },
+  { id: 'f13', cat: 'Escuela', front: 'prestar atención y participar', back: 'Acciones muy importantes para ser un buen estudiante.', en: 'to pay attention and participate' },
+  { id: 'f14', cat: 'Personalidad', front: 'grosero / grosera', back: 'Persona maleducada (lo opuesto a quien dice «gracias» y «por favor»).', en: 'rude' },
+  { id: 'f15', cat: 'Personalidad', front: 'educado / amable', back: 'Persona cortés que siempre dice «gracias» y «por favor».', en: 'polite / kind' },
+  { id: 'f16', cat: 'Personalidad', front: 'talentoso / talentosa', back: 'Persona con talento artístico o musical (ej.: tocar la guitarra y cantar).', en: 'talented' },
+  { id: 'f17', cat: 'Personalidad', front: 'trabajador / trabajadora', back: 'Persona a la que le gusta estudiar mucho y sacar buenas notas (A).', en: 'hardworking' },
+  { id: 'f18', cat: 'Personalidad', front: 'hablador / habladora', back: 'Persona que habla mucho (opuesto a tímido/a).', en: 'talkative' },
+  { id: 'f19', cat: 'Personalidad', front: 'tímido / tímida', back: 'Persona callada o vergonzosa que no habla mucho.', en: 'shy' },
+  { id: 'f20', cat: 'Personalidad', front: 'sociable', back: 'Persona a la que le gusta mucho salir con amigos.', en: 'sociable / outgoing' },
+  { id: 'f21', cat: 'Personalidad', front: 'introvertido / introvertida', back: 'Persona reservada y tranquila (plural: introvertidos).', en: 'introverted' },
+  { id: 'f22', cat: 'Personalidad', front: 'cariñoso / cariñosa', back: 'Persona afectuosa y dulce (plural: cariñosas).', en: 'affectionate / caring' },
+  { id: 'f23', cat: 'Gramática', front: 'el infinitivo', back: 'El verbo completo antes de conjugarse; termina en -ar, -er o -ir.', en: 'the infinitive verb' },
+  { id: 'f24', cat: 'Gramática', front: 'es → ___ (plural)', back: 'son (Ejemplo: Él es → Ellos son).', en: 'is → are' },
+  { id: 'f25', cat: 'Gramática', front: 'mi amiga → ___ (plural)', back: 'mis amigas (cambia el posesivo y el sustantivo).', en: 'my friend → my friends' },
+  { id: 'f26', cat: 'Gramática', front: 'trabajador → ___ (plural)', back: 'trabajadores (termina en consonante, se añade -es).', en: 'hardworking (plural)' }
+];
+
+/* MATCH BLITZ PAIRS (100% IN SPANISH) */
+const DRILL_SETS = [
+  [
+    { a: 'Mis amigos y yo', b: 'nosotros' },
+    { a: 'junio, julio, agosto', b: 'meses del verano' },
+    { a: 'marzo y abril', b: 'meses de la primavera' },
+    { a: 'lápiz o bolígrafo', b: 'para escribir' },
+    { a: 'habla mucho', b: 'habladora' },
+    { a: 'tocar la guitarra y cantar', b: 'talentosa' }
+  ],
+  [
+    { a: 'amigos, animales, bebés', b: 'se usa «tú»' },
+    { a: 'Sr., Sra., Srta.', b: 'para adultos' },
+    { a: '-ar, -er, -ir', b: 'infinitivo' },
+    { a: 'estudiar y sacar A', b: 'trabajador' },
+    { a: 'salir con amigos', b: 'sociable' },
+    { a: 'biología y química', b: 'ciencias naturales' }
+  ],
+  [
+    { a: 'Él es introvertido.', b: 'Ellos son introvertidos.' },
+    { a: 'Ella es simpática.', b: 'Ellas son simpáticas.' },
+    { a: 'Mi amiga es cariñosa.', b: 'Mis amigas son cariñosas.' },
+    { a: 'El chico es trabajador.', b: 'Los chicos son trabajadores.' },
+    { a: 'dice «gracias» y «por favor»', b: 'educado (NO grosero)' },
+    { a: '1.ª, 2.ª, 3.ª, 4.ª, 5.ª', b: 'números ordinales en orden' }
+  ]
+];
+
+/* ============================================================================
+   2. STATE MANAGEMENT & LOCAL STORAGE
+============================================================================ */
+
+const defaultState = () => ({
+  activeTab: 'learn',
+  activeLessonId: 'formalidad',
+  completedLessons: [],
+  miniCheckSolved: {},
+  wtIndex: 0,
+  wtAnswers: {}, // { qId: { userVal, isCorrect, revealed } }
+  topicBestScores: {}, // { topicId: pct }
+  examBestScore: null,
+  examLastResult: null,
+  masteredCards: [],
+  drillBestTime: null
+});
+
+let state = loadState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    return { ...defaultState(), ...JSON.parse(raw) };
+  } catch (e) {
+    return defaultState();
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+  updateGlobalProgress();
+}
+
+function updateGlobalProgress() {
+  // Weighted readiness score:
+  // Lessons: 20%, Walkthrough: 30%, Topic Quizzes: 25%, Final Exam: 15%, Flashcards: 10%
+  const lessonPct = (state.completedLessons.length / LESSONS.length) * 20;
+  const wtDone = Object.values(state.wtAnswers).filter(a => a.revealed).length;
+  const wtPct = (wtDone / WALKTHROUGH_QUESTIONS.length) * 30;
+  const topicsDone = Object.keys(state.topicBestScores).length;
+  const topicPct = (topicsDone / TOPIC_QUIZZES.length) * 25;
+  const examPct = state.examBestScore !== null ? (Math.min(state.examBestScore, 100) / 100) * 15 : 0;
+  const cardPct = (Math.min(state.masteredCards.length, 15) / 15) * 10;
+
+  const total = Math.round(lessonPct + wtPct + topicPct + examPct + cardPct);
+  document.getElementById('global-progress-text').textContent = `${total}%`;
+  document.getElementById('global-progress-bar').style.width = `${total}%`;
+
+  const wtCorrect = Object.values(state.wtAnswers).filter(a => a.isCorrect).length;
+  const navBadge = document.getElementById('nav-wt-badge');
+  if (navBadge) navBadge.textContent = `${wtDone}/20`;
+  const learnBadge = document.getElementById('learn-count-badge');
+  if (learnBadge) learnBadge.textContent = `${state.completedLessons.length} / ${LESSONS.length}`;
+  const wtScorePill = document.getElementById('wt-score-pill');
+  if (wtScorePill) wtScorePill.textContent = `Aciertos: ${wtCorrect} / 20`;
+}
+
+/* ============================================================================
+   3. HELPERS (SPANISH PLURAL CHECKER, ACCENTS, CONFETTI)
+============================================================================ */
+
+function normalizeSpanish(str, stripAccents = false) {
+  let s = (str || '')
+    .trim()
+    .toLowerCase()
+    .replace(/[¡!¿?\.]/g, '')
+    .replace(/\s*,\s*/g, ', ')
+    .replace(/\s+/g, ' ');
+  if (stripAccents) {
+    s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+  return s;
+}
+
+function checkPluralAnswer(userInput, expected) {
+  const exact = normalizeSpanish(userInput, false) === normalizeSpanish(expected, false);
+  const accentLoose = normalizeSpanish(userInput, true) === normalizeSpanish(expected, true);
+  return {
+    isCorrect: exact || accentLoose,
+    accentWarning: !exact && accentLoose
+  };
+}
+
+function insertAccent(inputId, char) {
+  const el = document.getElementById(inputId);
+  if (!el) return;
+  const start = el.selectionStart || el.value.length;
+  const end = el.selectionEnd || el.value.length;
+  el.value = el.value.slice(0, start) + char + el.value.slice(end);
+  el.focus();
+  el.setSelectionRange(start + 1, start + 1);
+  el.dispatchEvent(new Event('input'));
+}
+
+function renderAccentBar(inputId) {
+  const chars = ['á', 'é', 'í', 'ó', 'ú', 'ñ'];
+  return `
+    <div class="flex flex-wrap items-center gap-1.5 mt-2">
+      <span class="text-[11px] font-bold text-slate-400 mr-1">Tildes rápidas:</span>
+      ${chars.map(c => `
+        <button type="button" onclick="insertAccent('${inputId}', '${c}')"
+          class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-700 font-bold text-sm border border-slate-200 transition">
+          ${c}
+        </button>
+      `).join('')}
+    </div>
+  `;
+}
+
+function launchConfetti() {
+  const container = document.getElementById('confetti-container');
+  const colors = ['#F97316', '#F43F5E', '#10B981', '#6366F1', '#F59E0B', '#06B6D4'];
+  for (let i = 0; i < 42; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + 'vw';
+    piece.style.width = (7 + Math.random() * 7) + 'px';
+    piece.style.height = (7 + Math.random() * 10) + 'px';
+    piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    piece.style.animationDelay = (Math.random() * 0.5) + 's';
+    container.appendChild(piece);
+    setTimeout(() => piece.remove(), 3100);
+  }
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+/* ============================================================================
+   4. NAVIGATION & TABS
+============================================================================ */
+
+function switchTab(tabId) {
+  state.activeTab = tabId;
+  saveState();
+
+  document.querySelectorAll('.tab-view').forEach(v => v.classList.add('hidden'));
+  const target = document.getElementById(`view-${tabId}`);
+  if (target) target.classList.remove('hidden');
+
+  const hero = document.getElementById('hero-banner');
+  if (hero) hero.classList.toggle('hidden', tabId !== 'learn');
+
+  document.querySelectorAll('.nav-tab').forEach(btn => {
+    const isActive = btn.dataset.tab === tabId;
+    if (isActive) {
+      btn.className = 'nav-tab flex-shrink-0 px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md shadow-indigo-200';
+    } else {
+      btn.className = 'nav-tab flex-shrink-0 px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-white text-slate-600 hover:bg-orange-50 hover:text-orange-700 border border-slate-200';
+    }
+  });
+
+  if (tabId === 'learn') renderLearn();
+  if (tabId === 'walkthrough') renderWalkthrough();
+  if (tabId === 'topics') renderTopicsHub();
+  if (tabId === 'exam') renderExamView();
+  if (tabId === 'flashcards') renderFlashcardsView();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ============================================================================
+   5. VIEW 1: LEARN (VISUAL UNITS)
+============================================================================ */
+
+const COLOR_MAP = {
+  indigo: { bg: 'bg-indigo-50', border: 'border-indigo-300', text: 'text-indigo-700', pillActive: 'bg-indigo-600 text-white shadow-md shadow-indigo-200' },
+  amber: { bg: 'bg-amber-50', border: 'border-amber-300', text: 'text-amber-700', pillActive: 'bg-amber-500 text-white shadow-md shadow-amber-200' },
+  teal: { bg: 'bg-teal-50', border: 'border-teal-300', text: 'text-teal-700', pillActive: 'bg-teal-600 text-white shadow-md shadow-teal-200' },
+  rose: { bg: 'bg-rose-50', border: 'border-rose-300', text: 'text-rose-700', pillActive: 'bg-rose-600 text-white shadow-md shadow-rose-200' },
+  purple: { bg: 'bg-purple-50', border: 'border-purple-300', text: 'text-purple-700', pillActive: 'bg-purple-600 text-white shadow-md shadow-purple-200' }
+};
+
+function selectLesson(lessonId) {
+  state.activeLessonId = lessonId;
+  saveState();
+  renderLearn();
+}
+
+function toggleLessonComplete(lessonId) {
+  const idx = state.completedLessons.indexOf(lessonId);
+  if (idx >= 0) {
+    state.completedLessons.splice(idx, 1);
+  } else {
+    state.completedLessons.push(lessonId);
+    if (state.completedLessons.length === LESSONS.length) launchConfetti();
+  }
+  saveState();
+  renderLearn();
+}
+
+function answerMiniCheck(lessonId, optIdx) {
+  const lesson = LESSONS.find(l => l.id === lessonId);
+  if (!lesson) return;
+  state.miniCheckSolved[lessonId] = optIdx;
+  if (optIdx === lesson.miniCheck.correct && !state.completedLessons.includes(lessonId)) {
+    state.completedLessons.push(lessonId);
+  }
+  saveState();
+  renderLearn();
+}
+
+function renderLearn() {
+  const pillsEl = document.getElementById('lesson-pills');
+  const contentEl = document.getElementById('lesson-content');
+
+  pillsEl.innerHTML = LESSONS.map(l => {
+    const active = state.activeLessonId === l.id;
+    const done = state.completedLessons.includes(l.id);
+    const theme = COLOR_MAP[l.color];
+    return `
+      <button onclick="selectLesson('${l.id}')"
+        class="p-3 rounded-2xl text-left transition border flex flex-col justify-between gap-1 ${
+          active ? theme.pillActive + ' border-transparent' : 'bg-white border-slate-200 hover:border-slate-300 text-slate-700'
+        }">
+        <div class="flex items-center justify-between w-full">
+          <span class="text-xl">${l.emoji}</span>
+          ${done ? `<span class="text-xs font-extrabold px-1.5 py-0.5 rounded-full ${active ? 'bg-white/25 text-white' : 'bg-emerald-100 text-emerald-700'}">✓</span>` : `<span class="text-[11px] font-bold opacity-60">U${l.num}</span>`}
+        </div>
+        <div class="text-xs sm:text-sm font-extrabold leading-tight">${l.shortTitle}</div>
+      </button>
+    `;
+  }).join('');
+
+  const lesson = LESSONS.find(l => l.id === state.activeLessonId) || LESSONS[0];
+  const isDone = state.completedLessons.includes(lesson.id);
+  const solvedOpt = state.miniCheckSolved[lesson.id];
+  const lessonIdx = LESSONS.findIndex(l => l.id === lesson.id);
+  const nextLesson = LESSONS[(lessonIdx + 1) % LESSONS.length];
+
+  contentEl.innerHTML = `
+    <div class="flex flex-wrap items-start justify-between gap-4 mb-5">
+      <div>
+        <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full ${COLOR_MAP[lesson.color].bg} ${COLOR_MAP[lesson.color].text} mb-2">
+          ${lesson.emoji} Unidad ${lesson.num} de ${LESSONS.length}
+        </span>
+        <h3 class="text-2xl sm:text-3xl font-bold text-slate-900">${lesson.title}</h3>
+        <p class="text-slate-600 text-sm sm:text-base mt-1">${lesson.summary}</p>
+      </div>
+      <button onclick="toggleLessonComplete('${lesson.id}')"
+        class="px-4 py-2.5 rounded-xl text-xs font-extrabold transition flex items-center gap-2 ${
+          isDone ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 border border-slate-200'
+        }">
+        ${isDone ? '✓ Lección Dominada' : 'Marcar como Dominada'}
+      </button>
+    </div>
+
+    <!-- Visual SVG Diagram -->
+    <div class="mb-6">${lesson.svg}</div>
+
+    <!-- Key Points Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      ${lesson.keyPoints.map((kp, idx) => `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+          <div class="text-xs font-extrabold text-indigo-600 uppercase tracking-wider mb-1">Clave ${idx + 1}</div>
+          <div class="font-bold text-slate-900 mb-1.5">${kp.title}</div>
+          <p class="text-sm text-slate-600 leading-relaxed">${kp.text}</p>
+        </div>
+      `).join('')}
+    </div>
+
+    <!-- Mini Check -->
+    <div class="rounded-2xl bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-100 p-5">
+      <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 mb-1">⚡ Comprobación Rápida (100% en español)</div>
+      <div class="font-bold text-slate-900 mb-3">${lesson.miniCheck.question}</div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        ${lesson.miniCheck.options.map((opt, idx) => {
+          let cls = 'bg-white hover:bg-indigo-50 border-slate-200 text-slate-800';
+          if (solvedOpt !== undefined) {
+            if (idx === lesson.miniCheck.correct) cls = 'bg-emerald-500 text-white border-emerald-600 font-extrabold';
+            else if (idx === solvedOpt) cls = 'bg-rose-500 text-white border-rose-600';
+            else cls = 'bg-white/60 text-slate-400 border-slate-200';
+          }
+          return `
+            <button onclick="answerMiniCheck('${lesson.id}', ${idx})"
+              class="p-3 rounded-xl border text-left text-sm font-bold transition ${cls}">
+              ${opt}
+            </button>
+          `;
+        }).join('')}
+      </div>
+      ${solvedOpt !== undefined ? `
+        <div class="mt-3 p-3 rounded-xl text-sm font-semibold ${solvedOpt === lesson.miniCheck.correct ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900'}">
+          ${solvedOpt === lesson.miniCheck.correct ? '🎉 ' : '💡 '}${lesson.miniCheck.explain}
+        </div>
+      ` : ''}
+    </div>
+
+    <!-- Footer Nav -->
+    <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+      <button onclick="startTopicQuiz('${lesson.id}')" class="px-4 py-2.5 rounded-xl bg-orange-50 text-orange-700 hover:bg-orange-100 border border-orange-200 text-sm font-extrabold transition">
+        🎯 Practicar esta unidad
+      </button>
+      <button onclick="selectLesson('${nextLesson.id}')" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 text-sm font-extrabold transition shadow-md shadow-indigo-200">
+        Siguiente Unidad: ${nextLesson.shortTitle} →
+      </button>
+    </div>
+  `;
+  updateGlobalProgress();
+}
+
+/* ============================================================================
+   6. VIEW 2: STEP-BY-STEP WALKTHROUGH (QUESTIONS 1–20)
+============================================================================ */
+
+let wtShowEnHint = false;
+
+function goToWalkthrough(idx) {
+  state.wtIndex = Math.max(0, Math.min(WALKTHROUGH_QUESTIONS.length - 1, idx));
+  wtShowEnHint = false;
+  saveState();
+  renderWalkthrough();
+}
+
+function submitWalkthroughTF(qId, choice) {
+  const q = WALKTHROUGH_QUESTIONS.find(x => x.id === qId);
+  if (!q) return;
+  const isCorrect = choice === q.answer;
+  state.wtAnswers[qId] = { userVal: choice, isCorrect, revealed: true };
+  saveState();
+  renderWalkthrough();
+  checkWalkthroughCelebration();
+}
+
+function submitWalkthroughPlural(qId) {
+  const q = WALKTHROUGH_QUESTIONS.find(x => x.id === qId);
+  const input = document.getElementById('wt-plural-input');
+  if (!q || !input) return;
+  const val = input.value.trim();
+  if (!val) {
+    input.focus();
+    return;
+  }
+  const res = checkPluralAnswer(val, q.answer);
+  state.wtAnswers[qId] = { userVal: val, isCorrect: res.isCorrect, accentWarning: res.accentWarning, revealed: true };
+  saveState();
+  renderWalkthrough();
+  checkWalkthroughCelebration();
+}
+
+function retryWalkthroughQuestion(qId) {
+  delete state.wtAnswers[qId];
+  saveState();
+  renderWalkthrough();
+}
+
+function toggleWtHint() {
+  wtShowEnHint = !wtShowEnHint;
+  renderWalkthrough();
+}
+
+function checkWalkthroughCelebration() {
+  const totalAnswered = Object.values(state.wtAnswers).filter(a => a.revealed).length;
+  const totalCorrect = Object.values(state.wtAnswers).filter(a => a.isCorrect).length;
+  if (totalAnswered === WALKTHROUGH_QUESTIONS.length && totalCorrect >= 16) {
+    launchConfetti();
+  }
+}
+
+function renderWalkthrough() {
+  const bubblesEl = document.getElementById('wt-bubbles');
+  const cardEl = document.getElementById('wt-card');
+
+  bubblesEl.innerHTML = WALKTHROUGH_QUESTIONS.map((q, idx) => {
+    const ans = state.wtAnswers[q.id];
+    const isCurrent = idx === state.wtIndex;
+    let cls = 'bg-slate-100 text-slate-600 hover:bg-slate-200';
+    if (ans && ans.revealed) {
+      cls = ans.isCorrect ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white';
+    }
+    if (isCurrent) {
+      cls += ' ring-2 ring-offset-2 ring-indigo-600 scale-105';
+    }
+    return `
+      <button onclick="goToWalkthrough(${idx})"
+        class="w-9 h-9 rounded-xl font-extrabold text-xs transition flex items-center justify-center ${cls}">
+        ${q.id}
+      </button>
+    `;
+  }).join('');
+
+  const q = WALKTHROUGH_QUESTIONS[state.wtIndex];
+  const saved = state.wtAnswers[q.id];
+  const isRevealed = saved && saved.revealed;
+
+  cardEl.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+      <div class="flex items-center gap-2">
+        <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-extrabold">Pregunta ${q.id} de ${WALKTHROUGH_QUESTIONS.length}</span>
+        <span class="px-3 py-1 rounded-full bg-orange-50 text-orange-700 border border-orange-200 text-xs font-bold">${q.topic}</span>
+      </div>
+      <span class="text-xs font-bold text-slate-400">${q.type === 'tf' ? '¿Cierto o Falso?' : 'Transformación al Plural'}</span>
+    </div>
+
+    <!-- Question Prompt (100% Spanish) -->
+    <div class="p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200 mb-6">
+      <p class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">${q.prompt}</p>
+      ${q.sentence ? `
+        <div class="mt-3 p-4 rounded-xl bg-white border-l-4 border-indigo-500 text-xl font-extrabold text-indigo-900 shadow-sm">
+          «${q.sentence}»
+        </div>
+        <p class="text-xs font-semibold text-slate-500 mt-2">${q.example}</p>
+      ` : ''}
+    </div>
+
+    <!-- Interactive Input Area -->
+    ${q.type === 'tf' ? `
+      <div class="grid grid-cols-2 gap-4 mb-6">
+        ${['Cierto', 'Falso'].map(opt => {
+          let btnCls = 'bg-white hover:bg-indigo-50 border-slate-300 text-slate-800 hover:border-indigo-400';
+          if (isRevealed) {
+            if (opt === q.answer) btnCls = 'bg-emerald-500 text-white border-emerald-600 shadow-lg shadow-emerald-200';
+            else if (opt === saved.userVal) btnCls = 'bg-rose-500 text-white border-rose-600';
+            else btnCls = 'bg-slate-50 text-slate-400 border-slate-200';
+          }
+          return `
+            <button onclick="submitWalkthroughTF(${q.id}, '${opt}')" ${isRevealed ? 'disabled' : ''}
+              class="py-5 px-4 rounded-2xl border-2 font-display text-xl font-bold transition flex items-center justify-center gap-2 ${btnCls}">
+              <span>${opt === 'Cierto' ? '✅' : '❌'}</span> ${opt.toUpperCase()}
+            </button>
+          `;
+        }).join('')}
+      </div>
+    ` : `
+      <div class="mb-6">
+        <label for="wt-plural-input" class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">
+          Escribe la oración completa en plural:
+        </label>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input id="wt-plural-input" type="text" autocomplete="off"
+            value="${saved ? escapeHtml(saved.userVal) : ''}"
+            ${isRevealed ? 'disabled' : ''}
+            onkeydown="if(event.key==='Enter') submitWalkthroughPlural(${q.id})"
+            placeholder="Escribe tu respuesta en español..."
+            class="flex-1 px-4 py-3.5 rounded-xl border-2 border-slate-300 focus:border-indigo-500 focus:outline-none text-base font-bold text-slate-900 disabled:bg-slate-100" />
+          ${!isRevealed ? `
+            <button onclick="submitWalkthroughPlural(${q.id})"
+              class="px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm transition shadow-md shadow-indigo-200">
+              Comprobar ✓
+            </button>
+          ` : ''}
+        </div>
+        ${!isRevealed ? renderAccentBar('wt-plural-input') : ''}
+      </div>
+    `}
+
+    <!-- Step-by-Step Explanation Panel -->
+    ${isRevealed ? `
+      <div class="rounded-2xl p-5 mb-6 animate-fade-slide ${saved.isCorrect ? 'bg-emerald-50 border border-emerald-200' : 'bg-rose-50 border border-rose-200'}">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">${saved.isCorrect ? '🎉' : '🧭'}</span>
+            <div>
+              <div class="font-extrabold text-base ${saved.isCorrect ? 'text-emerald-900' : 'text-rose-900'}">
+                ${saved.isCorrect ? '¡Excelente, Abby! Respuesta correcta.' : '¡Buen intento! Veamos por qué paso a paso:'}
+              </div>
+              ${saved.accentWarning ? `<div class="text-xs font-bold text-amber-700">Nota: ¡Revisa las tildes! Forma exacta: ${q.answer}</div>` : ''}
+              ${!saved.isCorrect ? `<div class="text-sm font-extrabold text-slate-800 mt-0.5">Respuesta correcta: <span class="text-emerald-700">${q.answer}</span></div>` : ''}
+            </div>
+          </div>
+          <button onclick="retryWalkthroughQuestion(${q.id})" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-100 transition">
+            ↻ Intentar de nuevo
+          </button>
+        </div>
+
+        <div class="space-y-2 mt-3">
+          ${q.steps.map((step, i) => `
+            <div class="flex items-start gap-2.5 bg-white/80 rounded-xl p-3 border border-white">
+              <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-extrabold flex items-center justify-center flex-shrink-0 mt-0.5">${i + 1}</span>
+              <p class="text-sm text-slate-700 font-medium leading-relaxed">${step}</p>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="mt-3 flex justify-end">
+          <button onclick="toggleWtHint()" class="text-xs font-bold text-slate-500 hover:text-indigo-600 underline">
+            ${wtShowEnHint ? 'Ocultar ayuda de vocabulario' : '💡 ¿Alguna palabra difícil? Ver apoyo'}
+          </button>
+        </div>
+        ${wtShowEnHint ? `<div class="mt-2 p-2.5 rounded-lg bg-white/90 text-xs text-slate-600 italic border border-slate-200">${q.hintEn}</div>` : ''}
+      </div>
+    ` : `
+      <div class="text-center py-2 mb-4 text-xs font-semibold text-slate-400">
+        👆 Elige o escribe tu respuesta primero para desbloquear la explicación paso a paso.
+      </div>
+    `}
+
+    <!-- Prev / Next Navigation -->
+    <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+      <button onclick="goToWalkthrough(${state.wtIndex - 1})" ${state.wtIndex === 0 ? 'disabled' : ''}
+        class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-sm font-bold text-slate-700 disabled:opacity-40 transition">
+        ← Anterior
+      </button>
+
+      ${state.wtIndex < WALKTHROUGH_QUESTIONS.length - 1 ? `
+        <button onclick="goToWalkthrough(${state.wtIndex + 1})"
+          class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:opacity-95 text-white text-sm font-extrabold shadow-md shadow-indigo-200 transition">
+          Siguiente Pregunta →
+        </button>
+      ` : `
+        <button onclick="switchTab('topics')"
+          class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:opacity-95 text-white text-sm font-extrabold shadow-md shadow-emerald-200 transition">
+          ¡Guía Lista! Ir a Pruebas por Tema →
+        </button>
+      `}
+    </div>
+  `;
+  updateGlobalProgress();
+}
+
+/* ============================================================================
+   7. VIEW 3: TOPIC PRACTICE TESTS
+============================================================================ */
+
+let activeTopicQuiz = null;
+let topicUserAnswers = {};
+let topicGraded = false;
+
+function renderTopicsHub() {
+  activeTopicQuiz = null;
+  document.getElementById('topics-hub').classList.remove('hidden');
+  document.getElementById('topic-quiz-runner').classList.add('hidden');
+
+  const grid = document.getElementById('topic-cards-grid');
+  grid.innerHTML = TOPIC_QUIZZES.map(t => {
+    const best = state.topicBestScores[t.id];
+    const theme = COLOR_MAP[t.color];
+    return `
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-12 h-12 rounded-2xl ${theme.bg} flex items-center justify-center text-2xl">${t.emoji}</span>
+            ${best !== undefined ? `
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold ${best >= 80 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                Mejor nota: ${best}%
+              </span>
+            ` : `<span class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-500">Sin intentar</span>`}
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-1">${t.title}</h3>
+          <p class="text-sm text-slate-600 mb-4">${t.desc}</p>
+        </div>
+        <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+          <span class="text-xs font-bold text-slate-400">${t.questions.length} preguntas • 100% español</span>
+          <button onclick="startTopicQuiz('${t.id}')"
+            class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition shadow-sm">
+            ${best !== undefined ? 'Practicar de nuevo' : 'Empezar Prueba →'}
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function startTopicQuiz(topicId) {
+  if (state.activeTab !== 'topics') {
+    state.activeTab = 'topics';
+    document.querySelectorAll('.tab-view').forEach(v => v.classList.add('hidden'));
+    document.getElementById('view-topics').classList.remove('hidden');
+    document.getElementById('hero-banner').classList.add('hidden');
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      const isActive = btn.dataset.tab === 'topics';
+      btn.className = isActive
+        ? 'nav-tab flex-shrink-0 px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md shadow-indigo-200'
+        : 'nav-tab flex-shrink-0 px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-white text-slate-600 hover:bg-orange-50 hover:text-orange-700 border border-slate-200';
+    });
+  }
+
+  activeTopicQuiz = TOPIC_QUIZZES.find(t => t.id === topicId);
+  topicUserAnswers = {};
+  topicGraded = false;
+  document.getElementById('topics-hub').classList.add('hidden');
+  document.getElementById('topic-quiz-runner').classList.remove('hidden');
+  renderTopicQuizRunner();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setTopicAnswer(qIdx, val) {
+  if (topicGraded) return;
+  topicUserAnswers[qIdx] = val;
+  renderTopicQuizRunner();
+}
+
+function setTopicInputAnswer(qIdx, val) {
+  topicUserAnswers[qIdx] = val;
+}
+
+function gradeTopicQuiz() {
+  topicGraded = true;
+  let correct = 0;
+  activeTopicQuiz.questions.forEach((q, idx) => {
+    const val = topicUserAnswers[idx] || '';
+    if (q.type === 'plural') {
+      if (checkPluralAnswer(val, q.answer).isCorrect) correct++;
+    } else if (val === q.answer) {
+      correct++;
+    }
+  });
+  const pct = Math.round((correct / activeTopicQuiz.questions.length) * 100);
+  const prev = state.topicBestScores[activeTopicQuiz.id];
+  if (prev === undefined || pct > prev) {
+    state.topicBestScores[activeTopicQuiz.id] = pct;
+  }
+  saveState();
+  if (pct >= 80) launchConfetti();
+  renderTopicQuizRunner();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderTopicQuizRunner() {
+  const runner = document.getElementById('topic-quiz-runner');
+  const quiz = activeTopicQuiz;
+  if (!quiz) return;
+
+  let scoreHtml = '';
+  if (topicGraded) {
+    let correct = 0;
+    quiz.questions.forEach((q, idx) => {
+      const val = topicUserAnswers[idx] || '';
+      if (q.type === 'plural' ? checkPluralAnswer(val, q.answer).isCorrect : val === q.answer) correct++;
+    });
+    const pct = Math.round((correct / quiz.questions.length) * 100);
+    scoreHtml = `
+      <div class="rounded-3xl p-6 mb-6 text-white shadow-lg ${pct >= 80 ? 'bg-gradient-to-r from-emerald-500 to-teal-600' : 'bg-gradient-to-r from-orange-500 to-rose-500'}">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider opacity-90">Resultado de la Prueba</div>
+            <h3 class="text-3xl font-bold mt-1">${correct} / ${quiz.questions.length} (${pct}%)</h3>
+            <p class="text-sm opacity-95 mt-1">${pct >= 80 ? '¡Excelente trabajo, Abby! Dominas este tema.' : '¡Buen repaso! Revisa las explicaciones abajo e inténtalo de nuevo.'}</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="startTopicQuiz('${quiz.id}')" class="px-4 py-2.5 rounded-xl bg-white text-slate-900 font-extrabold text-sm hover:bg-slate-100 transition">↻ Repetir Prueba</button>
+            <button onclick="renderTopicsHub()" class="px-4 py-2.5 rounded-xl bg-white/20 border border-white/30 text-white font-bold text-sm hover:bg-white/30 transition">Ver Todos los Temas</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  runner.innerHTML = `
+    <div class="flex items-center justify-between mb-4">
+      <button onclick="renderTopicsHub()" class="text-sm font-bold text-slate-600 hover:text-indigo-600 flex items-center gap-1">
+        ← Volver a Temas
+      </button>
+      <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-extrabold">${quiz.emoji} ${quiz.title}</span>
+    </div>
+
+    ${scoreHtml}
+
+    <div class="space-y-4">
+      ${quiz.questions.map((q, idx) => {
+        const userVal = topicUserAnswers[idx] || '';
+        const pluralCheck = q.type === 'plural' ? checkPluralAnswer(userVal, q.answer) : null;
+        const isCorrect = topicGraded && (q.type === 'plural' ? pluralCheck.isCorrect : userVal === q.answer);
+
+        return `
+          <div class="bg-white rounded-2xl border p-5 shadow-sm ${topicGraded ? (isCorrect ? 'border-emerald-300 bg-emerald-50/20' : 'border-rose-300 bg-rose-50/20') : 'border-slate-200'}">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="font-bold text-slate-900 text-base">
+                <span class="inline-flex w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 text-xs font-extrabold items-center justify-center mr-2">${idx + 1}</span>
+                ${q.prompt}
+              </div>
+              ${topicGraded ? `<span class="text-lg flex-shrink-0">${isCorrect ? '✅' : '❌'}</span>` : ''}
+            </div>
+
+            ${q.type === 'tf' ? `
+              <div class="grid grid-cols-2 gap-3">
+                ${['Cierto', 'Falso'].map(opt => {
+                  let cls = userVal === opt ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 hover:bg-indigo-50 border-slate-200 text-slate-700';
+                  if (topicGraded) {
+                    if (opt === q.answer) cls = 'bg-emerald-500 text-white border-emerald-600';
+                    else if (opt === userVal) cls = 'bg-rose-500 text-white border-rose-600';
+                    else cls = 'bg-slate-50 text-slate-400 border-slate-200';
+                  }
+                  return `<button onclick="setTopicAnswer(${idx}, '${opt}')" ${topicGraded ? 'disabled' : ''} class="py-3 rounded-xl border-2 font-bold text-sm transition ${cls}">${opt}</button>`;
+                }).join('')}
+              </div>
+            ` : q.type === 'mc' ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${q.options.map(opt => {
+                  const safeOpt = escapeHtml(opt).replace(/'/g, "\\'");
+                  let cls = userVal === opt ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 hover:bg-indigo-50 border-slate-200 text-slate-800';
+                  if (topicGraded) {
+                    if (opt === q.answer) cls = 'bg-emerald-500 text-white border-emerald-600';
+                    else if (opt === userVal) cls = 'bg-rose-500 text-white border-rose-600';
+                    else cls = 'bg-slate-50 text-slate-400 border-slate-200';
+                  }
+                  return `<button onclick="setTopicAnswer(${idx}, '${safeOpt}')" ${topicGraded ? 'disabled' : ''} class="p-3 rounded-xl border-2 text-left font-bold text-sm transition ${cls}">${opt}</button>`;
+                }).join('')}
+              </div>
+            ` : `
+              <div>
+                <input id="topic-input-${idx}" type="text" autocomplete="off"
+                  value="${escapeHtml(userVal)}"
+                  ${topicGraded ? 'disabled' : ''}
+                  oninput="setTopicInputAnswer(${idx}, this.value)"
+                  placeholder="Escribe la oración en plural..."
+                  class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-indigo-500 focus:outline-none text-sm font-bold text-slate-900 disabled:bg-slate-100" />
+                ${!topicGraded ? renderAccentBar(`topic-input-${idx}`) : ''}
+              </div>
+            `}
+
+            ${topicGraded ? `
+              <div class="mt-3 p-3 rounded-xl text-xs sm:text-sm font-semibold ${isCorrect ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900'}">
+                ${!isCorrect ? `<div class="font-extrabold mb-1">Respuesta correcta: ${q.answer}</div>` : ''}
+                ${pluralCheck && pluralCheck.accentWarning ? `<div class="text-amber-800 font-bold mb-1">¡Bien! Solo recuerda la tilde: ${q.answer}</div>` : ''}
+                💡 ${q.explain}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('')}
+    </div>
+
+    ${!topicGraded ? `
+      <div class="mt-6 flex justify-end">
+        <button onclick="gradeTopicQuiz()" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:opacity-95 text-white font-extrabold text-base shadow-lg shadow-indigo-200 transition">
+          Calificar Prueba ✓
+        </button>
+      </div>
+    ` : ''}
+  `;
+}
+
+/* ============================================================================
+   8. VIEW 4: FULL FINAL PRACTICE EXAM (25 QUESTIONS — 100% SPANISH)
+============================================================================ */
+
+let examActive = false;
+let examGraded = false;
+let examAnswers = {};
+let examTimerSeconds = 0;
+let examTimerInterval = null;
+
+function startFinalExam() {
+  examActive = true;
+  examGraded = false;
+  examAnswers = {};
+  examTimerSeconds = 0;
+  if (examTimerInterval) clearInterval(examTimerInterval);
+  examTimerInterval = setInterval(() => {
+    examTimerSeconds++;
+    const el = document.getElementById('exam-timer-display');
+    if (el) el.textContent = formatTime(examTimerSeconds);
+  }, 1000);
+  renderExamView();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function formatTime(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  return `${m}:${s}`;
+}
+
+function setExamAnswer(qId, val) {
+  if (examGraded) return;
+  examAnswers[qId] = val;
+  renderExamView();
+}
+
+function setExamInputAnswer(qId, val) {
+  examAnswers[qId] = val;
+  updateExamAnsweredCount();
+}
+
+function updateExamAnsweredCount() {
+  const count = FINAL_EXAM_QUESTIONS.filter(q => (examAnswers[q.id] || '').trim() !== '').length;
+  const el = document.getElementById('exam-answered-count');
+  if (el) el.textContent = `${count} / ${FINAL_EXAM_QUESTIONS.length}`;
+}
+
+function submitFinalExam() {
+  if (examTimerInterval) clearInterval(examTimerInterval);
+  examGraded = true;
+
+  let totalCorrect = 0;
+  const sections = {};
+  FINAL_EXAM_QUESTIONS.forEach(q => {
+    if (!sections[q.section]) sections[q.section] = { correct: 0, total: 0 };
+    sections[q.section].total++;
+    const val = examAnswers[q.id] || '';
+    const ok = q.type === 'plural' ? checkPluralAnswer(val, q.answer).isCorrect : val === q.answer;
+    if (ok) {
+      totalCorrect++;
+      sections[q.section].correct++;
+    }
+  });
+
+  const pct = Math.round((totalCorrect / FINAL_EXAM_QUESTIONS.length) * 100);
+  if (state.examBestScore === null || pct > state.examBestScore) {
+    state.examBestScore = pct;
+  }
+  state.examLastResult = { totalCorrect, total: FINAL_EXAM_QUESTIONS.length, pct, time: examTimerSeconds, sections };
+  saveState();
+  if (pct >= 80) launchConfetti();
+  renderExamView();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function getLetterGrade(pct) {
+  if (pct >= 93) return 'A';
+  if (pct >= 90) return 'A-';
+  if (pct >= 87) return 'B+';
+  if (pct >= 83) return 'B';
+  if (pct >= 80) return 'B-';
+  if (pct >= 75) return 'C+';
+  if (pct >= 70) return 'C';
+  return 'Repasar';
+}
+
+function renderExamView() {
+  const container = document.getElementById('exam-container');
+
+  if (!examActive) {
+    container.innerHTML = `
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-lg p-6 sm:p-10 text-center max-w-3xl mx-auto">
+        <div class="w-16 h-16 rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 text-white text-3xl flex items-center justify-center mx-auto mb-4 shadow-md shadow-amber-200">🏆</div>
+        <span class="inline-block px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-xs font-extrabold mb-3">
+          Simulacro Oficial • 100% en Español
+        </span>
+        <h2 class="text-3xl font-bold text-slate-900 mb-2">Examen Final de Práctica</h2>
+        <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto mb-6">
+          Pon a prueba todo lo que estudiaste con 25 preguntas completas en español, sin pistas en inglés, exactamente como el día del examen.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-7 text-left">
+          <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-100">
+            <div class="text-xs font-extrabold text-indigo-600 uppercase">Parte 1</div>
+            <div class="font-bold text-slate-900">15 Cierto o Falso</div>
+            <div class="text-xs text-slate-600 mt-0.5">Formalidad, clima, escuela, personalidad e infinitivos.</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-teal-50 border border-teal-100">
+            <div class="text-xs font-extrabold text-teal-600 uppercase">Parte 2</div>
+            <div class="font-bold text-slate-900">5 Selección Múltiple</div>
+            <div class="text-xs text-slate-600 mt-0.5">Vocabulario y gramática en contexto.</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-100">
+            <div class="text-xs font-extrabold text-amber-600 uppercase">Parte 3</div>
+            <div class="font-bold text-slate-900">5 Oraciones en Plural</div>
+            <div class="text-xs text-slate-600 mt-0.5">Escritura completa con botones de tildes.</div>
+          </div>
+        </div>
+
+        ${state.examBestScore !== null ? `
+          <div class="mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-extrabold">
+            ⭐ Tu mejor calificación hasta ahora: ${state.examBestScore}% (${getLetterGrade(state.examBestScore)})
+          </div>
+        ` : ''}
+
+        <div>
+          <button onclick="startFinalExam()" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-rose-500 hover:opacity-95 text-white font-extrabold text-base shadow-lg shadow-indigo-200 transition">
+            Comenzar Examen Final (25 Preguntas) →
+          </button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const answeredCount = FINAL_EXAM_QUESTIONS.filter(q => (examAnswers[q.id] || '').trim() !== '').length;
+
+  let resultsBanner = '';
+  if (examGraded && state.examLastResult) {
+    const r = state.examLastResult;
+    resultsBanner = `
+      <div class="rounded-3xl p-6 sm:p-8 mb-6 text-white shadow-xl ${r.pct >= 80 ? 'bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600' : 'bg-gradient-to-r from-orange-500 via-rose-500 to-pink-600'}">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider opacity-90">Calificación del Examen Final</div>
+            <div class="flex items-baseline gap-3 mt-1">
+              <span class="text-4xl sm:text-5xl font-display font-bold">${r.pct}%</span>
+              <span class="px-3 py-1 rounded-xl bg-white/25 text-xl font-extrabold">${getLetterGrade(r.pct)}</span>
+            </div>
+            <p class="text-sm mt-2 opacity-95">
+              ${r.totalCorrect} de ${r.total} respuestas correctas • Tiempo: ${formatTime(r.time)}
+              ${r.pct >= 90 ? ' — ¡Increíble, Abby! Estás lista para sacar una A.' : r.pct >= 80 ? ' — ¡Muy buen trabajo! Revisa los pequeños detalles abajo.' : ' — ¡Sigue practicando! Revisa cada explicación abajo y vuelve a intentarlo.'}
+            </p>
+          </div>
+          <button onclick="startFinalExam()" class="px-5 py-3 rounded-2xl bg-white text-slate-900 font-extrabold text-sm hover:bg-slate-100 transition shadow-md">
+            ↻ Hacer Nuevo Intento
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          ${Object.entries(r.sections).map(([sec, data]) => `
+            <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-3 border border-white/20">
+              <div class="text-xs font-bold opacity-90">${sec}</div>
+              <div class="text-xl font-extrabold mt-0.5">${data.correct} / ${data.total}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  let currentSection = '';
+  container.innerHTML = `
+    <!-- Sticky Exam Status Bar -->
+    <div class="sticky top-[116px] z-30 mb-5 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200 shadow-sm px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="font-display font-bold text-slate-900">🏆 Examen Final</span>
+        <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800">
+          Respondidas: <span id="exam-answered-count">${answeredCount} / ${FINAL_EXAM_QUESTIONS.length}</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="text-xs font-bold text-slate-500">⏱️ <span id="exam-timer-display">${formatTime(examTimerSeconds)}</span></span>
+        ${!examGraded ? `
+          <button onclick="submitFinalExam()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition shadow-sm">
+            Entregar Examen ✓
+          </button>
+        ` : `
+          <button onclick="examActive=false; renderExamView();" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+            Salir
+          </button>
+        `}
+      </div>
+    </div>
+
+    ${resultsBanner}
+
+    <div class="space-y-4">
+      ${FINAL_EXAM_QUESTIONS.map(q => {
+        let secHeader = '';
+        if (q.section !== currentSection) {
+          currentSection = q.section;
+          secHeader = `
+            <div class="pt-4 pb-1">
+              <h3 class="text-lg font-display font-bold text-indigo-800 flex items-center gap-2">
+                <span class="w-2.5 h-6 rounded-full bg-indigo-500 inline-block"></span>
+                ${q.section}
+              </h3>
+            </div>
+          `;
+        }
+
+        const userVal = examAnswers[q.id] || '';
+        const pluralCheck = q.type === 'plural' ? checkPluralAnswer(userVal, q.answer) : null;
+        const isCorrect = examGraded && (q.type === 'plural' ? pluralCheck.isCorrect : userVal === q.answer);
+
+        return `
+          ${secHeader}
+          <div class="bg-white rounded-2xl border p-5 shadow-sm ${examGraded ? (isCorrect ? 'border-emerald-300 bg-emerald-50/20' : 'border-rose-300 bg-rose-50/20') : 'border-slate-200'}">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="font-bold text-slate-900">
+                <span class="inline-flex w-7 h-7 rounded-lg bg-slate-100 text-slate-700 text-xs font-extrabold items-center justify-center mr-2">${q.id}</span>
+                ${q.prompt}
+              </div>
+              ${examGraded ? `<span class="text-lg flex-shrink-0">${isCorrect ? '✅' : '❌'}</span>` : ''}
+            </div>
+
+            ${q.type === 'tf' ? `
+              <div class="grid grid-cols-2 gap-3">
+                ${['Cierto', 'Falso'].map(opt => {
+                  let cls = userVal === opt ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 hover:bg-indigo-50 border-slate-200 text-slate-700';
+                  if (examGraded) {
+                    if (opt === q.answer) cls = 'bg-emerald-500 text-white border-emerald-600';
+                    else if (opt === userVal) cls = 'bg-rose-500 text-white border-rose-600';
+                    else cls = 'bg-slate-50 text-slate-400 border-slate-200';
+                  }
+                  return `<button onclick="setExamAnswer(${q.id}, '${opt}')" ${examGraded ? 'disabled' : ''} class="py-3 rounded-xl border-2 font-bold text-sm transition ${cls}">${opt}</button>`;
+                }).join('')}
+              </div>
+            ` : q.type === 'mc' ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${q.options.map(opt => {
+                  const safeOpt = escapeHtml(opt).replace(/'/g, "\\'");
+                  let cls = userVal === opt ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 hover:bg-indigo-50 border-slate-200 text-slate-800';
+                  if (examGraded) {
+                    if (opt === q.answer) cls = 'bg-emerald-500 text-white border-emerald-600';
+                    else if (opt === userVal) cls = 'bg-rose-500 text-white border-rose-600';
+                    else cls = 'bg-slate-50 text-slate-400 border-slate-200';
+                  }
+                  return `<button onclick="setExamAnswer(${q.id}, '${safeOpt}')" ${examGraded ? 'disabled' : ''} class="p-3 rounded-xl border-2 text-left font-bold text-sm transition ${cls}">${opt}</button>`;
+                }).join('')}
+              </div>
+            ` : `
+              <div>
+                <input id="exam-input-${q.id}" type="text" autocomplete="off"
+                  value="${escapeHtml(userVal)}"
+                  ${examGraded ? 'disabled' : ''}
+                  oninput="setExamInputAnswer(${q.id}, this.value)"
+                  placeholder="Escribe la oración completa en plural..."
+                  class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-indigo-500 focus:outline-none text-sm font-bold text-slate-900 disabled:bg-slate-100" />
+                ${!examGraded ? renderAccentBar(`exam-input-${q.id}`) : ''}
+              </div>
+            `}
+
+            ${examGraded ? `
+              <div class="mt-3 p-3 rounded-xl text-xs sm:text-sm font-semibold ${isCorrect ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900'}">
+                ${!isCorrect ? `<div class="font-extrabold mb-1">Respuesta correcta: ${q.answer}</div>` : ''}
+                ${pluralCheck && pluralCheck.accentWarning ? `<div class="text-amber-800 font-bold mb-1">¡Bien! Recuerda la tilde: ${q.answer}</div>` : ''}
+                💡 ${q.explain}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('')}
+    </div>
+
+    ${!examGraded ? `
+      <div class="mt-8 flex justify-center">
+        <button onclick="submitFinalExam()" class="px-10 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:opacity-95 text-white font-extrabold text-base shadow-lg shadow-emerald-200 transition">
+          Entregar y Calificar Examen Final ✓
+        </button>
+      </div>
+    ` : ''}
+  `;
+}
+
+/* ============================================================================
+   9. VIEW 5: INTERACTIVE FLASHCARDS & SPANISH MATCH BLITZ
+============================================================================ */
+
+let flashSubmode = 'cards';
+let flashCategory = 'Todas';
+let flashIdx = 0;
+let flashFlipped = false;
+let flashShowEn = false;
+
+function switchFlashSubmode(mode) {
+  flashSubmode = mode;
+  document.getElementById('flashcards-panel').classList.toggle('hidden', mode !== 'cards');
+  document.getElementById('drill-panel').classList.toggle('hidden', mode !== 'drill');
+
+  document.getElementById('submode-cards-btn').className = mode === 'cards'
+    ? 'px-4 py-2 rounded-xl text-xs font-extrabold transition bg-indigo-600 text-white'
+    : 'px-4 py-2 rounded-xl text-xs font-extrabold transition text-slate-600 hover:bg-slate-100';
+  document.getElementById('submode-drill-btn').className = mode === 'drill'
+    ? 'px-4 py-2 rounded-xl text-xs font-extrabold transition bg-indigo-600 text-white'
+    : 'px-4 py-2 rounded-xl text-xs font-extrabold transition text-slate-600 hover:bg-slate-100';
+
+  if (mode === 'cards') renderFlashcardsPanel();
+  else initMatchDrill(currentDrillRound);
+}
+
+function getFilteredCards() {
+  if (flashCategory === 'Todas') return FLASHCARDS;
+  if (flashCategory === 'Por repasar') return FLASHCARDS.filter(c => !state.masteredCards.includes(c.id));
+  return FLASHCARDS.filter(c => c.cat === flashCategory);
+}
+
+function setFlashCategory(cat) {
+  flashCategory = cat;
+  flashIdx = 0;
+  flashFlipped = false;
+  flashShowEn = false;
+  renderFlashcardsPanel();
+}
+
+function flipFlashcard() {
+  flashFlipped = !flashFlipped;
+  const inner = document.getElementById('flashcard-inner-el');
+  if (inner) inner.classList.toggle('is-flipped', flashFlipped);
+}
+
+function moveFlashcard(delta) {
+  const deck = getFilteredCards();
+  if (!deck.length) return;
+  flashIdx = (flashIdx + delta + deck.length) % deck.length;
+  flashFlipped = false;
+  flashShowEn = false;
+  renderFlashcardsPanel();
+}
+
+function toggleCardMastered(cardId) {
+  const idx = state.masteredCards.indexOf(cardId);
+  if (idx >= 0) state.masteredCards.splice(idx, 1);
+  else state.masteredCards.push(cardId);
+  saveState();
+  const deck = getFilteredCards();
+  if (flashIdx >= deck.length) flashIdx = 0;
+  flashFlipped = false;
+  renderFlashcardsPanel();
+}
+
+function renderFlashcardsView() {
+  switchFlashSubmode(flashSubmode);
+}
+
+function renderFlashcardsPanel() {
+  const panel = document.getElementById('flashcards-panel');
+  const cats = ['Todas', 'Formalidad', 'Calendario', 'Escuela', 'Personalidad', 'Gramática', 'Por repasar'];
+  const deck = getFilteredCards();
+  const card = deck[flashIdx] || deck[0];
+
+  panel.innerHTML = `
+    <!-- Category Filter Pills -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+      <div class="flex flex-wrap gap-1.5">
+        ${cats.map(c => `
+          <button onclick="setFlashCategory('${c}')"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${flashCategory === c ? 'bg-indigo-600 text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}">
+            ${c}
+          </button>
+        `).join('')}
+      </div>
+      <span class="text-xs font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">
+        Dominadas: ${state.masteredCards.length} / ${FLASHCARDS.length}
+      </span>
+    </div>
+
+    ${!card ? `
+      <div class="bg-white rounded-3xl border border-slate-200 p-10 text-center">
+        <div class="text-4xl mb-3">🎉</div>
+        <h3 class="text-xl font-bold text-slate-900 mb-1">¡Dominaste todas las tarjetas!</h3>
+        <p class="text-sm text-slate-600 mb-4">Cambia el filtro a «Todas» para volver a repasarlas.</p>
+        <button onclick="setFlashCategory('Todas')" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-bold">Ver todas</button>
+      </div>
+    ` : `
+      <div class="max-w-xl mx-auto">
+        <div class="text-center text-xs font-bold text-slate-400 mb-2">
+          Tarjeta ${flashIdx + 1} de ${deck.length} • Haz clic en la tarjeta para voltearla
+        </div>
+
+        <!-- 3D Flip Card -->
+        <div class="perspective-1000 h-72 sm:h-80 cursor-pointer select-none mb-5" onclick="flipFlashcard()">
+          <div id="flashcard-inner-el" class="flashcard-inner ${flashFlipped ? 'is-flipped' : ''}">
+            <!-- Front -->
+            <div class="flashcard-face bg-white rounded-3xl border-2 border-indigo-100 shadow-xl p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-extrabold">${card.cat}</span>
+                ${state.masteredCards.includes(card.id) ? '<span class="text-xs font-extrabold text-emerald-600">✓ Dominada</span>' : ''}
+              </div>
+              <div class="text-center my-auto">
+                <div class="text-2xl sm:text-3xl font-display font-bold text-slate-900 leading-snug">${card.front}</div>
+              </div>
+              <div class="text-center text-xs font-bold text-indigo-400">👆 Toca para ver la respuesta en español</div>
+            </div>
+
+            <!-- Back -->
+            <div class="flashcard-face flashcard-back bg-gradient-to-br from-indigo-600 via-purple-600 to-rose-500 text-white rounded-3xl shadow-xl p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-extrabold">Explicación en Español</span>
+                <button type="button" onclick="event.stopPropagation(); flashShowEn=!flashShowEn; renderFlashcardsPanel();"
+                  class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold">
+                  ${flashShowEn ? 'Ocultar pista' : '💡 Pista rápida'}
+                </button>
+              </div>
+              <div class="text-center my-auto">
+                <div class="text-lg sm:text-xl font-bold leading-relaxed">${card.back}</div>
+                ${flashShowEn ? `<div class="mt-3 inline-block px-3 py-1 rounded-xl bg-black/20 text-xs font-semibold">${card.en}</div>` : ''}
+              </div>
+              <div class="text-center text-xs font-semibold text-white/75">Toca de nuevo para voltear</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex items-center justify-between gap-3">
+          <button onclick="moveFlashcard(-1)" class="px-4 py-3 rounded-2xl bg-white border border-slate-200 hover:bg-slate-50 font-bold text-sm text-slate-700 shadow-sm transition">
+            ← Anterior
+          </button>
+
+          <button onclick="toggleCardMastered('${card.id}')"
+            class="flex-1 py-3 px-4 rounded-2xl font-extrabold text-sm transition shadow-sm ${
+              state.masteredCards.includes(card.id)
+                ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                : 'bg-emerald-500 hover:bg-emerald-600 text-white'
+            }">
+            ${state.masteredCards.includes(card.id) ? '✓ Ya la domino (quitar)' : '✓ ¡Ya la sé!'}
+          </button>
+
+          <button onclick="moveFlashcard(1)" class="px-4 py-3 rounded-2xl bg-white border border-slate-200 hover:bg-slate-50 font-bold text-sm text-slate-700 shadow-sm transition">
+            Siguiente →
+          </button>
+        </div>
+      </div>
+    `}
+  `;
+}
+
+/* ============================================================================
+   10. MATCH BLITZ DRILL (100% SPANISH)
+============================================================================ */
+
+let currentDrillRound = 0;
+let drillTiles = [];
+let drillSelected = null;
+let drillMatchedCount = 0;
+let drillSeconds = 0;
+let drillInterval = null;
+let drillMistakes = 0;
+
+function initMatchDrill(roundIdx = 0) {
+  currentDrillRound = roundIdx % DRILL_SETS.length;
+  const pairs = DRILL_SETS[currentDrillRound];
+  drillTiles = [];
+  pairs.forEach((p, idx) => {
+    drillTiles.push({ uid: `a-${idx}`, pairId: idx, text: p.a, side: 'a', matched: false });
+    drillTiles.push({ uid: `b-${idx}`, pairId: idx, text: p.b, side: 'b', matched: false });
+  });
+  // Shuffle
+  for (let i = drillTiles.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [drillTiles[i], drillTiles[j]] = [drillTiles[j], drillTiles[i]];
+  }
+  drillSelected = null;
+  drillMatchedCount = 0;
+  drillMistakes = 0;
+  drillSeconds = 0;
+  if (drillInterval) clearInterval(drillInterval);
+  drillInterval = setInterval(() => {
+    drillSeconds++;
+    const el = document.getElementById('drill-timer');
+    if (el) el.textContent = `${drillSeconds}s`;
+  }, 1000);
+  renderDrillPanel();
+}
+
+function clickDrillTile(uid) {
+  const tile = drillTiles.find(t => t.uid === uid);
+  if (!tile || tile.matched) return;
+
+  if (!drillSelected) {
+    drillSelected = tile;
+    renderDrillPanel();
+    return;
+  }
+
+  if (drillSelected.uid === tile.uid) {
+    drillSelected = null;
+    renderDrillPanel();
+    return;
+  }
+
+  if (drillSelected.pairId === tile.pairId && drillSelected.side !== tile.side) {
+    drillSelected.matched = true;
+    tile.matched = true;
+    drillMatchedCount++;
+    drillSelected = null;
+    if (drillMatchedCount === DRILL_SETS[currentDrillRound].length) {
+      clearInterval(drillInterval);
+      if (state.drillBestTime === null || drillSeconds < state.drillBestTime) {
+        state.drillBestTime = drillSeconds;
+        saveState();
+      }
+      launchConfetti();
+    }
+    renderDrillPanel();
+  } else {
+    drillMistakes++;
+    const wrongUid1 = drillSelected.uid;
+    const wrongUid2 = tile.uid;
+    drillSelected = null;
+    renderDrillPanel([wrongUid1, wrongUid2]);
+    setTimeout(() => renderDrillPanel(), 450);
+  }
+}
+
+function renderDrillPanel(wrongUids = []) {
+  const panel = document.getElementById('drill-panel');
+  const totalPairs = DRILL_SETS[currentDrillRound].length;
+  const finished = drillMatchedCount === totalPairs;
+
+  panel.innerHTML = `
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-md p-5 sm:p-7">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+          <h3 class="text-xl font-bold text-slate-900">⚡ Juego Rápido de Parejas (Ronda ${currentDrillRound + 1} de ${DRILL_SETS.length})</h3>
+          <p class="text-xs sm:text-sm text-slate-500">Une cada expresión en español con su pareja correcta lo más rápido posible.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-extrabold">⏱️ <span id="drill-timer">${drillSeconds}s</span></span>
+          ${state.drillBestTime !== null ? `<span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold">🏆 Récord: ${state.drillBestTime}s</span>` : ''}
+        </div>
+      </div>
+
+      ${finished ? `
+        <div class="text-center py-8 animate-fade-slide">
+          <div class="text-5xl mb-3">🏆</div>
+          <h4 class="text-2xl font-bold text-slate-900 mb-1">¡Ronda completada en ${drillSeconds} segundos!</h4>
+          <p class="text-sm text-slate-600 mb-6">Errores: ${drillMistakes} • ¡Qué reflejos en español, Abby!</p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <button onclick="initMatchDrill(${currentDrillRound})" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">↻ Repetir Ronda</button>
+            <button onclick="initMatchDrill(${currentDrillRound + 1})" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-extrabold text-sm shadow-md transition">Siguiente Ronda →</button>
+          </div>
+        </div>
+      ` : `
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          ${drillTiles.map(t => {
+            const isSelected = drillSelected && drillSelected.uid === t.uid;
+            const isWrong = wrongUids.includes(t.uid);
+            let cls = 'bg-slate-50 hover:bg-indigo-50 border-slate-200 text-slate-800';
+            if (t.matched) cls = 'bg-emerald-100 border-emerald-300 text-emerald-800 opacity-55 cursor-default';
+            else if (isWrong) cls = 'bg-rose-500 border-rose-600 text-white scale-95';
+            else if (isSelected) cls = 'bg-indigo-600 border-indigo-700 text-white shadow-md scale-[1.02]';
+            return `
+              <button onclick="clickDrillTile('${t.uid}')" ${t.matched ? 'disabled' : ''}
+                class="min-h-[76px] p-3.5 rounded-2xl border-2 font-bold text-xs sm:text-sm text-center transition flex items-center justify-center ${cls}">
+                ${t.matched ? '✓ ' : ''}${t.text}
+              </button>
+            `;
+          }).join('')}
+        </div>
+        <div class="mt-5 flex justify-between items-center text-xs font-bold text-slate-400">
+          <span>Parejas encontradas: ${drillMatchedCount} / ${totalPairs}</span>
+          <button onclick="initMatchDrill(${currentDrillRound + 1})" class="text-indigo-600 hover:underline">Cambiar ronda →</button>
+        </div>
+      `}
+    </div>
+  `;
+}
+
+/* ============================================================================
+   11. RESET MODAL & KEYBOARD SHORTCUTS
+============================================================================ */
+
+function openResetModal() {
+  const modal = document.getElementById('reset-modal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+
+function closeResetModal() {
+  const modal = document.getElementById('reset-modal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+}
+
+function confirmResetProgress() {
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  state = defaultState();
+  activeTopicQuiz = null;
+  examActive = false;
+  examGraded = false;
+  examAnswers = {};
+  if (examTimerInterval) clearInterval(examTimerInterval);
+  if (drillInterval) clearInterval(drillInterval);
+  closeResetModal();
+  saveState();
+  switchTab('learn');
+}
+
+document.addEventListener('keydown', (e) => {
+  if (state.activeTab === 'flashcards' && flashSubmode === 'cards' && e.target.tagName !== 'INPUT') {
+    if (e.code === 'Space') { e.preventDefault(); flipFlashcard(); }
+    if (e.code === 'ArrowRight') moveFlashcard(1);
+    if (e.code === 'ArrowLeft') moveFlashcard(-1);
+  }
+});
+
+/* ============================================================================
+   12. INITIALIZE APP
+============================================================================ */
+
+updateGlobalProgress();
+switchTab(state.activeTab || 'learn');
+</script>
+</body>
+</html>
+</html>
+<!-- cleanup duplicate tag guard -->
+<!-- wait: let's keep output strictly ending with </html> -->
