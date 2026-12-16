@@ -21,7 +21,8 @@ const PRICE_OUTPUT_PER_M = 15.00; // $15.00 / 1M output + thinking tokens
 async function main() {
   const startTime = Date.now();
   const payloadRaw = process.env.CLIENT_PAYLOAD || '{}';
-  const payload = JSON.parse(payloadRaw);
+  const parsedPayload = JSON.parse(payloadRaw);
+  const payload = parsedPayload.job || parsedPayload;
   const geminiKey = (process.env.GEMINI_API_KEY || '').trim();
   const repoFull = (process.env.GITHUB_REPOSITORY || 'dillk26/nextlevel-hubs').trim();
   const [owner, repo] = repoFull.split('/');
