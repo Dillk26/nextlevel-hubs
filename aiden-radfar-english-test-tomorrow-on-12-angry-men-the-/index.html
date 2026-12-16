@@ -1,0 +1,2144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aiden Radfar's 12 Angry Men Final Study Hub</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --navy: #0f172a;
+    --gold: #d97706;
+    --emerald: #059669;
+    --rose: #e11d48;
+  }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f1f5f9;
+    color: #0f172a;
+  }
+  /* 3D Flashcard Flip */
+  .perspective { perspective: 1200px; }
+  .flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transform-style: preserve-3d;
+  }
+  .flip-card.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+  .flip-card-front, .flip-card-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .flip-card-back {
+    transform: rotateY(180deg);
+  }
+  /* Smooth Fade */
+  .fade-in {
+    animation: fadeIn 0.28s ease-out forwards;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  /* Jury seat hover */
+  .jury-seat {
+    transition: transform 0.18s ease, filter 0.18s ease;
+    cursor: pointer;
+  }
+  .jury-seat:hover {
+    filter: brightness(1.08);
+  }
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #e2e8f0; }
+  ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<!-- Top Navigation Header -->
+<header class="bg-slate-900 text-white sticky top-0 z-40 shadow-lg border-b border-slate-800">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('home')">
+      <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center shrink-0">
+        <!-- Scales of Justice SVG -->
+        <svg class="w-6 h-6 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v18"/>
+          <path d="M5 7h14"/>
+          <path d="M3 14l2-7 2 7a2 2 0 0 1-4 0Z"/>
+          <path d="M17 14l2-7 2 7a2 2 0 0 1-4 0Z"/>
+          <path d="M8 21h8"/>
+        </svg>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="font-bold text-base sm:text-lg leading-tight tracking-tight">12 Angry Men Study Hub</h1>
+          <span class="hidden sm:inline-block text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">Final Exam Prep</span>
+        </div>
+        <p class="text-xs text-slate-400">Built for <span class="text-amber-300 font-semibold">Aiden Radfar</span> &bull; Full Book Review</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <div class="hidden md:flex items-center gap-2 bg-slate-800 px-3 py-1.5 rounded-full border border-slate-700">
+        <span class="text-xs text-slate-300">Overall Mastery</span>
+        <div class="w-24 h-2 bg-slate-700 rounded-full overflow-hidden">
+          <div id="header-progress-bar" class="h-full bg-emerald-400 transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <span id="header-progress-text" class="text-xs font-bold text-emerald-400">0%</span>
+      </div>
+      <button onclick="openResetModal()" class="text-xs font-medium text-slate-300 hover:text-rose-300 bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg border border-slate-700 transition flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        Reset
+      </button>
+    </div>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <nav class="bg-slate-800/90 border-t border-slate-700/80 overflow-x-auto">
+    <div class="max-w-6xl mx-auto px-3 flex items-center gap-1 py-1.5 min-w-max">
+      <button data-tab="home" onclick="switchTab('home')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2">
+        <span>🏠</span> Home
+      </button>
+      <button data-tab="learn" onclick="switchTab('learn')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2">
+        <span>📖</span> Visual Study Guide
+      </button>
+      <button data-tab="walkthrough" onclick="switchTab('walkthrough')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2">
+        <span>🧭</span> Step-by-Step Walkthrough
+      </button>
+      <button data-tab="quizzes" onclick="switchTab('quizzes')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2">
+        <span>🎯</span> Topic Quizzes
+      </button>
+      <button data-tab="flashcards" onclick="switchTab('flashcards')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2">
+        <span>🃏</span> Flashcards &amp; Vocab
+      </button>
+      <button data-tab="exam" onclick="switchTab('exam')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2">
+        <span>🏆</span> Full Final Exam
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- Main Content Container -->
+<main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+  <!-- ==================== TAB 1: HOME DASHBOARD ==================== -->
+  <section id="tab-home" class="tab-section fade-in space-y-6">
+    <!-- Hero Banner -->
+    <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+      <div class="absolute right-0 top-0 opacity-10 pointer-events-none">
+        <svg class="w-64 h-64" viewBox="0 0 200 200" fill="currentColor">
+          <circle cx="150" cy="50" r="80"/>
+        </svg>
+      </div>
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-3 max-w-2xl">
+          <div class="inline-flex items-center gap-2 bg-amber-500/20 text-amber-300 text-xs font-bold px-3 py-1 rounded-full border border-amber-400/30">
+            ⚡ TOMORROW'S ENGLISH FINAL PREP
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">You've got this, Aiden! ⚖️</h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Everything you need to ace your <strong class="text-white">12 Angry Men</strong> final exam is right here—visual guides for all 3 acts, an interactive jury room table, easy step-by-step questions, flashcards, and a full practice final.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button onclick="switchTab('learn')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2">
+              Start Visual Review <span>→</span>
+            </button>
+            <button onclick="switchTab('walkthrough')" class="bg-white/10 hover:bg-white/20 text-white font-semibold px-5 py-2.5 rounded-xl border border-white/20 transition">
+              Jump to Step-by-Step Questions
+            </button>
+          </div>
+        </div>
+
+        <!-- Circular Progress Card -->
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 flex items-center gap-4 shrink-0">
+          <div class="relative w-20 h-20">
+            <svg class="w-20 h-20 -rotate-90" viewBox="0 0 36 36">
+              <path class="text-slate-700" stroke="currentColor" stroke-width="3.5" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+              <path id="home-ring" class="text-emerald-400 transition-all duration-700" stroke="currentColor" stroke-width="3.5" stroke-dasharray="0, 100" stroke-linecap="round" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+            </svg>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span id="home-ring-text" class="text-lg font-extrabold text-white">0%</span>
+            </div>
+          </div>
+          <div>
+            <div class="text-xs uppercase tracking-wider text-slate-300 font-semibold">Readiness</div>
+            <div id="home-status-msg" class="text-sm font-bold text-amber-300 mt-0.5">Just Getting Started</div>
+            <div class="text-xs text-slate-400 mt-1">Auto-saved in browser</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+        <div class="text-xs font-semibold text-slate-500 uppercase">Units Reviewed</div>
+        <div class="mt-1 flex items-baseline justify-between">
+          <span id="stat-units" class="text-2xl font-extrabold text-slate-900">0 / 4</span>
+          <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">Study Guide</span>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+        <div class="text-xs font-semibold text-slate-500 uppercase">Walkthrough Done</div>
+        <div class="mt-1 flex items-baseline justify-between">
+          <span id="stat-walkthrough" class="text-2xl font-extrabold text-slate-900">0 / 15</span>
+          <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-amber-50 text-amber-700">Guided</span>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+        <div class="text-xs font-semibold text-slate-500 uppercase">Cards Mastered</div>
+        <div class="mt-1 flex items-baseline justify-between">
+          <span id="stat-cards" class="text-2xl font-extrabold text-slate-900">0 / 20</span>
+          <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">Vocab</span>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+        <div class="text-xs font-semibold text-slate-500 uppercase">Best Final Score</div>
+        <div class="mt-1 flex items-baseline justify-between">
+          <span id="stat-exam" class="text-2xl font-extrabold text-slate-900">--</span>
+          <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-rose-50 text-rose-700">25 Qs</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tonight's Easy 4-Step Game Plan -->
+    <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+      <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+        <span>🗺️</span> Aiden's Fast 4-Step Game Plan for Tonight
+      </h3>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div onclick="switchTab('learn')" class="cursor-pointer group p-4 rounded-2xl border-2 border-slate-100 hover:border-indigo-400 bg-slate-50 hover:bg-indigo-50/40 transition">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-bold flex items-center justify-center mb-3 group-hover:scale-105 transition">1</div>
+          <h4 class="font-bold text-slate-900">Skim the Visual Guides</h4>
+          <p class="text-xs text-slate-600 mt-1">Click around the 12-seat jury table, check the vote tracker, and review the 6 big clues.</p>
+        </div>
+        <div onclick="switchTab('walkthrough')" class="cursor-pointer group p-4 rounded-2xl border-2 border-slate-100 hover:border-amber-400 bg-slate-50 hover:bg-amber-50/40 transition">
+          <div class="w-9 h-9 rounded-xl bg-amber-500 text-white font-bold flex items-center justify-center mb-3 group-hover:scale-105 transition">2</div>
+          <h4 class="font-bold text-slate-900">Do the Walkthrough</h4>
+          <p class="text-xs text-slate-600 mt-1">Answer 15 easy questions one-by-one with super clear step-by-step explanations.</p>
+        </div>
+        <div onclick="switchTab('flashcards')" class="cursor-pointer group p-4 rounded-2xl border-2 border-slate-100 hover:border-emerald-400 bg-slate-50 hover:bg-emerald-50/40 transition">
+          <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center mb-3 group-hover:scale-105 transition">3</div>
+          <h4 class="font-bold text-slate-900">Flip the Flashcards</h4>
+          <p class="text-xs text-slate-600 mt-1">Lock in key words like <em>reasonable doubt</em>, <em>unanimous</em>, and who each juror is.</p>
+        </div>
+        <div onclick="switchTab('exam')" class="cursor-pointer group p-4 rounded-2xl border-2 border-slate-100 hover:border-rose-400 bg-slate-50 hover:bg-rose-50/40 transition">
+          <div class="w-9 h-9 rounded-xl bg-rose-600 text-white font-bold flex items-center justify-center mb-3 group-hover:scale-105 transition">4</div>
+          <h4 class="font-bold text-slate-900">Crush the Practice Final</h4>
+          <p class="text-xs text-slate-600 mt-1">Take the 25-question full-book test with instant grading and feel 100% confident.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cheat Sheet Snapshot -->
+    <div class="bg-amber-50 border border-amber-200 rounded-3xl p-6">
+      <h3 class="text-base font-bold text-amber-950 mb-3 flex items-center gap-2">
+        <span>⚡</span> 30-Second Super Summary of the Whole Book
+      </h3>
+      <div class="grid md:grid-cols-3 gap-4 text-sm text-amber-950/90">
+        <div class="bg-white/80 rounded-2xl p-4 border border-amber-200/70">
+          <div class="font-bold text-amber-800 mb-1">The Setup</div>
+          On the hottest day of the year in NYC, 12 jurors must decide unanimously if a 19-year-old boy from the slums murdered his father with a switchblade. Guilty = death penalty.
+        </div>
+        <div class="bg-white/80 rounded-2xl p-4 border border-amber-200/70">
+          <div class="font-bold text-amber-800 mb-1">The Conflict</div>
+          At first, 11 vote <strong>Guilty</strong> and only <strong>Juror 8</strong> votes <strong>Not Guilty</strong> because he wants to talk before ending a boy's life. One by one, they test the clues and find holes!
+        </div>
+        <div class="bg-white/80 rounded-2xl p-4 border border-amber-200/70">
+          <div class="font-bold text-amber-800 mb-1">The Ending</div>
+          Prejudice (Juror 10) and personal anger (Juror 3, who fights with his own son) are exposed. Finally, Juror 3 breaks down and all 12 vote <strong>Not Guilty</strong>.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: VISUAL STUDY GUIDE ==================== -->
+  <section id="tab-learn" class="tab-section hidden fade-in space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h2 class="text-2xl font-extrabold text-slate-900">Visual Study Guide</h2>
+        <p class="text-sm text-slate-600">Explore all 4 core units covering the entire book. Mark each one reviewed when done!</p>
+      </div>
+      <!-- Unit Pill Switcher -->
+      <div class="flex flex-wrap gap-2">
+        <button onclick="switchUnit('plot')" data-unit="plot" class="unit-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition">1. Plot &amp; Votes</button>
+        <button onclick="switchUnit('jurors')" data-unit="jurors" class="unit-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition">2. All 12 Jurors</button>
+        <button onclick="switchUnit('evidence')" data-unit="evidence" class="unit-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition">3. The 6 Big Clues</button>
+        <button onclick="switchUnit('themes')" data-unit="themes" class="unit-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition">4. Themes &amp; Setting</button>
+      </div>
+    </div>
+
+    <!-- UNIT 1: PLOT & VOTE PROGRESSION -->
+    <div id="unit-plot" class="unit-panel space-y-6">
+      <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Interactive Visual</span>
+            <h3 class="text-xl font-bold text-slate-900">How the Vote Flipped from 11–1 to 0–12</h3>
+          </div>
+          <button onclick="toggleUnitReviewed('plot')" id="btn-review-plot" class="px-4 py-2 rounded-xl text-sm font-bold border transition"></button>
+        </div>
+
+        <!-- Interactive Vote Slider / Stepper -->
+        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-4">
+          <div class="flex flex-wrap gap-2" id="vote-stage-buttons"></div>
+          <div class="grid md:grid-cols-12 gap-4 items-center">
+            <div class="md:col-span-5">
+              <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                <span class="text-rose-600">GUILTY: <span id="vote-guilty-num">11</span></span>
+                <span class="text-emerald-600">NOT GUILTY: <span id="vote-notguilty-num">1</span></span>
+              </div>
+              <div class="w-full h-8 rounded-xl overflow-hidden flex shadow-inner bg-slate-200">
+                <div id="vote-bar-guilty" class="bg-rose-500 h-full transition-all duration-500 flex items-center justify-center text-white text-xs font-bold"></div>
+                <div id="vote-bar-notguilty" class="bg-emerald-500 h-full transition-all duration-500 flex items-center justify-center text-white text-xs font-bold"></div>
+              </div>
+              <!-- 12 Mini Dots -->
+              <div id="vote-dots" class="grid grid-cols-6 gap-2 mt-3"></div>
+            </div>
+            <div class="md:col-span-7 bg-white rounded-2xl p-4 border border-slate-200">
+              <div id="vote-stage-act" class="text-xs font-bold uppercase tracking-wider text-amber-600"></div>
+              <h4 id="vote-stage-title" class="text-lg font-extrabold text-slate-900 mt-0.5"></h4>
+              <p id="vote-stage-desc" class="text-sm text-slate-600 mt-1.5 leading-relaxed"></p>
+              <div id="vote-stage-who" class="mt-2.5 text-xs font-semibold text-indigo-700 bg-indigo-50 inline-block px-3 py-1 rounded-full"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Act Timeline Cards -->
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="bg-white rounded-3xl p-6 shadow-sm border-t-4 border-indigo-500 border-x border-b border-slate-200">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-extrabold uppercase bg-indigo-100 text-indigo-700 px-2.5 py-1 rounded-full">Act I</span>
+            <span class="text-xs font-bold text-slate-500">11–1 → 10–2</span>
+          </div>
+          <h4 class="text-lg font-bold text-slate-900 mb-2">One Brave Voice</h4>
+          <ul class="space-y-2 text-sm text-slate-600">
+            <li>• Hot jury room; fan is broken at first.</li>
+            <li>• First vote: <strong>11 Guilty, 1 Not Guilty (Juror 8)</strong>.</li>
+            <li>• Juror 8 shocks everyone by pulling out an <strong>identical switchblade knife</strong> he bought nearby for $6.</li>
+            <li>• Secret ballot (Juror 8 sits out): <strong>Juror 9</strong> votes Not Guilty to support him!</li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 shadow-sm border-t-4 border-amber-500 border-x border-b border-slate-200">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-extrabold uppercase bg-amber-100 text-amber-700 px-2.5 py-1 rounded-full">Act II</span>
+            <span class="text-xs font-bold text-slate-500">10–2 → 6–6 Tie</span>
+          </div>
+          <h4 class="text-lg font-bold text-slate-900 mb-2">Testing the Clues</h4>
+          <ul class="space-y-2 text-sm text-slate-600">
+            <li>• They realize the roaring <strong>El-train</strong> would have drowned out "I'm going to kill you!"</li>
+            <li>• A thunderstorm hits and the fan finally turns on (it was wired to the light switch!).</li>
+            <li>• Juror 8 reenacts the crippled old man's walk: it takes <strong>41 seconds</strong>, not 15!</li>
+            <li>• Furious, Juror 3 yells <strong>"I'll kill him!"</strong> at Juror 8—proving people say that without meaning it!</li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 shadow-sm border-t-4 border-emerald-500 border-x border-b border-slate-200">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-extrabold uppercase bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-full">Act III</span>
+            <span class="text-xs font-bold text-slate-500">6–6 → 0–12 Not Guilty</span>
+          </div>
+          <h4 class="text-lg font-bold text-slate-900 mb-2">Truth &amp; Breakdown</h4>
+          <ul class="space-y-2 text-sm text-slate-600">
+            <li>• Juror 5 shows switchblades are stabbed <strong>upward</strong>, not downward.</li>
+            <li>• Juror 10 goes on a racist rant; everyone turns their backs on him in disgust.</li>
+            <li>• Juror 9 notices <strong>glasses marks</strong> on Juror 4's nose—the female witness wasn't wearing glasses in bed!</li>
+            <li>• Only <strong>Juror 3</strong> is left. He tears up his son's photo, cries, and gives in: <strong>Not Guilty!</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- UNIT 2: INTERACTIVE JURY ROOM TABLE & ALL 12 JURORS -->
+    <div id="unit-jurors" class="unit-panel hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Interactive Diagram</span>
+            <h3 class="text-xl font-bold text-slate-900">Click Any Seat Around the Jury Table</h3>
+            <p class="text-sm text-slate-500">Tap Jurors 1–12 below to see their job, personality, and big moment in the play.</p>
+          </div>
+          <button onclick="toggleUnitReviewed('jurors')" id="btn-review-jurors" class="px-4 py-2 rounded-xl text-sm font-bold border transition"></button>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-center">
+          <!-- Interactive SVG Table -->
+          <div class="lg:col-span-7 bg-slate-900 rounded-2xl p-4 flex items-center justify-center">
+            <svg viewBox="0 0 540 300" class="w-full max-w-lg h-auto select-none">
+              <!-- Room Outline -->
+              <rect x="10" y="10" width="520" height="280" rx="18" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+              <text x="270" y="32" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700" letter-spacing="2">NYC COURTHOUSE — JURY ROOM</text>
+              <!-- Conference Table -->
+              <rect x="105" y="95" width="330" height="110" rx="16" fill="#78350f" stroke="#b45309" stroke-width="3"/>
+              <rect x="115" y="105" width="310" height="90" rx="10" fill="#92400e" opacity="0.6"/>
+              <text x="270" y="145" text-anchor="middle" fill="#fef3c7" font-size="14" font-weight="800">THE JURY TABLE</text>
+              <text x="270" y="165" text-anchor="middle" fill="#fde68a" font-size="11">Click a seat to inspect juror</text>
+              <!-- Seats rendered by JS -->
+              <g id="svg-jury-seats"></g>
+            </svg>
+          </div>
+
+          <!-- Selected Juror Detail Card -->
+          <div class="lg:col-span-5">
+            <div id="juror-detail-card" class="bg-slate-50 rounded-2xl p-5 border-2 border-indigo-200 space-y-3">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Reference Grid of All 12 Jurors -->
+      <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+        <h3 class="text-lg font-bold text-slate-900 mb-4">Quick Cheat Sheet: The Most Tested Jurors</h3>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3" id="juror-mini-grid"></div>
+      </div>
+    </div>
+
+    <!-- UNIT 3: THE 6 BIG CLUES (EVIDENCE) -->
+    <div id="unit-evidence" class="unit-panel hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Case Breakdown</span>
+            <h3 class="text-xl font-bold text-slate-900">How Every Piece of Evidence Fell Apart</h3>
+            <p class="text-sm text-slate-500">These 6 clues are almost guaranteed to show up on your English final!</p>
+          </div>
+          <button onclick="toggleUnitReviewed('evidence')" id="btn-review-evidence" class="px-4 py-2 rounded-xl text-sm font-bold border transition"></button>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-5">
+        <!-- Clue 1: Switchblade -->
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 flex gap-4">
+          <div class="w-16 h-16 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-center shrink-0">
+            <svg class="w-10 h-10 text-rose-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 4.5 19.5 9.5 8 21H3v-5L14.5 4.5z"/><path d="M12 7l5 5"/></svg>
+          </div>
+          <div class="space-y-1.5">
+            <span class="text-xs font-bold uppercase text-rose-600">Clue #1 • Act I</span>
+            <h4 class="font-extrabold text-slate-900 text-lg">The "One-of-a-Kind" Switchblade</h4>
+            <p class="text-xs font-semibold text-slate-500">Prosecution claimed: Nobody else had a knife like the boy's.</p>
+            <p class="text-sm text-slate-700"><strong class="text-emerald-700">Disproved by Juror 8:</strong> He slams an <em>exact duplicate</em> knife into the table—he bought it at a pawnshop near the boy's house for $6!</p>
+          </div>
+        </div>
+
+        <!-- Clue 2: El-Train -->
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 flex gap-4">
+          <div class="w-16 h-16 rounded-2xl bg-indigo-50 border border-indigo-200 flex items-center justify-center shrink-0">
+            <svg class="w-10 h-10 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16"/><path d="M12 3v8"/><circle cx="8" cy="15" r="1"/><circle cx="16" cy="15" r="1"/><path d="M8 18l-2 3"/><path d="M16 18l2 3"/></svg>
+          </div>
+          <div class="space-y-1.5">
+            <span class="text-xs font-bold uppercase text-indigo-600">Clue #2 • Act II</span>
+            <h4 class="font-extrabold text-slate-900 text-lg">The Roaring El-Train &amp; "I'll Kill You!"</h4>
+            <p class="text-xs font-semibold text-slate-500">Prosecution claimed: The old man downstairs heard the boy yell "I'm going to kill you!" right before the body fell.</p>
+            <p class="text-sm text-slate-700"><strong class="text-emerald-700">Disproved by Juror 8:</strong> An elevated train takes <strong>10 seconds</strong> to pass and makes a deafening roar—the old man couldn't have heard it! Also, Juror 3 yells "I'll kill him!" at Juror 8, proving people say that without meaning it.</p>
+          </div>
+        </div>
+
+        <!-- Clue 3: 15-Second Walk -->
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 flex gap-4">
+          <div class="w-16 h-16 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center shrink-0">
+            <svg class="w-10 h-10 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
+          </div>
+          <div class="space-y-1.5">
+            <span class="text-xs font-bold uppercase text-amber-600">Clue #3 • Act II</span>
+            <h4 class="font-extrabold text-slate-900 text-lg">The Old Man's 15-Second Walk</h4>
+            <p class="text-xs font-semibold text-slate-500">Prosecution claimed: The old man got out of bed, walked down a long hallway, and saw the boy running downstairs in 15 seconds.</p>
+            <p class="text-sm text-slate-700"><strong class="text-emerald-700">Disproved by Juror 8 &amp; Juror 9:</strong> The old man had a stroke and dragged his leg. Juror 8 acts it out with a stopwatch—it takes <strong>41 seconds</strong>! Juror 9 adds the lonely old man just wanted to feel important.</p>
+          </div>
+        </div>
+
+        <!-- Clue 4: Movies Alibi -->
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 flex gap-4">
+          <div class="w-16 h-16 rounded-2xl bg-purple-50 border border-purple-200 flex items-center justify-center shrink-0">
+            <svg class="w-10 h-10 text-purple-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16"/><path d="M17 4v16"/><path d="M2 12h20"/></svg>
+          </div>
+          <div class="space-y-1.5">
+            <span class="text-xs font-bold uppercase text-purple-600">Clue #4 • Act III</span>
+            <h4 class="font-extrabold text-slate-900 text-lg">Forgetting the Movie Titles (Alibi)</h4>
+            <p class="text-xs font-semibold text-slate-500">Prosecution claimed: The boy lied about going to the movies because he couldn't remember the movie titles or actors.</p>
+            <p class="text-sm text-slate-700"><strong class="text-emerald-700">Disproved by Juror 8:</strong> He quizzes calm Juror 4 on movies he saw last week—Juror 4 messes up a title! Under extreme stress right next to his dead dad, the boy could easily forget.</p>
+          </div>
+        </div>
+
+        <!-- Clue 5: Stab Wound Angle -->
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 flex gap-4">
+          <div class="w-16 h-16 rounded-2xl bg-sky-50 border border-sky-200 flex items-center justify-center shrink-0">
+            <svg class="w-10 h-10 text-sky-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+          </div>
+          <div class="space-y-1.5">
+            <span class="text-xs font-bold uppercase text-sky-600">Clue #5 • Act III</span>
+            <h4 class="font-extrabold text-slate-900 text-lg">Downward vs. Upward Stab Wound</h4>
+            <p class="text-xs font-semibold text-slate-500">Prosecution claimed: The shorter boy stabbed his taller father downward into the chest.</p>
+            <p class="text-sm text-slate-700"><strong class="text-emerald-700">Disproved by Juror 2 &amp; Juror 5:</strong> Juror 2 wonders how a shorter boy stabbed downward. Juror 5 (who grew up in the slums) proves anyone who knows switchblades stabs <strong>underhand (upward)</strong>!</p>
+          </div>
+        </div>
+
+        <!-- Clue 6: Eyeglasses -->
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 flex gap-4">
+          <div class="w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0">
+            <svg class="w-10 h-10 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="14" r="4"/><circle cx="18" cy="14" r="4"/><path d="M10 14h4"/><path d="M2 14l2-6"/><path d="M22 14l-2-6"/></svg>
+          </div>
+          <div class="space-y-1.5">
+            <span class="text-xs font-bold uppercase text-emerald-600">Clue #6 • Act III (The Final Blow!)</span>
+            <h4 class="font-extrabold text-slate-900 text-lg">The Woman's Eyeglasses</h4>
+            <p class="text-xs font-semibold text-slate-500">Prosecution claimed: A woman across the street looked through the windows of a passing train and saw the boy stab his dad.</p>
+            <p class="text-sm text-slate-700"><strong class="text-emerald-700">Disproved by Juror 9:</strong> He sees Juror 4 rubbing glasses marks on his nose—the witness had the exact same marks in court! She was <strong>trying to sleep in bed</strong> without her glasses, so she couldn't see clearly 60 feet away in the dark!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UNIT 4: THEMES, SYMBOLS & SETTING -->
+    <div id="unit-themes" class="unit-panel hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-purple-600">Big Ideas</span>
+            <h3 class="text-xl font-bold text-slate-900">Themes, Symbols &amp; Setting</h3>
+          </div>
+          <button onclick="toggleUnitReviewed('themes')" id="btn-review-themes" class="px-4 py-2 rounded-xl text-sm font-bold border transition"></button>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-5">
+          <div class="p-5 rounded-2xl bg-indigo-50 border border-indigo-200">
+            <h4 class="font-extrabold text-indigo-950 text-base mb-1">⚖️ Reasonable Doubt &amp; Justice</h4>
+            <p class="text-sm text-indigo-900/90">In America, a defendant is <strong>innocent until proven guilty</strong>. The jurors don't have to prove the boy is innocent—they only have to have <em>reasonable doubt</em> to vote Not Guilty.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-rose-50 border border-rose-200">
+            <h4 class="font-extrabold text-rose-950 text-base mb-1">🚫 Prejudice vs. Facts</h4>
+            <p class="text-sm text-rose-900/90"><strong>Juror 10</strong> judges the boy only because he grew up in the slums. <strong>Juror 3</strong> projects anger about his own son onto the boy. Personal bias can ruin justice if people don't speak up.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200">
+            <h4 class="font-extrabold text-amber-950 text-base mb-1">🦁 Courage to Stand Alone</h4>
+            <p class="text-sm text-amber-900/90">At first, 11 angry men glare at <strong>Juror 8</strong>. It takes real bravery to resist peer pressure and say, "I just want to talk." One voice can change everything.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-sky-50 border border-sky-200">
+            <h4 class="font-extrabold text-sky-950 text-base mb-1">🌡️ Weather &amp; The Locked Room (Symbolism)</h4>
+            <p class="text-sm text-sky-900/90">The <strong>sweltering heat</strong> and broken fan symbolize rising tempers and pressure. When the <strong>rainstorm</strong> hits and cools the room, tempers cool and clear thinking begins!</p>
+          </div>
+        </div>
+
+        <div class="mt-5 p-5 rounded-2xl bg-slate-900 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-400">Bonus Literary Fact</div>
+            <h4 class="font-bold text-base mt-0.5">Why don't the jurors have names?</h4>
+            <p class="text-sm text-slate-300 mt-1">Author <strong>Reginald Rose</strong> uses numbers (Juror 1–12) to show they represent <em>everyday people</em> from all walks of life—anyone could be on that jury.</p>
+          </div>
+          <div class="text-3xl shrink-0">🎭</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: STEP-BY-STEP WALKTHROUGH ==================== -->
+  <section id="tab-walkthrough" class="tab-section hidden fade-in space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <h2 class="text-2xl font-extrabold text-slate-900">Step-by-Step Walkthrough</h2>
+        <p class="text-sm text-slate-600">Go through 15 easy full-book questions one by one. Pick your answer first to unlock the step-by-step explanation!</p>
+      </div>
+      <div class="bg-white px-4 py-2 rounded-xl border border-slate-200 text-sm font-bold text-slate-700 shadow-sm">
+        Question <span id="wt-counter" class="text-indigo-600">1</span> of 15
+      </div>
+    </div>
+
+    <!-- Question Jump Pills -->
+    <div id="wt-pills" class="flex flex-wrap gap-1.5"></div>
+
+    <!-- Main Walkthrough Card -->
+    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+      <div class="flex items-center justify-between">
+        <span id="wt-tag" class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-100 text-indigo-700"></span>
+        <span id="wt-status-badge" class="text-xs font-bold px-3 py-1 rounded-full hidden"></span>
+      </div>
+
+      <h3 id="wt-question" class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug"></h3>
+
+      <!-- Options -->
+      <div id="wt-options" class="space-y-3"></div>
+
+      <!-- Action Button -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <button onclick="prevWalkthrough()" id="wt-prev-btn" class="px-4 py-2.5 rounded-xl font-semibold text-sm bg-slate-100 hover:bg-slate-200 text-slate-700 transition">← Previous</button>
+        <div class="flex items-center gap-3">
+          <button onclick="checkWalkthroughAnswer()" id="wt-check-btn" class="px-6 py-2.5 rounded-xl font-bold text-sm bg-indigo-600 hover:bg-indigo-700 text-white shadow transition disabled:opacity-40 disabled:cursor-not-allowed">Check Answer</button>
+          <button onclick="nextWalkthrough()" id="wt-next-btn" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-slate-900 hover:bg-slate-800 text-white transition">Next Question →</button>
+        </div>
+      </div>
+
+      <!-- Step-by-Step Explanation Box -->
+      <div id="wt-explanation" class="hidden rounded-2xl p-5 border-2 space-y-3 fade-in">
+        <div id="wt-exp-header" class="font-extrabold text-base flex items-center gap-2"></div>
+        <div class="space-y-2 text-sm text-slate-700" id="wt-exp-steps"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: TOPIC PRACTICE QUIZZES ==================== -->
+  <section id="tab-quizzes" class="tab-section hidden fade-in space-y-6">
+    <div>
+      <h2 class="text-2xl font-extrabold text-slate-900">Topic Practice Quizzes</h2>
+      <p class="text-sm text-slate-600">Short, easy 5-question mini-tests for each part of the book. Instant grading &amp; explanations!</p>
+    </div>
+
+    <!-- Topic Cards Grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4" id="quiz-selector-grid"></div>
+
+    <!-- Active Quiz Workspace -->
+    <div id="quiz-workspace" class="hidden bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6 fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div>
+          <span id="active-quiz-badge" class="text-xs font-bold uppercase tracking-wider text-indigo-600"></span>
+          <h3 id="active-quiz-title" class="text-xl font-extrabold text-slate-900"></h3>
+        </div>
+        <button onclick="closeQuiz()" class="text-sm font-semibold text-slate-500 hover:text-slate-800 bg-slate-100 px-3.5 py-1.5 rounded-xl">✕ Back to Topics</button>
+      </div>
+
+      <div id="quiz-result-banner" class="hidden rounded-2xl p-5 border-2"></div>
+
+      <div id="quiz-questions-container" class="space-y-6"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+        <button onclick="submitTopicQuiz()" id="quiz-submit-btn" class="px-6 py-3 rounded-xl font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow transition">Grade My Quiz ✓</button>
+        <button onclick="retakeTopicQuiz()" id="quiz-retake-btn" class="hidden px-6 py-3 rounded-xl font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow transition">Retake Quiz ↻</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 5: FLASHCARDS & VOCAB DRILLS ==================== -->
+  <section id="tab-flashcards" class="tab-section hidden fade-in space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h2 class="text-2xl font-extrabold text-slate-900">Flashcards &amp; Vocab Drill</h2>
+        <p class="text-sm text-slate-600">Tap any card to flip it, or test yourself with the Quick Vocab Match game below!</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="setFlashcardFilter('all')" data-fc-filter="all" class="fc-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">All (20)</button>
+        <button onclick="setFlashcardFilter('vocab')" data-fc-filter="vocab" class="fc-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">Court Vocab (10)</button>
+        <button onclick="setFlashcardFilter('story')" data-fc-filter="story" class="fc-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">Jurors &amp; Clues (10)</button>
+      </div>
+    </div>
+
+    <!-- Flashcard Deck Area -->
+    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200">
+      <div class="flex items-center justify-between mb-4 text-sm">
+        <span id="fc-counter" class="font-bold text-slate-600">Card 1 of 20</span>
+        <div class="flex items-center gap-2">
+          <span id="fc-mastered-count" class="text-xs font-bold bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full">0 Mastered</span>
+          <button onclick="shuffleFlashcards()" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1 rounded-full transition">🔀 Shuffle</button>
+        </div>
+      </div>
+
+      <!-- 3D Flip Card -->
+      <div class="perspective max-w-xl mx-auto h-64 sm:h-72 cursor-pointer" onclick="flipCurrentCard()">
+        <div id="flashcard-el" class="flip-card w-full h-full">
+          <div class="flip-card-inner">
+            <!-- Front -->
+            <div class="flip-card-front bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-3xl p-8 flex flex-col items-center justify-center text-center shadow-lg border border-slate-700">
+              <span id="fc-front-cat" class="text-xs font-bold uppercase tracking-widest text-amber-400 mb-3"></span>
+              <div id="fc-front-text" class="text-2xl sm:text-3xl font-extrabold tracking-tight"></div>
+              <div class="text-xs text-slate-400 mt-6 flex items-center gap-1.5">
+                <span>👆 Tap card to flip</span>
+              </div>
+            </div>
+            <!-- Back -->
+            <div class="flip-card-back bg-gradient-to-br from-emerald-50 to-teal-50 text-slate-900 rounded-3xl p-8 flex flex-col items-center justify-center text-center shadow-lg border-2 border-emerald-300">
+              <span class="text-xs font-bold uppercase tracking-widest text-emerald-700 mb-2">Answer / Definition</span>
+              <div id="fc-back-text" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed"></div>
+              <div id="fc-back-tip" class="text-xs text-emerald-800 bg-emerald-100 px-3 py-1.5 rounded-xl mt-4 font-medium"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flashcard Controls -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mt-6">
+        <button onclick="prevCard()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-sm text-slate-700 transition">← Prev</button>
+        <button onclick="markCard('review')" class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 font-bold text-sm text-amber-900 transition">🔁 Study Again</button>
+        <button onclick="markCard('mastered')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 font-bold text-sm text-white shadow transition">✓ Got It!</button>
+        <button onclick="nextCard()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-sm text-slate-700 transition">Next →</button>
+      </div>
+    </div>
+
+    <!-- Speed Vocab Drill -->
+    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Quick Mini-Game</span>
+          <h3 class="text-xl font-extrabold text-slate-900">Vocab Speed Drill</h3>
+          <p class="text-sm text-slate-500">Pick the right term for the definition. Build a streak!</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-sm font-bold bg-amber-100 text-amber-900 px-3.5 py-1.5 rounded-full">🔥 Streak: <span id="drill-streak">0</span></span>
+        </div>
+      </div>
+
+      <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-4">
+        <p id="drill-prompt" class="text-base sm:text-lg font-bold text-slate-900"></p>
+        <div id="drill-options" class="grid sm:grid-cols-2 gap-3"></div>
+        <div id="drill-feedback" class="hidden text-sm font-bold px-4 py-2.5 rounded-xl"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 6: FULL FINAL PRACTICE EXAM ==================== -->
+  <section id="tab-exam" class="tab-section hidden fade-in space-y-6">
+    <!-- Exam Header Card -->
+    <div class="bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Full Book Final Simulation</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">12 Angry Men Final Practice Exam</h2>
+          <p class="text-sm text-slate-300 mt-1">25 easy, fair questions covering Acts I–III, all major jurors, the 6 clues, themes, and vocab.</p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="bg-white/10 border border-white/15 rounded-2xl px-4 py-2.5 text-center">
+            <div class="text-[11px] text-slate-300 uppercase font-semibold">Answered</div>
+            <div id="exam-answered-count" class="text-lg font-extrabold text-amber-300">0 / 25</div>
+          </div>
+          <div class="bg-white/10 border border-white/15 rounded-2xl px-4 py-2.5 text-center">
+            <div class="text-[11px] text-slate-300 uppercase font-semibold">Best Score</div>
+            <div id="exam-best-badge" class="text-lg font-extrabold text-emerald-400">--</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Exam Score Report (shown after submit) -->
+    <div id="exam-report" class="hidden bg-white rounded-3xl p-6 sm:p-8 shadow-md border-2 border-emerald-300 space-y-5 fade-in"></div>
+
+    <!-- Exam Questions List -->
+    <div id="exam-questions-list" class="space-y-5"></div>
+
+    <!-- Exam Submit Bar -->
+    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-4 sticky bottom-3 z-30">
+      <div class="text-sm font-semibold text-slate-600">
+        <span id="exam-footer-status">Answer all 25 questions, then click Submit!</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="resetExam()" id="exam-retake-btn" class="hidden px-5 py-2.5 rounded-xl font-bold text-sm bg-slate-200 hover:bg-slate-300 text-slate-800 transition">Retake Exam ↻</button>
+        <button onclick="submitFullExam()" id="exam-submit-btn" class="px-6 py-3 rounded-xl font-extrabold text-sm bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg transition">Submit &amp; Grade Final Exam ✓</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="bg-slate-900 text-slate-400 text-center py-5 text-xs border-t border-slate-800 mt-10">
+  Made specifically for <span class="text-amber-300 font-semibold">Aiden Radfar</span> &bull; <em>12 Angry Men</em> by Reginald Rose &bull; Good luck tomorrow! 🌟
+</footer>
+
+<!-- Custom Reset Confirmation Modal -->
+<div id="reset-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+  <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4 fade-in">
+    <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mx-auto">⚠️</div>
+    <h3 class="text-lg font-extrabold text-center text-slate-900">Reset All Progress?</h3>
+    <p class="text-sm text-center text-slate-600">This will clear your reviewed units, walkthrough answers, quiz scores, flashcards, and exam history.</p>
+    <div class="flex gap-3 pt-2">
+      <button onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl font-bold text-sm bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Cancel</button>
+      <button onclick="confirmResetProgress()" class="flex-1 py-2.5 rounded-xl font-bold text-sm bg-rose-600 hover:bg-rose-700 text-white transition">Yes, Reset</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ==========================================================================
+   DATA: 12 ANGRY MEN COMPLETE STUDY CONTENT (EASY, FAIR, FULL-BOOK)
+   ========================================================================== */
+
+const VOTE_STAGES = [
+  {
+    label: "11–1",
+    act: "Act I • First Vote",
+    title: "Juror 8 Stands Alone",
+    guilty: 11,
+    notGuilty: 1,
+    desc: "Right at the start, 11 jurors immediately vote Guilty so they can go home. Only Juror 8 votes Not Guilty—not because he's sure the boy is innocent, but because he wants to talk before sending a teenager to the electric chair.",
+    who: "Not Guilty: Juror 8"
+  },
+  {
+    label: "10–2",
+    act: "Act I • Secret Ballot",
+    title: "Juror 9 Shows Courage",
+    guilty: 10,
+    notGuilty: 2,
+    desc: "Juror 8 shows an identical switchblade knife he bought near the boy's neighborhood. Then he proposes a secret vote where he sits out: if all 11 still say Guilty, he'll give in. One juror switches! Wise old Juror 9 reveals it was him.",
+    who: "Switched: Juror 9"
+  },
+  {
+    label: "9–3",
+    act: "Act II • El-Train Clue",
+    title: "The Train Noise Creates Doubt",
+    guilty: 9,
+    notGuilty: 3,
+    desc: "The jurors figure out an elevated train takes 10 seconds to roar past the apartment—way too loud for the old man downstairs to hear 'I'm going to kill you!' Juror 5 switches to Not Guilty.",
+    who: "Switched: Juror 5"
+  },
+  {
+    label: "8–4",
+    act: "Act II • Respect for Justice",
+    title: "Juror 11 Switches",
+    guilty: 8,
+    notGuilty: 4,
+    desc: "Juror 11 (the watchmaker immigrant) realizes the old man's testimony doesn't add up and thinks the boy wouldn't return to the crime scene 3 hours later if he really killed his dad.",
+    who: "Switched: Juror 11"
+  },
+  {
+    label: "6–6",
+    act: "Act II • 41-Second Walk",
+    title: "A Deadlocked Tie!",
+    guilty: 6,
+    notGuilty: 6,
+    desc: "Juror 8 acts out the crippled old man's walk to the door—it takes 41 seconds instead of 15! When Juror 3 loses his temper and yells 'I'll kill him!' at Juror 8, Juror 8 calmly says, 'You don't really mean you'll kill me, do you?' Jurors 2 and 6 switch!",
+    who: "Switched: Jurors 2 & 6"
+  },
+  {
+    label: "3–9",
+    act: "Act III • Knife Angle & Alibi",
+    title: "The Majority Flips to Not Guilty",
+    guilty: 3,
+    notGuilty: 9,
+    desc: "Juror 5 demonstrates that switchblades are stabbed upward (underhand), not downward. Juror 8 shows anyone can forget movie titles under stress. Jurors 7, 12, and 1 switch—leaving only Jurors 3, 4, and 10 voting Guilty.",
+    who: "Switched: Jurors 7, 12 & 1"
+  },
+  {
+    label: "1–11",
+    act: "Act III • Prejudice & Eyeglasses",
+    title: "Only Juror 3 Remains",
+    guilty: 1,
+    notGuilty: 11,
+    desc: "Juror 10 goes on a hateful rant about 'those people,' and everyone turns their backs on him until he gives up. Then Juror 9 points out the woman witness wore eyeglasses and wasn't wearing them in bed—convincing logical Juror 4!",
+    who: "Switched: Jurors 10 & 4"
+  },
+  {
+    label: "0–12",
+    act: "Act III • Unanimous Verdict",
+    title: "Not Guilty!",
+    guilty: 0,
+    notGuilty: 12,
+    desc: "Alone and furious, Juror 3 dumps out his wallet and sees a photo of himself with his own estranged son. He tears it up, breaks down crying, and finally realizes he's been blaming the boy for his own son's actions. He whispers: 'Not Guilty.'",
+    who: "Switched: Juror 3 (Last one!)"
+  }
+];
+
+const JURORS = [
+  { num: 1, role: "The Foreman", job: "High school assistant football coach", key: false, color: "#64748b", switchWhen: "Act III", personality: "Organized, polite, tries to keep the room under control. Gets frustrated when people don't respect his authority.", bigMoment: "Runs the votes and keeps order at the head of the table." },
+  { num: 2, role: "The Meek Bank Teller", job: "Bank teller", key: false, color: "#0ea5e9", switchWhen: "Act II (6–6 tie)", personality: "Shy, polite, easily pushed around at first, offers cough drops—but grows braver as the play goes on.", bigMoment: "Asks the crucial question about the downward angle of the stab wound!" },
+  { num: 3, role: "The Angry Father", job: "Messenger service owner", key: true, color: "#e11d48", switchWhen: "VERY LAST (0–12)", personality: "Loud, stubborn, hot-tempered, and bitter because his own son hit him and ran away years ago.", bigMoment: "Yells 'I'll kill him!' at Juror 8; finally tears up his son's photo and cries at the end." },
+  { num: 4, role: "The Logical Stockbroker", job: "Wealthy stockbroker", key: true, color: "#4f46e5", switchWhen: "Act III (1–11)", personality: "Calm, smart, well-dressed, never sweats, relies strictly on facts—not emotion.", bigMoment: "Rubs glasses marks on his nose, which helps Juror 9 disprove the female eyewitness!" },
+  { num: 5, role: "The Young Man from the Slums", job: "Hospital worker / grew up in slums", key: true, color: "#14b8a6", switchWhen: "Act II (9–3)", personality: "Quiet, sensitive, offended by Juror 10's prejudice against slum kids.", bigMoment: "Demonstrates how a switchblade is really used (underhand/upward stab)." },
+  { num: 6, role: "The Honest House Painter", job: "House painter", key: false, color: "#f97316", switchWhen: "Act II (6–6 tie)", personality: "Hardworking, respectful, doesn't like bullies.", bigMoment: "Stands up to Juror 3 and warns him never to yell at old Juror 9 again." },
+  { num: 7, role: "The Impatient Salesman", job: "Marmalade salesman", key: true, color: "#eab308", switchWhen: "Act III (to leave fast)", personality: "Selfish, loud, makes bad jokes, has Yankees baseball tickets and doesn't care about the boy's life.", bigMoment: "Switches his vote just because he's tired of waiting—gets scolded by Juror 11!" },
+  { num: 8, role: "The Hero / Voice of Reason", job: "Architect", key: true, color: "#10b981", switchWhen: "FIRST! (From the start)", personality: "Brave, calm, thoughtful, fair, refuses to rush a life-or-death decision.", bigMoment: "Votes Not Guilty alone (11–1), buys an identical knife, and tests every single clue." },
+  { num: 9, role: "The Wise Old Man", job: "Retired elderly man", key: true, color: "#8b5cf6", switchWhen: "SECOND! (10–2 secret ballot)", personality: "Gentle, observant, deeply empathetic, notices tiny details others miss.", bigMoment: "Supports Juror 8 on the secret vote AND solves the eyeglasses clue!" },
+  { num: 10, role: "The Prejudiced Bigot", job: "Garage owner (has a bad cold)", key: true, color: "#be123c", switchWhen: "Act III (1–11)", personality: "Angry, loud, deeply prejudiced against people from poor neighborhoods ('slums').", bigMoment: "Goes on a hateful rant until every juror stands up and turns their back on him." },
+  { num: 11, role: "The Patriotic Immigrant", job: "European watchmaker", key: true, color: "#2563eb", switchWhen: "Act II (8–4)", personality: "Polite, thoughtful, loves American democracy because he fled injustice in Europe.", bigMoment: "Confronts Juror 7 for switching his vote carelessly without having a real reason." },
+  { num: 12, role: "The Indecisive Ad Exec", job: "Advertising executive", key: false, color: "#ec4899", switchWhen: "Act III (flips back & forth)", personality: "Flashy, talks about ad slogans, doodles, easily swayed by whoever spoke last.", bigMoment: "Changes his vote multiple times because he doesn't think deeply for himself." }
+];
+
+const WALKTHROUGH_QUESTIONS = [
+  {
+    tag: "Setting & Basics",
+    q: "What is the weather like at the start of 12 Angry Men, and why does it matter?",
+    options: [
+      "It is snowing and freezing cold, making everyone sleepy.",
+      "It is the hottest day of the year in a cramped room, making tempers flare.",
+      "It is a cool spring morning with a nice breeze.",
+      "It is foggy outside so nobody can see the street."
+    ],
+    correct: 1,
+    steps: [
+      "Step 1 (Recall the scene): At the start of Act I, the jurors complain about the brutal summer heat and the broken fan.",
+      "Step 2 (Connect the symbolism): The hot, locked room acts like a pressure cooker—it makes the men irritable, impatient, and quick to argue.",
+      "Step 3 (Final answer): It is the hottest day of the year, which increases the tension and anger in the room."
+    ]
+  },
+  {
+    tag: "The Trial",
+    q: "What crime is the 19-year-old defendant accused of committing?",
+    options: [
+      "Robbing a bank with a gun",
+      "Murdering his father with a switchblade knife",
+      "Stealing a car from Juror 10's garage",
+      "Starting a fire in his apartment building"
+    ],
+    correct: 1,
+    steps: [
+      "Step 1 (Recall the judge's instructions): The boy is on trial for first-degree murder.",
+      "Step 2 (Remember the weapon & victim): The prosecution claims he stabbed his own father in the chest with a switchblade knife.",
+      "Step 3 (Final answer): He is accused of murdering his father with a switchblade knife."
+    ]
+  },
+  {
+    tag: "Jury Rules",
+    q: "What happens to the defendant if all 12 jurors vote 'Guilty'?",
+    options: [
+      "He goes to jail for 5 years.",
+      "He has to pay a fine.",
+      "He receives the mandatory death sentence (electric chair).",
+      "He gets a new trial next week."
+    ],
+    correct: 2,
+    steps: [
+      "Step 1 (Check the stakes): The judge tells the jury that a Guilty verdict comes with a mandatory death sentence.",
+      "Step 2 (Connect to Juror 8): This is why Juror 8 says they can't send a boy off to die without at least talking for five minutes.",
+      "Step 3 (Final answer): A unanimous Guilty verdict means the death penalty."
+    ]
+  },
+  {
+    tag: "Act I • First Vote",
+    q: "What is the result of the very first vote, and who is the lone holdout?",
+    options: [
+      "11 Guilty, 1 Not Guilty — Juror 8",
+      "10 Guilty, 2 Not Guilty — Jurors 8 and 9",
+      "11 Not Guilty, 1 Guilty — Juror 3",
+      "6 Guilty, 6 Not Guilty — a tie"
+    ],
+    correct: 0,
+    steps: [
+      "Step 1 (Picture the first vote): Eleven hands shoot up right away for Guilty.",
+      "Step 2 (Spot the hero): Only Juror 8 refuses to vote Guilty because he wants to discuss the case first.",
+      "Step 3 (Final answer): The first vote is 11–1, with Juror 8 standing alone."
+    ]
+  },
+  {
+    tag: "Act I • Clue #1",
+    q: "How does Juror 8 shock the other jurors about the 'one-of-a-kind' murder weapon?",
+    options: [
+      "He proves the boy never owned a knife.",
+      "He pulls out an identical switchblade knife he bought nearby for $6.",
+      "He says the knife was actually made of plastic.",
+      "He shows a video of someone else buying the knife."
+    ],
+    correct: 1,
+    steps: [
+      "Step 1 (Recall the claim): The storekeeper claimed the carved switchblade was totally unique.",
+      "Step 2 (Recall the dramatic moment): Juror 8 walks over and slams an exact duplicate into the table—he bought it at a pawnshop right near the boy's home!",
+      "Step 3 (Final answer): Pulling out an identical knife proves someone else could easily have used the same kind of weapon."
+    ]
+  },
+  {
+    tag: "Act I • Secret Ballot",
+    q: "Who is the SECOND juror to vote 'Not Guilty' during the secret ballot?",
+    options: [
+      "Juror 3 (the angry father)",
+      "Juror 7 (the baseball fan)",
+      "Juror 9 (the wise old man)",
+      "Juror 10 (the garage owner)"
+    ],
+    correct: 2,
+    steps: [
+      "Step 1 (Remember the deal): Juror 8 sits out the secret vote and promises to give up if all 11 still say Guilty.",
+      "Step 2 (Who steps up?): One slip says 'Not Guilty!' Juror 9 gently admits he changed his vote because he respected Juror 8's courage.",
+      "Step 3 (Final answer): Juror 9 is the second juror to vote Not Guilty."
+    ]
+  },
+  {
+    tag: "Act II • Clue #2",
+    q: "Why couldn't the old man downstairs really have heard the boy yell 'I'm going to kill you!'?",
+    options: [
+      "The old man was completely deaf.",
+      "A noisy elevated train (El-train) was roaring right past the window at that exact moment.",
+      "The old man wasn't even home that night.",
+      "The TV was turned up too loud."
+    ],
+    correct: 1,
+    steps: [
+      "Step 1 (Combine the two witnesses): The woman across the street saw the murder through the windows of a passing El-train.",
+      "Step 2 (Do the math): A 6-car El-train takes 10 seconds to pass and makes a deafening roar.",
+      "Step 3 (Final answer): With the train roaring right outside, the old man could not have heard someone yelling upstairs."
+    ]
+  },
+  {
+    tag: "Act II • Clue #3",
+    q: "The old man claimed he reached his front door in 15 seconds. How long did it actually take when Juror 8 reenacted his walk?",
+    options: [
+      "About 5 seconds",
+      "Exactly 15 seconds",
+      "About 41 seconds",
+      "Over 5 minutes"
+    ],
+    correct: 2,
+    steps: [
+      "Step 1 (Remember the witness): The old man had suffered strokes and dragged one leg when walking.",
+      "Step 2 (Recall the experiment): Juror 8 maps out the apartment in the jury room and walks slowly like the old man while the Foreman times him.",
+      "Step 3 (Final answer): It takes about 41 seconds—way too long to catch the killer running down the stairs!"
+    ]
+  },
+  {
+    tag: "Act II • Key Moment",
+    q: "Why is it ironic when Juror 3 lunges at Juror 8 and yells, 'Let me go! I'll kill him!'?",
+    options: [
+      "Because Juror 3 just proved people yell 'I'll kill you' in anger without literally meaning it.",
+      "Because Juror 3 forgot Juror 8's number.",
+      "Because Juror 3 is actually friends with Juror 8.",
+      "Because Juror 3 had already voted Not Guilty."
+    ],
+    correct: 0,
+    steps: [
+      "Step 1 (Recall the argument): Earlier, Juror 3 insisted that if the boy yelled 'I'm going to kill you,' he definitely meant it.",
+      "Step 2 (Look at what Juror 3 does): When Juror 8 calls him a 'sadist,' Juror 3 explodes and screams 'I'll kill him!'",
+      "Step 3 (Final answer): Juror 8 calmly replies, 'You don't really mean you'll kill me, do you?'—instantly disproving Juror 3's own point!"
+    ]
+  },
+  {
+    tag: "Characters",
+    q: "Why does Juror 7 want the trial to be over as fast as possible?",
+    options: [
+      "He is sick and needs to see a doctor.",
+      "He has tickets to a Yankees baseball game.",
+      "He has to pick up his kids from school.",
+      "He is afraid of thunderstorms."
+    ],
+    correct: 1,
+    steps: [
+      "Step 1 (Think about Juror 7): He keeps checking his watch, sweating, and talking about sports.",
+      "Step 2 (Remember his motivation): He has two tickets to the Yankees game that night and doesn't care about justice.",
+      "Step 3 (Final answer): He just wants to get to his baseball game."
+    ]
+  },
+  {
+    tag: "Act III • Clue #5",
+    q: "Which juror grew up in the slums and demonstrates the proper way to stab with a switchblade?",
+    options: [
+      "Juror 4",
+      "Juror 5",
+      "Juror 12",
+      "Juror 1"
+    ],
+    correct: 1,
+    steps: [
+      "Step 1 (Recall the question): Juror 2 wonders how a shorter boy stabbed his taller father at a downward angle.",
+      "Step 2 (Who knows switchblades?): Juror 5 admits he grew up around knife fights in the slums.",
+      "Step 3 (Final answer): Juror 5 demonstrates that anyone used to switchblades stabs underhand (upward), not downward!"
+    ]
+  },
+  {
+    tag: "Act III • Prejudice",
+    q: "What do the other jurors do when Juror 10 goes on a hateful, prejudiced rant about 'those people'?",
+    options: [
+      "They agree with him and clap.",
+      "They throw him out of the room.",
+      "One by one, they stand up and turn their backs on him.",
+      "They call the judge to arrest him."
+    ],
+    correct: 2,
+    steps: [
+      "Step 1 (Picture the scene): Juror 10 starts yelling ugly stereotypes about people from poor neighborhoods.",
+      "Step 2 (See the reaction): Nobody fights him physically—instead, they silently stand up and turn away until he's talking to empty air.",
+      "Step 3 (Final answer): Turning their backs shows they reject his bigotry and refuse to let prejudice decide a boy's life."
+    ]
+  },
+  {
+    tag: "Act III • Clue #6",
+    q: "What final clue convinces logical Juror 4 to change his vote to 'Not Guilty'?",
+    options: [
+      "The eyeglasses marks on the woman witness's nose.",
+      "The fact that it started raining outside.",
+      "Juror 7's complaint about the heat.",
+      "The boy's report card from school."
+    ],
+    correct: 0,
+    steps: [
+      "Step 1 (Notice the detail): Juror 9 watches Juror 4 take off his glasses and rub two deep marks on the sides of his nose.",
+      "Step 2 (Connect to the witness): The woman eyewitness had the exact same nose marks in court, yet she wasn't wearing glasses because she wanted to look younger—and she wouldn't wear glasses while trying to sleep in bed at midnight!",
+      "Step 3 (Final answer): Without her glasses in the dark, she couldn't be sure she saw the boy—convincing Juror 4 there is reasonable doubt."
+    ]
+  },
+  {
+    tag: "Act III • Climax",
+    q: "Why is Juror 3 so desperately determined to vote 'Guilty' until the very last minute?",
+    options: [
+      "He knew the boy's father personally.",
+      "He is taking out his hurt and anger about his own rebellious son on the defendant.",
+      "He was bribed by the prosecutor.",
+      "He didn't hear any of the evidence."
+    ],
+    correct: 1,
+    steps: [
+      "Step 1 (Recall Juror 3's backstory): Earlier, he told everyone his own son punched him in the jaw and hasn't spoken to him in two years.",
+      "Step 2 (Remember the climax): At the end, Juror 3 opens his wallet, sees his son's photo, tears it up, and breaks down sobbing.",
+      "Step 3 (Final answer): He wasn't really mad at the defendant—he was heartbroken and angry about his own son."
+    ]
+  },
+  {
+    tag: "Themes & Ending",
+    q: "What is the final verdict at the end of the play?",
+    options: [
+      "Guilty (12–0)",
+      "Hung jury (6–6)",
+      "Not Guilty (12–0 unanimous)",
+      "The judge cancels the trial."
+    ],
+    correct: 2,
+    steps: [
+      "Step 1 (Remember the ending): After Juror 3 breaks down and whispers 'Not Guilty,' all 12 jurors agree.",
+      "Step 2 (Check the vocab): When every single juror agrees, it is called a 'unanimous' verdict.",
+      "Step 3 (Final answer): The final verdict is unanimous Not Guilty (0 Guilty, 12 Not Guilty)."
+    ]
+  }
+];
+
+const TOPIC_QUIZZES = {
+  plot: {
+    id: "plot",
+    title: "Plot & Acts I–III",
+    badge: "Unit 1 Quiz",
+    icon: "📖",
+    color: "indigo",
+    questions: [
+      {
+        q: "Where does almost the entire play take place?",
+        options: ["Inside the boy's apartment", "Inside a hot, locked NYC jury room", "On an elevated train", "In a baseball stadium"],
+        correct: 1,
+        exp: "The entire drama unfolds in a cramped, hot jury room, creating a claustrophobic feeling."
+      },
+      {
+        q: "Why didn't the fan work during Act I?",
+        options: ["Juror 3 broke it", "It was wired to the light switch, which wasn't turned on yet", "The power was out in the whole city", "There was no fan in the room"],
+        correct: 1,
+        exp: "When it gets dark during the storm and they flip the light switch, the fan finally starts working!"
+      },
+      {
+        q: "What happens outside in Act II that symbolizes tempers finally starting to cool down?",
+        options: ["A snowstorm starts", "A big rainstorm/thunderstorm breaks the heat", "A parade marches by", "The sun rises"],
+        correct: 1,
+        exp: "The thunderstorm cools off the sweltering room right as the jurors begin thinking more calmly."
+      },
+      {
+        q: "What happens if the jury cannot reach a unanimous decision?",
+        options: ["It is called a 'hung jury' and there must be a new trial.", "The judge flips a coin.", "The Foreman decides alone.", "The defendant automatically goes free forever."],
+        correct: 0,
+        exp: "A deadlocked jury that cannot agree is called a hung jury."
+      },
+      {
+        q: "In what order do these three jurors switch to 'Not Guilty'?",
+        options: ["Juror 3 first, Juror 9 second, Juror 8 last", "Juror 8 first, Juror 9 second, Juror 3 last", "Juror 9 first, Juror 8 second, Juror 4 last", "Juror 7 first, Juror 10 second, Juror 8 last"],
+        correct: 1,
+        exp: "Juror 8 starts it (11–1), Juror 9 joins him on the secret vote (10–2), and Juror 3 is the very last to switch (0–12)."
+      }
+    ]
+  },
+  jurors: {
+    id: "jurors",
+    title: "Meet the 12 Jurors",
+    badge: "Unit 2 Quiz",
+    icon: "👥",
+    color: "amber",
+    questions: [
+      {
+        q: "Which juror is the Foreman who tries to keep order and run the votes?",
+        options: ["Juror 1", "Juror 4", "Juror 8", "Juror 12"],
+        correct: 0,
+        exp: "Juror 1, an assistant high school football coach, serves as the jury Foreman."
+      },
+      {
+        q: "Which juror is an immigrant watchmaker who deeply respects American democracy?",
+        options: ["Juror 6", "Juror 7", "Juror 11", "Juror 2"],
+        correct: 2,
+        exp: "Juror 11 immigrated from Europe and scolds Juror 7 for treating jury duty carelessly."
+      },
+      {
+        q: "Which juror is calm, well-dressed, never sweats, and focuses strictly on logic and facts?",
+        options: ["Juror 3", "Juror 4", "Juror 10", "Juror 7"],
+        correct: 1,
+        exp: "Juror 4 (the stockbroker) stays cool and logical until the eyeglasses clue gives him reasonable doubt."
+      },
+      {
+        q: "Which juror defends elderly Juror 9 when Juror 3 yells at him?",
+        options: ["Juror 6 (the house painter)", "Juror 10 (the garage owner)", "Juror 7 (the salesman)", "Juror 12 (the ad exec)"],
+        correct: 0,
+        exp: "Polite, honest Juror 6 tells Juror 3 to show respect to the older man."
+      },
+      {
+        q: "Which juror is an advertising executive who doodles and keeps changing his vote back and forth?",
+        options: ["Juror 5", "Juror 9", "Juror 12", "Juror 1"],
+        correct: 2,
+        exp: "Juror 12 is indecisive and easily influenced by whoever talked last."
+      }
+    ]
+  },
+  evidence: {
+    id: "evidence",
+    title: "Evidence & The 6 Clues",
+    badge: "Unit 3 Quiz",
+    icon: "🔍",
+    color: "emerald",
+    questions: [
+      {
+        q: "Where did Juror 8 buy the identical switchblade knife?",
+        options: ["At a pawnshop near the boy's neighborhood", "In another state", "Online", "He borrowed it from the judge"],
+        correct: 0,
+        exp: "Juror 8 bought an identical knife just two blocks from the boy's house for $6, proving it wasn't 'one-of-a-kind.'"
+      },
+      {
+        q: "How does Juror 8 test the boy's movie alibi?",
+        options: ["He calls the movie theater.", "He quizzes Juror 4 on the titles and actors of movies Juror 4 saw last week.", "He watches the movies in the jury room.", "He asks the bailiff for movie tickets."],
+        correct: 1,
+        exp: "Even calm, sharp Juror 4 struggles to remember exact movie details—proving a terrified teenager could easily forget."
+      },
+      {
+        q: "According to Juror 5, how does someone experienced with a switchblade actually stab?",
+        options: ["Overhand (downward)", "Underhand (upward)", "From across the room", "With both hands"],
+        correct: 1,
+        exp: "Switchblades are flicked open and used underhand (upward), which contradicts the downward wound on the taller father."
+      },
+      {
+        q: "Why does Juror 9 think the lonely old man lied or exaggerated about seeing the boy?",
+        options: ["He hated the boy.", "He was paid money.", "He was old, ignored, and wanted to feel important for one day.", "He wanted to be on TV."],
+        correct: 2,
+        exp: "Juror 9 understands how lonely it feels to be old and unnoticed—the man just wanted people to listen to him."
+      },
+      {
+        q: "How did Juror 9 figure out the woman eyewitness wore glasses?",
+        options: ["She wore giant sunglasses in court.", "He noticed deep nose marks on the sides of her nose, just like Juror 4's.", "Her husband told the jury.", "She dropped her glasses on the floor."],
+        correct: 1,
+        exp: "Watching Juror 4 rub the indentations on his nose reminded Juror 9 that the witness had the exact same marks!"
+      }
+    ]
+  },
+  themes: {
+    id: "themes",
+    title: "Themes & Vocabulary",
+    badge: "Unit 4 Quiz",
+    icon: "⚖️",
+    color: "rose",
+    questions: [
+      {
+        q: "What does 'reasonable doubt' mean in a criminal trial?",
+        options: ["You are 100% sure the person is innocent.", "There is a real, logical reason to doubt the person's guilt—so you must vote Not Guilty.", "You guess randomly.", "Only the judge can have doubts."],
+        correct: 1,
+        exp: "If there is reasonable doubt based on the evidence, the law requires a 'Not Guilty' verdict."
+      },
+      {
+        q: "What does a 'unanimous' verdict mean?",
+        options: ["More than half agree", "Every single juror (all 12) agrees", "Only the Foreman agrees", "Nobody agrees"],
+        correct: 1,
+        exp: "Unanimous means 100% agreement—all 12 jurors must vote the same way."
+      },
+      {
+        q: "Which juror best represents the theme of prejudice and bigotry?",
+        options: ["Juror 8", "Juror 9", "Juror 10", "Juror 2"],
+        correct: 2,
+        exp: "Juror 10 judges the boy purely because he comes from the slums, not because of facts."
+      },
+      {
+        q: "Who wrote 12 Angry Men?",
+        options: ["William Shakespeare", "Reginald Rose", "Harper Lee", "John Steinbeck"],
+        correct: 1,
+        exp: "Reginald Rose wrote 12 Angry Men (first as a 1954 TV play, then a stage play)."
+      },
+      {
+        q: "Why did the author give the jurors numbers instead of names?",
+        options: ["He couldn't think of 12 names.", "To show they represent everyday, ordinary people from all parts of society.", "Because it's illegal to name jurors in plays.", "So the play would be shorter."],
+        correct: 1,
+        exp: "Using numbers shows that any ordinary citizen could be sitting in those seats—making the message universal."
+      }
+    ]
+  }
+};
+
+const FLASHCARDS = [
+  // 10 Vocab Cards
+  { id: "v1", cat: "vocab", front: "Reasonable Doubt", back: "A fair, logical doubt about whether the accused person is guilty. If it exists, jurors MUST vote Not Guilty.", tip: "Core rule of the U.S. justice system!" },
+  { id: "v2", cat: "vocab", front: "Unanimous", back: "When every single person (all 12 jurors) agrees on the exact same decision.", tip: "Murder verdicts must be 12–0." },
+  { id: "v3", cat: "vocab", front: "Defendant", back: "The person accused of a crime and put on trial (here, the 19-year-old boy).", tip: "Innocent until proven guilty." },
+  { id: "v4", cat: "vocab", front: "Verdict", back: "The final official decision made by the jury (Guilty or Not Guilty).", tip: "Delivered by the Foreman at the end." },
+  { id: "v5", cat: "vocab", front: "Hung Jury", back: "A jury that is completely stuck and cannot reach a unanimous verdict.", tip: "Leads to a mistrial / new trial." },
+  { id: "v6", cat: "vocab", front: "Prejudice / Bigotry", back: "Judging someone unfairly based on their background, race, or neighborhood instead of facts.", tip: "Shown strongly by Juror 10!" },
+  { id: "v7", cat: "vocab", front: "Alibi", back: "A claim or proof that the accused person was somewhere else when the crime happened.", tip: "The boy's alibi was going to the movies." },
+  { id: "v8", cat: "vocab", front: "Testimony", back: "A spoken statement given by a witness under oath in a courtroom.", tip: "Both the old man and the woman gave testimony." },
+  { id: "v9", cat: "vocab", front: "Premeditated", back: "Planned out ahead of time before doing it (first-degree murder).", tip: "Means it wasn't an accident." },
+  { id: "v10", cat: "vocab", front: "Foreman", back: "The juror chosen to lead the jury, run the votes, and speak for the group.", tip: "Juror 1 is the Foreman." },
+  // 10 Story / Juror / Clue Cards
+  { id: "s1", cat: "story", front: "Juror 8", back: "The calm, brave architect who is the ONLY one to vote Not Guilty on the first ballot (11–1).", tip: "The hero / protagonist of the play." },
+  { id: "s2", cat: "story", front: "Juror 3", back: "The angry, stubborn father who fights with his own son and is the VERY LAST to vote Not Guilty.", tip: "The main antagonist of the play." },
+  { id: "s3", cat: "story", front: "Juror 9", back: "The wise, observant old man. Second to vote Not Guilty AND spots the eyeglasses clue!", tip: "Notices details everyone else misses." },
+  { id: "s4", cat: "story", front: "Juror 4", back: "The calm, logical stockbroker who never sweats. Convinced at the end by the eyeglasses proof.", tip: "Cares about facts, not emotions." },
+  { id: "s5", cat: "story", front: "Juror 10", back: "The loud, prejudiced garage owner who rants about 'those people' until everyone turns away.", tip: "Symbol of bigotry." },
+  { id: "s6", cat: "story", front: "Juror 7", back: "The impatient salesman with Yankees baseball tickets who switches his vote just to leave faster.", tip: "Symbol of apathy / not caring." },
+  { id: "s7", cat: "story", front: "Juror 5", back: "The quiet young man from the slums who proves switchblades are stabbed upward (underhand).", tip: "Uses his real-life experience to help." },
+  { id: "s8", cat: "story", front: "The Switchblade Clue", back: "Juror 8 buys an exact duplicate knife near the boy's home for $6—disproving it's 'one-of-a-kind.'", tip: "Big shocking moment in Act I!" },
+  { id: "s9", cat: "story", front: "The 15 vs. 41 Seconds Clue", back: "Juror 8 reenacts the crippled old man's walk to the door—it takes 41 seconds, not 15!", tip: "Happens in Act II." },
+  { id: "s10", cat: "story", front: "The Eyeglasses Clue", back: "The woman witness had glasses marks on her nose, so she wasn't wearing them in bed at midnight!", tip: "Final clue that convinces Juror 4." }
+];
+
+const FINAL_EXAM_QUESTIONS = [
+  { topic: "Basics", q: "Who is the author of 12 Angry Men?", options: ["Reginald Rose", "Arthur Miller", "F. Scott Fitzgerald", "Mark Twain"], correct: 0, exp: "Reginald Rose wrote 12 Angry Men in 1954." },
+  { topic: "Basics", q: "Where does the play take place?", options: ["A courtroom in Chicago", "A hot jury room in New York City", "A prison cell", "A subway station"], correct: 1, exp: "The entire play is set inside a sweltering New York City courthouse jury room." },
+  { topic: "Basics", q: "Who is the defendant on trial?", options: ["A 40-year-old bank robber", "A 19-year-old boy from the slums", "Juror 3's son", "A pawnshop owner"], correct: 1, exp: "The defendant is a teenage boy (19) who grew up in a rough slum neighborhood." },
+  { topic: "Basics", q: "What is the punishment if the boy is found guilty of first-degree murder?", options: ["10 years in prison", "Community service", "Mandatory death penalty", "Life in prison with parole"], correct: 2, exp: "The judge clearly states that a Guilty verdict carries a mandatory death sentence." },
+  { topic: "Basics", q: "How many jurors must agree to reach a verdict?", options: ["At least 7", "At least 10", "All 12 (unanimous)", "Just the Foreman"], correct: 2, exp: "In a criminal murder trial, the verdict must be 100% unanimous (all 12 jurors)." },
+
+  { topic: "Plot & Acts", q: "What is the vote count on the very first ballot in Act I?", options: ["11 Guilty – 1 Not Guilty", "10 Guilty – 2 Not Guilty", "6 Guilty – 6 Not Guilty", "12 Guilty – 0 Not Guilty"], correct: 0, exp: "Everyone votes Guilty immediately except Juror 8." },
+  { topic: "Plot & Acts", q: "Why does Juror 8 vote 'Not Guilty' at the beginning?", options: ["He knows the real killer.", "He wants to talk about the case before sending a boy to die.", "He hates Juror 3.", "He wants to stay in the air-conditioned room."], correct: 1, exp: "Juror 8 says it's not easy to raise his hand and send a boy off to die without talking about it first." },
+  { topic: "Plot & Acts", q: "What happens during the secret ballot in Act I?", options: ["Juror 8 votes Guilty.", "Nobody changes their mind.", "Juror 9 secretly votes Not Guilty to support Juror 8 (making it 10–2).", "The Foreman loses the ballots."], correct: 2, exp: "Juror 8 sits out the secret vote, and wise Juror 9 bravely switches to Not Guilty!" },
+  { topic: "Plot & Acts", q: "What happens to the broken fan in Act II?", options: ["It starts working once the light switch is turned on.", "Juror 7 throws it out the window.", "It never turns on.", "Juror 8 fixes it with his switchblade."], correct: 0, exp: "The fan was wired to the light switch, so when the storm darkens the room and they turn on the lights, it runs!" },
+  { topic: "Plot & Acts", q: "What weather event cools down the jury room in Act II?", options: ["A hailstorm", "A thunderstorm / heavy rain", "A blizzard", "A tornado"], correct: 1, exp: "The rainstorm breaks the brutal heat, symbolizing tempers cooling down." },
+
+  { topic: "Jurors", q: "Which juror is the Foreman who runs the meetings and votes?", options: ["Juror 1", "Juror 4", "Juror 8", "Juror 11"], correct: 0, exp: "Juror 1 (assistant football coach) is the Foreman." },
+  { topic: "Jurors", q: "Which juror has tickets to a Yankees baseball game and just wants to leave?", options: ["Juror 2", "Juror 6", "Juror 7", "Juror 9"], correct: 2, exp: "Impatient Juror 7 cares more about his Yankees tickets than the boy's life." },
+  { topic: "Jurors", q: "Which juror is an immigrant watchmaker who scolds Juror 7 for voting carelessly?", options: ["Juror 5", "Juror 11", "Juror 12", "Juror 4"], correct: 1, exp: "Juror 11 deeply values democracy and refuses to let Juror 7 switch his vote for no real reason." },
+  { topic: "Jurors", q: "Which juror is calm, well-dressed, logical, and never sweats?", options: ["Juror 3", "Juror 4", "Juror 10", "Juror 7"], correct: 1, exp: "Juror 4 (the stockbroker) relies purely on facts until the eyeglasses clue." },
+  { topic: "Jurors", q: "Which juror goes on a hateful, prejudiced rant about 'those people' from the slums?", options: ["Juror 10", "Juror 2", "Juror 6", "Juror 9"], correct: 0, exp: "Juror 10 reveals his ugly bigotry, causing all the other jurors to turn their backs on him." },
+  { topic: "Jurors", q: "Which juror is the VERY LAST person to switch his vote to 'Not Guilty'?", options: ["Juror 4", "Juror 10", "Juror 3", "Juror 7"], correct: 2, exp: "Stubborn Juror 3 holds out until the very end when he breaks down over his own son." },
+
+  { topic: "Evidence", q: "How does Juror 8 disprove that the murder weapon was a 'one-of-a-kind' knife?", options: ["He pulls out an identical switchblade he bought nearby for $6.", "He proves the boy didn't own any knives.", "He finds fingerprints on the knife.", "He says the knife was actually a butter knife."], correct: 0, exp: "Slamming an exact duplicate switchblade into the table proves someone else could have owned the same knife." },
+  { topic: "Evidence", q: "Why couldn't the old man downstairs have heard the boy yell 'I'm going to kill you!'?", options: ["He was asleep.", "A roaring elevated train (El-train) was passing right outside for 10 seconds.", "He lived three blocks away.", "The windows were soundproof."], correct: 1, exp: "The loud passing El-train would have completely drowned out any shouting upstairs." },
+  { topic: "Evidence", q: "When Juror 8 reenacts the crippled old man's walk to the door, how long does it take?", options: ["10 seconds", "15 seconds", "About 41 seconds", "2 minutes"], correct: 2, exp: "It takes about 41 seconds—nearly triple the 15 seconds the old man claimed!" },
+  { topic: "Evidence", q: "Who yells 'I'll kill him!' at Juror 8, accidentally proving people say that without meaning it?", options: ["Juror 3", "Juror 4", "Juror 9", "Juror 2"], correct: 0, exp: "Juror 3 loses his temper and screams 'I'll kill him!'—proving the exact phrase isn't proof of murder." },
+  { topic: "Evidence", q: "How does Juror 5 help disprove the downward angle of the stab wound?", options: ["He is a doctor.", "He grew up in the slums and shows switchblades are stabbed upward (underhand).", "He says the father fell on the knife.", "He proves the boy was taller than his father."], correct: 1, exp: "Juror 5 knows from growing up in the slums that anyone familiar with switchblades uses them underhand (upward)." },
+  { topic: "Evidence", q: "What final clue proves the woman across the street couldn't clearly see the murder?", options: ["Her blinds were closed.", "She wore eyeglasses (marks on her nose) and wasn't wearing them while trying to sleep in bed.", "She had her eyes closed.", "There were no lights on in the city."], correct: 1, exp: "Juror 9 notices the eyeglasses marks on Juror 4's nose and connects it to the woman witness!" },
+
+  { topic: "Themes & Vocab", q: "What does Juror 3 tear up right before he breaks down and votes 'Not Guilty'?", options: ["The jury ballot", "A photograph of himself with his own son", "Juror 7's baseball tickets", "The apartment blueprint"], correct: 1, exp: "Seeing his son's photo makes Juror 3 realize he's been projecting anger about his own son onto the defendant." },
+  { topic: "Themes & Vocab", q: "What is the legal term for a fair, logical reason to doubt a defendant's guilt?", options: ["Premeditated murder", "Reasonable doubt", "Alibi", "Testimony"], correct: 1, exp: "Reasonable doubt means the prosecution hasn't proven guilt beyond question, so jurors must vote Not Guilty." },
+  { topic: "Themes & Vocab", q: "What is a major theme of 12 Angry Men?", options: ["Always follow the crowd so you can finish fast.", "One brave voice and careful facts can overcome prejudice and save an innocent life.", "Never serve on a jury in the summer.", "Older people never notice important details."], correct: 1, exp: "The play celebrates courage, fairness, critical thinking, and standing up against prejudice." }
+];
+
+/* ==========================================================================
+   STATE MANAGEMENT & LOCAL STORAGE
+   ========================================================================== */
+const STORAGE_KEY = "aiden_12am_hub_v1";
+
+const DEFAULT_STATE = {
+  reviewedUnits: [],
+  walkthrough: { currentIndex: 0, answers: {} },
+  quizScores: { plot: null, jurors: null, evidence: null, themes: null },
+  flashcards: { mastered: [], review: [] },
+  exam: { bestScore: null, lastAnswers: {}, submitted: false }
+};
+
+let state = loadState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    const parsed = JSON.parse(raw);
+    return {
+      reviewedUnits: parsed.reviewedUnits || [],
+      walkthrough: parsed.walkthrough || { currentIndex: 0, answers: {} },
+      quizScores: { plot: null, jurors: null, evidence: null, themes: null, ...(parsed.quizScores || {}) },
+      flashcards: parsed.flashcards || { mastered: [], review: [] },
+      exam: parsed.exam || { bestScore: null, lastAnswers: {}, submitted: false }
+    };
+  } catch (e) {
+    return JSON.parse(JSON.stringify(DEFAULT_STATE));
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+  updateAllStats();
+}
+
+/* ==========================================================================
+   NAVIGATION & OVERALL PROGRESS
+   ========================================================================== */
+function switchTab(tabId) {
+  document.querySelectorAll(".tab-section").forEach(el => el.classList.add("hidden"));
+  const active = document.getElementById("tab-" + tabId);
+  if (active) active.classList.remove("hidden");
+
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    const isSelected = btn.dataset.tab === tabId;
+    btn.className = isSelected
+      ? "nav-btn px-3.5 py-2 rounded-lg text-sm font-bold transition flex items-center gap-2 bg-amber-500 text-slate-950 shadow"
+      : "nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2 text-slate-300 hover:text-white hover:bg-slate-700/70";
+  });
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function updateAllStats() {
+  const unitsDone = state.reviewedUnits.length; // out of 4
+  const wtDone = Object.keys(state.walkthrough.answers).length; // out of 15
+  const cardsMastered = state.flashcards.mastered.length; // out of 20
+  const quizzesDone = Object.values(state.quizScores).filter(v => v !== null).length; // out of 4
+  const examBest = state.exam.bestScore;
+
+  // Calculate overall mastery %
+  const pctUnits = (unitsDone / 4) * 25;
+  const pctWt = (wtDone / WALKTHROUGH_QUESTIONS.length) * 25;
+  const pctCards = (cardsMastered / FLASHCARDS.length) * 20;
+  const pctQuiz = (quizzesDone / 4) * 15;
+  const pctExam = examBest !== null ? (examBest / FINAL_EXAM_QUESTIONS.length) * 15 : 0;
+  const totalPct = Math.min(100, Math.round(pctUnits + pctWt + pctCards + pctQuiz + pctExam));
+
+  document.getElementById("header-progress-bar").style.width = totalPct + "%";
+  document.getElementById("header-progress-text").textContent = totalPct + "%";
+
+  document.getElementById("home-ring").setAttribute("stroke-dasharray", `${totalPct}, 100`);
+  document.getElementById("home-ring-text").textContent = totalPct + "%";
+
+  let msg = "Just Getting Started";
+  if (totalPct >= 85) msg = "Final Exam Ready! 🏆";
+  else if (totalPct >= 60) msg = "Crushing It, Aiden! 🔥";
+  else if (totalPct >= 30) msg = "Great Momentum! 💪";
+  else if (totalPct > 0) msg = "Off to a Good Start!";
+  document.getElementById("home-status-msg").textContent = msg;
+
+  document.getElementById("stat-units").textContent = `${unitsDone} / 4`;
+  document.getElementById("stat-walkthrough").textContent = `${wtDone} / ${WALKTHROUGH_QUESTIONS.length}`;
+  document.getElementById("stat-cards").textContent = `${cardsMastered} / ${FLASHCARDS.length}`;
+  document.getElementById("stat-exam").textContent = examBest !== null ? `${Math.round((examBest / FINAL_EXAM_QUESTIONS.length) * 100)}%` : "--";
+
+  const bestBadge = document.getElementById("exam-best-badge");
+  if (bestBadge) {
+    bestBadge.textContent = examBest !== null ? `${examBest}/${FINAL_EXAM_QUESTIONS.length} (${Math.round((examBest / FINAL_EXAM_QUESTIONS.length) * 100)}%)` : "--";
+  }
+
+  updateReviewButtons();
+  renderQuizSelector();
+}
+
+/* ==========================================================================
+   VISUAL STUDY GUIDE: UNITS, VOTE SLIDER, JURY TABLE SVG
+   ========================================================================== */
+let currentUnit = "plot";
+function switchUnit(unitId) {
+  currentUnit = unitId;
+  document.querySelectorAll(".unit-panel").forEach(p => p.classList.add("hidden"));
+  document.getElementById("unit-" + unitId).classList.remove("hidden");
+
+  document.querySelectorAll(".unit-btn").forEach(btn => {
+    const active = btn.dataset.unit === unitId;
+    btn.className = active
+      ? "unit-btn px-3.5 py-2 rounded-xl text-sm font-bold transition bg-slate-900 text-white shadow"
+      : "unit-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-100";
+  });
+}
+
+function toggleUnitReviewed(unitId) {
+  const idx = state.reviewedUnits.indexOf(unitId);
+  if (idx === -1) state.reviewedUnits.push(unitId);
+  else state.reviewedUnits.splice(idx, 1);
+  saveState();
+}
+
+function updateReviewButtons() {
+  ["plot", "jurors", "evidence", "themes"].forEach(id => {
+    const btn = document.getElementById("btn-review-" + id);
+    if (!btn) return;
+    const done = state.reviewedUnits.includes(id);
+    btn.textContent = done ? "✓ Reviewed" : "Mark Unit Reviewed";
+    btn.className = done
+      ? "px-4 py-2 rounded-xl text-sm font-bold border transition bg-emerald-600 text-white border-emerald-600 shadow-sm"
+      : "px-4 py-2 rounded-xl text-sm font-bold border transition bg-white text-slate-700 border-slate-300 hover:bg-slate-50";
+  });
+}
+
+// Interactive Vote Progression
+let currentVoteStage = 0;
+function renderVoteStage(idx) {
+  currentVoteStage = idx;
+  const stage = VOTE_STAGES[idx];
+
+  const btnContainer = document.getElementById("vote-stage-buttons");
+  btnContainer.innerHTML = VOTE_STAGES.map((s, i) => `
+    <button onclick="renderVoteStage(${i})" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${i === idx ? 'bg-slate-900 text-amber-300 shadow' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'}">
+      Step ${i + 1}: ${s.label}
+    </button>
+  `).join("");
+
+  document.getElementById("vote-guilty-num").textContent = stage.guilty;
+  document.getElementById("vote-notguilty-num").textContent = stage.notGuilty;
+
+  const gPct = (stage.guilty / 12) * 100;
+  const ngPct = (stage.notGuilty / 12) * 100;
+  const gBar = document.getElementById("vote-bar-guilty");
+  const ngBar = document.getElementById("vote-bar-notguilty");
+  gBar.style.width = gPct + "%";
+  ngBar.style.width = ngPct + "%";
+  gBar.textContent = stage.guilty > 1 ? stage.guilty : "";
+  ngBar.textContent = stage.notGuilty > 1 ? stage.notGuilty : "";
+
+  // Render 12 Dots
+  const dotsEl = document.getElementById("vote-dots");
+  let dotsHtml = "";
+  for (let i = 0; i < 12; i++) {
+    const isGuilty = i < stage.guilty;
+    dotsHtml += `<div class="h-6 rounded-lg flex items-center justify-center text-[10px] font-bold ${isGuilty ? 'bg-rose-100 text-rose-700 border border-rose-300' : 'bg-emerald-100 text-emerald-700 border border-emerald-300'}">${isGuilty ? 'G' : 'NG'}</div>`;
+  }
+  dotsEl.innerHTML = dotsHtml;
+
+  document.getElementById("vote-stage-act").textContent = stage.act;
+  document.getElementById("vote-stage-title").textContent = stage.title;
+  document.getElementById("vote-stage-desc").textContent = stage.desc;
+  document.getElementById("vote-stage-who").textContent = stage.who;
+}
+
+// Interactive Jury Table SVG
+let selectedJurorNum = 8;
+const SEAT_POSITIONS = [
+  { num: 1, x: 65, y: 150 },   // Left head (Foreman)
+  { num: 2, x: 145, y: 65 },
+  { num: 3, x: 205, y: 65 },
+  { num: 4, x: 265, y: 65 },
+  { num: 5, x: 325, y: 65 },
+  { num: 6, x: 385, y: 65 },
+  { num: 7, x: 475, y: 150 },  // Right head
+  { num: 8, x: 385, y: 235 },
+  { num: 9, x: 325, y: 235 },
+  { num: 10, x: 265, y: 235 },
+  { num: 11, x: 205, y: 235 },
+  { num: 12, x: 145, y: 235 }
+];
+
+function renderJuryTable() {
+  const g = document.getElementById("svg-jury-seats");
+  g.innerHTML = SEAT_POSITIONS.map(pos => {
+    const j = JURORS.find(item => item.num === pos.num);
+    const active = pos.num === selectedJurorNum;
+    return `
+      <g class="jury-seat" onclick="selectJuror(${pos.num})">
+        ${active ? `<circle cx="${pos.x}" cy="${pos.y}" r="26" fill="none" stroke="#fbbf24" stroke-width="3" stroke-dasharray="4 3"/>` : ""}
+        <circle cx="${pos.x}" cy="${pos.y}" r="20" fill="${j.color}" stroke="${active ? '#ffffff' : '#0f172a'}" stroke-width="${active ? '3' : '2'}"/>
+        <text x="${pos.x}" y="${pos.y + 5}" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800">${pos.num}</text>
+      </g>
+    `;
+  }).join("");
+
+  const j = JURORS.find(item => item.num === selectedJurorNum);
+  document.getElementById("juror-detail-card").innerHTML = `
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl text-white font-extrabold text-lg flex items-center justify-center shadow" style="background:${j.color}">${j.num}</div>
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Juror #${j.num}</div>
+          <h4 class="text-lg font-extrabold text-slate-900 leading-tight">${j.role}</h4>
+        </div>
+      </div>
+      ${j.key ? `<span class="text-[11px] font-extrabold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full border border-amber-300">⭐ Must Know</span>` : ""}
+    </div>
+    <div class="grid grid-cols-2 gap-2 text-xs pt-1">
+      <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+        <div class="text-slate-400 font-semibold">Job</div>
+        <div class="font-bold text-slate-800 mt-0.5">${j.job}</div>
+      </div>
+      <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+        <div class="text-slate-400 font-semibold">Switches to Not Guilty</div>
+        <div class="font-bold text-emerald-700 mt-0.5">${j.switchWhen}</div>
+      </div>
+    </div>
+    <div class="text-sm text-slate-700 leading-relaxed">
+      <strong class="text-slate-900">Personality:</strong> ${j.personality}
+    </div>
+    <div class="text-sm text-indigo-950 bg-indigo-50 border border-indigo-200 p-3 rounded-xl">
+      <strong>Big Moment:</strong> ${j.bigMoment}
+    </div>
+  `;
+
+  // Mini Grid
+  document.getElementById("juror-mini-grid").innerHTML = JURORS.map(item => `
+    <button onclick="selectJuror(${item.num})" class="text-left p-3 rounded-2xl border transition flex items-start gap-3 ${item.num === selectedJurorNum ? 'bg-indigo-50 border-indigo-400 shadow-sm' : 'bg-slate-50 border-slate-200 hover:bg-white'}">
+      <span class="w-8 h-8 rounded-xl text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5" style="background:${item.color}">${item.num}</span>
+      <div>
+        <div class="font-bold text-sm text-slate-900">${item.role} ${item.key ? '⭐' : ''}</div>
+        <div class="text-xs text-slate-500">${item.job} &bull; ${item.switchWhen}</div>
+      </div>
+    </button>
+  `).join("");
+}
+
+function selectJuror(num) {
+  selectedJurorNum = num;
+  renderJuryTable();
+}
+
+/* ==========================================================================
+   STEP-BY-STEP WALKTHROUGH
+   ========================================================================== */
+let wtPendingChoice = null;
+
+function renderWalkthrough() {
+  const idx = state.walkthrough.currentIndex;
+  const item = WALKTHROUGH_QUESTIONS[idx];
+  const savedChoice = state.walkthrough.answers[idx];
+  const alreadyChecked = savedChoice !== undefined;
+
+  if (!alreadyChecked && wtPendingChoice === null) {
+    // fresh question
+  }
+
+  document.getElementById("wt-counter").textContent = idx + 1;
+  document.getElementById("wt-tag").textContent = item.tag;
+  document.getElementById("wt-question").textContent = `${idx + 1}. ${item.q}`;
+
+  // Pills
+  document.getElementById("wt-pills").innerHTML = WALKTHROUGH_QUESTIONS.map((q, i) => {
+    const ans = state.walkthrough.answers[i];
+    let cls = "bg-white text-slate-600 border-slate-200 hover:bg-slate-100";
+    if (ans !== undefined) {
+      cls = ans === q.correct
+        ? "bg-emerald-100 text-emerald-800 border-emerald-300"
+        : "bg-rose-100 text-rose-800 border-rose-300";
+    }
+    if (i === idx) cls += " ring-2 ring-indigo-600 font-extrabold";
+    return `<button onclick="jumpWalkthrough(${i})" class="w-9 h-9 rounded-xl border text-xs font-bold transition ${cls}">${i + 1}</button>`;
+  }).join("");
+
+  // Options
+  const letters = ["A", "B", "C", "D"];
+  const chosen = alreadyChecked ? savedChoice : wtPendingChoice;
+
+  document.getElementById("wt-options").innerHTML = item.options.map((opt, i) => {
+    let style = "bg-slate-50 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-800";
+    if (alreadyChecked) {
+      if (i === item.correct) style = "bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold";
+      else if (i === savedChoice && savedChoice !== item.correct) style = "bg-rose-50 border-rose-400 text-rose-900";
+      else style = "bg-slate-50 border-slate-200 text-slate-400";
+    } else if (chosen === i) {
+      style = "bg-indigo-50 border-indigo-600 text-indigo-950 font-semibold ring-2 ring-indigo-200";
+    }
+
+    return `
+      <button onclick="pickWalkthroughOption(${i})" ${alreadyChecked ? "disabled" : ""} class="w-full text-left p-4 rounded-2xl border-2 transition flex items-center gap-3 ${style}">
+        <span class="w-8 h-8 rounded-xl bg-white border border-slate-200 flex items-center justify-center font-extrabold text-sm shrink-0 text-slate-700">${letters[i]}</span>
+        <span class="text-sm sm:text-base">${opt}</span>
+      </button>
+    `;
+  }).join("");
+
+  // Buttons & Status
+  document.getElementById("wt-prev-btn").disabled = idx === 0;
+  document.getElementById("wt-prev-btn").style.opacity = idx === 0 ? "0.4" : "1";
+  document.getElementById("wt-next-btn").textContent = idx === WALKTHROUGH_QUESTIONS.length - 1 ? "Done! Go to Quizzes →" : "Next Question →";
+
+  const checkBtn = document.getElementById("wt-check-btn");
+  const statusBadge = document.getElementById("wt-status-badge");
+  const expBox = document.getElementById("wt-explanation");
+
+  if (alreadyChecked) {
+    checkBtn.classList.add("hidden");
+    const isRight = savedChoice === item.correct;
+    statusBadge.classList.remove("hidden");
+    statusBadge.textContent = isRight ? "✓ Correct!" : "✗ Good Try — Review Steps";
+    statusBadge.className = isRight
+      ? "text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800"
+      : "text-xs font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-800";
+
+    expBox.classList.remove("hidden");
+    expBox.className = isRight
+      ? "rounded-2xl p-5 border-2 space-y-3 fade-in bg-emerald-50/70 border-emerald-300"
+      : "rounded-2xl p-5 border-2 space-y-3 fade-in bg-amber-50/80 border-amber-300";
+
+    document.getElementById("wt-exp-header").innerHTML = isRight
+      ? `<span class="text-emerald-700">🎉 Spot on, Aiden! Here's why:</span>`
+      : `<span class="text-amber-900">💡 Not quite — the right answer is <strong>${letters[item.correct]}</strong>. Let's walk through it:</span>`;
+
+    document.getElementById("wt-exp-steps").innerHTML = item.steps.map(s => `
+      <div class="bg-white/90 p-3 rounded-xl border border-slate-200/80">${s}</div>
+    `).join("");
+  } else {
+    checkBtn.classList.remove("hidden");
+    checkBtn.disabled = wtPendingChoice === null;
+    statusBadge.classList.add("hidden");
+    expBox.classList.add("hidden");
+  }
+}
+
+function pickWalkthroughOption(i) {
+  if (state.walkthrough.answers[state.walkthrough.currentIndex] !== undefined) return;
+  wtPendingChoice = i;
+  renderWalkthrough();
+}
+
+function checkWalkthroughAnswer() {
+  if (wtPendingChoice === null) return;
+  state.walkthrough.answers[state.walkthrough.currentIndex] = wtPendingChoice;
+  wtPendingChoice = null;
+  saveState();
+  renderWalkthrough();
+}
+
+function jumpWalkthrough(i) {
+  state.walkthrough.currentIndex = i;
+  wtPendingChoice = null;
+  saveState();
+  renderWalkthrough();
+}
+
+function prevWalkthrough() {
+  if (state.walkthrough.currentIndex > 0) {
+    state.walkthrough.currentIndex--;
+    wtPendingChoice = null;
+    saveState();
+    renderWalkthrough();
+  }
+}
+
+function nextWalkthrough() {
+  if (state.walkthrough.currentIndex < WALKTHROUGH_QUESTIONS.length - 1) {
+    state.walkthrough.currentIndex++;
+    wtPendingChoice = null;
+    saveState();
+    renderWalkthrough();
+  } else {
+    switchTab("quizzes");
+  }
+}
+
+/* ==========================================================================
+   TOPIC PRACTICE QUIZZES
+   ========================================================================== */
+let activeQuizId = null;
+let topicQuizAnswers = {};
+let topicQuizGraded = false;
+
+function renderQuizSelector() {
+  const grid = document.getElementById("quiz-selector-grid");
+  if (!grid) return;
+  grid.innerHTML = Object.values(TOPIC_QUIZZES).map(q => {
+    const saved = state.quizScores[q.id];
+    const scoreBadge = saved
+      ? `<span class="text-xs font-extrabold px-2.5 py-1 rounded-full ${saved.score >= 4 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">Best: ${saved.score}/${saved.total}</span>`
+      : `<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">Not taken</span>`;
+
+    return `
+      <div onclick="openTopicQuiz('${q.id}')" class="cursor-pointer bg-white rounded-3xl p-5 shadow-sm border-2 ${activeQuizId === q.id ? 'border-indigo-500 ring-2 ring-indigo-100' : 'border-slate-200 hover:border-indigo-300'} transition flex flex-col justify-between gap-4">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-2xl">${q.icon}</span>
+            ${scoreBadge}
+          </div>
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">${q.badge}</div>
+          <h3 class="text-base font-extrabold text-slate-900 mt-0.5">${q.title}</h3>
+          <p class="text-xs text-slate-500 mt-1">5 quick easy questions</p>
+        </div>
+        <div class="text-xs font-bold text-indigo-600">Start Quiz →</div>
+      </div>
+    `;
+  }).join("");
+}
+
+function openTopicQuiz(id) {
+  activeQuizId = id;
+  topicQuizAnswers = {};
+  topicQuizGraded = false;
+  document.getElementById("quiz-workspace").classList.remove("hidden");
+  renderActiveTopicQuiz();
+  renderQuizSelector();
+  document.getElementById("quiz-workspace").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function closeQuiz() {
+  activeQuizId = null;
+  document.getElementById("quiz-workspace").classList.add("hidden");
+  renderQuizSelector();
+}
+
+function renderActiveTopicQuiz() {
+  const quiz = TOPIC_QUIZZES[activeQuizId];
+  document.getElementById("active-quiz-badge").textContent = quiz.badge;
+  document.getElementById("active-quiz-title").textContent = quiz.title;
+
+  const banner = document.getElementById("quiz-result-banner");
+  const submitBtn = document.getElementById("quiz-submit-btn");
+  const retakeBtn = document.getElementById("quiz-retake-btn");
+
+  if (!topicQuizGraded) {
+    banner.classList.add("hidden");
+    submitBtn.classList.remove("hidden");
+    retakeBtn.classList.add("hidden");
+  } else {
+    submitBtn.classList.add("hidden");
+    retakeBtn.classList.remove("hidden");
+  }
+
+  const letters = ["A", "B", "C", "D"];
+  document.getElementById("quiz-questions-container").innerHTML = quiz.questions.map((q, qi) => {
+    const picked = topicQuizAnswers[qi];
+    return `
+      <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+        <div class="font-bold text-slate-900">${qi + 1}. ${q.q}</div>
+        <div class="grid sm:grid-cols-2 gap-2.5">
+          ${q.options.map((opt, oi) => {
+            let cls = "bg-white border-slate-200 hover:border-indigo-400 text-slate-700";
+            if (topicQuizGraded) {
+              if (oi === q.correct) cls = "bg-emerald-50 border-emerald-500 text-emerald-950 font-bold";
+              else if (oi === picked && picked !== q.correct) cls = "bg-rose-50 border-rose-400 text-rose-900";
+              else cls = "bg-white border-slate-200 text-slate-400";
+            } else if (picked === oi) {
+              cls = "bg-indigo-50 border-indigo-600 text-indigo-950 font-bold ring-2 ring-indigo-100";
+            }
+            return `
+              <button onclick="selectTopicOption(${qi}, ${oi})" ${topicQuizGraded ? "disabled" : ""} class="text-left p-3 rounded-xl border-2 text-sm transition flex items-center gap-2.5 ${cls}">
+                <span class="w-6 h-6 rounded-lg bg-slate-100 flex items-center justify-center text-xs font-extrabold shrink-0">${letters[oi]}</span>
+                <span>${opt}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+        ${topicQuizGraded ? `
+          <div class="text-xs p-3 rounded-xl ${picked === q.correct ? 'bg-emerald-100/70 text-emerald-900' : 'bg-amber-100/70 text-amber-950'}">
+            <strong>${picked === q.correct ? '✓ Correct!' : '💡 Explanation:'}</strong> ${q.exp}
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }).join("");
+}
+
+function selectTopicOption(qi, oi) {
+  if (topicQuizGraded) return;
+  topicQuizAnswers[qi] = oi;
+  renderActiveTopicQuiz();
+}
+
+function submitTopicQuiz() {
+  const quiz = TOPIC_QUIZZES[activeQuizId];
+  let score = 0;
+  quiz.questions.forEach((q, qi) => {
+    if (topicQuizAnswers[qi] === q.correct) score++;
+  });
+  topicQuizGraded = true;
+
+  const prev = state.quizScores[activeQuizId];
+  if (!prev || score >= prev.score) {
+    state.quizScores[activeQuizId] = { score, total: quiz.questions.length };
+  }
+  saveState();
+
+  const pct = Math.round((score / quiz.questions.length) * 100);
+  const banner = document.getElementById("quiz-result-banner");
+  banner.classList.remove("hidden");
+  banner.className = pct >= 80
+    ? "rounded-2xl p-5 border-2 bg-emerald-50 border-emerald-300 text-emerald-950"
+    : "rounded-2xl p-5 border-2 bg-amber-50 border-amber-300 text-amber-950";
+  banner.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <div class="text-lg font-extrabold">Score: ${score} / ${quiz.questions.length} (${pct}%) ${pct === 100 ? '🏆 Perfect!' : pct >= 80 ? '🌟 Awesome job!' : '💪 Review the explanations below!'}</div>
+        <div class="text-xs opacity-80 mt-0.5">Scroll down to review every answer.</div>
+      </div>
+    </div>
+  `;
+
+  renderActiveTopicQuiz();
+  banner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function retakeTopicQuiz() {
+  topicQuizAnswers = {};
+  topicQuizGraded = false;
+  renderActiveTopicQuiz();
+}
+
+/* ==========================================================================
+   FLASHCARDS & SPEED VOCAB DRILL
+   ========================================================================== */
+let fcFilter = "all";
+let fcDeck = [...FLASHCARDS];
+let fcIndex = 0;
+
+function setFlashcardFilter(filter) {
+  fcFilter = filter;
+  fcDeck = filter === "all" ? [...FLASHCARDS] : FLASHCARDS.filter(c => c.cat === filter);
+  fcIndex = 0;
+  document.getElementById("flashcard-el").classList.remove("flipped");
+  renderFlashcardUI();
+}
+
+function shuffleFlashcards() {
+  for (let i = fcDeck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+  }
+  fcIndex = 0;
+  document.getElementById("flashcard-el").classList.remove("flipped");
+  renderFlashcardUI();
+}
+
+function renderFlashcardUI() {
+  document.querySelectorAll(".fc-filter-btn").forEach(btn => {
+    const active = btn.dataset.fcFilter === fcFilter;
+    btn.className = active
+      ? "fc-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition bg-slate-900 text-white"
+      : "fc-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition bg-white border border-slate-200 text-slate-600 hover:bg-slate-100";
+  });
+
+  const card = fcDeck[fcIndex];
+  document.getElementById("fc-counter").textContent = `Card ${fcIndex + 1} of ${fcDeck.length}`;
+  document.getElementById("fc-mastered-count").textContent = `${state.flashcards.mastered.length} / ${FLASHCARDS.length} Mastered`;
+
+  const isMastered = state.flashcards.mastered.includes(card.id);
+  document.getElementById("fc-front-cat").textContent = (card.cat === "vocab" ? "Courtroom Vocabulary" : "Jurors & Clues") + (isMastered ? " • ✓ Mastered" : "");
+  document.getElementById("fc-front-text").textContent = card.front;
+  document.getElementById("fc-back-text").textContent = card.back;
+  document.getElementById("fc-back-tip").textContent = "💡 " + card.tip;
+}
+
+function flipCurrentCard() {
+  document.getElementById("flashcard-el").classList.toggle("flipped");
+}
+
+function nextCard() {
+  document.getElementById("flashcard-el").classList.remove("flipped");
+  fcIndex = (fcIndex + 1) % fcDeck.length;
+  setTimeout(renderFlashcardUI, 120);
+}
+
+function prevCard() {
+  document.getElementById("flashcard-el").classList.remove("flipped");
+  fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+  setTimeout(renderFlashcardUI, 120);
+}
+
+function markCard(status) {
+  const card = fcDeck[fcIndex];
+  if (status === "mastered") {
+    if (!state.flashcards.mastered.includes(card.id)) state.flashcards.mastered.push(card.id);
+    state.flashcards.review = state.flashcards.review.filter(id => id !== card.id);
+  } else {
+    state.flashcards.mastered = state.flashcards.mastered.filter(id => id !== card.id);
+    if (!state.flashcards.review.includes(card.id)) state.flashcards.review.push(card.id);
+  }
+  saveState();
+  nextCard();
+}
+
+// Speed Vocab Drill
+let drillStreak = 0;
+let currentDrillCard = null;
+let drillLocked = false;
+
+function loadNextDrill() {
+  drillLocked = false;
+  document.getElementById("drill-feedback").classList.add("hidden");
+  const pool = [...FLASHCARDS];
+  currentDrillCard = pool[Math.floor(Math.random() * pool.length)];
+
+  // Pick 3 distractors
+  const others = pool.filter(c => c.id !== currentDrillCard.id).sort(() => Math.random() - 0.5).slice(0, 3);
+  const choices = [currentDrillCard, ...others].sort(() => Math.random() - 0.5);
+
+  document.getElementById("drill-prompt").textContent = `"${currentDrillCard.back}"`;
+  document.getElementById("drill-options").innerHTML = choices.map(c => `
+    <button onclick="answerDrill('${c.id}', this)" class="drill-opt-btn p-3.5 rounded-xl bg-white border-2 border-slate-200 hover:border-indigo-500 font-bold text-sm text-slate-800 transition text-left">
+      ${c.front}
+    </button>
+  `).join("");
+}
+
+function answerDrill(chosenId, btnEl) {
+  if (drillLocked) return;
+  drillLocked = true;
+  const fb = document.getElementById("drill-feedback");
+  fb.classList.remove("hidden");
+
+  if (chosenId === currentDrillCard.id) {
+    drillStreak++;
+    btnEl.classList.add("bg-emerald-50", "border-emerald-500", "text-emerald-900");
+    fb.className = "text-sm font-bold px-4 py-2.5 rounded-xl bg-emerald-100 text-emerald-900";
+    fb.textContent = "✓ Nice! Loading next one...";
+  } else {
+    drillStreak = 0;
+    btnEl.classList.add("bg-rose-50", "border-rose-400", "text-rose-900");
+    fb.className = "text-sm font-bold px-4 py-2.5 rounded-xl bg-amber-100 text-amber-950";
+    fb.textContent = `✗ That one was "${currentDrillCard.front}". Loading next one...`;
+  }
+  document.getElementById("drill-streak").textContent = drillStreak;
+  setTimeout(loadNextDrill, 1150);
+}
+
+/* ==========================================================================
+   FULL FINAL PRACTICE EXAM (25 QUESTIONS)
+   ========================================================================== */
+function renderFullExam() {
+  const answers = state.exam.lastAnswers || {};
+  const submitted = state.exam.submitted;
+  const letters = ["A", "B", "C", "D"];
+
+  const answeredCount = Object.keys(answers).length;
+  document.getElementById("exam-answered-count").textContent = `${answeredCount} / ${FINAL_EXAM_QUESTIONS.length}`;
+
+  const submitBtn = document.getElementById("exam-submit-btn");
+  const retakeBtn = document.getElementById("exam-retake-btn");
+  const footerStatus = document.getElementById("exam-footer-status");
+
+  if (submitted) {
+    submitBtn.classList.add("hidden");
+    retakeBtn.classList.remove("hidden");
+    footerStatus.textContent = "Exam graded! Review your answers above or retake for a higher score.";
+    renderExamReport();
+  } else {
+    submitBtn.classList.remove("hidden");
+    retakeBtn.classList.add("hidden");
+    document.getElementById("exam-report").classList.add("hidden");
+    const left = FINAL_EXAM_QUESTIONS.length - answeredCount;
+    footerStatus.textContent = left === 0
+      ? "All 25 answered! Ready to submit! 🚀"
+      : `${answeredCount} of 25 answered (${left} left)`;
+  }
+
+  document.getElementById("exam-questions-list").innerHTML = FINAL_EXAM_QUESTIONS.map((q, qi) => {
+    const picked = answers[qi];
+    return `
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border ${submitted ? (picked === q.correct ? 'border-emerald-300' : 'border-rose-300') : 'border-slate-200'} space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">${q.topic}</span>
+          ${submitted ? `<span class="text-xs font-extrabold ${picked === q.correct ? 'text-emerald-600' : 'text-rose-600'}">${picked === q.correct ? '✓ Correct' : '✗ Missed'}</span>` : ""}
+        </div>
+        <h4 class="font-bold text-base sm:text-lg text-slate-900">${qi + 1}. ${q.q}</h4>
+        <div class="grid sm:grid-cols-2 gap-2.5">
+          ${q.options.map((opt, oi) => {
+            let cls = "bg-slate-50 border-slate-200 hover:border-indigo-400 text-slate-800";
+            if (submitted) {
+              if (oi === q.correct) cls = "bg-emerald-50 border-emerald-500 text-emerald-950 font-bold";
+              else if (oi === picked && picked !== q.correct) cls = "bg-rose-50 border-rose-400 text-rose-900";
+              else cls = "bg-slate-50 border-slate-200 text-slate-400";
+            } else if (picked === oi) {
+              cls = "bg-indigo-50 border-indigo-600 text-indigo-950 font-bold ring-2 ring-indigo-100";
+            }
+            return `
+              <button onclick="pickExamAnswer(${qi}, ${oi})" ${submitted ? "disabled" : ""} class="text-left p-3.5 rounded-xl border-2 text-sm transition flex items-center gap-2.5 ${cls}">
+                <span class="w-6 h-6 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-xs font-extrabold shrink-0">${letters[oi]}</span>
+                <span>${opt}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+        ${submitted ? `
+          <div class="text-xs sm:text-sm p-3.5 rounded-xl ${picked === q.correct ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-amber-50 text-amber-950 border border-amber-200'}">
+            <strong>Explanation:</strong> ${q.exp}
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }).join("");
+}
+
+function pickExamAnswer(qi, oi) {
+  if (state.exam.submitted) return;
+  state.exam.lastAnswers[qi] = oi;
+  saveState();
+  renderFullExam();
+}
+
+function submitFullExam() {
+  let score = 0;
+  FINAL_EXAM_QUESTIONS.forEach((q, qi) => {
+    if (state.exam.lastAnswers[qi] === q.correct) score++;
+  });
+  state.exam.submitted = true;
+  if (state.exam.bestScore === null || score > state.exam.bestScore) {
+    state.exam.bestScore = score;
+  }
+  saveState();
+  renderFullExam();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderExamReport() {
+  const report = document.getElementById("exam-report");
+  report.classList.remove("hidden");
+
+  let score = 0;
+  const topicTotals = {};
+  FINAL_EXAM_QUESTIONS.forEach((q, qi) => {
+    if (!topicTotals[q.topic]) topicTotals[q.topic] = { right: 0, total: 0 };
+    topicTotals[q.topic].total++;
+    if (state.exam.lastAnswers[qi] === q.correct) {
+      score++;
+      topicTotals[q.topic].right++;
+    }
+  });
+
+  const pct = Math.round((score / FINAL_EXAM_QUESTIONS.length) * 100);
+  let grade = "A+";
+  let cheer = "Unstoppable, Aiden! You are 100% ready to crush tomorrow's final! 🏆";
+  if (pct < 60) { grade = "Keep Practicing"; cheer = "Great warm-up! Review the explanations below and try once more—you'll jump way up!"; }
+  else if (pct < 70) { grade = "D+ / C-"; cheer = "You're getting close! Look at the missed questions below and retake it."; }
+  else if (pct < 80) { grade = "C+ / B-"; cheer = "Solid foundation! Review the few missed clues and you'll be in A territory."; }
+  else if (pct < 90) { grade = "B+"; cheer = "Awesome score, Aiden! You really know 12 Angry Men!"; }
+  else if (pct < 97) { grade = "A"; cheer = "Incredible work, Aiden! You're totally ready for tomorrow! 🌟"; }
+
+  report.innerHTML = `
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Final Practice Exam Report</div>
+        <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">You scored ${score} / ${FINAL_EXAM_QUESTIONS.length} (${pct}%) — ${grade}</h3>
+        <p class="text-sm text-slate-600 mt-1">${cheer}</p>
+      </div>
+      <button onclick="resetExam()" class="px-5 py-3 rounded-xl font-bold text-sm bg-indigo-600 hover:bg-indigo-700 text-white shadow shrink-0 transition">Retake Practice Exam ↻</button>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-2">
+      ${Object.entries(topicTotals).map(([topic, data]) => `
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+          <div class="text-[11px] font-bold text-slate-500 uppercase">${topic}</div>
+          <div class="text-base font-extrabold ${data.right === data.total ? 'text-emerald-600' : 'text-slate-800'} mt-0.5">${data.right}/${data.total}</div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+function resetExam() {
+  state.exam.lastAnswers = {};
+  state.exam.submitted = false;
+  saveState();
+  renderFullExam();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ==========================================================================
+   RESET PROGRESS MODAL
+   ========================================================================== */
+function openResetModal() {
+  const m = document.getElementById("reset-modal");
+  m.classList.remove("hidden");
+  m.classList.add("flex");
+}
+function closeResetModal() {
+  const m = document.getElementById("reset-modal");
+  m.classList.add("hidden");
+  m.classList.remove("flex");
+}
+function confirmResetProgress() {
+  state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+  wtPendingChoice = null;
+  activeQuizId = null;
+  drillStreak = 0;
+  document.getElementById("drill-streak").textContent = "0";
+  document.getElementById("quiz-workspace").classList.add("hidden");
+  saveState();
+  renderWalkthrough();
+  renderFlashcardUI();
+  renderFullExam();
+  closeResetModal();
+  switchTab("home");
+}
+
+/* ==========================================================================
+   INITIALIZE HUB
+   ========================================================================== */
+function init() {
+  switchTab("home");
+  switchUnit("plot");
+  renderVoteStage(0);
+  renderJuryTable();
+  renderWalkthrough();
+  renderQuizSelector();
+  renderFlashcardUI();
+  loadNextDrill();
+  renderFullExam();
+  updateAllStats();
+}
+
+init();
+</script>
+</body>
+</html>
