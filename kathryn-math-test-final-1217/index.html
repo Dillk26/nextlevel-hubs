@@ -1,0 +1,2432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kathryn's Algebra 1 Final Study Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background: #f8fafc;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+    .math-eq {
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: -0.02em;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.15em;
+      font-size: 0.85em;
+      line-height: 1.05;
+    }
+    .frac > span:first-child {
+      border-bottom: 2px solid currentColor;
+      padding: 0 0.25em 0.1em;
+    }
+    .frac > span:last-child {
+      padding: 0.1em 0.25em 0;
+    }
+    .term-x {
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 0.08rem 0.4rem;
+      border-radius: 0.4rem;
+      font-weight: 700;
+      border: 1px solid #bae6fd;
+    }
+    .term-c {
+      background: #ffe4e6;
+      color: #be123c;
+      padding: 0.08rem 0.4rem;
+      border-radius: 0.4rem;
+      font-weight: 700;
+      border: 1px solid #fecdd3;
+    }
+    .term-eq {
+      background: #fef3c7;
+      color: #b45309;
+      padding: 0.05rem 0.35rem;
+      border-radius: 0.4rem;
+      font-weight: 800;
+    }
+    .fade-in {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .pulse-soft {
+      animation: pulseSoft 2.4s ease-in-out infinite;
+    }
+    @keyframes pulseSoft {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.35); }
+      50% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('dashboard')">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white font-extrabold text-lg shadow-md shadow-indigo-200">
+          K
+        </div>
+        <div>
+          <div class="font-extrabold text-slate-900 leading-tight text-sm sm:text-base">Kathryn's Algebra 1 Hub</div>
+          <div class="text-xs text-slate-500 font-medium hidden sm:block">SpringBoard Final Study Guide • Visual Edition</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Overall Progress Pill -->
+        <div class="flex items-center gap-2 bg-indigo-50 border border-indigo-100 px-3 py-1.5 rounded-full">
+          <div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+          <span class="text-xs font-bold text-indigo-900" id="header-progress-text">0% Mastered</span>
+        </div>
+        <button onclick="openResetModal()" class="text-xs font-semibold text-slate-500 hover:text-rose-600 px-2.5 py-1.5 rounded-lg hover:bg-rose-50 transition" title="Reset saved progress">
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pb-2.5">
+      <nav class="flex gap-1.5 overflow-x-auto no-scrollbar py-0.5" id="main-nav">
+        <button data-tab="dashboard" onclick="switchTab('dashboard')" class="nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+          <span>🏠</span> Overview
+        </button>
+        <button data-tab="q2focus" onclick="switchTab('q2focus')" class="nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+          <span>⭐</span> Q2 Focus Lab
+        </button>
+        <button data-tab="visuals" onclick="switchTab('visuals')" class="nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+          <span>🎨</span> Visual Lessons
+        </button>
+        <button data-tab="walkthrough" onclick="switchTab('walkthrough')" class="nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+          <span>🧭</span> Step-by-Step (1–12)
+        </button>
+        <button data-tab="quizzes" onclick="switchTab('quizzes')" class="nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+          <span>⚡</span> Topic Quizzes
+        </button>
+        <button data-tab="final" onclick="switchTab('final')" class="nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+          <span>🏆</span> Final Practice Exam
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: DASHBOARD ==================== -->
+    <section id="tab-dashboard" class="tab-section space-y-6 fade-in">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 text-white p-6 sm:p-8 shadow-xl shadow-indigo-200/60">
+        <div class="relative z-10 grid md:grid-cols-3 gap-6 items-center">
+          <div class="md:col-span-2 space-y-3">
+            <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold tracking-wide uppercase">
+              <span>✨</span> Practice SpringBoard — Algebra 1 Study Guide
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              You've got this, Kathryn! Let's master every equation visually.
+            </h1>
+            <p class="text-indigo-100 text-sm sm:text-base max-w-xl">
+              Every question from your study guide is broken down with color-coded balance scales, algebra tiles, step-by-step walkthroughs, topic quizzes, and a full final exam simulator.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button onclick="switchTab('q2focus')" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold px-5 py-2.5 rounded-xl text-sm shadow-lg transition flex items-center gap-2 pulse-soft">
+                <span>⭐</span> Start Question 2 Spotlight
+              </button>
+              <button onclick="switchTab('walkthrough')" class="bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white font-bold px-5 py-2.5 rounded-xl text-sm transition flex items-center gap-2">
+                <span>🧭</span> Walk Through Q1–Q12
+              </button>
+            </div>
+          </div>
+
+          <!-- Progress Ring Card -->
+          <div class="bg-white/15 backdrop-blur-md rounded-2xl p-5 flex flex-col items-center justify-center text-center border border-white/20">
+            <svg class="w-28 h-28 -rotate-90" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="42" stroke="rgba(255,255,255,0.2)" stroke-width="10" fill="none" />
+              <circle id="dash-progress-ring" cx="50" cy="50" r="42" stroke="#34d399" stroke-width="10" stroke-linecap="round" fill="none" stroke-dasharray="263.89" stroke-dashoffset="263.89" class="transition-all duration-700" />
+            </svg>
+            <div class="-mt-20 mb-8">
+              <div class="text-2xl font-extrabold" id="dash-progress-pct">0%</div>
+              <div class="text-[11px] text-indigo-100 font-semibold uppercase tracking-wider">Ready</div>
+            </div>
+            <div class="text-xs text-indigo-50 font-medium" id="dash-progress-sub">0 of 38 checkpoints complete</div>
+          </div>
+        </div>
+        <!-- Decorative SVG Circles -->
+        <svg class="absolute right-0 bottom-0 opacity-10 w-64 h-64 pointer-events-none" viewBox="0 0 200 200">
+          <circle cx="150" cy="150" r="120" fill="white" />
+          <circle cx="180" cy="60" r="50" fill="white" />
+        </svg>
+      </div>
+
+      <!-- Featured Tutor Priority Banner: Question 2 -->
+      <div class="rounded-2xl bg-gradient-to-r from-amber-50 via-orange-50 to-rose-50 border-2 border-amber-300 p-5 sm:p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-amber-400 text-slate-900 flex items-center justify-center text-2xl font-extrabold shrink-0 shadow-sm">
+            Q2
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800 bg-amber-200/80 px-2.5 py-0.5 rounded-full">Tutor Focus Area</span>
+              <span class="text-xs font-semibold text-slate-500">Combining Like Terms + Negative Fraction Result</span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1 flex flex-wrap items-center gap-2">
+              Spotlight on Question 2:
+              <span class="math-eq bg-white px-3 py-0.5 rounded-lg border border-amber-200 text-indigo-700">3x − 5 + 2x = −8</span>
+            </h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Use the interactive algebra-tile balance scale, spot the #1 mistake students make on this exact problem, and try 4 quick clone drills!
+            </p>
+          </div>
+        </div>
+        <button onclick="switchTab('q2focus')" class="shrink-0 bg-slate-900 hover:bg-slate-800 text-white font-bold px-5 py-3 rounded-xl text-sm transition w-full md:w-auto text-center">
+          Open Q2 Visual Lab →
+        </button>
+      </div>
+
+      <!-- Color Code Legend -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="text-sm font-bold text-slate-700">🎨 Your Visual Color Key (Used Everywhere):</div>
+        <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+          <span class="flex items-center gap-1.5"><span class="term-x">3x</span> Variable Terms (x-family)</span>
+          <span class="flex items-center gap-1.5"><span class="term-c">−5</span> Constant Numbers</span>
+          <span class="flex items-center gap-1.5"><span class="term-eq">=</span> Balance Center</span>
+        </div>
+      </div>
+
+      <!-- 4 Module Cards -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div onclick="switchTab('visuals')" class="cursor-pointer group bg-white rounded-2xl border border-slate-200 p-5 hover:border-indigo-400 hover:shadow-md transition">
+          <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition">🎨</div>
+          <h3 class="font-extrabold text-slate-900">Visual Lessons</h3>
+          <p class="text-xs text-slate-500 mt-1">5 color-coded visual guides with balance scales, rainbow arrows &amp; ticket bars.</p>
+          <div class="mt-4 flex items-center justify-between text-xs font-bold text-sky-600">
+            <span id="stat-visuals">5 topics ready</span>
+            <span>Explore →</span>
+          </div>
+        </div>
+
+        <div onclick="switchTab('walkthrough')" class="cursor-pointer group bg-white rounded-2xl border border-slate-200 p-5 hover:border-indigo-400 hover:shadow-md transition">
+          <div class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition">🧭</div>
+          <h3 class="font-extrabold text-slate-900">Q1–Q12 Walkthrough</h3>
+          <p class="text-xs text-slate-500 mt-1">Every question from your SpringBoard worksheet, interactive step by step.</p>
+          <div class="mt-4 flex items-center justify-between text-xs font-bold text-indigo-600">
+            <span id="stat-walkthrough">0 / 12 solved</span>
+            <span>Practice →</span>
+          </div>
+        </div>
+
+        <div onclick="switchTab('quizzes')" class="cursor-pointer group bg-white rounded-2xl border border-slate-200 p-5 hover:border-indigo-400 hover:shadow-md transition">
+          <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition">⚡</div>
+          <h3 class="font-extrabold text-slate-900">Topic Quizzes</h3>
+          <p class="text-xs text-slate-500 mt-1">5 targeted mini-tests (20 fresh questions) with instant grading &amp; steps.</p>
+          <div class="mt-4 flex items-center justify-between text-xs font-bold text-emerald-600">
+            <span id="stat-quizzes">0 / 5 completed</span>
+            <span>Quiz Me →</span>
+          </div>
+        </div>
+
+        <div onclick="switchTab('final')" class="cursor-pointer group bg-white rounded-2xl border border-slate-200 p-5 hover:border-indigo-400 hover:shadow-md transition">
+          <div class="w-11 h-11 rounded-xl bg-fuchsia-100 text-fuchsia-600 flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition">🏆</div>
+          <h3 class="font-extrabold text-slate-900">Full Final Exam</h3>
+          <p class="text-xs text-slate-500 mt-1">12-question exam simulator mirroring your exact SpringBoard format.</p>
+          <div class="mt-4 flex items-center justify-between text-xs font-bold text-fuchsia-600">
+            <span id="stat-final">Not taken yet</span>
+            <span>Take Exam →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Study Guide Question Map -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="font-extrabold text-slate-900 text-base sm:text-lg">Your 12-Question Study Guide Map</h3>
+            <p class="text-xs text-slate-500">Click any question to jump directly into its interactive step-by-step walkthrough.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3" id="dashboard-qmap"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: QUESTION 2 FOCUS LAB ==================== -->
+    <section id="tab-q2focus" class="tab-section hidden space-y-6 fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center gap-1.5 bg-amber-100 text-amber-800 font-extrabold text-xs px-3 py-1 rounded-full uppercase tracking-wider">⭐ Tutor Spotlight • Visual Deep Dive</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Mastering Question 2: <span class="math-eq text-indigo-700">3x − 5 + 2x = −8</span></h2>
+          <p class="text-sm text-slate-600 mt-1">Walk through the balance scale step by step so combining like terms and negative fractions feel effortless.</p>
+        </div>
+      </div>
+
+      <!-- Interactive Q2 Visual Stepper -->
+      <div class="bg-white rounded-3xl border-2 border-indigo-100 shadow-sm overflow-hidden">
+        <!-- Step Selector Bar -->
+        <div class="bg-slate-50 border-b border-slate-200 p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-1.5" id="q2-step-buttons"></div>
+          <div class="flex items-center gap-2">
+            <button onclick="changeQ2Step(-1)" id="q2-prev-btn" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-40">← Back</button>
+            <button onclick="changeQ2Step(1)" id="q2-next-btn" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 disabled:opacity-40">Next Step →</button>
+          </div>
+        </div>
+
+        <!-- Visual Canvas & Explanation -->
+        <div class="p-5 sm:p-7 grid lg:grid-cols-12 gap-6 items-center">
+          <!-- Left: Dynamic SVG Balance & Tiles -->
+          <div class="lg:col-span-7 bg-gradient-to-b from-slate-50 to-indigo-50/40 rounded-2xl border border-slate-200 p-4 flex flex-col items-center justify-center min-h-[300px]" id="q2-svg-stage">
+          </div>
+
+          <!-- Right: Step Details -->
+          <div class="lg:col-span-5 space-y-4" id="q2-step-info">
+          </div>
+        </div>
+      </div>
+
+      <!-- Number Line Visual for -8 + 5 = -3 -->
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center font-extrabold text-sm">1</span>
+            <h3 class="font-extrabold text-slate-900">Trap #1: Same Side vs. Opposite Side!</h3>
+          </div>
+          <p class="text-sm text-slate-600">
+            In <span class="math-eq font-bold">3x − 5 + 2x = −8</span>, both <span class="term-x">3x</span> and <span class="term-x">+2x</span> are already on the <strong>SAME left side</strong> of the equals sign!
+          </p>
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <div class="bg-rose-50 border border-rose-200 rounded-xl p-3">
+              <div class="text-xs font-extrabold text-rose-700 mb-1">❌ Common Mistake</div>
+              <div class="math-eq text-xs text-slate-700">3x − 2x = x</div>
+              <div class="text-[11px] text-rose-600 mt-1">Don't subtract 2x! You only do opposites when crossing the "=" bridge.</div>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+              <div class="text-xs font-extrabold text-emerald-700 mb-1">✅ Pro Move</div>
+              <div class="math-eq text-xs text-slate-700">3x + 2x = 5x</div>
+              <div class="text-[11px] text-emerald-700 mt-1">Same side = team up! 3 x-tiles plus 2 x-tiles makes 5 x-tiles.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-extrabold text-sm">2</span>
+            <h3 class="font-extrabold text-slate-900">Trap #2: Seeing <span class="math-eq">−8 + 5 = −3</span> Clearly</h3>
+          </div>
+          <p class="text-sm text-slate-600">
+            Adding <span class="font-bold text-emerald-600">+5</span> always moves <strong>5 hops to the RIGHT</strong> on the number line (closer to zero!).
+          </p>
+          <!-- Number line SVG -->
+          <svg viewBox="0 0 420 105" class="w-full h-auto">
+            <line x1="20" y1="68" x2="400" y2="68" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+            <polygon points="404,68 395,63 395,73" fill="#94a3b8"/>
+            <polygon points="16,68 25,63 25,73" fill="#94a3b8"/>
+            <!-- Ticks from -10 to 0 -->
+            <g font-family="JetBrains Mono, monospace" font-size="11" fill="#475569" text-anchor="middle">
+              <line x1="40" y1="62" x2="40" y2="74" stroke="#94a3b8" stroke-width="2"/><text x="40" y="92">-10</text>
+              <line x1="74" y1="62" x2="74" y2="74" stroke="#94a3b8" stroke-width="2"/><text x="74" y="92">-9</text>
+              <line x1="108" y1="62" x2="108" y2="74" stroke="#e11d48" stroke-width="3"/><text x="108" y="92" fill="#e11d48" font-weight="700">-8</text>
+              <line x1="142" y1="62" x2="142" y2="74" stroke="#94a3b8" stroke-width="2"/><text x="142" y="92">-7</text>
+              <line x1="176" y1="62" x2="176" y2="74" stroke="#94a3b8" stroke-width="2"/><text x="176" y="92">-6</text>
+              <line x1="210" y1="62" x2="210" y2="74" stroke="#94a3b8" stroke-width="2"/><text x="210" y="92">-5</text>
+              <line x1="244" y1="62" x2="244" y2="74" stroke="#94a3b8" stroke-width="2"/><text x="244" y="92">-4</text>
+              <line x1="278" y1="62" x2="278" y2="74" stroke="#10b981" stroke-width="3"/><text x="278" y="92" fill="#059669" font-weight="700">-3</text>
+              <line x1="312" y1="62" x2="312" y2="74" stroke="#94a3b8" stroke-width="2"/><text x="312" y="92">-2</text>
+              <line x1="346" y1="62" x2="346" y2="74" stroke="#94a3b8" stroke-width="2"/><text x="346" y="92">-1</text>
+              <line x1="380" y1="62" x2="380" y2="74" stroke="#334155" stroke-width="2.5"/><text x="380" y="92" font-weight="700">0</text>
+            </g>
+            <!-- Jump arc from -8 (108) to -3 (278) -->
+            <path d="M 108 58 Q 193 10 274 54" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="5,3"/>
+            <polygon points="278,58 267,55 273,46" fill="#10b981"/>
+            <rect x="163" y="12" width="60" height="22" rx="11" fill="#10b981"/>
+            <text x="193" y="27" text-anchor="middle" fill="white" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800">+5 right</text>
+            <circle cx="108" cy="68" r="5" fill="#e11d48"/>
+            <circle cx="278" cy="68" r="6" fill="#10b981"/>
+          </svg>
+          <p class="text-xs text-slate-500">
+            And remember: getting a fraction like <span class="math-eq font-bold text-indigo-700">x = −3/5</span> (or <span class="math-eq font-bold">−0.6</span>) does <strong>NOT</strong> mean you made a mistake! Fractions are real answers on Algebra 1 tests.
+          </p>
+        </div>
+      </div>
+
+      <!-- Q2 Clone Drills -->
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">🎯 Q2 Clone Drills (Try 4 Just Like Question 2!)</h3>
+            <p class="text-xs text-slate-500">Accepts fractions (like <span class="math-eq">-1/2</span>) or decimals (like <span class="math-eq">-0.5</span>).</p>
+          </div>
+          <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700" id="q2-drill-score">0 / 4 Mastered</span>
+        </div>
+        <div class="grid md:grid-cols-2 gap-4" id="q2-drills-container"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: VISUAL LESSONS ==================== -->
+    <section id="tab-visuals" class="tab-section hidden space-y-6 fade-in">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">🎨 Visual Algebra 1 Playbook</h2>
+        <p class="text-sm text-slate-600 mt-1">All 5 topics from your SpringBoard Study Guide explained with clean diagrams and zero fluff.</p>
+      </div>
+
+      <!-- Topic 1: Two-Step & Fraction Bars -->
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 font-extrabold flex items-center justify-center">01</span>
+            <div>
+              <h3 class="font-extrabold text-lg text-slate-900">Two-Step &amp; Fraction-Bar Equations</h3>
+              <p class="text-xs text-slate-500">Covers Study Guide Questions 1 &amp; 4</p>
+            </div>
+          </div>
+          <button onclick="jumpToWalkthrough(0)" class="text-xs font-bold text-indigo-600 hover:underline">Try Q1 &amp; Q4 →</button>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-5 items-center">
+          <!-- Visual 1A: SADMEP Reverse Ladder -->
+          <div class="bg-sky-50/70 rounded-2xl border border-sky-100 p-4">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-sky-800 mb-2">Example Q1: <span class="math-eq">2x − 6 = 16</span> (Reverse PEMDAS)</div>
+            <svg viewBox="0 0 380 175" class="w-full h-auto">
+              <!-- Box 1 -->
+              <rect x="12" y="12" width="160" height="44" rx="10" fill="white" stroke="#0284c7" stroke-width="2"/>
+              <text x="92" y="30" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10" font-weight="800" fill="#0369a1">STEP 1: Undo −6</text>
+              <text x="92" y="47" text-anchor="middle" font-family="JetBrains Mono" font-size="13" font-weight="700" fill="#0f172a">Add +6 to both sides</text>
+              <!-- Arrow -->
+              <path d="M 176 34 L 204 34" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrowSky)"/>
+              <rect x="208" y="12" width="158" height="44" rx="10" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.5"/>
+              <text x="287" y="39" text-anchor="middle" font-family="JetBrains Mono" font-size="15" font-weight="700" fill="#0c4a6e">2x = 22</text>
+
+              <!-- Down arrow -->
+              <path d="M 287 58 L 287 86" stroke="#0284c7" stroke-width="2.5"/>
+              <polygon points="287,92 281,82 293,82" fill="#0284c7"/>
+
+              <!-- Box 2 -->
+              <rect x="12" y="96" width="160" height="48" rx="10" fill="white" stroke="#10b981" stroke-width="2"/>
+              <text x="92" y="114" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10" font-weight="800" fill="#047857">STEP 2: Undo ×2</text>
+              <text x="92" y="132" text-anchor="middle" font-family="JetBrains Mono" font-size="13" font-weight="700" fill="#0f172a">Divide both sides by 2</text>
+              <path d="M 176 120 L 204 120" stroke="#10b981" stroke-width="2.5"/>
+              <polygon points="208,120 199,115 199,125" fill="#10b981"/>
+              <rect x="208" y="96" width="158" height="48" rx="10" fill="#d1fae5" stroke="#10b981" stroke-width="2"/>
+              <text x="287" y="126" text-anchor="middle" font-family="JetBrains Mono" font-size="18" font-weight="800" fill="#065f46">x = 11 ✓</text>
+
+              <defs>
+                <marker id="arrowSky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#0284c7" />
+                </marker>
+              </defs>
+            </svg>
+          </div>
+
+          <!-- Visual 1B: Fraction Bar Prison Break (Q4) -->
+          <div class="bg-indigo-50/70 rounded-2xl border border-indigo-100 p-4">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-800 mb-2">Example Q4: <span class="math-eq">(x − 3) / 5 = 8</span> ("Free the Top First!")</div>
+            <svg viewBox="0 0 380 175" class="w-full h-auto">
+              <!-- Fraction group -->
+              <rect x="18" y="18" width="94" height="34" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,2"/>
+              <text x="65" y="40" text-anchor="middle" font-family="JetBrains Mono" font-size="15" font-weight="700" fill="#92400e">x − 3</text>
+              <line x1="20" y1="60" x2="110" y2="60" stroke="#1e293b" stroke-width="3"/>
+              <text x="65" y="82" text-anchor="middle" font-family="JetBrains Mono" font-size="16" font-weight="800" fill="#4f46e5">5</text>
+              <text x="132" y="65" text-anchor="middle" font-family="JetBrains Mono" font-size="18" font-weight="800" fill="#475569">=</text>
+              <text x="160" y="65" text-anchor="middle" font-family="JetBrains Mono" font-size="18" font-weight="800" fill="#0f172a">8</text>
+
+              <!-- Callout -->
+              <rect x="195" y="18" width="172" height="58" rx="10" fill="white" stroke="#6366f1" stroke-width="2"/>
+              <text x="281" y="38" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10.5" font-weight="800" fill="#4338ca">1. Multiply BOTH sides by 5</text>
+              <text x="281" y="55" text-anchor="middle" font-family="JetBrains Mono" font-size="13" font-weight="700" fill="#0f172a">x − 3 = 8 × 5 = 40</text>
+              <text x="281" y="69" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9.5" fill="#64748b">(The /5 cancels out!)</text>
+
+              <!-- Step 2 -->
+              <rect x="195" y="96" width="172" height="58" rx="10" fill="#d1fae5" stroke="#10b981" stroke-width="2"/>
+              <text x="281" y="116" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10.5" font-weight="800" fill="#065f46">2. Add +3 to BOTH sides</text>
+              <text x="281" y="138" text-anchor="middle" font-family="JetBrains Mono" font-size="16" font-weight="800" fill="#064e3b">x = 43 ✓</text>
+
+              <text x="90" y="128" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10.5" font-weight="700" fill="#b45309">The big fraction bar acts</text>
+              <text x="90" y="143" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10.5" font-weight="700" fill="#b45309">like invisible parentheses!</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Topic 2: Combining Like Terms (Links to Q2 Focus) -->
+      <div class="bg-gradient-to-r from-amber-50 to-orange-50/60 rounded-3xl border-2 border-amber-200 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-amber-400 text-slate-900 font-extrabold flex items-center justify-center">02</span>
+            <div>
+              <h3 class="font-extrabold text-lg text-slate-900">Combining Like Terms on the Same Side ⭐</h3>
+              <p class="text-xs text-slate-600">Covers Study Guide Question 2 (Your Priority Focus!)</p>
+            </div>
+          </div>
+          <button onclick="switchTab('q2focus')" class="bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-extrabold px-4 py-2 rounded-xl transition">Open Full Q2 Visual Lab →</button>
+        </div>
+        <div class="bg-white rounded-2xl border border-amber-200 p-4 flex flex-col sm:flex-row items-center justify-around gap-4">
+          <div class="text-center">
+            <div class="text-xs font-bold text-slate-500 uppercase mb-1">1. Spot Like Families</div>
+            <div class="math-eq text-lg flex items-center gap-1.5 justify-center">
+              <span class="term-x">3x</span>
+              <span class="term-c">−5</span>
+              <span class="term-x">+2x</span>
+              <span class="term-eq">=</span>
+              <span class="term-c">−8</span>
+            </div>
+          </div>
+          <div class="text-2xl text-amber-500 font-extrabold">→</div>
+          <div class="text-center">
+            <div class="text-xs font-bold text-slate-500 uppercase mb-1">2. Combine Blue with Blue</div>
+            <div class="math-eq text-lg flex items-center gap-1.5 justify-center">
+              <span class="term-x">5x</span>
+              <span class="term-c">−5</span>
+              <span class="term-eq">=</span>
+              <span class="term-c">−8</span>
+            </div>
+          </div>
+          <div class="text-2xl text-amber-500 font-extrabold">→</div>
+          <div class="text-center">
+            <div class="text-xs font-bold text-slate-500 uppercase mb-1">3. Solve (+5, then ÷5)</div>
+            <div class="math-eq text-lg font-extrabold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-xl border border-emerald-200">
+              x = −3/5
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Topic 3: Distributive Property & Variables on Both Sides -->
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-violet-100 text-violet-700 font-extrabold flex items-center justify-center">03</span>
+            <div>
+              <h3 class="font-extrabold text-lg text-slate-900">Distributive Property &amp; Variables on Both Sides</h3>
+              <p class="text-xs text-slate-500">Covers Study Guide Questions 3, 5 &amp; 6</p>
+            </div>
+          </div>
+          <button onclick="jumpToWalkthrough(4)" class="text-xs font-bold text-indigo-600 hover:underline">Try Q3, Q5 &amp; Q6 →</button>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-5 items-center">
+          <!-- Rainbow Distribution SVG for Q5 -->
+          <div class="bg-violet-50/70 rounded-2xl border border-violet-100 p-4">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-violet-800 mb-2">Watch Out for the Sneaky Negative! (Q5)</div>
+            <svg viewBox="0 0 380 165" class="w-full h-auto">
+              <text x="45" y="72" font-family="JetBrains Mono" font-size="20" font-weight="700" fill="#0369a1">4x</text>
+              <!-- Highlighted -1 -->
+              <rect x="82" y="48" width="38" height="32" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+              <text x="101" y="70" text-anchor="middle" font-family="JetBrains Mono" font-size="18" font-weight="800" fill="#be123c">−1</text>
+              <text x="128" y="72" font-family="JetBrains Mono" font-size="20" font-weight="700" fill="#0f172a">( 3  −  7x )</text>
+
+              <!-- Rainbow Arcs -->
+              <path d="M 101 46 Q 128 8 153 46" fill="none" stroke="#e11d48" stroke-width="2.5"/>
+              <polygon points="154,48 147,40 157,38" fill="#e11d48"/>
+              <path d="M 101 46 Q 165 -6 226 46" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+              <polygon points="228,48 219,43 226,36" fill="#7c3aed"/>
+
+              <text x="101" y="102" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10" font-weight="800" fill="#be123c">Invisible −1!</text>
+
+              <!-- Result bar -->
+              <rect x="20" y="114" width="340" height="40" rx="10" fill="white" stroke="#a78bfa" stroke-width="2"/>
+              <text x="190" y="139" text-anchor="middle" font-family="JetBrains Mono" font-size="15" font-weight="700" fill="#0f172a">
+                4x <tspan fill="#e11d48">− 3</tspan> <tspan fill="#7c3aed">+ 7x</tspan>  →  <tspan fill="#0369a1">11x − 3</tspan>
+              </text>
+            </svg>
+            <p class="text-xs text-slate-600 mt-1">A minus sign in front of parentheses flips <strong>EVERY</strong> sign inside: <span class="math-eq font-bold">−(3 − 7x)</span> becomes <span class="math-eq font-bold text-violet-700">−3 + 7x</span>!</p>
+          </div>
+
+          <!-- 4-Step Golden Checklist -->
+          <div class="space-y-2.5">
+            <div class="text-sm font-extrabold text-slate-800">Your 4-Step Multi-Step Checklist ("D-C-M-S"):</div>
+            <div class="flex items-center gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+              <span class="w-7 h-7 rounded-lg bg-violet-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0">D</span>
+              <div class="text-xs"><strong class="text-slate-900">Distribute</strong> to clear all parentheses first (watch negative signs!).</div>
+            </div>
+            <div class="flex items-center gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+              <span class="w-7 h-7 rounded-lg bg-amber-500 text-white font-extrabold text-xs flex items-center justify-center shrink-0">C</span>
+              <div class="text-xs"><strong class="text-slate-900">Combine</strong> like terms on each side separately (just like Q2!).</div>
+            </div>
+            <div class="flex items-center gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+              <span class="w-7 h-7 rounded-lg bg-sky-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0">M</span>
+              <div class="text-xs"><strong class="text-slate-900">Move</strong> x-terms to one side, constants to the other (do the opposite!).</div>
+            </div>
+            <div class="flex items-center gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+              <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0">S</span>
+              <div class="text-xs"><strong class="text-slate-900">Solve</strong> by dividing to isolate <span class="math-eq font-bold">x</span>, and simplify your fraction!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Topic 4: Fraction Equations -->
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 font-extrabold flex items-center justify-center">04</span>
+            <div>
+              <h3 class="font-extrabold text-lg text-slate-900">Taming Fraction Equations ("Fraction Buster")</h3>
+              <p class="text-xs text-slate-500">Covers Study Guide Questions 7 &amp; 8</p>
+            </div>
+          </div>
+          <button onclick="jumpToWalkthrough(6)" class="text-xs font-bold text-indigo-600 hover:underline">Try Q7 &amp; Q8 →</button>
+        </div>
+
+        <div class="bg-emerald-50/70 rounded-2xl border border-emerald-200 p-4 sm:p-5">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 mb-3">Superpower Trick for Q8: Multiply EVERY Term by the LCD (15)!</div>
+          <div class="grid md:grid-cols-3 gap-4 items-center text-center">
+            <div class="bg-white rounded-xl p-3.5 border border-emerald-200">
+              <div class="text-[11px] font-bold text-slate-400 uppercase mb-1">Original (Denominators 3 &amp; 5)</div>
+              <div class="math-eq text-sm font-bold text-slate-800">
+                <span class="frac"><span>1</span><span>3</span></span>x + 9 = −5 − <span class="frac"><span>3</span><span>5</span></span>x
+              </div>
+              <div class="text-[11px] text-emerald-700 font-bold mt-2">LCD of 3 and 5 is 15!</div>
+            </div>
+            <div class="bg-white rounded-xl p-3.5 border border-emerald-200">
+              <div class="text-[11px] font-bold text-slate-400 uppercase mb-1">Multiply ALL 4 Terms by 15</div>
+              <div class="math-eq text-xs font-bold text-slate-800 space-y-1">
+                <div>15·(1/3)x = <span class="text-sky-700">5x</span> &nbsp;|&nbsp; 15·9 = <span class="text-rose-600">135</span></div>
+                <div>15·(−5) = <span class="text-rose-600">−75</span> &nbsp;|&nbsp; 15·(−3/5)x = <span class="text-sky-700">−9x</span></div>
+              </div>
+            </div>
+            <div class="bg-emerald-600 text-white rounded-xl p-3.5 shadow-sm">
+              <div class="text-[11px] font-bold text-emerald-100 uppercase mb-1">Zero Fractions Left!</div>
+              <div class="math-eq text-sm font-extrabold">5x + 135 = −75 − 9x</div>
+              <div class="math-eq text-xs text-emerald-100 mt-1">14x = −210 → <strong>x = −15 ✓</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Topic 5: Word Problems (Sydney's Track Meet) -->
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-fuchsia-100 text-fuchsia-700 font-extrabold flex items-center justify-center">05</span>
+            <div>
+              <h3 class="font-extrabold text-lg text-slate-900">Word Problem Blueprint: Ticket Sales</h3>
+              <p class="text-xs text-slate-500">Covers Study Guide Questions 9, 10, 11 &amp; 12 (Sydney's Track Meet)</p>
+            </div>
+          </div>
+          <button onclick="jumpToWalkthrough(8)" class="text-xs font-bold text-indigo-600 hover:underline">Try Q9–Q12 →</button>
+        </div>
+
+        <!-- Visual Tape Diagram SVG -->
+        <div class="bg-fuchsia-50/60 rounded-2xl border border-fuchsia-100 p-4">
+          <svg viewBox="0 0 640 165" class="w-full h-auto">
+            <!-- Total brace label -->
+            <text x="320" y="22" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="13" font-weight="800" fill="#86198f">TOTAL TICKETS SOLD = 220</text>
+            <path d="M 30 34 L 30 28 L 610 28 L 610 34" fill="none" stroke="#c026d3" stroke-width="2"/>
+
+            <!-- Student Bar -->
+            <rect x="30" y="42" width="315" height="62" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+            <text x="187" y="66" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="13" font-weight="800" fill="#0369a1">🎟️ Student Tickets: x</text>
+            <text x="187" y="88" text-anchor="middle" font-family="JetBrains Mono" font-size="12" font-weight="700" fill="#0c4a6e">$4 each → Money = 4x</text>
+
+            <!-- Adult Bar -->
+            <rect x="353" y="42" width="257" height="62" rx="12" fill="#fce7f3" stroke="#db2777" stroke-width="2.5"/>
+            <text x="481" y="66" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="13" font-weight="800" fill="#be185d">🎟️ Adult Tickets: 220 − x</text>
+            <text x="481" y="88" text-anchor="middle" font-family="JetBrains Mono" font-size="12" font-weight="700" fill="#831843">$5 each → Money = 5(220 − x)</text>
+
+            <!-- Equation Box -->
+            <rect x="110" y="118" width="420" height="36" rx="10" fill="white" stroke="#a21caf" stroke-width="2"/>
+            <text x="320" y="141" text-anchor="middle" font-family="JetBrains Mono" font-size="14" font-weight="800" fill="#0f172a">
+              <tspan fill="#0369a1">4x</tspan> + <tspan fill="#be185d">5(220 − x)</tspan> = <tspan fill="#059669">980</tspan>
+            </text>
+          </svg>
+          <p class="text-xs text-slate-600 text-center mt-2">
+            <strong>Memory Trick:</strong> Whenever you know the <em>Total</em> and call one part <span class="math-eq font-bold">x</span>, the other part is ALWAYS <span class="math-eq font-bold text-fuchsia-700">Total − x</span>!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: STEP-BY-STEP WALKTHROUGH (Q1-Q12) ==================== -->
+    <section id="tab-walkthrough" class="tab-section hidden space-y-5 fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">🧭 Step-by-Step Study Guide Walkthrough</h2>
+          <p class="text-sm text-slate-600 mt-1">All 12 questions from your SpringBoard worksheet. Try answering first, then reveal the visual step-by-step solution!</p>
+        </div>
+        <div class="text-xs font-extrabold bg-indigo-50 text-indigo-700 px-3.5 py-2 rounded-xl border border-indigo-100 self-start" id="wt-progress-badge">
+          0 / 12 Completed
+        </div>
+      </div>
+
+      <!-- Question Number Selector Pills -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-3 flex flex-wrap gap-2" id="wt-pills"></div>
+
+      <!-- Active Walkthrough Card -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden" id="wt-card"></div>
+
+      <!-- Prev / Next Navigation -->
+      <div class="flex items-center justify-between">
+        <button onclick="stepWalkthrough(-1)" id="wt-prev-btn" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-40">← Previous Question</button>
+        <button onclick="stepWalkthrough(1)" id="wt-next-btn" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-700 disabled:opacity-40">Next Question →</button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: TOPIC PRACTICE QUIZZES ==================== -->
+    <section id="tab-quizzes" class="tab-section hidden space-y-6 fade-in">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">⚡ Practice Tests by Topic</h2>
+        <p class="text-sm text-slate-600 mt-1">Pick a skill to sharpen. Every question grades instantly with a full step-by-step explanation.</p>
+      </div>
+
+      <!-- Topic Selector Cards -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3" id="quiz-topic-grid"></div>
+
+      <!-- Active Quiz Area -->
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 shadow-sm" id="quiz-stage"></div>
+    </section>
+
+    <!-- ==================== TAB 6: FULL FINAL PRACTICE EXAM ==================== -->
+    <section id="tab-final" class="tab-section hidden space-y-6 fade-in">
+      <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 bg-fuchsia-500/20 border border-fuchsia-400/30 text-fuchsia-200 text-xs font-extrabold px-3 py-1 rounded-full uppercase">🏆 Full Final Exam Simulator</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-2">SpringBoard Algebra 1 Practice Final</h2>
+          <p class="text-sm text-slate-300 mt-1">12 brand-new questions mirroring the exact structure of your Study Guide (including a Q2-style combine-like-terms problem and a 4-part ticket word problem!).</p>
+        </div>
+        <div class="flex flex-col items-start sm:items-end gap-2 shrink-0">
+          <div class="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-xl border border-white/15">
+            <span class="text-xs text-slate-300">Timer:</span>
+            <span class="math-eq font-bold text-amber-300 text-base" id="exam-timer">00:00</span>
+            <button onclick="toggleExamTimer()" id="exam-timer-btn" class="text-[11px] bg-white/15 hover:bg-white/25 px-2 py-0.5 rounded font-bold">Start</button>
+          </div>
+          <div class="text-xs text-slate-300" id="exam-best-score">Best Score: —</div>
+        </div>
+      </div>
+
+      <!-- Exam Results Summary (shown after grading) -->
+      <div id="exam-results-banner" class="hidden"></div>
+
+      <!-- Exam Questions List -->
+      <div id="exam-questions-container" class="space-y-4"></div>
+
+      <!-- Exam Action Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl border border-slate-200 p-4 sticky bottom-3 shadow-lg z-30">
+        <div class="text-xs sm:text-sm font-bold text-slate-600" id="exam-answered-count">0 of 12 answered</div>
+        <div class="flex items-center gap-2">
+          <button onclick="resetFinalExam()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">Retake Fresh</button>
+          <button onclick="gradeFinalExam()" id="exam-submit-btn" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold shadow-md shadow-indigo-200 transition">Grade My Final Exam ✓</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white py-5 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>Built specifically for <strong>Kathryn's Algebra 1 Final</strong> • Progress auto-saves in your browser.</div>
+      <div>You've got this! One step at a time. ✨</div>
+    </div>
+  </footer>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4 fade-in">
+      <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl">🔄</div>
+      <div>
+        <h3 class="text-lg font-extrabold text-slate-900">Reset All Progress?</h3>
+        <p class="text-sm text-slate-600 mt-1">This will clear your saved walkthrough checkmarks, Q2 drills, topic quiz scores, and final exam attempts so you can start fresh.</p>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold">Cancel</button>
+        <button onclick="confirmReset()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold">Yes, Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. STATE & LOCALSTORAGE MANAGEMENT
+    // =========================================================================
+    const STORAGE_KEY = 'kathryn_algebra1_hub_v1';
+
+    function defaultState() {
+      return {
+        activeTab: 'dashboard',
+        walkthroughIndex: 0,
+        walkthroughSolved: {}, // { qId: true }
+        q2DrillsSolved: {},    // { drillIndex: true }
+        quizScores: {},        // { topicId: { score, total, answers: {} } }
+        activeQuizTopic: 'q2pack',
+        finalExam: {
+          submitted: false,
+          answers: {},
+          bestScore: null,
+          lastScore: null
+        }
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultState(),
+          ...parsed,
+          finalExam: { ...defaultState().finalExam, ...(parsed.finalExam || {}) }
+        };
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      updateProgressUI();
+    }
+
+    // =========================================================================
+    // 2. SMART MATH ANSWER CHECKER (Fractions, Decimals, Mixed, Expressions)
+    // =========================================================================
+    function parseNumericValue(str) {
+      if (str === null || str === undefined) return NaN;
+      let s = String(str).trim().toLowerCase();
+      s = s.replace(/−|–|—/g, '-');
+      s = s.replace(/^x\s*=\s*/, '');
+      s = s.replace(/students?|adults?|tickets?|popcorn|pretzels?|child(ren)?/g, '').trim();
+      if (!s) return NaN;
+
+      // Mixed number like "-4 2/3" or "4 2/3"
+      const mixedMatch = s.match(/^(-?\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+      if (mixedMatch) {
+        const whole = parseInt(mixedMatch[1], 10);
+        const num = parseInt(mixedMatch[2], 10);
+        const den = parseInt(mixedMatch[3], 10);
+        if (den === 0) return NaN;
+        const sign = whole < 0 || s.startsWith('-') ? -1 : 1;
+        return sign * (Math.abs(whole) + num / den);
+      }
+
+      // Simple fraction like "-3/5"
+      const fracMatch = s.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(-?\d+(?:\.\d+)?)$/);
+      if (fracMatch) {
+        const num = parseFloat(fracMatch[1]);
+        const den = parseFloat(fracMatch[2]);
+        if (den === 0) return NaN;
+        return num / den;
+      }
+
+      // Plain number / decimal
+      if (/^-?\d*\.?\d+$/.test(s)) {
+        return parseFloat(s);
+      }
+      return NaN;
+    }
+
+    function normalizeExpr(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/−|–|—/g, '-')
+        .replace(/\$/g, '')
+        .replace(/,/g, '')
+        .replace(/\s+/g, '');
+    }
+
+    function checkAnswer(userInput, acceptedAnswers, answerType = 'number') {
+      if (!userInput || !String(userInput).trim()) return false;
+      const list = Array.isArray(acceptedAnswers) ? acceptedAnswers : [acceptedAnswers];
+
+      if (answerType === 'number') {
+        const userVal = parseNumericValue(userInput);
+        if (isNaN(userVal)) return false;
+        return list.some(acc => {
+          const accVal = typeof acc === 'number' ? acc : parseNumericValue(acc);
+          return !isNaN(accVal) && Math.abs(userVal - accVal) < 0.005;
+        });
+      }
+
+      // Expression or Equation normalization
+      const normUser = normalizeExpr(userInput);
+      return list.some(acc => normalizeExpr(acc) === normUser);
+    }
+
+    // =========================================================================
+    // 3. QUESTION 2 SPOTLIGHT DATA & INTERACTIVE SVG BUILDER
+    // =========================================================================
+    let q2CurrentStep = 0;
+
+    const Q2_STEPS = [
+      {
+        title: "Start: See the Equation",
+        badge: "Original Problem",
+        eqHtml: `<span class="term-x">3x</span> <span class="term-c">− 5</span> <span class="term-x">+ 2x</span> <span class="term-eq">=</span> <span class="term-c">−8</span>`,
+        explain: "Look at the left side of the balance scale: we have <strong>three x-tiles</strong>, <strong>five negative-1 tiles</strong>, and <strong>two more x-tiles</strong>. On the right side, we have <strong>eight negative-1 tiles</strong>.",
+        tip: "Notice that 3x and +2x are sitting on the SAME side of the '=' sign!"
+      },
+      {
+        title: "Step 1: Combine Like Terms",
+        badge: "Same-Side Cleanup",
+        eqHtml: `<span class="term-x">5x</span> <span class="term-c">− 5</span> <span class="term-eq">=</span> <span class="term-c">−8</span>`,
+        explain: "Group the matching blue <strong>x-tiles</strong> together on the left pan: <strong>3x + 2x = 5x</strong>. The <strong>−5</strong> stays right where it is, and the right pan stays <strong>−8</strong>.",
+        tip: "Why add instead of subtract? Because 3x and +2x never crossed the '=' sign!"
+      },
+      {
+        title: "Step 2: Add +5 to Both Sides",
+        badge: "Undo −5",
+        eqHtml: `<span class="term-x">5x</span> <span class="term-eq">=</span> <span class="term-c">−3</span>`,
+        explain: "To get <strong>5x</strong> by itself, add <strong>+5</strong> to BOTH pans so the scale stays balanced. On the left, <strong>−5 + 5 = 0</strong> (zero pairs cancel!). On the right, <strong>−8 + 5 = −3</strong>.",
+        tip: "Think: you owe $8 and pay back $5 → you still owe $3 (−3)."
+      },
+      {
+        title: "Step 3: Divide Both Sides by 5",
+        badge: "Isolate x",
+        eqHtml: `<span class="term-x">x</span> <span class="term-eq">=</span> <span class="bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-lg font-extrabold border border-emerald-300">−3/5</span> <span class="text-sm text-slate-500">(or −0.6)</span>`,
+        explain: "Five x-tiles equal −3, so split both sides into <strong>5 equal groups</strong>. Dividing −3 by 5 gives the exact fraction <strong>x = −3/5</strong> (which is <strong>−0.6</strong> as a decimal).",
+        tip: "Fractions are totally normal in Algebra 1! Leave it as −3/5 unless asked for a decimal."
+      },
+      {
+        title: "Step 4: Plug In & Verify!",
+        badge: "100% Proof",
+        eqHtml: `3(<span class="text-emerald-700 font-bold">−3/5</span>) − 5 + 2(<span class="text-emerald-700 font-bold">−3/5</span>) = −8`,
+        explain: "Let's check! <span class='math-eq'>−9/5 + (−6/5) = −15/5 = −3</span>. Then <span class='math-eq'>−3 − 5 = −8</span>! Both sides equal <strong>−8</strong>, so <strong>x = −3/5</strong> is 100% locked in!",
+        tip: "Checking with decimals works too: 3(−0.6) − 5 + 2(−0.6) = −1.8 − 5 − 1.2 = −8 ✓"
+      }
+    ];
+
+    function buildQ2Svg(step) {
+      // Dynamic clean SVG illustrating each stage of 3x - 5 + 2x = -8
+      if (step === 0) {
+        return `
+          <svg viewBox="0 0 460 255" class="w-full max-w-lg h-auto">
+            <!-- Base & Fulcrum -->
+            <polygon points="230,210 205,245 255,245" fill="#f59e0b"/>
+            <text x="230" y="238" text-anchor="middle" font-family="JetBrains Mono" font-size="16" font-weight="800" fill="white">=</text>
+            <line x1="55" y1="205" x2="405" y2="205" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+
+            <!-- Left Pan -->
+            <rect x="28" y="192" width="184" height="10" rx="5" fill="#64748b"/>
+            <text x="120" y="24" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="12" font-weight="800" fill="#475569">LEFT SIDE: 3x − 5 + 2x</text>
+
+            <!-- 3x group -->
+            <rect x="34" y="42" width="60" height="86" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" stroke-dasharray="4,2"/>
+            <rect x="42" y="50" width="44" height="20" rx="5" fill="#0284c7"/><text x="64" y="64" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="11" font-weight="700">x</text>
+            <rect x="42" y="74" width="44" height="20" rx="5" fill="#0284c7"/><text x="64" y="88" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="11" font-weight="700">x</text>
+            <rect x="42" y="98" width="44" height="20" rx="5" fill="#0284c7"/><text x="64" y="112" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="11" font-weight="700">x</text>
+
+            <!-- +2x group -->
+            <rect x="146" y="66" width="60" height="62" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" stroke-dasharray="4,2"/>
+            <rect x="154" y="74" width="44" height="20" rx="5" fill="#0284c7"/><text x="176" y="88" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="11" font-weight="700">x</text>
+            <rect x="154" y="98" width="44" height="20" rx="5" fill="#0284c7"/><text x="176" y="112" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="11" font-weight="700">x</text>
+
+            <!-- Connecting arc showing they match -->
+            <path d="M 64 40 Q 120 26 176 62" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="4,3"/>
+            <text x="120" y="42" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10" font-weight="800" fill="#0369a1">Like terms!</text>
+
+            <!-- -5 tiles -->
+            <g transform="translate(46, 140)">
+              <rect x="0" y="0" width="26" height="26" rx="6" fill="#e11d48"/><text x="13" y="17" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="11" font-weight="700">-1</text>
+              <rect x="30" y="0" width="26" height="26" rx="6" fill="#e11d48"/><text x="43" y="17" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="11" font-weight="700">-1</text>
+              <rect x="60" y="0" width="26" height="26" rx="6" fill="#e11d48"/><text x="73" y="17" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="11" font-weight="700">-1</text>
+              <rect x="90" y="0" width="26" height="26" rx="6" fill="#e11d48"/><text x="103" y="17" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="11" font-weight="700">-1</text>
+              <rect x="120" y="0" width="26" height="26" rx="6" fill="#e11d48"/><text x="133" y="17" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="11" font-weight="700">-1</text>
+            </g>
+            <text x="120" y="183" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10" font-weight="700" fill="#be123c">−5 constants</text>
+
+            <!-- Right Pan -->
+            <rect x="248" y="192" width="184" height="10" rx="5" fill="#64748b"/>
+            <text x="340" y="24" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="12" font-weight="800" fill="#475569">RIGHT SIDE: −8</text>
+            <!-- -8 tiles (2 rows of 4) -->
+            <g transform="translate(278, 108)">
+              <rect x="0" y="0" width="28" height="28" rx="6" fill="#e11d48"/><text x="14" y="18" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="11" font-weight="700">-1</text>
+              <rect x="33" y="0" width="28" height="28" rx="6" fill="#e11d48"/><text x="47" y="18" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="11" font-weight="700">-1</text>
+              <rect x="66" y="0" width="28" height="28" rx="6" fill="#e11d48"/><text x="80" y="18" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="11" font-weight="700">-1</text>
+              <rect x="99" y="0" width="28" height="28" rx="6" fill="#e11d48"/><text x="113" y="18" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="11" font-weight="700">-1</text>
+              <rect x="0" y="34" width="28" height="28" rx="6" fill="#e11d48"/><text x="14" y="52" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="11" font-weight="700">-1</text>
+              <rect x="33" y="34" width="28" height="28" rx="6" fill="#e11d48"/><text x="47" y="52" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="11" font-weight="700">-1</text>
+              <rect x="66" y="34" width="28" height="28" rx="6" fill="#e11d48"/><text x="80" y="52" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="11" font-weight="700">-1</text>
+              <rect x="99" y="34" width="28" height="28" rx="6" fill="#e11d48"/><text x="113" y="52" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="11" font-weight="700">-1</text>
+            </g>
+            <text x="340" y="185" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10" font-weight="700" fill="#be123c">8 negative tiles (−8)</text>
+          </svg>
+        `;
+      }
+      if (step === 1) {
+        return `
+          <svg viewBox="0 0 460 255" class="w-full max-w-lg h-auto">
+            <polygon points="230,210 205,245 255,245" fill="#f59e0b"/>
+            <text x="230" y="238" text-anchor="middle" font-family="JetBrains Mono" font-size="16" font-weight="800" fill="white">=</text>
+            <line x1="55" y1="205" x2="405" y2="205" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+            <rect x="28" y="192" width="184" height="10" rx="5" fill="#64748b"/>
+            <rect x="248" y="192" width="184" height="10" rx="5" fill="#64748b"/>
+
+            <text x="120" y="24" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="12" font-weight="800" fill="#0369a1">COMBINED: 5x − 5</text>
+            <text x="340" y="24" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="12" font-weight="800" fill="#475569">RIGHT SIDE: −8</text>
+
+            <!-- Combined 5x bundle -->
+            <rect x="44" y="42" width="152" height="84" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+            <g transform="translate(54, 52)">
+              <rect x="0" y="0" width="23" height="50" rx="5" fill="#0284c7"/><text x="11.5" y="30" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="12" font-weight="700">x</text>
+              <rect x="27" y="0" width="23" height="50" rx="5" fill="#0284c7"/><text x="38.5" y="30" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="12" font-weight="700">x</text>
+              <rect x="54" y="0" width="23" height="50" rx="5" fill="#0284c7"/><text x="65.5" y="30" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="12" font-weight="700">x</text>
+              <rect x="81" y="0" width="23" height="50" rx="5" fill="#0284c7"/><text x="92.5" y="30" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="12" font-weight="700">x</text>
+              <rect x="108" y="0" width="23" height="50" rx="5" fill="#0284c7"/><text x="119.5" y="30" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="12" font-weight="700">x</text>
+            </g>
+            <text x="120" y="118" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10.5" font-weight="800" fill="#0369a1">3x + 2x = 5x together!</text>
+
+            <!-- -5 tiles -->
+            <g transform="translate(46, 142)">
+              <rect x="0" y="0" width="26" height="26" rx="6" fill="#e11d48"/><text x="13" y="17" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="11" font-weight="700">-1</text>
+              <rect x="30" y="0" width="26" height="26" rx="6" fill="#e11d48"/><text x="43" y="17" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="11" font-weight="700">-1</text>
+              <rect x="60" y="0" width="26" height="26" rx="6" fill="#e11d48"/><text x="73" y="17" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="11" font-weight="700">-1</text>
+              <rect x="90" y="0" width="26" height="26" rx="6" fill="#e11d48"/><text x="103" y="17" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="11" font-weight="700">-1</text>
+              <rect x="120" y="0" width="26" height="26" rx="6" fill="#e11d48"/><text x="133" y="17" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="11" font-weight="700">-1</text>
+            </g>
+
+            <!-- Right -8 tiles -->
+            <g transform="translate(278, 108)">
+              <rect x="0" y="0" width="28" height="28" rx="6" fill="#e11d48"/><text x="14" y="18" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="11" font-weight="700">-1</text>
+              <rect x="33" y="0" width="28" height="28" rx="6" fill="#e11d48"/><text x="47" y="18" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="11" font-weight="700">-1</text>
+              <rect x="66" y="0" width="28" height="28" rx="6" fill="#e11d48"/><text x="80" y="18" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="11" font-weight="700">-1</text>
+              <rect x="99" y="0" width="28" height="28" rx="6" fill="#e11d48"/><text x="113" y="18" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="11" font-weight="700">-1</text>
+              <rect x="0" y="34" width="28" height="28" rx="6" fill="#e11d48"/><text x="14" y="52" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="11" font-weight="700">-1</text>
+              <rect x="33" y="34" width="28" height="28" rx="6" fill="#e11d48"/><text x="47" y="52" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="11" font-weight="700">-1</text>
+              <rect x="66" y="34" width="28" height="28" rx="6" fill="#e11d48"/><text x="80" y="52" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="11" font-weight="700">-1</text>
+              <rect x="99" y="34" width="28" height="28" rx="6" fill="#e11d48"/><text x="113" y="52" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="11" font-weight="700">-1</text>
+            </g>
+          </svg>
+        `;
+      }
+      if (step === 2) {
+        return `
+          <svg viewBox="0 0 460 255" class="w-full max-w-lg h-auto">
+            <polygon points="230,210 205,245 255,245" fill="#f59e0b"/>
+            <text x="230" y="238" text-anchor="middle" font-family="JetBrains Mono" font-size="16" font-weight="800" fill="white">=</text>
+            <line x1="55" y1="205" x2="405" y2="205" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+            <rect x="28" y="192" width="184" height="10" rx="5" fill="#64748b"/>
+            <rect x="248" y="192" width="184" height="10" rx="5" fill="#64748b"/>
+
+            <text x="120" y="22" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="12" font-weight="800" fill="#059669">ADD +5 → ZERO PAIRS CANCEL!</text>
+            <text x="340" y="22" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="12" font-weight="800" fill="#059669">ADD +5 → −3 LEFT!</text>
+
+            <!-- 5x stays -->
+            <g transform="translate(54, 42)">
+              <rect x="0" y="0" width="23" height="44" rx="5" fill="#0284c7"/><text x="11.5" y="27" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="12" font-weight="700">x</text>
+              <rect x="27" y="0" width="23" height="44" rx="5" fill="#0284c7"/><text x="38.5" y="27" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="12" font-weight="700">x</text>
+              <rect x="54" y="0" width="23" height="44" rx="5" fill="#0284c7"/><text x="65.5" y="27" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="12" font-weight="700">x</text>
+              <rect x="81" y="0" width="23" height="44" rx="5" fill="#0284c7"/><text x="92.5" y="27" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="12" font-weight="700">x</text>
+              <rect x="108" y="0" width="23" height="44" rx="5" fill="#0284c7"/><text x="119.5" y="27" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="12" font-weight="700">x</text>
+            </g>
+
+            <!-- Zero pairs canceling on left -->
+            <g transform="translate(46, 108)" opacity="0.55">
+              <rect x="0" y="0" width="24" height="22" rx="5" fill="#10b981"/><text x="12" y="15" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="10" font-weight="700">+1</text>
+              <rect x="29" y="0" width="24" height="22" rx="5" fill="#10b981"/><text x="41" y="15" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="10" font-weight="700">+1</text>
+              <rect x="58" y="0" width="24" height="22" rx="5" fill="#10b981"/><text x="70" y="15" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="10" font-weight="700">+1</text>
+              <rect x="87" y="0" width="24" height="22" rx="5" fill="#10b981"/><text x="99" y="15" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="10" font-weight="700">+1</text>
+              <rect x="116" y="0" width="24" height="22" rx="5" fill="#10b981"/><text x="128" y="15" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="10" font-weight="700">+1</text>
+
+              <rect x="0" y="26" width="24" height="22" rx="5" fill="#e11d48"/><text x="12" y="41" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="10" font-weight="700">-1</text>
+              <rect x="29" y="26" width="24" height="22" rx="5" fill="#e11d48"/><text x="41" y="41" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="10" font-weight="700">-1</text>
+              <rect x="58" y="26" width="24" height="22" rx="5" fill="#e11d48"/><text x="70" y="41" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="10" font-weight="700">-1</text>
+              <rect x="87" y="26" width="24" height="22" rx="5" fill="#e11d48"/><text x="99" y="41" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="10" font-weight="700">-1</text>
+              <rect x="116" y="26" width="24" height="22" rx="5" fill="#e11d48"/><text x="128" y="41" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="10" font-weight="700">-1</text>
+              <line x1="-4" y1="48" x2="146" y2="0" stroke="#475569" stroke-width="3"/>
+            </g>
+            <text x="120" y="176" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10.5" font-weight="800" fill="#475569">−5 + 5 = 0 (gone!)</text>
+
+            <!-- Right side: 5 canceled + 3 remaining -->
+            <g transform="translate(264, 52)" opacity="0.45">
+              <rect x="0" y="0" width="24" height="22" rx="5" fill="#10b981"/><text x="12" y="15" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="10">+1</text>
+              <rect x="29" y="0" width="24" height="22" rx="5" fill="#10b981"/><text x="41" y="15" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="10">+1</text>
+              <rect x="58" y="0" width="24" height="22" rx="5" fill="#10b981"/><text x="70" y="15" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="10">+1</text>
+              <rect x="87" y="0" width="24" height="22" rx="5" fill="#10b981"/><text x="99" y="15" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="10">+1</text>
+              <rect x="116" y="0" width="24" height="22" rx="5" fill="#10b981"/><text x="128" y="15" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="10">+1</text>
+
+              <rect x="0" y="26" width="24" height="22" rx="5" fill="#e11d48"/><text x="12" y="41" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="10">-1</text>
+              <rect x="29" y="26" width="24" height="22" rx="5" fill="#e11d48"/><text x="41" y="41" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="10">-1</text>
+              <rect x="58" y="26" width="24" height="22" rx="5" fill="#e11d48"/><text x="70" y="41" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="10">-1</text>
+              <rect x="87" y="26" width="24" height="22" rx="5" fill="#e11d48"/><text x="99" y="41" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="10">-1</text>
+              <rect x="116" y="26" width="24" height="22" rx="5" fill="#e11d48"/><text x="128" y="41" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="10">-1</text>
+              <line x1="-4" y1="48" x2="146" y2="0" stroke="#475569" stroke-width="3"/>
+            </g>
+
+            <!-- Remaining -3 highlighted -->
+            <rect x="282" y="122" width="116" height="46" rx="10" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+            <g transform="translate(293, 131)">
+              <rect x="0" y="0" width="28" height="28" rx="6" fill="#e11d48"/><text x="14" y="18" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="11" font-weight="700">-1</text>
+              <rect x="33" y="0" width="28" height="28" rx="6" fill="#e11d48"/><text x="47" y="18" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="11" font-weight="700">-1</text>
+              <rect x="66" y="0" width="28" height="28" rx="6" fill="#e11d48"/><text x="80" y="18" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="11" font-weight="700">-1</text>
+            </g>
+            <text x="340" y="183" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="11" font-weight="800" fill="#be123c">5x = −3</text>
+          </svg>
+        `;
+      }
+      if (step === 3) {
+        return `
+          <svg viewBox="0 0 460 255" class="w-full max-w-lg h-auto">
+            <text x="230" y="26" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="13" font-weight="800" fill="#4338ca">SPLIT BOTH SIDES INTO 5 EQUAL GROUPS (÷ 5)</text>
+
+            <!-- 5 x's bar -->
+            <g transform="translate(55, 45)">
+              <rect x="0" y="0" width="64" height="44" rx="8" fill="#0284c7"/><text x="32" y="27" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="15" font-weight="800">x</text>
+              <rect x="72" y="0" width="64" height="44" rx="8" fill="#0284c7" opacity="0.35"/><text x="104" y="27" text-anchor="middle" fill="#0369a1" font-family="JetBrains Mono" font-size="15" font-weight="700">x</text>
+              <rect x="144" y="0" width="64" height="44" rx="8" fill="#0284c7" opacity="0.35"/><text x="176" y="27" text-anchor="middle" fill="#0369a1" font-family="JetBrains Mono" font-size="15" font-weight="700">x</text>
+              <rect x="216" y="0" width="64" height="44" rx="8" fill="#0284c7" opacity="0.35"/><text x="248" y="27" text-anchor="middle" fill="#0369a1" font-family="JetBrains Mono" font-size="15" font-weight="700">x</text>
+              <rect x="288" y="0" width="64" height="44" rx="8" fill="#0284c7" opacity="0.35"/><text x="320" y="27" text-anchor="middle" fill="#0369a1" font-family="JetBrains Mono" font-size="15" font-weight="700">x</text>
+            </g>
+
+            <!-- Equals row -->
+            <text x="87" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="18" font-weight="800" fill="#f59e0b">=</text>
+            <text x="159" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="16" font-weight="700" fill="#cbd5e1">=</text>
+            <text x="231" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="16" font-weight="700" fill="#cbd5e1">=</text>
+            <text x="303" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="16" font-weight="700" fill="#cbd5e1">=</text>
+            <text x="375" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="16" font-weight="700" fill="#cbd5e1">=</text>
+
+            <!-- -3 split into 5 equal pieces of -3/5 -->
+            <g transform="translate(55, 120)">
+              <rect x="0" y="0" width="64" height="46" rx="8" fill="#10b981"/><text x="32" y="28" text-anchor="middle" fill="white" font-family="JetBrains Mono" font-size="14" font-weight="800">-3/5</text>
+              <rect x="72" y="0" width="64" height="46" rx="8" fill="#ffe4e6" stroke="#fda4af"/><text x="104" y="28" text-anchor="middle" fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700">-3/5</text>
+              <rect x="144" y="0" width="64" height="46" rx="8" fill="#ffe4e6" stroke="#fda4af"/><text x="176" y="28" text-anchor="middle" fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700">-3/5</text>
+              <rect x="216" y="0" width="64" height="46" rx="8" fill="#ffe4e6" stroke="#fda4af"/><text x="248" y="28" text-anchor="middle" fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700">-3/5</text>
+              <rect x="288" y="0" width="64" height="46" rx="8" fill="#ffe4e6" stroke="#fda4af"/><text x="320" y="28" text-anchor="middle" fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700">-3/5</text>
+            </g>
+
+            <!-- Highlight frame around first column -->
+            <rect x="49" y="39" width="76" height="134" rx="12" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="5,3"/>
+
+            <!-- Number line zoom between -1 and 0 -->
+            <line x1="75" y1="215" x2="385" y2="215" stroke="#94a3b8" stroke-width="2.5"/>
+            <line x1="90" y1="206" x2="90" y2="224" stroke="#334155" stroke-width="2.5"/><text x="90" y="242" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700">-1</text>
+            <line x1="146" y1="210" x2="146" y2="220" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="202" y1="206" x2="202" y2="224" stroke="#10b981" stroke-width="3"/><circle cx="202" cy="215" r="6" fill="#10b981"/>
+            <text x="202" y="244" text-anchor="middle" font-family="JetBrains Mono" font-size="12" font-weight="800" fill="#059669">-3/5 (-0.6)</text>
+            <line x1="258" y1="210" x2="258" y2="220" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="314" y1="210" x2="314" y2="220" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="370" y1="206" x2="370" y2="224" stroke="#334155" stroke-width="2.5"/><text x="370" y="242" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700">0</text>
+          </svg>
+        `;
+      }
+      // Step 4: Verification check
+      return `
+        <svg viewBox="0 0 460 255" class="w-full max-w-lg h-auto">
+          <rect x="20" y="18" width="420" height="220" rx="18" fill="white" stroke="#10b981" stroke-width="2.5"/>
+          <rect x="135" y="6" width="190" height="26" rx="13" fill="#10b981"/>
+          <text x="230" y="23" text-anchor="middle" fill="white" font-family="Plus Jakarta Sans" font-size="11.5" font-weight="800">✓ VERIFICATION CHECK</text>
+
+          <text x="230" y="65" text-anchor="middle" font-family="JetBrains Mono" font-size="15" font-weight="700" fill="#0f172a">
+            3(<tspan fill="#059669">−0.6</tspan>) − 5 + 2(<tspan fill="#059669">−0.6</tspan>) = −8
+          </text>
+
+          <line x1="70" y1="84" x2="390" y2="84" stroke="#e2e8f0" stroke-width="1.5"/>
+
+          <text x="230" y="114" text-anchor="middle" font-family="JetBrains Mono" font-size="15" font-weight="700" fill="#0369a1">
+            −1.8 − 5 − 1.2  =  −8
+          </text>
+
+          <text x="230" y="146" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="12" font-weight="600" fill="#64748b">
+            (Notice: −1.8 + −1.2 = −3.0, then −3 − 5 = −8!)
+          </text>
+
+          <rect x="130" y="168" width="200" height="46" rx="12" fill="#d1fae5" stroke="#10b981" stroke-width="2"/>
+          <text x="230" y="198" text-anchor="middle" font-family="JetBrains Mono" font-size="20" font-weight="800" fill="#065f46">−8 = −8  ✓</text>
+        </svg>
+      `;
+    }
+
+    function renderQ2Lab() {
+      const btnWrap = document.getElementById('q2-step-buttons');
+      btnWrap.innerHTML = Q2_STEPS.map((st, idx) => `
+        <button onclick="setQ2Step(${idx})" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+          idx === q2CurrentStep
+            ? 'bg-amber-400 text-slate-900 shadow-sm'
+            : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+        }">
+          ${idx === 0 ? 'Start' : 'Step ' + idx}
+        </button>
+      `).join('');
+
+      document.getElementById('q2-prev-btn').disabled = q2CurrentStep === 0;
+      document.getElementById('q2-next-btn').disabled = q2CurrentStep === Q2_STEPS.length - 1;
+
+      const s = Q2_STEPS[q2CurrentStep];
+      document.getElementById('q2-svg-stage').innerHTML = buildQ2Svg(q2CurrentStep);
+      document.getElementById('q2-step-info').innerHTML = `
+        <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700">${s.badge}</span>
+        <h3 class="text-xl font-extrabold text-slate-900">${s.title}</h3>
+        <div class="math-eq text-lg sm:text-xl bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-center">${s.eqHtml}</div>
+        <p class="text-sm text-slate-700 leading-relaxed">${s.explain}</p>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 font-medium">
+          💡 <strong>Quick Tip:</strong> ${s.tip}
+        </div>
+      `;
+    }
+
+    function setQ2Step(idx) {
+      q2CurrentStep = Math.max(0, Math.min(Q2_STEPS.length - 1, idx));
+      renderQ2Lab();
+    }
+    function changeQ2Step(delta) {
+      setQ2Step(q2CurrentStep + delta);
+    }
+
+    // Q2 Clone Drills
+    const Q2_DRILLS = [
+      {
+        id: 'd1',
+        eq: '4x − 7 + 2x = −10',
+        answers: ['-1/2', '-0.5'],
+        displayAns: 'x = −1/2 (or −0.5)',
+        steps: [
+          'Combine like terms on the left: 4x + 2x = 6x → 6x − 7 = −10',
+          'Add 7 to both sides: 6x = −10 + 7 = −3',
+          'Divide both sides by 6: x = −3/6 = −1/2 (or −0.5)'
+        ]
+      },
+      {
+        id: 'd2',
+        eq: '5x + 3 − 2x = −9',
+        answers: ['-4'],
+        displayAns: 'x = −4',
+        steps: [
+          'Combine like terms on the left: 5x − 2x = 3x → 3x + 3 = −9',
+          'Subtract 3 from both sides: 3x = −9 − 3 = −12',
+          'Divide both sides by 3: x = −4'
+        ]
+      },
+      {
+        id: 'd3',
+        eq: '2x − 6 + 5x = −4',
+        answers: ['2/7'],
+        displayAns: 'x = 2/7',
+        steps: [
+          'Combine like terms on the left: 2x + 5x = 7x → 7x − 6 = −4',
+          'Add 6 to both sides: 7x = −4 + 6 = 2',
+          'Divide both sides by 7: x = 2/7'
+        ]
+      },
+      {
+        id: 'd4',
+        eq: '−3x + 8 + 7x = 5',
+        answers: ['-3/4', '-0.75'],
+        displayAns: 'x = −3/4 (or −0.75)',
+        steps: [
+          'Combine like terms on the left: −3x + 7x = 4x → 4x + 8 = 5',
+          'Subtract 8 from both sides: 4x = 5 − 8 = −3',
+          'Divide both sides by 4: x = −3/4 (or −0.75)'
+        ]
+      }
+    ];
+
+    function renderQ2Drills() {
+      const wrap = document.getElementById('q2-drills-container');
+      const solvedCount = Q2_DRILLS.filter(d => state.q2DrillsSolved[d.id]).length;
+      document.getElementById('q2-drill-score').textContent = `${solvedCount} / ${Q2_DRILLS.length} Mastered`;
+
+      wrap.innerHTML = Q2_DRILLS.map((d, idx) => {
+        const solved = !!state.q2DrillsSolved[d.id];
+        return `
+          <div class="rounded-2xl border ${solved ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200 bg-slate-50/50'} p-4 space-y-3" id="drill-card-${d.id}">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-slate-500">Clone #${idx + 1}</span>
+              ${solved ? '<span class="text-xs font-extrabold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">✓ Mastered</span>' : ''}
+            </div>
+            <div class="math-eq text-base sm:text-lg font-extrabold text-slate-900">${d.eq}</div>
+            <div class="flex gap-2">
+              <input type="text" id="drill-input-${d.id}" placeholder="x = ?" onkeydown="if(event.key==='Enter') checkQ2Drill('${d.id}')"
+                class="flex-1 bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm math-eq focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <button onclick="checkQ2Drill('${d.id}')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs px-4 py-2 rounded-xl transition">Check</button>
+            </div>
+            <div id="drill-feedback-${d.id}" class="${solved ? '' : 'hidden'} text-xs space-y-1.5">
+              ${solved ? renderDrillSolutionHtml(d, true) : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderDrillSolutionHtml(d, isCorrect) {
+      return `
+        <div class="${isCorrect ? 'text-emerald-700 bg-emerald-100/70' : 'text-rose-700 bg-rose-100/70'} px-3 py-1.5 rounded-lg font-bold">
+          ${isCorrect ? '🎉 Spot on!' : 'Not quite yet — check the steps below:'} Answer: <span class="math-eq">${d.displayAns}</span>
+        </div>
+        <ol class="list-decimal list-inside text-slate-700 space-y-0.5 pl-1 pt-1">
+          ${d.steps.map(s => `<li>${s}</li>`).join('')}
+        </ol>
+      `;
+    }
+
+    function checkQ2Drill(id) {
+      const drill = Q2_DRILLS.find(d => d.id === id);
+      const input = document.getElementById(`drill-input-${id}`);
+      const fb = document.getElementById(`drill-feedback-${id}`);
+      const isCorrect = checkAnswer(input.value, drill.answers, 'number');
+
+      fb.classList.remove('hidden');
+      fb.innerHTML = renderDrillSolutionHtml(drill, isCorrect);
+
+      if (isCorrect) {
+        state.q2DrillsSolved[id] = true;
+        saveState();
+        renderQ2Drills();
+      }
+    }
+
+    // =========================================================================
+    // 4. STEP-BY-STEP WALKTHROUGH DATA (ALL 12 STUDY GUIDE QUESTIONS)
+    // =========================================================================
+    const STORY_CONTEXT = `
+      <div class="bg-fuchsia-50 border border-fuchsia-200 rounded-xl p-3.5 text-xs sm:text-sm text-fuchsia-950 mb-4">
+        <strong>🎟️ Track Meet Ticket Story (Questions 9–12):</strong> Sydney was in charge of ticket sales for the upcoming track meet. The cost of tickets was <strong>$4 for students</strong> and <strong>$5 for adults</strong>. They collected <strong>$980</strong> from ticket sales. There were a total of <strong>220 tickets</strong> sold.
+      </div>
+    `;
+
+    const STUDY_GUIDE_QUESTIONS = [
+      {
+        num: 1,
+        topic: "Two-Step Equations",
+        eqDisplay: "2x − 6 = 16",
+        prompt: "Solve for x:",
+        answerType: "number",
+        accepted: ["11"],
+        displayAnswer: "x = 11",
+        placeholder: "e.g. 11",
+        hint: "Undo subtraction first: add 6 to both sides, then divide by 2.",
+        steps: [
+          { label: "Start", math: "2x − 6 = 16", note: "We want to isolate x." },
+          { label: "Add 6 to both sides", math: "2x = 16 + 6 → 2x = 22", note: "−6 and +6 cancel out on the left." },
+          { label: "Divide both sides by 2", math: "x = 22 ÷ 2 → x = 11", note: "Undo multiplying by 2." }
+        ],
+        check: "2(11) − 6 = 22 − 6 = 16 ✓",
+        visualTag: "two-step"
+      },
+      {
+        num: 2,
+        isFocus: true,
+        topic: "Combining Like Terms ⭐",
+        eqDisplay: "3x − 5 + 2x = −8",
+        prompt: "Solve for x (fraction or decimal accepted):",
+        answerType: "number",
+        accepted: ["-3/5", "-0.6"],
+        displayAnswer: "x = −3/5  (or −0.6)",
+        placeholder: "e.g. -3/5 or -0.6",
+        hint: "3x and +2x are on the SAME side! Combine them first to get 5x − 5 = −8.",
+        steps: [
+          { label: "Combine like terms (left side)", math: "(3x + 2x) − 5 = −8 → 5x − 5 = −8", note: "Same side means add as written: 3x + 2x = 5x." },
+          { label: "Add 5 to both sides", math: "5x = −8 + 5 → 5x = −3", note: "Starting at −8 and moving +5 right lands on −3." },
+          { label: "Divide both sides by 5", math: "x = −3/5 (or −0.6)", note: "Leave as a simplified fraction −3/5!" }
+        ],
+        check: "3(−3/5) − 5 + 2(−3/5) = −9/5 − 6/5 − 5 = −3 − 5 = −8 ✓",
+        visualTag: "q2"
+      },
+      {
+        num: 3,
+        topic: "Variables on Both Sides",
+        eqDisplay: "5x + 9 = 2x − 5",
+        prompt: "Solve for x (fraction or mixed number):",
+        answerType: "number",
+        accepted: ["-14/3", "-4 2/3"],
+        displayAnswer: "x = −14/3  (or −4 2/3)",
+        placeholder: "e.g. -14/3",
+        hint: "Move the smaller x-term first: subtract 2x from both sides.",
+        steps: [
+          { label: "Subtract 2x from both sides", math: "(5x − 2x) + 9 = −5 → 3x + 9 = −5", note: "Now all x-terms live on the left." },
+          { label: "Subtract 9 from both sides", math: "3x = −5 − 9 → 3x = −14", note: "−5 minus 9 goes further negative to −14." },
+          { label: "Divide both sides by 3", math: "x = −14/3 (or −4 2/3)", note: "14 and 3 share no common factors, so −14/3 is simplified." }
+        ],
+        check: "5(−14/3) + 9 = −43/3  and  2(−14/3) − 5 = −43/3 ✓",
+        visualTag: "both-sides"
+      },
+      {
+        num: 4,
+        topic: "Fraction-Bar Equations",
+        eqDisplay: `<span class="frac"><span>x − 3</span><span>5</span></span> = 8`,
+        eqPlain: "(x − 3) / 5 = 8",
+        prompt: "Solve for x:",
+        answerType: "number",
+        accepted: ["43"],
+        displayAnswer: "x = 43",
+        placeholder: "e.g. 43",
+        hint: "Clear the denominator first! Multiply both sides by 5.",
+        steps: [
+          { label: "Multiply both sides by 5", math: "x − 3 = 8 × 5 → x − 3 = 40", note: "Multiplying by 5 cancels the ÷ 5 fraction bar." },
+          { label: "Add 3 to both sides", math: "x = 40 + 3 → x = 43", note: "Isolate x!" }
+        ],
+        check: "(43 − 3) / 5 = 40 / 5 = 8 ✓",
+        visualTag: "frac-bar"
+      },
+      {
+        num: 5,
+        topic: "Negative Distributive Property",
+        eqDisplay: "4x − (3 − 7x) = −7 + 3x",
+        prompt: "Solve for x (fraction or decimal):",
+        answerType: "number",
+        accepted: ["-1/2", "-0.5"],
+        displayAnswer: "x = −1/2  (or −0.5)",
+        placeholder: "e.g. -1/2 or -0.5",
+        hint: "Distribute the invisible −1 into (3 − 7x) to get −3 + 7x!",
+        steps: [
+          { label: "Distribute −1", math: "4x − 3 + 7x = −7 + 3x", note: "Watch out: −1 × (−7x) = +7x!" },
+          { label: "Combine like terms on the left", math: "11x − 3 = −7 + 3x", note: "4x + 7x = 11x." },
+          { label: "Subtract 3x from both sides", math: "8x − 3 = −7", note: "11x − 3x = 8x." },
+          { label: "Add 3 to both sides", math: "8x = −4", note: "−7 + 3 = −4." },
+          { label: "Divide by 8 & simplify", math: "x = −4/8 = −1/2 (or −0.5)", note: "Divide top & bottom by 4." }
+        ],
+        check: "4(−0.5) − (3 − 7(−0.5)) = −2 − 6.5 = −8.5  and  −7 + 3(−0.5) = −8.5 ✓",
+        visualTag: "dist-neg"
+      },
+      {
+        num: 6,
+        topic: "Distribute + Combine + Both Sides",
+        eqDisplay: "3(x − 4) + 4x = −8x − 2",
+        prompt: "Solve for x (fraction):",
+        answerType: "number",
+        accepted: ["2/3"],
+        displayAnswer: "x = 2/3",
+        placeholder: "e.g. 2/3",
+        hint: "Distribute 3 first → 3x − 12 + 4x = −8x − 2. Then combine 3x + 4x!",
+        steps: [
+          { label: "Distribute 3", math: "3x − 12 + 4x = −8x − 2", note: "3·x = 3x and 3·(−4) = −12." },
+          { label: "Combine like terms on the left", math: "7x − 12 = −8x − 2", note: "3x + 4x = 7x." },
+          { label: "Add 8x to both sides", math: "15x − 12 = −2", note: "Adding 8x eliminates −8x on the right." },
+          { label: "Add 12 to both sides", math: "15x = 10", note: "−2 + 12 = 10." },
+          { label: "Divide by 15 & simplify", math: "x = 10/15 = 2/3", note: "Divide top & bottom by 5." }
+        ],
+        check: "3(2/3 − 4) + 4(2/3) = −22/3  and  −8(2/3) − 2 = −22/3 ✓",
+        visualTag: "dist-multi"
+      },
+      {
+        num: 7,
+        topic: "Fractions (Same Denominator)",
+        eqDisplay: `<span class="frac"><span>1</span><span>4</span></span>x − 5 = <span class="frac"><span>3</span><span>4</span></span>x + 3`,
+        eqPlain: "(1/4)x − 5 = (3/4)x + 3",
+        prompt: "Solve for x:",
+        answerType: "number",
+        accepted: ["-16"],
+        displayAnswer: "x = −16",
+        placeholder: "e.g. -16",
+        hint: "Subtract (1/4)x from both sides — or multiply every term by 4 to bust all fractions!",
+        steps: [
+          { label: "Option A: Multiply EVERY term by 4", math: "x − 20 = 3x + 12", note: "4·(1/4)x = x, 4·(−5) = −20, 4·(3/4)x = 3x, 4·3 = 12." },
+          { label: "Subtract x from both sides", math: "−20 = 2x + 12", note: "Keep x positive on the right." },
+          { label: "Subtract 12 from both sides", math: "−32 = 2x", note: "−20 − 12 = −32." },
+          { label: "Divide by 2", math: "x = −16", note: "−32 ÷ 2 = −16!" }
+        ],
+        check: "(1/4)(−16) − 5 = −4 − 5 = −9  and  (3/4)(−16) + 3 = −12 + 3 = −9 ✓",
+        visualTag: "frac-same"
+      },
+      {
+        num: 8,
+        topic: "Fractions (Different Denominators)",
+        eqDisplay: `<span class="frac"><span>1</span><span>3</span></span>x + 9 = −5 − <span class="frac"><span>3</span><span>5</span></span>x`,
+        eqPlain: "(1/3)x + 9 = −5 − (3/5)x",
+        prompt: "Solve for x:",
+        answerType: "number",
+        accepted: ["-15"],
+        displayAnswer: "x = −15",
+        placeholder: "e.g. -15",
+        hint: "Find the LCD of 3 and 5 (it's 15!) and multiply every single term by 15.",
+        steps: [
+          { label: "Multiply EVERY term by LCD = 15", math: "5x + 135 = −75 − 9x", note: "15·(1/3)=5, 15·9=135, 15·(−5)=−75, 15·(−3/5)=−9." },
+          { label: "Add 9x to both sides", math: "14x + 135 = −75", note: "5x + 9x = 14x." },
+          { label: "Subtract 135 from both sides", math: "14x = −210", note: "−75 − 135 = −210." },
+          { label: "Divide by 14", math: "x = −210 ÷ 14 = −15", note: "Clean integer answer!" }
+        ],
+        check: "(1/3)(−15) + 9 = −5 + 9 = 4  and  −5 − (3/5)(−15) = −5 + 9 = 4 ✓",
+        visualTag: "frac-diff"
+      },
+      {
+        num: 9,
+        story: true,
+        topic: "Word Problem: Write Expression",
+        eqDisplay: "We will use x for the amount of student tickets sold. Write an expression for the amount of adult tickets sold.",
+        prompt: "Enter or pick the expression:",
+        answerType: "expr",
+        accepted: ["220-x", "(220-x)"],
+        quickPicks: ["220 - x", "x - 220", "220 + x", "5x"],
+        displayAnswer: "220 − x",
+        placeholder: "e.g. 220 - x",
+        hint: "There are 220 tickets total. If x of them are student tickets, how many are left for adults?",
+        steps: [
+          { label: "Identify total tickets", math: "Total = 220", note: "Student tickets + Adult tickets = 220." },
+          { label: "Subtract the student part", math: "Adult tickets = 220 − x", note: "Total minus one part always gives the other part!" }
+        ],
+        check: "If 120 students went, adults = 220 − 120 = 100 ✓",
+        visualTag: "word-expr"
+      },
+      {
+        num: 10,
+        story: true,
+        topic: "Word Problem: Write Equation",
+        eqDisplay: "Write an equation to determine the value of x.",
+        prompt: "Enter or pick the equation:",
+        answerType: "expr",
+        accepted: [
+          "4x+5(220-x)=980",
+          "5(220-x)+4x=980",
+          "980=4x+5(220-x)",
+          "980=5(220-x)+4x"
+        ],
+        quickPicks: [
+          "4x + 5(220 - x) = 980",
+          "5x + 4(220 - x) = 980",
+          "4x + 5x = 980",
+          "4x + 5(220 + x) = 980"
+        ],
+        displayAnswer: "4x + 5(220 − x) = 980",
+        placeholder: "e.g. 4x + 5(220 - x) = 980",
+        hint: "Student money ($4 × x) + Adult money ($5 × (220 − x)) = Total money ($980).",
+        steps: [
+          { label: "Student ticket money", math: "4x", note: "$4 per student ticket × x student tickets." },
+          { label: "Adult ticket money", math: "5(220 − x)", note: "$5 per adult ticket × (220 − x) adult tickets." },
+          { label: "Set equal to total collected", math: "4x + 5(220 − x) = 980", note: "Total collected is $980." }
+        ],
+        check: "Both sides represent total dollars collected ($980) ✓",
+        visualTag: "word-eq"
+      },
+      {
+        num: 11,
+        story: true,
+        topic: "Word Problem: Solve for Students",
+        eqDisplay: "Solve the equation to determine how many students attended.",
+        prompt: "How many students attended?",
+        answerType: "number",
+        accepted: ["120"],
+        displayAnswer: "120 students",
+        placeholder: "e.g. 120",
+        hint: "Solve 4x + 5(220 − x) = 980 by distributing 5 first (5 × 220 = 1100).",
+        steps: [
+          { label: "Distribute 5", math: "4x + 1100 − 5x = 980", note: "5 × 220 = 1100 and 5 × (−x) = −5x." },
+          { label: "Combine like terms", math: "−x + 1100 = 980", note: "4x − 5x = −1x (same side!)." },
+          { label: "Subtract 1100 from both sides", math: "−x = 980 − 1100 → −x = −120", note: "Negative on both sides!" },
+          { label: "Divide by −1", math: "x = 120 students", note: "120 student tickets were sold." }
+        ],
+        check: "120 × $4 = $480 from students ✓",
+        visualTag: "word-solve"
+      },
+      {
+        num: 12,
+        story: true,
+        topic: "Word Problem: Find Adults",
+        eqDisplay: "How many adults attended?",
+        prompt: "How many adults attended?",
+        answerType: "number",
+        accepted: ["100"],
+        displayAnswer: "100 adults",
+        placeholder: "e.g. 100",
+        hint: "Plug x = 120 into your Q9 expression: 220 − x.",
+        steps: [
+          { label: "Use the adult expression", math: "Adults = 220 − x", note: "From Question 9." },
+          { label: "Plug in x = 120", math: "Adults = 220 − 120 = 100", note: "100 adult tickets were sold." }
+        ],
+        check: "Check total money: 120($4) + 100($5) = $480 + $500 = $980 ✓",
+        visualTag: "word-final"
+      }
+    ];
+
+    function buildWalkthroughMiniVisual(q) {
+      if (q.num === 2) {
+        return `
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs text-amber-900 font-semibold">⭐ Want the full animated Balance Scale &amp; Tile breakdown for Question 2?</div>
+            <button onclick="switchTab('q2focus')" class="bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-extrabold px-3 py-1.5 rounded-lg">Open Q2 Focus Lab →</button>
+          </div>
+        `;
+      }
+      if (q.num >= 9) {
+        return `
+          <div class="bg-fuchsia-50 border border-fuchsia-200 rounded-xl p-3">
+            <div class="text-xs font-extrabold text-fuchsia-800 mb-2">🎟️ Visual Ticket Split (220 Total = $980)</div>
+            <div class="grid grid-cols-2 gap-2 text-center text-xs">
+              <div class="bg-sky-100 border border-sky-300 rounded-lg p-2">
+                <div class="font-extrabold text-sky-900">Students: x = 120</div>
+                <div class="math-eq text-sky-700">$4 × 120 = $480</div>
+              </div>
+              <div class="bg-pink-100 border border-pink-300 rounded-lg p-2">
+                <div class="font-extrabold text-pink-900">Adults: 220 − x = 100</div>
+                <div class="math-eq text-pink-700">$5 × 100 = $500</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      return '';
+    }
+
+    function renderWalkthrough() {
+      const solvedCount = Object.keys(state.walkthroughSolved).length;
+      document.getElementById('wt-progress-badge').textContent = `${solvedCount} / 12 Completed`;
+
+      // Pills
+      const pills = document.getElementById('wt-pills');
+      pills.innerHTML = STUDY_GUIDE_QUESTIONS.map((q, idx) => {
+        const active = idx === state.walkthroughIndex;
+        const done = !!state.walkthroughSolved[q.num];
+        return `
+          <button onclick="jumpToWalkthrough(${idx})" class="relative px-3 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1 ${
+            active
+              ? 'bg-indigo-600 text-white shadow-sm'
+              : done
+              ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100'
+              : q.isFocus
+              ? 'bg-amber-50 text-amber-800 border border-amber-300 hover:bg-amber-100'
+              : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+          }">
+            Q${q.num} ${q.isFocus ? '⭐' : ''} ${done ? '✓' : ''}
+          </button>
+        `;
+      }).join('');
+
+      const q = STUDY_GUIDE_QUESTIONS[state.walkthroughIndex];
+      const isSolved = !!state.walkthroughSolved[q.num];
+
+      document.getElementById('wt-prev-btn').disabled = state.walkthroughIndex === 0;
+      document.getElementById('wt-next-btn').disabled = state.walkthroughIndex === STUDY_GUIDE_QUESTIONS.length - 1;
+
+      const quickPickHtml = q.quickPicks ? `
+        <div class="space-y-1.5">
+          <div class="text-xs font-bold text-slate-500">Or tap a quick choice:</div>
+          <div class="flex flex-wrap gap-2">
+            ${q.quickPicks.map(opt => `
+              <button onclick="document.getElementById('wt-input').value='${opt}'; checkWalkthroughAnswer();" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 border border-slate-200 text-xs sm:text-sm math-eq font-bold transition">${opt}</button>
+            `).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      document.getElementById('wt-card').innerHTML = `
+        <div class="p-5 sm:p-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold ${q.isFocus ? 'bg-amber-100 text-amber-800' : 'bg-indigo-100 text-indigo-700'}">
+                Question ${q.num} of 12
+              </span>
+              <span class="text-xs font-bold text-slate-500">${q.topic}</span>
+            </div>
+            ${isSolved ? '<span class="text-xs font-extrabold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">✓ Solved</span>' : ''}
+          </div>
+
+          ${q.story ? STORY_CONTEXT : ''}
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-center">
+            <div class="${q.story ? 'text-base sm:text-lg font-bold text-slate-800' : 'math-eq text-2xl sm:text-3xl font-extrabold text-slate-900'}">
+              ${q.eqDisplay}
+            </div>
+          </div>
+
+          <!-- Try It Input -->
+          <div class="space-y-3">
+            <label class="block text-sm font-bold text-slate-700">${q.prompt}</label>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input type="text" id="wt-input" placeholder="${q.placeholder}" onkeydown="if(event.key==='Enter') checkWalkthroughAnswer()"
+                class="flex-1 bg-white border-2 border-slate-200 focus:border-indigo-500 rounded-xl px-4 py-3 text-base math-eq focus:outline-none" />
+              <div class="flex gap-2">
+                <button onclick="checkWalkthroughAnswer()" class="flex-1 sm:flex-none bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold px-5 py-3 rounded-xl text-sm transition">Check Answer</button>
+                <button onclick="toggleWtHint()" class="px-4 py-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-sm transition">💡 Hint</button>
+                <button onclick="revealWalkthroughSteps()" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">Reveal</button>
+              </div>
+            </div>
+            ${quickPickHtml}
+            <div id="wt-hint-box" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-sm text-amber-900">
+              💡 <strong>Hint:</strong> ${q.hint}
+            </div>
+          </div>
+
+          <!-- Feedback & Step-by-Step Reveal -->
+          <div id="wt-feedback" class="hidden"></div>
+          <div id="wt-steps-area" class="${isSolved ? '' : 'hidden'} space-y-4 pt-2 border-t border-slate-100">
+            <div class="flex items-center justify-between">
+              <h4 class="font-extrabold text-slate-900 text-base">✨ Step-by-Step Walkthrough</h4>
+              <span class="math-eq text-sm font-extrabold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-lg">Final Answer: ${q.displayAnswer}</span>
+            </div>
+
+            ${buildWalkthroughMiniVisual(q)}
+
+            <div class="space-y-2.5">
+              ${q.steps.map((st, i) => `
+                <div class="flex items-start gap-3 bg-slate-50 rounded-xl p-3.5 border border-slate-200/80">
+                  <span class="w-6 h-6 rounded-full bg-indigo-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+                  <div class="space-y-0.5">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-700">${st.label}</div>
+                    <div class="math-eq text-sm sm:text-base font-bold text-slate-900">${st.math}</div>
+                    <div class="text-xs text-slate-600">${st.note}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs sm:text-sm text-emerald-900 font-medium">
+              <strong>🔍 Sanity Check:</strong> <span class="math-eq">${q.check}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function jumpToWalkthrough(idx) {
+      state.walkthroughIndex = Math.max(0, Math.min(STUDY_GUIDE_QUESTIONS.length - 1, idx));
+      saveState();
+      switchTab('walkthrough');
+      renderWalkthrough();
+    }
+
+    function stepWalkthrough(delta) {
+      jumpToWalkthrough(state.walkthroughIndex + delta);
+    }
+
+    function toggleWtHint() {
+      document.getElementById('wt-hint-box').classList.toggle('hidden');
+    }
+
+    function revealWalkthroughSteps() {
+      document.getElementById('wt-steps-area').classList.remove('hidden');
+    }
+
+    function checkWalkthroughAnswer() {
+      const q = STUDY_GUIDE_QUESTIONS[state.walkthroughIndex];
+      const val = document.getElementById('wt-input').value;
+      const fb = document.getElementById('wt-feedback');
+      const stepsArea = document.getElementById('wt-steps-area');
+      const ok = checkAnswer(val, q.accepted, q.answerType);
+
+      fb.classList.remove('hidden');
+      if (ok) {
+        fb.innerHTML = `<div class="bg-emerald-100 border border-emerald-300 text-emerald-900 rounded-xl px-4 py-3 text-sm font-extrabold">🎉 Awesome job, Kathryn! You nailed Question ${q.num}!</div>`;
+        stepsArea.classList.remove('hidden');
+        state.walkthroughSolved[q.num] = true;
+        saveState();
+        // Update badge & pills without wiping the feedback
+        document.getElementById('wt-progress-badge').textContent = `${Object.keys(state.walkthroughSolved).length} / 12 Completed`;
+        renderDashboardQMap();
+      } else {
+        fb.innerHTML = `<div class="bg-rose-50 border border-rose-200 text-rose-800 rounded-xl px-4 py-3 text-sm font-bold">Not quite yet! Try using the 💡 Hint, or click <strong>Reveal</strong> to walk through the steps together.</div>`;
+      }
+    }
+
+    // =========================================================================
+    // 5. TOPIC PRACTICE QUIZZES (5 TOPICS × 4 QUESTIONS = 20 QUESTIONS)
+    // =========================================================================
+    const TOPIC_QUIZZES = [
+      {
+        id: 'q2pack',
+        title: 'Combining Like Terms ⭐',
+        badge: 'Q2 Focus Pack',
+        color: 'amber',
+        questions: [
+          {
+            q: 'Solve: 6x − 4 + 3x = −7',
+            options: ['x = −1/3', 'x = −11/9', 'x = 1/3', 'x = −1'],
+            correct: 0,
+            explain: 'Combine 6x + 3x = 9x → 9x − 4 = −7. Add 4: 9x = −3. Divide by 9: x = −3/9 = −1/3.'
+          },
+          {
+            q: 'Solve: 2x + 9 − 5x = 15',
+            options: ['x = 2', 'x = −2', 'x = −8/3', 'x = 6/7'],
+            correct: 1,
+            explain: 'Combine 2x − 5x = −3x → −3x + 9 = 15. Subtract 9: −3x = 6. Divide by −3: x = −2.'
+          },
+          {
+            q: 'Solve: 4x − 8 + x = −11',
+            options: ['x = −19/5', 'x = 3/5', 'x = −3/5', 'x = −1'],
+            correct: 2,
+            explain: 'Combine 4x + 1x = 5x → 5x − 8 = −11. Add 8: 5x = −3. Divide by 5: x = −3/5.'
+          },
+          {
+            q: 'Solve: 7x + 2 − 3x − 6 = 8',
+            options: ['x = 1', 'x = 2', 'x = 4', 'x = 3'],
+            correct: 3,
+            explain: 'Combine x-terms (7x − 3x = 4x) and constants (2 − 6 = −4) → 4x − 4 = 8. Add 4: 4x = 12 → x = 3.'
+          }
+        ]
+      },
+      {
+        id: 'twostep',
+        title: 'Two-Step & Fraction Bars',
+        badge: 'Q1 & Q4 Skills',
+        color: 'sky',
+        questions: [
+          {
+            q: 'Solve: 3x − 7 = 14',
+            options: ['x = 7', 'x = 7/3', 'x = 21', 'x = 3'],
+            correct: 0,
+            explain: 'Add 7 to both sides: 3x = 21. Divide by 3: x = 7.'
+          },
+          {
+            q: 'Solve: (x + 4) / 3 = 9',
+            options: ['x = 31', 'x = 23', 'x = 1', 'x = 15'],
+            correct: 1,
+            explain: 'Multiply both sides by 3: x + 4 = 27. Subtract 4: x = 23.'
+          },
+          {
+            q: 'Solve: −4x + 5 = 25',
+            options: ['x = 5', 'x = −7.5', 'x = −5', 'x = 7.5'],
+            correct: 2,
+            explain: 'Subtract 5: −4x = 20. Divide by −4: x = −5.'
+          },
+          {
+            q: 'Solve: (x − 6) / 4 = −3',
+            options: ['x = −18', 'x = 6', 'x = −6', 'x = 18'],
+            correct: 2,
+            explain: 'Multiply both sides by 4: x − 6 = −12. Add 6: x = −6.'
+          }
+        ]
+      },
+      {
+        id: 'dist',
+        title: 'Distribute & Both Sides',
+        badge: 'Q3, Q5 & Q6',
+        color: 'violet',
+        questions: [
+          {
+            q: 'Solve: 6x + 4 = 2x − 12',
+            options: ['x = −4', 'x = −2', 'x = 4', 'x = −1'],
+            correct: 0,
+            explain: 'Subtract 2x: 4x + 4 = −12. Subtract 4: 4x = −16. Divide by 4: x = −4.'
+          },
+          {
+            q: 'Solve: 5x − (2 − 3x) = 14',
+            options: ['x = 8', 'x = 2', 'x = 6', 'x = 1.5'],
+            correct: 1,
+            explain: 'Distribute −1: 5x − 2 + 3x = 14 → 8x − 2 = 14 → 8x = 16 → x = 2.'
+          },
+          {
+            q: 'Solve: 2(x − 5) + 3x = −5x + 10',
+            options: ['x = 0', 'x = 1', 'x = 2', 'x = −2'],
+            correct: 2,
+            explain: 'Distribute: 2x − 10 + 3x = −5x + 10 → 5x − 10 = −5x + 10 → 10x = 20 → x = 2.'
+          },
+          {
+            q: 'Solve: 3x − (4 + 2x) = −9 + 4x',
+            options: ['x = −5/3', 'x = 5/3', 'x = 13/3', 'x = 1'],
+            correct: 1,
+            explain: 'Distribute −1: 3x − 4 − 2x = −9 + 4x → x − 4 = −9 + 4x → 5 = 3x → x = 5/3.'
+          }
+        ]
+      },
+      {
+        id: 'fractions',
+        title: 'Fraction Equations',
+        badge: 'Q7 & Q8 Skills',
+        color: 'emerald',
+        questions: [
+          {
+            q: 'Solve: (1/2)x − 3 = (3/2)x + 5',
+            options: ['x = −8', 'x = 8', 'x = −4', 'x = 2'],
+            correct: 0,
+            explain: 'Subtract (1/2)x: −3 = x + 5. Subtract 5: x = −8.'
+          },
+          {
+            q: 'Solve: (2/5)x + 4 = (4/5)x − 2',
+            options: ['x = 5', 'x = 15', 'x = 10', 'x = 30'],
+            correct: 1,
+            explain: 'Multiply all terms by 5: 2x + 20 = 4x − 10 → 30 = 2x → x = 15.'
+          },
+          {
+            q: 'Solve: (1/2)x + 7 = −3 − (1/3)x',
+            options: ['x = −6', 'x = 12', 'x = −12', 'x = −24'],
+            correct: 2,
+            explain: 'Multiply all terms by LCD = 6: 3x + 42 = −18 − 2x → 5x = −60 → x = −12.'
+          },
+          {
+            q: 'Solve: (1/4)x − 2 = 4 − (1/2)x',
+            options: ['x = 4', 'x = 6', 'x = 12', 'x = 8'],
+            correct: 3,
+            explain: 'Multiply all terms by LCD = 4: x − 8 = 16 − 2x → 3x = 24 → x = 8.'
+          }
+        ]
+      },
+      {
+        id: 'words',
+        title: 'Word Problems',
+        badge: 'Q9–Q12 Skills',
+        color: 'fuchsia',
+        story: '🏀 Marcus sold snacks at a basketball game. Popcorn costs $3 and pretzels cost $5. He sold 60 total items and collected $220. Let x = bags of popcorn sold.',
+        questions: [
+          {
+            q: 'Write an expression for the number of pretzels sold:',
+            options: ['60 − x', 'x − 60', '60 + x', '5x'],
+            correct: 0,
+            explain: 'Total items is 60 and popcorn is x, so the remaining pretzels = 60 − x.'
+          },
+          {
+            q: 'Which equation finds x (bags of popcorn)?',
+            options: ['5x + 3(60 − x) = 220', '3x + 5(60 − x) = 220', '3x + 5x = 220', '3x + 5(60) = 220'],
+            correct: 1,
+            explain: '$3 per popcorn (3x) + $5 per pretzel (5(60 − x)) = $220 total.'
+          },
+          {
+            q: 'Solve for x: How many bags of popcorn were sold?',
+            options: ['20', '30', '40', '45'],
+            correct: 2,
+            explain: '3x + 300 − 5x = 220 → −2x + 300 = 220 → −2x = −80 → x = 40 bags of popcorn.'
+          },
+          {
+            q: 'How many pretzels were sold?',
+            options: ['40', '25', '15', '20'],
+            correct: 3,
+            explain: '60 − 40 = 20 pretzels. Check: 40($3) + 20($5) = $120 + $100 = $220 ✓'
+          }
+        ]
+      }
+    ];
+
+    function renderQuizzes() {
+      const grid = document.getElementById('quiz-topic-grid');
+      grid.innerHTML = TOPIC_QUIZZES.map(t => {
+        const active = t.id === state.activeQuizTopic;
+        const saved = state.quizScores[t.id];
+        return `
+          <button onclick="selectQuizTopic('${t.id}')" class="text-left p-4 rounded-2xl border-2 transition ${
+            active ? 'border-indigo-600 bg-indigo-50/70 shadow-sm' : 'border-slate-200 bg-white hover:border-slate-300'
+          }">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">${t.badge}</div>
+            <div class="font-extrabold text-sm text-slate-900 mt-1 leading-snug">${t.title}</div>
+            <div class="mt-2.5 text-xs font-bold ${saved ? 'text-emerald-700' : 'text-slate-400'}">
+              ${saved ? `Best: ${saved.score}/${saved.total} ✓` : '4 questions'}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const topic = TOPIC_QUIZZES.find(t => t.id === state.activeQuizTopic) || TOPIC_QUIZZES[0];
+      const saved = state.quizScores[topic.id] || { answers: {}, graded: false };
+
+      const stage = document.getElementById('quiz-stage');
+      stage.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div>
+              <span class="text-xs font-extrabold uppercase text-indigo-600">${topic.badge}</span>
+              <h3 class="text-xl font-extrabold text-slate-900">${topic.title} Quiz</h3>
+            </div>
+            ${saved.graded ? `
+              <div class="flex items-center gap-3">
+                <span class="px-3.5 py-1.5 rounded-full text-sm font-extrabold ${saved.score === topic.questions.length ? 'bg-emerald-100 text-emerald-800' : 'bg-indigo-100 text-indigo-800'}">
+                  Score: ${saved.score} / ${topic.questions.length}
+                </span>
+                <button onclick="retryTopicQuiz('${topic.id}')" class="text-xs font-bold text-slate-500 hover:text-indigo-600 underline">Try Again</button>
+              </div>
+            ` : ''}
+          </div>
+
+          ${topic.story ? `<div class="bg-fuchsia-50 border border-fuchsia-200 rounded-xl p-3.5 text-xs sm:text-sm text-fuchsia-950 font-medium">${topic.story}</div>` : ''}
+
+          <div class="space-y-4">
+            ${topic.questions.map((item, qIdx) => {
+              const chosen = saved.answers ? saved.answers[qIdx] : undefined;
+              const isGraded = !!saved.graded;
+              return `
+                <div class="rounded-2xl border border-slate-200 p-4 space-y-3 bg-slate-50/40">
+                  <div class="font-bold text-sm sm:text-base text-slate-900">
+                    <span class="text-indigo-600 mr-1">${qIdx + 1}.</span> <span class="math-eq">${item.q}</span>
+                  </div>
+                  <div class="grid sm:grid-cols-2 gap-2">
+                    ${item.options.map((opt, oIdx) => {
+                      let cls = 'bg-white border-slate-200 text-slate-800 hover:border-indigo-400';
+                      if (isGraded) {
+                        if (oIdx === item.correct) cls = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-bold';
+                        else if (chosen === oIdx) cls = 'bg-rose-50 border-rose-400 text-rose-800';
+                        else cls = 'bg-white border-slate-200 text-slate-400';
+                      } else if (chosen === oIdx) {
+                        cls = 'bg-indigo-600 border-indigo-600 text-white font-bold';
+                      }
+                      return `
+                        <button ${isGraded ? 'disabled' : ''} onclick="pickQuizOption('${topic.id}', ${qIdx}, ${oIdx})"
+                          class="text-left px-3.5 py-2.5 rounded-xl border-2 text-sm math-eq transition ${cls}">
+                          ${opt}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                  ${isGraded ? `
+                    <div class="text-xs rounded-xl p-3 ${chosen === item.correct ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-amber-50 text-amber-900 border border-amber-200'}">
+                      <strong>${chosen === item.correct ? '✓ Correct!' : '💡 Step-by-Step:'}</strong> ${item.explain}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          ${!saved.graded ? `
+            <div class="flex justify-end pt-2">
+              <button onclick="gradeTopicQuiz('${topic.id}')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold px-6 py-3 rounded-xl text-sm shadow-md shadow-indigo-200 transition">
+                Grade This Quiz ✓
+              </button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function selectQuizTopic(id) {
+      state.activeQuizTopic = id;
+      saveState();
+      renderQuizzes();
+    }
+
+    function pickQuizOption(topicId, qIdx, oIdx) {
+      if (!state.quizScores[topicId]) state.quizScores[topicId] = { answers: {}, graded: false, score: 0, total: 4 };
+      state.quizScores[topicId].answers[qIdx] = oIdx;
+      saveState();
+      renderQuizzes();
+    }
+
+    function gradeTopicQuiz(topicId) {
+      const topic = TOPIC_QUIZZES.find(t => t.id === topicId);
+      const entry = state.quizScores[topicId] || { answers: {} };
+      let score = 0;
+      topic.questions.forEach((q, idx) => {
+        if (entry.answers[idx] === q.correct) score++;
+      });
+      state.quizScores[topicId] = {
+        answers: entry.answers,
+        graded: true,
+        score,
+        total: topic.questions.length
+      };
+      saveState();
+      renderQuizzes();
+    }
+
+    function retryTopicQuiz(topicId) {
+      state.quizScores[topicId] = { answers: {}, graded: false, score: 0, total: 4 };
+      saveState();
+      renderQuizzes();
+    }
+
+    // =========================================================================
+    // 6. FULL FINAL PRACTICE EXAM (12 QUESTIONS MIRRORING SPRINGBOARD GUIDE)
+    // =========================================================================
+    const FINAL_EXAM_STORY = `
+      <div class="bg-fuchsia-50 border border-fuchsia-200 rounded-2xl p-4 text-xs sm:text-sm text-fuchsia-950">
+        <strong>🎭 School Play Ticket Story (Exam Questions 9–12):</strong> Maya was in charge of ticket sales for the school play. The cost of tickets was <strong>$6 for children</strong> and <strong>$9 for adults</strong>. She collected <strong>$1,080</strong> from ticket sales. There were a total of <strong>150 tickets</strong> sold.
+      </div>
+    `;
+
+    const FINAL_EXAM_QUESTIONS = [
+      {
+        num: 1,
+        topic: "Two-Step Equations",
+        prompt: "Solve: 3x − 8 = 19",
+        type: "number",
+        accepted: ["9"],
+        displayAns: "x = 9",
+        placeholder: "x = ?",
+        explain: "Add 8 to both sides: 3x = 27. Divide by 3: x = 9."
+      },
+      {
+        num: 2,
+        isFocus: true,
+        topic: "Combining Like Terms (Q2 Style!)",
+        prompt: "Solve: 4x − 6 + 3x = −10",
+        type: "number",
+        accepted: ["-4/7"],
+        displayAns: "x = −4/7",
+        placeholder: "e.g. -4/7",
+        explain: "Combine same-side like terms: 4x + 3x = 7x → 7x − 6 = −10. Add 6: 7x = −4. Divide by 7: x = −4/7."
+      },
+      {
+        num: 3,
+        topic: "Variables on Both Sides",
+        prompt: "Solve: 6x + 7 = 2x − 9",
+        type: "number",
+        accepted: ["-4"],
+        displayAns: "x = −4",
+        placeholder: "x = ?",
+        explain: "Subtract 2x: 4x + 7 = −9. Subtract 7: 4x = −16. Divide by 4: x = −4."
+      },
+      {
+        num: 4,
+        topic: "Fraction-Bar Equations",
+        promptHtml: `Solve: <span class="frac"><span>x − 5</span><span>4</span></span> = 7`,
+        type: "number",
+        accepted: ["33"],
+        displayAns: "x = 33",
+        placeholder: "x = ?",
+        explain: "Multiply both sides by 4: x − 5 = 28. Add 5: x = 33."
+      },
+      {
+        num: 5,
+        topic: "Negative Distributive Property",
+        prompt: "Solve: 5x − (4 − 6x) = −10 + 3x",
+        type: "number",
+        accepted: ["-3/4", "-0.75"],
+        displayAns: "x = −3/4 (or −0.75)",
+        placeholder: "e.g. -3/4",
+        explain: "Distribute −1: 5x − 4 + 6x = −10 + 3x → 11x − 4 = −10 + 3x → 8x = −6 → x = −6/8 = −3/4."
+      },
+      {
+        num: 6,
+        topic: "Distribute + Combine + Both Sides",
+        prompt: "Solve: 2(x − 5) + 5x = −3x − 4",
+        type: "number",
+        accepted: ["3/5", "0.6"],
+        displayAns: "x = 3/5 (or 0.6)",
+        placeholder: "e.g. 3/5",
+        explain: "Distribute 2: 2x − 10 + 5x = −3x − 4 → 7x − 10 = −3x − 4 → 10x = 6 → x = 6/10 = 3/5."
+      },
+      {
+        num: 7,
+        topic: "Fractions (Same Denominator)",
+        promptHtml: `Solve: <span class="frac"><span>1</span><span>3</span></span>x − 4 = <span class="frac"><span>2</span><span>3</span></span>x + 2`,
+        type: "number",
+        accepted: ["-18"],
+        displayAns: "x = −18",
+        placeholder: "x = ?",
+        explain: "Multiply all terms by 3: x − 12 = 2x + 6 → −18 = x."
+      },
+      {
+        num: 8,
+        topic: "Fractions (Different Denominators)",
+        promptHtml: `Solve: <span class="frac"><span>1</span><span>2</span></span>x + 8 = −4 − <span class="frac"><span>1</span><span>4</span></span>x`,
+        type: "number",
+        accepted: ["-16"],
+        displayAns: "x = −16",
+        placeholder: "x = ?",
+        explain: "Multiply all terms by LCD = 4: 2x + 32 = −16 − x → 3x = −48 → x = −16."
+      },
+      {
+        num: 9,
+        story: true,
+        topic: "Word Problem: Expression",
+        prompt: "We will use x for the number of child tickets sold. Write an expression for the number of adult tickets sold.",
+        type: "expr",
+        accepted: ["150-x", "(150-x)"],
+        displayAns: "150 − x",
+        placeholder: "e.g. 150 - x",
+        explain: "There are 150 tickets total. Subtracting the x child tickets leaves 150 − x adult tickets."
+      },
+      {
+        num: 10,
+        story: true,
+        topic: "Word Problem: Equation",
+        prompt: "Write an equation to determine the value of x.",
+        type: "expr",
+        accepted: ["6x+9(150-x)=1080", "9(150-x)+6x=1080", "1080=6x+9(150-x)", "1080=9(150-x)+6x"],
+        displayAns: "6x + 9(150 − x) = 1080",
+        placeholder: "e.g. 6x + 9(150 - x) = 1080",
+        explain: "$6 per child ticket (6x) + $9 per adult ticket (9(150 − x)) = $1,080 total."
+      },
+      {
+        num: 11,
+        story: true,
+        topic: "Word Problem: Solve for x",
+        prompt: "Solve the equation to determine how many child tickets were sold.",
+        type: "number",
+        accepted: ["90"],
+        displayAns: "90 child tickets",
+        placeholder: "e.g. 90",
+        explain: "6x + 1350 − 9x = 1080 → −3x = −270 → x = 90 child tickets."
+      },
+      {
+        num: 12,
+        story: true,
+        topic: "Word Problem: Adult Tickets",
+        prompt: "How many adult tickets were sold?",
+        type: "number",
+        accepted: ["60"],
+        displayAns: "60 adult tickets",
+        placeholder: "e.g. 60",
+        explain: "150 − 90 = 60 adult tickets. Check: 90($6) + 60($9) = $540 + $540 = $1,080 ✓"
+      }
+    ];
+
+    let examTimerInterval = null;
+    let examSeconds = 0;
+
+    function toggleExamTimer() {
+      const btn = document.getElementById('exam-timer-btn');
+      if (examTimerInterval) {
+        clearInterval(examTimerInterval);
+        examTimerInterval = null;
+        btn.textContent = 'Resume';
+      } else {
+        examTimerInterval = setInterval(() => {
+          examSeconds++;
+          const m = String(Math.floor(examSeconds / 60)).padStart(2, '0');
+          const s = String(examSeconds % 60).padStart(2, '0');
+          document.getElementById('exam-timer').textContent = `${m}:${s}`;
+        }, 1000);
+        btn.textContent = 'Pause';
+      }
+    }
+
+    function renderFinalExam() {
+      const fe = state.finalExam;
+      document.getElementById('exam-best-score').textContent =
+        fe.bestScore !== null ? `Best Score: ${fe.bestScore} / 12 (${Math.round((fe.bestScore / 12) * 100)}%)` : 'Best Score: —';
+
+      const container = document.getElementById('exam-questions-container');
+      let html = '';
+
+      FINAL_EXAM_QUESTIONS.forEach(q => {
+        if (q.num === 9) html += FINAL_EXAM_STORY;
+        const val = fe.answers[q.num] || '';
+        const isCorrect = fe.submitted ? checkAnswer(val, q.accepted, q.type) : null;
+
+        html += `
+          <div class="bg-white rounded-2xl border-2 p-4 sm:p-5 space-y-3 ${
+            !fe.submitted
+              ? (q.isFocus ? 'border-amber-200' : 'border-slate-200')
+              : isCorrect
+              ? 'border-emerald-300 bg-emerald-50/30'
+              : 'border-rose-300 bg-rose-50/30'
+          }">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg ${q.isFocus ? 'bg-amber-400 text-slate-900' : 'bg-slate-900 text-white'} font-extrabold text-xs flex items-center justify-center">${q.num}</span>
+                <span class="text-xs font-bold text-slate-500">${q.topic}</span>
+              </div>
+              ${fe.submitted ? (
+                isCorrect
+                  ? '<span class="text-xs font-extrabold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">✓ Correct</span>'
+                  : '<span class="text-xs font-extrabold text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-full">✕ Review</span>'
+              ) : ''}
+            </div>
+
+            <div class="${q.story ? 'text-sm sm:text-base font-bold text-slate-800' : 'math-eq text-lg sm:text-xl font-extrabold text-slate-900'}">
+              ${q.promptHtml || q.prompt}
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+              <input type="text" value="${val.replace(/"/g, '&quot;')}" ${fe.submitted ? 'disabled' : ''}
+                oninput="updateExamAnswer(${q.num}, this.value)"
+                placeholder="${q.placeholder}"
+                class="w-full sm:max-w-xs bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm math-eq focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:opacity-80" />
+              ${fe.submitted ? `<span class="text-xs font-bold text-slate-600">Correct Answer: <span class="math-eq text-emerald-700 font-extrabold">${q.displayAns}</span></span>` : ''}
+            </div>
+
+            ${fe.submitted ? `
+              <div class="text-xs rounded-xl p-3 bg-white border border-slate-200 text-slate-700">
+                <strong>Step-by-Step:</strong> ${q.explain}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+      updateExamAnsweredCount();
+
+      const resultsBanner = document.getElementById('exam-results-banner');
+      if (fe.submitted) {
+        const score = fe.lastScore;
+        const pct = Math.round((score / 12) * 100);
+        const missed = FINAL_EXAM_QUESTIONS.filter(q => !checkAnswer(fe.answers[q.num] || '', q.accepted, q.type));
+        resultsBanner.classList.remove('hidden');
+        resultsBanner.innerHTML = `
+          <div class="bg-white rounded-3xl border-2 ${pct >= 80 ? 'border-emerald-300' : 'border-amber-300'} p-6 shadow-sm flex flex-col sm:flex-row items-center gap-6">
+            <div class="relative w-28 h-28 shrink-0 flex items-center justify-center">
+              <svg class="w-28 h-28 -rotate-90" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="42" stroke="#e2e8f0" stroke-width="10" fill="none" />
+                <circle cx="50" cy="50" r="42" stroke="${pct >= 80 ? '#10b981' : '#f59e0b'}" stroke-width="10" stroke-linecap="round" fill="none"
+                  stroke-dasharray="263.89" stroke-dashoffset="${263.89 * (1 - pct / 100)}" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span class="text-2xl font-extrabold text-slate-900">${pct}%</span>
+                <span class="text-[11px] font-bold text-slate-500">${score}/12</span>
+              </div>
+            </div>
+            <div class="space-y-1.5 text-center sm:text-left">
+              <h3 class="text-xl font-extrabold text-slate-900">
+                ${pct === 100 ? '🏆 Perfect Score, Kathryn! You are 100% Final-Ready!' : pct >= 80 ? '🌟 Fantastic work, Kathryn! Almost flawless!' : '💪 Great practice run! Review the highlighted steps below.'}
+              </h3>
+              <p class="text-sm text-slate-600">
+                ${missed.length === 0
+                  ? 'You answered every single question accurately, including the Q2-style problem and the 4-part word problem!'
+                  : `Focus areas to review: <strong>${[...new Set(missed.map(m => m.topic))].join(', ')}</strong>.`}
+              </p>
+            </div>
+          </div>
+        `;
+      } else {
+        resultsBanner.classList.add('hidden');
+      }
+
+      document.getElementById('exam-submit-btn').classList.toggle('hidden', fe.submitted);
+    }
+
+    function updateExamAnswer(num, val) {
+      state.finalExam.answers[num] = val;
+      saveState();
+      updateExamAnsweredCount();
+    }
+
+    function updateExamAnsweredCount() {
+      const count = FINAL_EXAM_QUESTIONS.filter(q => (state.finalExam.answers[q.num] || '').trim().length > 0).length;
+      document.getElementById('exam-answered-count').textContent = `${count} of 12 answered`;
+    }
+
+    function gradeFinalExam() {
+      if (examTimerInterval) toggleExamTimer();
+      let score = 0;
+      FINAL_EXAM_QUESTIONS.forEach(q => {
+        if (checkAnswer(state.finalExam.answers[q.num] || '', q.accepted, q.type)) score++;
+      });
+      state.finalExam.submitted = true;
+      state.finalExam.lastScore = score;
+      if (state.finalExam.bestScore === null || score > state.finalExam.bestScore) {
+        state.finalExam.bestScore = score;
+      }
+      saveState();
+      renderFinalExam();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetFinalExam() {
+      state.finalExam.submitted = false;
+      state.finalExam.answers = {};
+      state.finalExam.lastScore = null;
+      examSeconds = 0;
+      if (examTimerInterval) toggleExamTimer();
+      document.getElementById('exam-timer').textContent = '00:00';
+      document.getElementById('exam-timer-btn').textContent = 'Start';
+      saveState();
+      renderFinalExam();
+    }
+
+    // =========================================================================
+    // 7. DASHBOARD MAP, NAVIGATION, PROGRESS & RESET
+    // =========================================================================
+    function renderDashboardQMap() {
+      const wrap = document.getElementById('dashboard-qmap');
+      wrap.innerHTML = STUDY_GUIDE_QUESTIONS.map((q, idx) => {
+        const done = !!state.walkthroughSolved[q.num];
+        return `
+          <button onclick="jumpToWalkthrough(${idx})" class="text-left p-3 rounded-xl border transition ${
+            done
+              ? 'bg-emerald-50/70 border-emerald-300 hover:bg-emerald-50'
+              : q.isFocus
+              ? 'bg-amber-50 border-amber-300 hover:bg-amber-100/70'
+              : 'bg-slate-50 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40'
+          }">
+            <div class="flex items-center justify-between text-[11px] font-extrabold mb-1">
+              <span class="${q.isFocus ? 'text-amber-800' : 'text-indigo-700'}">Q${q.num} ${q.isFocus ? '⭐' : ''}</span>
+              <span class="${done ? 'text-emerald-600' : 'text-slate-400'}">${done ? '✓ Done' : 'Try →'}</span>
+            </div>
+            <div class="text-xs font-bold text-slate-800 truncate ${q.story ? '' : 'math-eq'}">${q.eqPlain || (q.story ? q.topic.replace('Word Problem: ', '') : q.eqDisplay)}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function updateProgressUI() {
+      const wtDone = Object.keys(state.walkthroughSolved).length; // out of 12
+      const q2Done = Object.keys(state.q2DrillsSolved).length;    // out of 4
+      const quizzesDone = TOPIC_QUIZZES.filter(t => state.quizScores[t.id] && state.quizScores[t.id].graded).length; // out of 5
+      const quizCorrectTotal = TOPIC_QUIZZES.reduce((acc, t) => acc + ((state.quizScores[t.id] && state.quizScores[t.id].graded) ? state.quizScores[t.id].score : 0), 0);
+      const examBest = state.finalExam.bestScore || 0;
+
+      // Total checkpoints: 12 walkthrough + 4 Q2 drills + 10 (2 pts per completed quiz) + 12 exam = 38
+      const totalCheckpoints = 38;
+      const earned = wtDone + q2Done + (quizzesDone * 2) + examBest;
+      const pct = Math.min(100, Math.round((earned / totalCheckpoints) * 100));
+
+      document.getElementById('header-progress-text').textContent = `${pct}% Mastered`;
+      document.getElementById('dash-progress-pct').textContent = `${pct}%`;
+      document.getElementById('dash-progress-sub').textContent = `${earned} of ${totalCheckpoints} mastery points`;
+      const ring = document.getElementById('dash-progress-ring');
+      if (ring) ring.style.strokeDashoffset = 263.89 * (1 - pct / 100);
+
+      document.getElementById('stat-walkthrough').textContent = `${wtDone} / 12 solved`;
+      document.getElementById('stat-quizzes').textContent = `${quizzesDone} / 5 completed`;
+      document.getElementById('stat-final').textContent = state.finalExam.bestScore !== null
+        ? `Best: ${state.finalExam.bestScore} / 12`
+        : 'Not taken yet';
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      saveState();
+
+      document.querySelectorAll('.tab-section').forEach(sec => {
+        sec.classList.toggle('hidden', sec.id !== `tab-${tabId}`);
+      });
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        if (active) {
+          btn.className = 'nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 bg-indigo-600 text-white shadow-sm';
+        } else if (btn.dataset.tab === 'q2focus') {
+          btn.className = 'nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100';
+        } else {
+          btn.className = 'nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 text-slate-600 hover:bg-slate-100';
+        }
+      });
+
+      if (tabId === 'dashboard') renderDashboardQMap();
+      if (tabId === 'q2focus') { renderQ2Lab(); renderQ2Drills(); }
+      if (tabId === 'walkthrough') renderWalkthrough();
+      if (tabId === 'quizzes') renderQuizzes();
+      if (tabId === 'final') renderFinalExam();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openResetModal() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+    function confirmReset() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = defaultState();
+      q2CurrentStep = 0;
+      examSeconds = 0;
+      if (examTimerInterval) toggleExamTimer();
+      closeResetModal();
+      saveState();
+      renderDashboardQMap();
+      renderQ2Lab();
+      renderQ2Drills();
+      renderWalkthrough();
+      renderQuizzes();
+      renderFinalExam();
+      switchTab('dashboard');
+    }
+
+    // Initial Boot
+    renderDashboardQMap();
+    renderQ2Lab();
+    renderQ2Drills();
+    renderWalkthrough();
+    renderQuizzes();
+    renderFinalExam();
+    updateProgressUI();
+    switchTab(state.activeTab || 'dashboard');
+  </script>
+</body>
+</html>
