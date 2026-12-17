@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aiden Radfar's Study Hub — AP Macroeconomics | Next Level Education</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        navy: '#0f172a',
+        royal: '#1e3a8a',
+        gold: '#f59e0b',
+        goldlight: '#fef3c7'
+      }
+    }
+  }
+}
+</script>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: #f8fafc; color: #0f172a; }
+  .tab-active { background: #1e3a8a; color: #ffffff; box-shadow: 0 4px 12px rgba(30,58,138,0.22); }
+  .card-flip { perspective: 1000px; }
+  .card-inner { transition: transform 0.55s cubic-bezier(.4,.2,.2,1); transform-style: preserve-3d; position: relative; }
+  .card-inner.flipped { transform: rotateY(180deg); }
+  .card-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .card-back { transform: rotateY(180deg); }
+  .svg-box svg { width: 100%; height: auto; max-width: 390px; display: block; margin: 0 auto; }
+  .fade-in { animation: fadeIn 0.25s ease-out; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<!-- TOP BRANDED HEADER -->
+<header class="bg-navy text-white border-b-4 border-gold sticky top-0 z-40 shadow-lg">
+  <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+    <div class="flex flex-col gap-1">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-royal border border-gold/50 text-gold">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+          NEXT LEVEL EDUCATION
+        </span>
+        <span class="text-xs text-slate-300 font-medium">Visual AP FRQ Mastery System</span>
+      </div>
+      <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">
+        Aiden Radfar's Study Hub <span class="text-gold">— AP MACRO</span>
+      </h1>
+    </div>
+
+    <div class="flex items-center gap-3 self-start md:self-auto">
+      <div class="bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-1.5 flex items-center gap-3">
+        <div>
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Overall Progress</div>
+          <div class="flex items-center gap-2">
+            <div class="w-24 h-2 bg-slate-700 rounded-full overflow-hidden">
+              <div id="globalBar" class="h-full bg-gold transition-all duration-500" style="width:0%"></div>
+            </div>
+            <span id="globalPct" class="text-xs font-bold text-gold">0%</span>
+          </div>
+        </div>
+      </div>
+      <button onclick="resetProgress()" class="text-xs font-semibold px-3 py-2 rounded-lg bg-slate-800 hover:bg-rose-900/70 text-slate-200 hover:text-white border border-slate-700 transition" title="Clear all saved progress">
+        Reset Progress
+      </button>
+    </div>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <nav class="bg-slate-900/90 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+      <button onclick="switchTab('lessons')" id="nav-lessons" class="nav-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800 transition">1. Visual Lessons</button>
+      <button onclick="switchTab('walkthrough')" id="nav-walkthrough" class="nav-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800 transition">2. FRQ Walkthrough (All 9)</button>
+      <button onclick="switchTab('quizzes')" id="nav-quizzes" class="nav-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800 transition">3. Topic Quizzes</button>
+      <button onclick="switchTab('flashcards')" id="nav-flashcards" class="nav-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800 transition">4. Flashcards</button>
+      <button onclick="switchTab('exam')" id="nav-exam" class="nav-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800 transition">5. Full Practice Exam</button>
+    </div>
+  </nav>
+</header>
+
+<!-- MAIN CONTENT -->
+<main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+  <!-- Quick Stats Strip -->
+  <section id="statsStrip" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6"></section>
+
+  <!-- Dynamic View Container -->
+  <div id="appView" class="fade-in"></div>
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-navy text-slate-300 border-t border-slate-800 mt-10">
+  <div class="max-w-6xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+    <div class="font-semibold text-white">Built by Next Level Education • <a href="https://nextleveleducate.com" target="_blank" rel="noopener" class="text-gold hover:underline">nextleveleducate.com</a></div>
+    <div class="text-slate-400">Tailored exclusively for Aiden Radfar — AP Macroeconomics (2005–2009 FRQ Mastery)</div>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   STATE & LOCALSTORAGE PERSISTENCE
+========================================================= */
+const STORAGE_KEY = 'nle_aiden_apmacro_hub_v1';
+const defaultState = {
+  tab: 'walkthrough',
+  activeLesson: 0,
+  lessonState: {}, // lessonIdx -> 'before' | 'after'
+  completedLessons: [],
+  activeFrq: 0,
+  frqStepIdx: 0,
+  frqAnswers: {}, // "frqId_stepIdx": { picked, correct }
+  activeQuiz: 0,
+  quizAnswers: {}, // "quizId_qIdx": pickedIdx
+  quizSubmitted: {}, // quizId: true
+  fcFilter: 'All',
+  fcIdx: 0,
+  fcFlipped: false,
+  fcMastered: [],
+  examAnswers: {},
+  examSubmitted: false,
+  examBest: null
+};
+
+let S = loadState();
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return JSON.parse(JSON.stringify(defaultState));
+    return { ...JSON.parse(JSON.stringify(defaultState)), ...JSON.parse(raw) };
+  } catch (e) {
+    return JSON.parse(JSON.stringify(defaultState));
+  }
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(S)); } catch (e) {}
+  updateProgressUI();
+}
+function resetProgress() {
+  if (!confirm('Reset all of Aiden\'s saved AP Macro progress, quiz scores, and walkthrough checks?')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  S = JSON.parse(JSON.stringify(defaultState));
+  render();
+}
+
+/* =========================================================
+   REUSABLE INLINE SVG ECONOMIC GRAPH ENGINE
+   Crisp AP-rubric-accurate labeled graphs with shift arrows
+========================================================= */
+function svgWrap(title, yLabel, xLabel, inner, note = '') {
+  return `
+  <div class="svg-box bg-white border border-slate-200 rounded-xl p-3 shadow-sm">
+    <div class="text-[11px] font-bold uppercase tracking-wider text-royal text-center mb-1">${title}</div>
+    <svg viewBox="0 0 360 255" xmlns="http://www.w3.org/2000/svg" class="select-none">
+      <defs>
+        <marker id="arrGold" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+        </marker>
+        <marker id="arrRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+        </marker>
+        <marker id="arrGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+        </marker>
+      </defs>
+      <!-- Axes -->
+      <line x1="56" y1="20" x2="56" y2="215" stroke="#0f172a" stroke-width="2.2"/>
+      <line x1="56" y1="215" x2="340" y2="215" stroke="#0f172a" stroke-width="2.2"/>
+      <text x="16" y="118" transform="rotate(-90 16 118)" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">${yLabel}</text>
+      <text x="198" y="246" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">${xLabel}</text>
+      ${inner}
+    </svg>
+    ${note ? `<div class="text-[11px] text-slate-600 text-center mt-1.5 font-medium">${note}</div>` : ''}
+  </div>`;
+}
+
+function dashPt(x, y, xTxt, yTxt, color = '#475569') {
+  return `
+    <line x1="56" y1="${y}" x2="${x}" y2="${y}" stroke="${color}" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <line x1="${x}" y1="${y}" x2="${x}" y2="215" stroke="${color}" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <circle cx="${x}" cy="${y}" r="3.8" fill="${color}"/>
+    <text x="51" y="${y + 4}" text-anchor="end" font-size="10.5" font-weight="700" fill="${color}">${yTxt}</text>
+    <text x="${x}" y="229" text-anchor="middle" font-size="10.5" font-weight="700" fill="${color}">${xTxt}</text>`;
+}
+
+function renderGraph(key) {
+  switch (key) {
+    case 'adas_full':
+      return svgWrap('AD–AS Model: Full Employment', 'Price Level', 'Real GDP (Output)', `
+        <line x1="195" y1="28" x2="195" y2="215" stroke="#1e3a8a" stroke-width="2.5"/>
+        <text x="195" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">LRAS</text>
+        <line x1="100" y1="190" x2="290" y2="50" stroke="#0f172a" stroke-width="2.4"/>
+        <text x="295" y="50" font-size="11" font-weight="800" fill="#0f172a">SRAS</text>
+        <line x1="100" y1="50" x2="290" y2="190" stroke="#0f172a" stroke-width="2.4"/>
+        <text x="295" y="193" font-size="11" font-weight="800" fill="#0f172a">AD</text>
+        ${dashPt(195, 120, 'Yf', 'PL1', '#1e3a8a')}
+      `, 'Long-run equilibrium: AD, SRAS, and LRAS intersect at Yf.');
+
+    case 'adas_ad_left':
+      return svgWrap('AD–AS: Recession (AD Shifts Left)', 'Price Level', 'Real GDP', `
+        <line x1="205" y1="28" x2="205" y2="215" stroke="#1e3a8a" stroke-width="2.3"/>
+        <text x="205" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">LRAS</text>
+        <line x1="105" y1="192" x2="305" y2="52" stroke="#0f172a" stroke-width="2.3"/>
+        <text x="308" y="54" font-size="11" font-weight="800" fill="#0f172a">SRAS</text>
+        <line x1="115" y1="50" x2="295" y2="188" stroke="#64748b" stroke-width="2"/>
+        <text x="299" y="191" font-size="10.5" font-weight="700" fill="#64748b">AD1</text>
+        <line x1="78" y1="74" x2="258" y2="212" stroke="#dc2626" stroke-width="2.6"/>
+        <text x="258" y="207" font-size="11" font-weight="800" fill="#dc2626">AD2</text>
+        <line x1="168" y1="88" x2="132" y2="112" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arrRed)"/>
+        ${dashPt(205, 120, 'Yf', 'PL1', '#64748b')}
+        ${dashPt(175, 142, 'Y2', 'PL2', '#dc2626')}
+      `, 'AD shifts left → Real GDP falls (Yf → Y2) & Price Level falls (PL1 → PL2).');
+
+    case 'adas_ad_right':
+      return svgWrap('AD–AS: Expansion (AD Shifts Right)', 'Price Level', 'Real GDP', `
+        <line x1="100" y1="192" x2="298" y2="52" stroke="#0f172a" stroke-width="2.4"/>
+        <text x="301" y="54" font-size="11" font-weight="800" fill="#0f172a">SRAS</text>
+        <line x1="88" y1="68" x2="262" y2="200" stroke="#64748b" stroke-width="2"/>
+        <text x="266" y="204" font-size="10.5" font-weight="700" fill="#64748b">AD1</text>
+        <line x1="130" y1="42" x2="304" y2="174" stroke="#059669" stroke-width="2.6"/>
+        <text x="307" y="177" font-size="11" font-weight="800" fill="#059669">AD2</text>
+        <line x1="145" y1="112" x2="184" y2="85" stroke="#059669" stroke-width="2.2" marker-end="url(#arrGreen)"/>
+        ${dashPt(179, 136, 'Y1', 'PL1', '#64748b')}
+        ${dashPt(212, 113, 'Y2', 'PL2', '#059669')}
+      `, 'AD shifts right → Real output increases (Y1 → Y2) & Price Level rises (PL1 → PL2).');
+
+    case 'adas_rec_gap':
+      return svgWrap('AD–AS: Below Full Employment', 'Price Level', 'Real GDP', `
+        <line x1="235" y1="28" x2="235" y2="215" stroke="#1e3a8a" stroke-width="2.5"/>
+        <text x="235" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">LRAS</text>
+        <line x1="85" y1="185" x2="275" y2="48" stroke="#0f172a" stroke-width="2.4"/>
+        <text x="279" y="50" font-size="11" font-weight="800" fill="#0f172a">SRAS</text>
+        <line x1="88" y1="54" x2="268" y2="194" stroke="#0f172a" stroke-width="2.4"/>
+        <text x="271" y="198" font-size="11" font-weight="800" fill="#0f172a">AD</text>
+        ${dashPt(175, 121, 'Y1', 'PL1', '#d97706')}
+        <text x="235" y="229" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">Yf</text>
+        <text x="205" y="207" text-anchor="middle" font-size="9.5" font-weight="700" fill="#d97706">Recessionary Gap</text>
+      `, 'Current output Y1 is to the LEFT of LRAS (Yf).');
+
+    case 'adas_self_adjust':
+      return svgWrap('Long-Run Self-Adjustment (No Policy)', 'Price Level', 'Real GDP', `
+        <line x1="225" y1="28" x2="225" y2="215" stroke="#1e3a8a" stroke-width="2.5"/>
+        <text x="225" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">LRAS</text>
+        <line x1="82" y1="180" x2="262" y2="48" stroke="#64748b" stroke-width="2"/>
+        <text x="265" y="50" font-size="10.5" font-weight="700" fill="#64748b">SRAS1</text>
+        <line x1="125" y1="204" x2="310" y2="68" stroke="#059669" stroke-width="2.6"/>
+        <text x="313" y="72" font-size="11" font-weight="800" fill="#059669">SRAS2</text>
+        <line x1="88" y1="50" x2="278" y2="196" stroke="#0f172a" stroke-width="2.4"/>
+        <text x="282" y="198" font-size="11" font-weight="800" fill="#0f172a">AD</text>
+        <line x1="215" y1="84" x2="255" y2="108" stroke="#059669" stroke-width="2.2" marker-end="url(#arrGreen)"/>
+        ${dashPt(175, 114, 'Y1', 'PL1', '#64748b')}
+        ${dashPt(225, 152, 'Yf', 'PL2', '#059669')}
+      `, 'Falling nominal wages shift SRAS right → returns to Yf at lower PL2.');
+
+    case 'adas_stagflation':
+      return svgWrap('Oil Price Spike: SRAS Shifts Left', 'Price Level', 'Real GDP', `
+        <line x1="242" y1="28" x2="242" y2="215" stroke="#1e3a8a" stroke-width="2.4"/>
+        <text x="242" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">LRAS</text>
+        <line x1="100" y1="194" x2="290" y2="56" stroke="#64748b" stroke-width="2"/>
+        <text x="294" y="58" font-size="10.5" font-weight="700" fill="#64748b">SRAS1</text>
+        <line x1="72" y1="162" x2="252" y2="30" stroke="#dc2626" stroke-width="2.6"/>
+        <text x="255" y="34" font-size="11" font-weight="800" fill="#dc2626">SRAS2</text>
+        <line x1="90" y1="52" x2="275" y2="196" stroke="#0f172a" stroke-width="2.4"/>
+        <text x="279" y="198" font-size="11" font-weight="800" fill="#0f172a">AD</text>
+        <line x1="240" y1="92" x2="205" y2="66" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arrRed)"/>
+        ${dashPt(190, 128, 'Y1', 'PL1', '#64748b')}
+        ${dashPt(156, 102, 'Y2', 'PL2', '#dc2626')}
+        <text x="242" y="229" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">Yf</text>
+      `, 'Stagflation: SRAS shifts left → Output falls (Y1→Y2) AND Price Level rises (PL1→PL2).');
+
+    case 'adas_lras_right':
+      return svgWrap('Long-Run Growth: LRAS Shifts Right', 'Price Level', 'Real GDP', `
+        <line x1="175" y1="28" x2="175" y2="215" stroke="#64748b" stroke-width="2.2"/>
+        <text x="175" y="22" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">LRAS1</text>
+        <line x1="240" y1="28" x2="240" y2="215" stroke="#059669" stroke-width="2.8"/>
+        <text x="240" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="#059669">LRAS2</text>
+        <line x1="184" y1="118" x2="230" y2="118" stroke="#059669" stroke-width="2.4" marker-end="url(#arrGreen)"/>
+        <text x="175" y="229" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">Yf1</text>
+        <text x="240" y="229" text-anchor="middle" font-size="10.5" font-weight="800" fill="#059669">Yf2</text>
+      `, 'Higher investment → larger capital stock → LRAS shifts right (potential GDP grows).');
+
+    case 'mm_ms_right':
+      return svgWrap('Money Market: Fed Buys Bonds', 'Nominal Interest Rate', 'Quantity of Money', `
+        <line x1="168" y1="32" x2="168" y2="215" stroke="#64748b" stroke-width="2.2"/>
+        <text x="168" y="25" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">MS1</text>
+        <line x1="238" y1="32" x2="238" y2="215" stroke="#059669" stroke-width="2.6"/>
+        <text x="238" y="25" text-anchor="middle" font-size="11" font-weight="800" fill="#059669">MS2</text>
+        <line x1="100" y1="52" x2="295" y2="188" stroke="#0f172a" stroke-width="2.4"/>
+        <text x="300" y="192" font-size="11" font-weight="800" fill="#0f172a">MD</text>
+        <line x1="176" y1="68" x2="228" y2="68" stroke="#059669" stroke-width="2.2" marker-end="url(#arrGreen)"/>
+        ${dashPt(168, 99, 'Q1', 'i1', '#64748b')}
+        ${dashPt(238, 148, 'Q2', 'i2', '#059669')}
+      `, 'Buy bonds → MS shifts right → Nominal interest rate falls (i1 → i2).');
+
+    case 'mm_ms_left':
+      return svgWrap('Money Market: Fed Sells Bonds', 'Nominal Interest Rate', 'Quantity of Money', `
+        <line x1="232" y1="32" x2="232" y2="215" stroke="#64748b" stroke-width="2.2"/>
+        <text x="232" y="25" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">MS1</text>
+        <line x1="162" y1="32" x2="162" y2="215" stroke="#dc2626" stroke-width="2.6"/>
+        <text x="162" y="25" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">MS2</text>
+        <line x1="95" y1="52" x2="295" y2="188" stroke="#0f172a" stroke-width="2.4"/>
+        <text x="300" y="192" font-size="11" font-weight="800" fill="#0f172a">MD</text>
+        <line x1="224" y1="68" x2="172" y2="68" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arrRed)"/>
+        ${dashPt(232, 145, 'Q1', 'i1', '#64748b')}
+        ${dashPt(162, 98, 'Q2', 'i2', '#dc2626')}
+      `, 'Sell bonds → MS shifts left → Nominal interest rate rises (i1 → i2).');
+
+    case 'mm_md_right':
+      return svgWrap('Money Market: Higher Output → MD Right', 'Nominal Interest Rate', 'Quantity of Money', `
+        <line x1="195" y1="30" x2="195" y2="215" stroke="#1e3a8a" stroke-width="2.5"/>
+        <text x="195" y="23" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">MS</text>
+        <line x1="96" y1="72" x2="270" y2="196" stroke="#64748b" stroke-width="2"/>
+        <text x="275" y="199" font-size="10.5" font-weight="700" fill="#64748b">MD1</text>
+        <line x1="126" y1="42" x2="300" y2="166" stroke="#d97706" stroke-width="2.6"/>
+        <text x="304" y="169" font-size="11" font-weight="800" fill="#d97706">MD2</text>
+        <line x1="230" y1="164" x2="258" y2="140" stroke="#d97706" stroke-width="2.2" marker-end="url(#arrGold)"/>
+        ${dashPt(195, 142, 'Q', 'i1', '#64748b')}
+        ${dashPt(195, 92, 'Q', 'i2', '#d97706')}
+      `, 'Higher real GDP raises transactions demand → MD shifts right → Nominal rate rises.');
+
+    case 'lf_s_right':
+      return svgWrap('Loanable Funds: Higher Private Saving', 'Real Interest Rate', 'Quantity of Loanable Funds', `
+        <line x1="92" y1="48" x2="285" y2="188" stroke="#0f172a" stroke-width="2.4"/>
+        <text x="289" y="192" font-size="11" font-weight="800" fill="#0f172a">DLF</text>
+        <line x1="88" y1="186" x2="262" y2="52" stroke="#64748b" stroke-width="2"/>
+        <text x="266" y="54" font-size="10.5" font-weight="700" fill="#64748b">SLF1</text>
+        <line x1="138" y1="202" x2="308" y2="72" stroke="#059669" stroke-width="2.6"/>
+        <text x="311" y="75" font-size="11" font-weight="800" fill="#059669">SLF2</text>
+        <line x1="215" y1="92" x2="255" y2="112" stroke="#059669" stroke-width="2.2" marker-end="url(#arrGreen)"/>
+        ${dashPt(178, 114, 'Q1', 'r1', '#64748b')}
+        ${dashPt(215, 140, 'Q2', 'r2', '#059669')}
+      `, 'More retirement saving → SLF shifts right → Real interest rate falls (r1 → r2).');
+
+    case 'lf_d_right':
+      return svgWrap('Loanable Funds: Deficit Borrowing', 'Real Interest Rate', 'Quantity of Loanable Funds', `
+        <line x1="96" y1="194" x2="288" y2="54" stroke="#0f172a" stroke-width="2.4"/>
+        <text x="292" y="56" font-size="11" font-weight="800" fill="#0f172a">SLF</text>
+        <line x1="86" y1="70" x2="258" y2="196" stroke="#64748b" stroke-width="2"/>
+        <text x="262" y="199" font-size="10.5" font-weight="700" fill="#64748b">DLF1</text>
+        <line x1="128" y1="42" x2="300" y2="168" stroke="#dc2626" stroke-width="2.6"/>
+        <text x="303" y="171" font-size="11" font-weight="800" fill="#dc2626">DLF2</text>
+        <line x1="142" y1="110" x2="180" y2="84" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arrRed)"/>
+        ${dashPt(178, 136, 'Q1', 'r1', '#64748b')}
+        ${dashPt(212, 111, 'Q2', 'r2', '#dc2626')}
+      `, 'Government borrowing shifts DLF right → Real interest rate rises → Crowding out.');
+
+    case 'pc_2005':
+      return svgWrap('Phillips Curve: 2005 #3 (Points + SRAS Left)', 'Inflation Rate (%)', 'Unemployment Rate (%)', `
+        <line x1="215" y1="28" x2="215" y2="215" stroke="#1e3a8a" stroke-width="2.4"/>
+        <text x="215" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">LRPC (5%)</text>
+        <path d="M 105 45 Q 155 152 285 186" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+        <text x="290" y="190" font-size="10.5" font-weight="800" fill="#0f172a">SRPC1</text>
+        <path d="M 145 35 Q 200 128 315 156" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="6 3"/>
+        <text x="318" y="160" font-size="10.5" font-weight="800" fill="#dc2626">SRPC2</text>
+        <line x1="230" y1="158" x2="262" y2="132" stroke="#dc2626" stroke-width="2" marker-end="url(#arrRed)"/>
+        ${dashPt(125, 76, '2%', '8%', '#0f172a')}
+        ${dashPt(215, 160, '5%', '4%', '#1e3a8a')}
+      `, 'Last year (2%, 8%) → This year (5%, 4%) along SRPC1. SRAS left shifts SRPC right.');
+
+    case 'pc_move_ab':
+      return svgWrap('SRPC: Drop in Consumption (A → B)', 'Inflation Rate', 'Unemployment Rate', `
+        <line x1="172" y1="28" x2="172" y2="215" stroke="#1e3a8a" stroke-width="2.2" stroke-dasharray="5 3"/>
+        <text x="172" y="22" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">LRPC</text>
+        <path d="M 98 48 Q 165 148 298 184" fill="none" stroke="#0f172a" stroke-width="2.6"/>
+        <text x="303" y="187" font-size="11" font-weight="800" fill="#0f172a">SRPC</text>
+        ${dashPt(172, 122, 'uA', 'πA', '#1e3a8a')}
+        ${dashPt(242, 164, 'uB', 'πB', '#dc2626')}
+        <text x="182" y="114" font-size="11.5" font-weight="900" fill="#1e3a8a">A</text>
+        <text x="252" y="156" font-size="11.5" font-weight="900" fill="#dc2626">B</text>
+        <line x1="186" y1="129" x2="226" y2="154" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arrRed)"/>
+      `, 'AD decreases → Movement DOWN & RIGHT along SRPC from A to B.');
+
+    case 'pc_lrpc_left':
+      return svgWrap('LRPC: Lower Unemployment Benefits', 'Inflation Rate', 'Unemployment Rate', `
+        <line x1="230" y1="30" x2="230" y2="215" stroke="#64748b" stroke-width="2.2"/>
+        <text x="230" y="23" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">LRPC1</text>
+        <line x1="158" y1="30" x2="158" y2="215" stroke="#059669" stroke-width="2.8"/>
+        <text x="158" y="23" text-anchor="middle" font-size="11" font-weight="800" fill="#059669">LRPC2</text>
+        <line x1="220" y1="115" x2="170" y2="115" stroke="#059669" stroke-width="2.4" marker-end="url(#arrGreen)"/>
+        <text x="230" y="229" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">NRU1</text>
+        <text x="158" y="229" text-anchor="middle" font-size="10.5" font-weight="800" fill="#059669">NRU2</text>
+      `, 'Lower unemployment compensation reduces frictional unemployment → LRPC shifts left.');
+
+    case 'pc_2009':
+      return svgWrap('Phillips Curve: 2009 #1 (6% → 3% Target)', 'Inflation Rate (%)', 'Unemployment Rate (%)', `
+        <line x1="185" y1="28" x2="185" y2="215" stroke="#1e3a8a" stroke-width="2.5"/>
+        <text x="185" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">LRPC (5%)</text>
+        <path d="M 102 36 Q 165 100 296 126" fill="none" stroke="#64748b" stroke-width="2.2"/>
+        <text x="299" y="129" font-size="10.5" font-weight="700" fill="#64748b">SRPC1</text>
+        <path d="M 96 90 Q 165 154 296 180" fill="none" stroke="#059669" stroke-width="2.6"/>
+        <text x="299" y="183" font-size="10.5" font-weight="800" fill="#059669">SRPC2</text>
+        <line x1="252" y1="120" x2="252" y2="162" stroke="#059669" stroke-width="2.2" marker-end="url(#arrGreen)"/>
+        ${dashPt(185, 96, '5%', '6%', '#1e3a8a')}
+        ${dashPt(185, 150, '5%', '3%', '#059669')}
+        <text x="194" y="90" font-size="11.5" font-weight="900" fill="#1e3a8a">A</text>
+        <text x="194" y="146" font-size="11" font-weight="900" fill="#059669">New LR</text>
+      `, 'Point A = (5%, 6%). Lower expected inflation shifts SRPC down/left; NRU stays 5%.');
+
+    case 'fx_s_left':
+      return svgWrap('FX Market for USD (or Country Z Currency)', 'Foreign Cur. / Domestic', 'Quantity of Currency', `
+        <line x1="92" y1="48" x2="288" y2="190" stroke="#0f172a" stroke-width="2.4"/>
+        <text x="292" y="193" font-size="11" font-weight="800" fill="#0f172a">D</text>
+        <line x1="128" y1="198" x2="305" y2="62" stroke="#64748b" stroke-width="2"/>
+        <text x="309" y="65" font-size="10.5" font-weight="700" fill="#64748b">S1</text>
+        <line x1="84" y1="176" x2="256" y2="44" stroke="#059669" stroke-width="2.6"/>
+        <text x="260" y="47" font-size="11" font-weight="800" fill="#059669">S2</text>
+        <line x1="245" y1="108" x2="205" y2="85" stroke="#059669" stroke-width="2.2" marker-end="url(#arrGreen)"/>
+        ${dashPt(210, 135, 'Q1', 'e1', '#64748b')}
+        ${dashPt(172, 108, 'Q2', 'e2', '#059669')}
+      `, 'Supply of currency shifts LEFT → Exchange rate rises (e1 → e2) → Currency APPRECIATES.');
+
+    default:
+      return '';
+  }
+}
+
+/* =========================================================
+   1. VISUAL LESSONS (5 CORE UNITS TAILORED TO ALL 9 FRQS)
+========================================================= */
+const LESSONS = [
+  {
+    id: 0,
+    tag: 'Unit 1 • Core Model',
+    title: 'AD–AS Model & Long-Run Self-Adjustment',
+    frqs: 'Used in: 2005 #1, 2006B #1, 2006 #1, 2007B #1, 2008B #1',
+    summary: 'Everything in AP Macro starts on the AD–AS graph. Master which shocks move AD vs. SRAS vs. LRAS, and how flexible wages bring an economy back to full employment without policy.',
+    beforeGraph: 'adas_rec_gap',
+    afterGraph: 'adas_self_adjust',
+    beforeLabel: 'Recessionary Gap (Y1 < Yf)',
+    afterLabel: 'Long-Run Self-Adjustment (No Policy)',
+    keyPoints: [
+      { h: 'Aggregate Demand (AD = C + I + G + Xn)', p: 'Shifts RIGHT when consumer confidence, investment, government spending, or net exports rise (e.g., trading partner recovers in 2007B #1). Shifts LEFT during trading-partner recessions (Japan in 2005 #1) or drops in confidence (2008 #1).' },
+      { h: 'Short-Run Aggregate Supply (SRAS)', p: 'Driven by input costs & wages. A spike in world oil prices (2006 #1) shifts SRAS LEFT, creating STAGFLATION (higher price level + lower real GDP + higher unemployment).' },
+      { h: 'No-Policy Self-Adjustment (Flexible Wages)', p: 'In a recessionary gap (Y1 < Yf), high unemployment pushes nominal wages and input prices DOWN → SRAS shifts RIGHT → output returns to Yf at a lower price level (2006B #1 & 2007B #1).' }
+    ],
+    apTip: 'AP Rubric Rule: Never shift AD during long-run self-adjustment when the prompt says "government takes no action." Only SRAS shifts!'
+  },
+  {
+    id: 1,
+    tag: 'Unit 2 • Fed & Money',
+    title: 'Monetary Policy, Money Market & Fisher Equation',
+    frqs: 'Used in: 2005 #1, 2007B #1, 2009 #1',
+    summary: 'The Federal Reserve controls the Money Supply (MS) via Open-Market Operations (buying/selling bonds). Remember: Money Market uses the NOMINAL interest rate on the vertical axis!',
+    beforeGraph: 'mm_ms_right',
+    afterGraph: 'mm_ms_left',
+    beforeLabel: 'Expansionary: Fed BUYS Bonds',
+    afterLabel: 'Contractionary: Fed SELLS Bonds',
+    keyPoints: [
+      { h: 'Open-Market Operations (Buy = BIG, Sell = SMALL)', p: 'To fight a recession (2005 #1): Fed BUYS bonds → MS shifts RIGHT → nominal interest rate falls → investment & consumption rise → AD shifts right. To cut inflation (2009 #1): Fed SELLS bonds → MS shifts LEFT → nominal rate rises → AD shifts left.' },
+      { h: 'Transactions Demand for Money (MD)', p: 'When real output/income rises (New Zealand in 2007B #1), people make more purchases → MD shifts RIGHT → nominal interest rate rises.' },
+      { h: 'Fisher Equation: r = i − π', p: 'Real interest rate = Nominal interest rate − Expected (or actual) Inflation. Example (2009 #1): i = 8%, π = 6% → r = 2%. If BOTH i and π rise (2007B #1), the effect on r is INDETERMINATE!' }
+    ],
+    apTip: 'Axis Trap: Money Market vertical axis = NOMINAL Interest Rate. Loanable Funds vertical axis = REAL Interest Rate. Mixing them loses points!'
+  },
+  {
+    id: 2,
+    tag: 'Unit 3 • Fiscal & Crowding Out',
+    title: 'Fiscal Policy, Multipliers & Loanable Funds',
+    frqs: 'Used in: 2006B #1, 2008B #1, 2008 #1',
+    summary: 'Government spending and taxes powerfully shift AD via multipliers—but deficit borrowing drives up real interest rates in the Loanable Funds market, crowding out private investment.',
+    beforeGraph: 'lf_s_right',
+    afterGraph: 'lf_d_right',
+    beforeLabel: 'Higher Saving (SLF Right → r Falls)',
+    afterLabel: 'Deficit Borrowing (DLF Right → r Rises)',
+    keyPoints: [
+      { h: 'Spending vs. Tax Multiplier (2008 #1)', p: 'Spending Multiplier = 1 / (1 − MPC) = 1 / MPS. Tax Multiplier = −MPC / MPS. For MPC = 0.8: Spending mult = 5, Tax mult = −4. To close a $500B gap: need +$100B in G, OR a LARGER $125B tax cut (because 20% of a tax cut is saved on round 1).' },
+      { h: 'Automatic Budget Deficits in Recessions', p: 'When a recession hits (2008 #1), incomes fall (lower tax revenue) and unemployment rises (higher transfer payments), pushing a balanced budget into a DEFICIT.' },
+      { h: 'Crowding Out vs. Long-Run Growth', p: 'Deficit borrowing shifts DLF right (2008B #1, 2008 #1) → real interest rate rises → less private investment → slower economic growth. Conversely, retirement saving incentives (2006B #1) shift SLF right → real rate falls → more investment → LRAS shifts right!' }
+    ],
+    apTip: 'Why is the required tax cut always larger than the required ΔG? Because households SAVE part (MPS) of a tax cut initially, while 100% of ΔG directly boosts AD!'
+  },
+  {
+    id: 3,
+    tag: 'Unit 4 • Inflation vs. Jobs',
+    title: 'The Phillips Curve & Unemployment Rules',
+    frqs: 'Used in: 2005 #3, 2006 #3, 2008 #1, 2009 #1',
+    summary: 'The Phillips Curve is the exact mirror image of the AD–AS model! AD shifts move you ALONG the SRPC; SRAS shifts or inflation expectation changes SHIFT the entire SRPC.',
+    beforeGraph: 'pc_move_ab',
+    afterGraph: 'pc_2009',
+    beforeLabel: 'AD Drop = Movement Along SRPC',
+    afterLabel: 'Lower Expected Inflation = SRPC Shift Down',
+    keyPoints: [
+      { h: 'Mirror Rule: AD vs. SRAS on Phillips Curve', p: 'AD shifts LEFT (2008 #1) → Move DOWN & RIGHT along SRPC (higher unemployment, lower inflation). SRAS shifts LEFT (2005 #3) → Entire SRPC shifts RIGHT/UP. Expected inflation falls (2009 #1) → Entire SRPC shifts LEFT/DOWN.' },
+      { h: 'Long-Run Phillips Curve (LRPC)', p: 'Vertical at the Natural Rate of Unemployment (NRU). In the long run, there is NO trade-off between inflation and unemployment (2005 #3). Only structural/frictional changes (like cutting unemployment benefits in 2006 #3) shift LRPC left.' },
+      { h: 'Official BLS Unemployment Trap (2006 #3)', p: 'Workers involuntarily moved from full-time to part-time are STILL officially counted as EMPLOYED—so official unemployment does NOT change!' }
+    ],
+    apTip: 'Memorize: Expansionary policy from full employment pushes actual unemployment BELOW the natural rate in the short run (inflationary gap).'
+  },
+  {
+    id: 4,
+    tag: 'Unit 5 • Open Economy',
+    title: 'International Trade & Foreign Exchange (FX)',
+    frqs: 'Used in: 2005 #1, 2006 #1, 2007B #1, 2008B #1',
+    summary: 'Countries are linked through two main FX channels: Income (trade/imports) and Real Interest Rates (financial capital flows). Both directly affect currency Supply, Demand, and Exports.',
+    beforeGraph: 'adas_ad_right',
+    afterGraph: 'fx_s_left',
+    beforeLabel: 'Trade Partner Recovers → Exports & AD Up',
+    afterLabel: 'FX Supply Shifts Left → Currency Appreciates',
+    keyPoints: [
+      { h: 'Income Channel (2006 #1 & 2007B #1)', p: 'When US real GDP falls (2006 #1), US households buy FEWER Japanese imports → they supply fewer USD to buy yen → Supply of USD shifts LEFT → USD APPRECIATES. When Australia recovers (2007B #1), Australians buy MORE NZ exports → NZ AD shifts right.' },
+      { h: 'Real Interest Rate Channel (2008B #1)', p: 'When Country Z\'s real interest rate rises, domestic assets pay higher returns. Domestic investors keep money home (fewer foreign assets bought) → Supply of Z\'s currency shifts LEFT → Z\'s currency APPRECIATES.' },
+      { h: 'Appreciation Hurts Exports (2008B #1)', p: 'When Country Z\'s currency appreciates, Z\'s goods become relatively MORE EXPENSIVE to foreign buyers → Country Z\'s exports DECREASE.' }
+    ],
+    apTip: 'FX Axis Check: For the market for US Dollars relative to Yen, horizontal axis = Quantity of USD, vertical axis = Yen per Dollar (¥/$).'
+  }
+];
+
+/* =========================================================
+   2. ALL 9 UPLOADED AP MACRO FRQs — STEP-BY-STEP WALKTHROUGH
+========================================================= */
+const FRQS = [
+  {
+    id: '2005_1',
+    short: '2005 #1',
+    title: '2005 AP Macro FRQ #1 — Japanese Recession & Fed Response',
+    premise: 'Assume that the United States economy is currently in equilibrium at the full-employment level of real gross domestic product.',
+    steps: [
+      {
+        part: 'Part (a)',
+        prompt: 'Draw a correctly labeled graph of aggregate demand and aggregate supply showing (i) Output level and (ii) Price level at full employment.',
+        question: 'Where must AD, SRAS, and LRAS intersect to show full-employment equilibrium?',
+        options: [
+          'AD and SRAS intersect to the left of vertical LRAS',
+          'AD, SRAS, and vertical LRAS all intersect at the same point (Yf, PL1)',
+          'AD and SRAS intersect to the right of vertical LRAS',
+          'LRAS is upward-sloping and crosses AD below SRAS'
+        ],
+        correct: 1,
+        graph: 'adas_full',
+        explain: 'Full-employment equilibrium means current output equals potential output (Yf). Draw a vertical LRAS at Yf, upward-sloping SRAS, and downward-sloping AD intersecting right on LRAS, with dotted lines to PL1 and Yf.'
+      },
+      {
+        part: 'Part (b)(i) & (ii)',
+        prompt: 'Japan is a major importer of US products. Assume the Japanese economy goes into a recession. Explain the impact on US equilibrium output and price levels, and show it on your graph.',
+        question: 'How does Japan\'s recession affect US Net Exports, AD, Output, and Price Level?',
+        options: [
+          'US exports rise → AD shifts right → Output rises, Price Level rises',
+          'US exports fall → AD shifts left → Output falls, Price Level falls',
+          'US input costs fall → SRAS shifts right → Output rises, Price Level falls',
+          'No impact on US AD because Japan is a foreign country'
+        ],
+        correct: 1,
+        graph: 'adas_ad_left',
+        explain: 'Step-by-step chain: Japan enters recession → Japanese incomes fall → Japan buys fewer US exports → US Net Exports (Xn) decrease → US AD shifts LEFT → US real GDP falls (Yf → Y2) and Price Level falls (PL1 → PL2).'
+      },
+      {
+        part: 'Part (c)(i) & (ii)',
+        prompt: 'Assume the Federal Reserve takes action to curb the effects of the Japanese recession. (i) What open-market operation would the Fed undertake? (ii) Show on a money market graph how this affects the nominal interest rate.',
+        question: 'Which open-market operation fixes a recession, and what happens to the nominal interest rate?',
+        options: [
+          'Sell bonds → MS shifts left → Nominal interest rate rises',
+          'Buy bonds → MS shifts right → Nominal interest rate falls',
+          'Raise taxes → MD shifts left → Nominal interest rate falls',
+          'Buy bonds → MD shifts right → Nominal interest rate rises'
+        ],
+        correct: 1,
+        graph: 'mm_ms_right',
+        explain: 'To fight a recession, the Fed uses expansionary monetary policy: BUY government securities/bonds ("Buy = Big money supply"). Money supply shifts right (MS1 → MS2), lowering the nominal interest rate (i1 → i2).'
+      },
+      {
+        part: 'Part (c)(iii)',
+        prompt: 'Explain how the change in the nominal interest rate in part (c)(ii) will affect aggregate demand, price level, and real output in the United States.',
+        question: 'How does the lower nominal interest rate restore the US economy?',
+        options: [
+          'Lower interest rate lowers borrowing costs → Investment & consumption rise → AD shifts right → PL rises & Real Output rises',
+          'Lower interest rate lowers saving → SRAS shifts left → PL rises & Real Output falls',
+          'Lower interest rate reduces exports → AD shifts left → PL falls & Real Output falls',
+          'Lower interest rate has no effect on AD in the short run'
+        ],
+        correct: 0,
+        graph: 'adas_ad_right',
+        explain: 'A lower nominal interest rate makes borrowing cheaper for firms and households. Business investment (I) and interest-sensitive consumption (C) increase → AD shifts RIGHT → Price level increases and Real GDP increases back toward Yf.'
+      },
+      {
+        part: 'Part (d) & (e)',
+        prompt: '(d) Define the real interest rate. (e) Indicate the effect of the open-market operation in (c)(i) on the real interest rate in the United States.',
+        question: 'What is the definition of the real interest rate, and how did the Fed\'s bond purchase affect it?',
+        options: [
+          'Nominal rate + inflation; Real interest rate increases',
+          'Nominal interest rate minus expected/actual inflation; Real interest rate DECREASES',
+          'Nominal interest rate divided by GDP; Real interest rate stays constant',
+          'Inflation minus nominal rate; Real interest rate is indeterminate'
+        ],
+        correct: 1,
+        graph: 'mm_ms_right',
+        explain: 'Definition: Real interest rate = Nominal interest rate minus inflation (or nominal interest rate adjusted for inflation). Because buying bonds lowers the nominal interest rate (i↓) while expansionary policy pushes inflation/price level up (π↑), r = i − π definitely DECREASES!'
+      }
+    ]
+  },
+  {
+    id: '2005_3',
+    short: '2005 #3',
+    title: '2005 AP Macro FRQ #3 — Phillips Curve Data & LRPC',
+    premise: 'Table for Country X (due to a shift in AD): Last year: Unemployment = 2%, Inflation = 8%. This year: Unemployment = 5%, Inflation = 4%.',
+    steps: [
+      {
+        part: 'Part (a)',
+        prompt: 'Draw a correctly labeled graph of a short-run Phillips curve (SRPC) for Country X showing actual unemployment and inflation rates for both years.',
+        question: 'How are the axes and points plotted on the SRPC graph?',
+        options: [
+          'Vertical axis: Unemployment Rate; Horizontal axis: Inflation Rate; upward-sloping curve',
+          'Vertical axis: Inflation Rate; Horizontal axis: Unemployment Rate; downward-sloping SRPC passing through (2%, 8%) and (5%, 4%)',
+          'Vertical axis: Price Level; Horizontal axis: Real GDP; vertical curve',
+          'Vertical axis: Inflation Rate; Horizontal axis: Unemployment Rate; upward-sloping curve'
+        ],
+        correct: 1,
+        graph: 'pc_2005',
+        explain: 'Always put Inflation Rate on the vertical axis and Unemployment Rate on the horizontal axis. Since an AD shift caused the change, both years lie on the SAME downward-sloping SRPC: (2%, 8%) is higher/left and (5%, 4%) is lower/right.'
+      },
+      {
+        part: 'Part (b)(i) & (ii)',
+        prompt: 'Now assume the short-run aggregate supply (SRAS) curve has shifted to the left. (i) Identify one factor that could cause this. (ii) Show how this affects the SRPC.',
+        question: 'What shifts SRAS left, and how does that move the SRPC?',
+        options: [
+          'Lower oil prices; SRPC shifts left/downward',
+          'Higher input/resource prices (e.g., oil) or higher nominal wages; SRPC shifts RIGHT/UPWARD',
+          'Higher government spending; movement up along SRPC',
+          'Lower consumer confidence; movement down along SRPC'
+        ],
+        correct: 1,
+        graph: 'pc_2005',
+        explain: 'A negative supply shock (rise in oil/energy costs, higher nominal wages, higher business taxes, or higher expected inflation) shifts SRAS left. Because stagflation raises BOTH inflation and unemployment at once, the entire SRPC shifts RIGHT (upward).'
+      },
+      {
+        part: 'Part (c) & (d)',
+        prompt: '(c) Assume the natural rate of unemployment in Country X is 5%. Draw and label LRPC. (d) What is the relationship between unemployment and inflation in the long run?',
+        question: 'What does LRPC look like at 5% NRU, and what is the long-run relationship?',
+        options: [
+          'Vertical line at 5% unemployment; NO relationship / NO trade-off in the long run',
+          'Horizontal line at 5% inflation; inverse trade-off in the long run',
+          'Downward-sloping line through 5%; direct relationship in the long run',
+          'Vertical line at 2% unemployment; inflation always equals unemployment'
+        ],
+        correct: 0,
+        graph: 'pc_2005',
+        explain: 'LRPC is a vertical line at the Natural Rate of Unemployment (5%). In the long run, inflation and unemployment are INDEPENDENT (no trade-off)—the economy returns to 5% unemployment regardless of the inflation rate.'
+      }
+    ]
+  },
+  {
+    id: '2006B_1',
+    short: '2006B #1',
+    title: '2006 AP Macro Form B FRQ #1 — Self-Adjustment vs. Saving Tax Incentive',
+    premise: 'Assume that a country\'s economy is operating at less than full employment.',
+    steps: [
+      {
+        part: 'Part (a)',
+        prompt: 'Draw a correctly labeled graph of AD and AS showing (i) LRAS curve and (ii) Current output and price level.',
+        question: 'Where should current equilibrium output (Y1) appear relative to LRAS (Yf)?',
+        options: [
+          'To the RIGHT of LRAS (Y1 > Yf)',
+          'Exactly ON LRAS (Y1 = Yf)',
+          'To the LEFT of LRAS (Y1 < Yf) — showing a recessionary gap',
+          'Below the horizontal axis'
+        ],
+        correct: 2,
+        graph: 'adas_rec_gap',
+        explain: 'Operating at "less than full employment" means a recessionary gap. The intersection of AD and SRAS (Y1, PL1) must be drawn to the LEFT of the vertical LRAS line (Yf).'
+      },
+      {
+        part: 'Part (b)(i) & (ii)',
+        prompt: 'Assume policy makers take NO policy action and prices and wages are flexible. Explain what happens to (i) SRAS and (ii) Employment.',
+        question: 'With flexible wages and no policy action, what happens in the long run?',
+        options: [
+          'Wages rise → SRAS shifts left → Employment falls',
+          'High unemployment lowers nominal wages & input costs → SRAS shifts RIGHT → Real output rises → Employment INCREASES',
+          'Consumers spend more → AD shifts right → Employment increases',
+          'SRAS stays unchanged → Employment stays stuck below full employment'
+        ],
+        correct: 1,
+        graph: 'adas_self_adjust',
+        explain: 'In a recession, surplus labor drives nominal wages and resource prices DOWN. Lower production costs shift SRAS RIGHT until the economy reaches Yf. Because real output increases, firms hire more workers → Employment INCREASES.'
+      },
+      {
+        part: 'Part (c)',
+        prompt: 'Now assume instead of taking no policy action, the government implements a special tax incentive to encourage individuals to increase saving for retirement. Draw a loanable funds graph showing the effect on the real interest rate.',
+        question: 'How does increased retirement saving affect the Loanable Funds market?',
+        options: [
+          'Demand for loanable funds shifts right → Real interest rate rises',
+          'Supply of loanable funds shifts RIGHT → Real interest rate DECREASES',
+          'Supply of loanable funds shifts left → Real interest rate rises',
+          'Demand for loanable funds shifts left → Real interest rate rises'
+        ],
+        correct: 1,
+        graph: 'lf_s_right',
+        explain: 'Households supply loanable funds through saving. A tax incentive to save increases private saving → Supply of Loanable Funds (SLF) shifts RIGHT → the Real Interest Rate falls (r1 → r2) and equilibrium quantity of funds rises.'
+      },
+      {
+        part: 'Part (d)',
+        prompt: 'Given your answer in part (c), explain how aggregate supply is affected in the long run.',
+        question: 'How does the lower real interest rate affect Long-Run Aggregate Supply (LRAS)?',
+        options: [
+          'Lower real interest rate boosts business investment → capital stock grows → LRAS shifts RIGHT (increases)',
+          'Lower real interest rate cuts investment → LRAS shifts left',
+          'Higher saving reduces consumption permanently → LRAS shifts left',
+          'Loanable funds never affect LRAS'
+        ],
+        correct: 0,
+        graph: 'adas_lras_right',
+        explain: 'Chain of reasoning for full AP credit: Lower real interest rate → firms borrow more for physical capital (Investment spending increases) → capital stock increases → productive capacity grows → LRAS shifts RIGHT!'
+      }
+    ]
+  },
+  {
+    id: '2006_1',
+    short: '2006 #1',
+    title: '2006 AP Macro FRQ #1 — Oil Price Shock & USD/Yen FX Market',
+    premise: 'Assume that the United States economy is currently operating at an equilibrium below full employment.',
+    steps: [
+      {
+        part: 'Part (a) & (b)',
+        prompt: '(a) Draw AD-AS below full employment. (b) Assume a significant increase in the world price of oil (a major input). Show on your graph how this affects (i) SRAS and (ii) Real output and price level.',
+        question: 'How does a sharp increase in world oil prices affect the AD–AS graph?',
+        options: [
+          'AD shifts left → Output falls, Price level falls',
+          'SRAS shifts LEFT → Real output DECREASES (Y1 → Y2) and Price Level INCREASES (PL1 → PL2)',
+          'SRAS shifts right → Real output rises, Price level falls',
+          'LRAS shifts right → Output rises, Price level stays unchanged'
+        ],
+        correct: 1,
+        graph: 'adas_stagflation',
+        explain: 'Oil is a critical production input. Higher oil prices increase production costs across the economy → SRAS shifts LEFT (SRAS1 → SRAS2). Real output drops further below Yf (Y1 → Y2) while the Price Level rises (PL1 → PL2) — classic stagflation!'
+      },
+      {
+        part: 'Part (c)',
+        prompt: 'Given your answer in part (b), explain what will happen to unemployment in the United States in the short run.',
+        question: 'What happens to US unemployment in the short run, and why?',
+        options: [
+          'Unemployment decreases because higher prices boost profits',
+          'Unemployment INCREASES because real output/GDP decreased, so firms need fewer workers',
+          'Unemployment stays unchanged because AD did not shift',
+          'Natural rate of unemployment falls'
+        ],
+        correct: 1,
+        graph: 'adas_stagflation',
+        explain: 'Because real GDP fell (Y1 → Y2), businesses are producing fewer goods and services and therefore lay off workers → short-run unemployment INCREASES.'
+      },
+      {
+        part: 'Part (d) & (e)',
+        prompt: '(d) US trades with Japan. Draw the FX market for the US dollar. Based on the change in real output in (b), show and explain how the SUPPLY of the US dollar is affected. (e) What happens to the value of the USD relative to the yen?',
+        question: 'How does lower US real output affect the Supply of USD and the dollar\'s value?',
+        options: [
+          'Lower US income → US buys FEWER Japanese imports → Supply of USD shifts LEFT → USD APPRECIATES',
+          'Lower US income → US buys MORE Japanese imports → Supply of USD shifts right → USD depreciates',
+          'Higher US prices → Demand for USD shifts right → USD appreciates',
+          'No effect on the supply of USD'
+        ],
+        correct: 0,
+        graph: 'fx_s_left',
+        explain: 'Careful! Notice the prompt specifies "Based on your indicated change in REAL OUTPUT." Lower US real output = lower US income → US consumers buy fewer Japanese imports → Americans need fewer yen → they supply FEWER dollars in the FX market → Supply of USD shifts LEFT → USD APPRECIATES relative to the yen!'
+      }
+    ]
+  },
+  {
+    id: '2006_3',
+    short: '2006 #3',
+    title: '2006 AP Macro FRQ #3 — Unemployment Definitions & LRPC Shift',
+    premise: 'The unemployment rate is an important indicator of the health of the United States economy.',
+    steps: [
+      {
+        part: 'Part (a)',
+        prompt: 'Assume with the economy at full employment, the government implements an expansionary fiscal policy. How does the actual unemployment rate at the new short-run equilibrium compare with the natural rate of unemployment?',
+        question: 'After expansionary fiscal policy from full employment, actual unemployment is:',
+        options: [
+          'Greater than the natural rate of unemployment',
+          'Equal to the natural rate of unemployment',
+          'LESS than the natural rate of unemployment',
+          'Zero percent'
+        ],
+        correct: 2,
+        graph: 'adas_ad_right',
+        explain: 'Starting at full employment (Yf), expansionary fiscal policy shifts AD right → output rises ABOVE Yf (inflationary gap) → firms hire extra workers/overtime → actual unemployment falls BELOW the natural rate of unemployment.'
+      },
+      {
+        part: 'Part (b)',
+        prompt: 'Assume a significant number of workers are involuntarily changed from full-time to part-time employment. Explain how this will affect the number of people officially classified as unemployed.',
+        question: 'How does switching workers from full-time to involuntary part-time affect official unemployment?',
+        options: [
+          'Increases official unemployment because they want full-time work',
+          'NO CHANGE — part-time workers (even involuntary) are officially counted as EMPLOYED',
+          'Decreases the labor force because part-time workers are excluded',
+          'Increases frictional unemployment only'
+        ],
+        correct: 1,
+        graph: 'pc_lrpc_left',
+        explain: 'Classic AP trap! Under official Bureau of Labor Statistics (BLS) definitions, anyone working even 1 hour per week for pay is counted as EMPLOYED. So involuntary part-time workers cause NO CHANGE in official unemployment.'
+      },
+      {
+        part: 'Part (c)(i) & (ii)',
+        prompt: 'Assume the government reduces the level of unemployment compensation. (i) Explain how this affects the natural rate of unemployment. (ii) Show how this affects the long-run Phillips curve.',
+        question: 'What happens to the NRU and the LRPC when unemployment benefits are reduced?',
+        options: [
+          'NRU rises → LRPC shifts right',
+          'NRU DECREASES (workers take jobs faster, lowering frictional unemployment) → Vertical LRPC shifts LEFT',
+          'NRU stays unchanged → Only SRPC shifts down',
+          'NRU decreases → Movement along SRPC only'
+        ],
+        correct: 1,
+        graph: 'pc_lrpc_left',
+        explain: 'Lower unemployment benefits raise the opportunity cost of remaining unemployed. Job seekers accept job offers more quickly → frictional unemployment falls → Natural Rate of Unemployment (NRU) DECREASES → vertical LRPC shifts LEFT.'
+      }
+    ]
+  },
+  {
+    id: '2007B_1',
+    short: '2007B #1',
+    title: '2007 AP Macro Form B FRQ #1 — Australia & New Zealand Spillover',
+    premise: 'Assume that Australia and New Zealand are trading partners. Australia\'s economy is currently in recession.',
+    steps: [
+      {
+        part: 'Part (a)(i) & (ii)',
+        prompt: 'Assume Australia begins to recover from its recession. Using an AD-AS graph for New Zealand, show the short-run impact of Australia\'s rising income on (i) AD in NZ (explain) and (ii) Output in NZ.',
+        question: 'How does Australia\'s rising income impact New Zealand\'s AD and Real Output?',
+        options: [
+          'Australians buy MORE NZ goods → NZ exports/Xn rise → NZ AD shifts RIGHT → NZ Output INCREASES',
+          'Australians buy fewer NZ goods → NZ AD shifts left → NZ Output decreases',
+          'NZ SRAS shifts right → NZ Output increases',
+          'No effect on NZ AD since Australia is a separate country'
+        ],
+        correct: 0,
+        graph: 'adas_ad_right',
+        explain: 'As Australia recovers, Australian incomes rise → Australians import more goods from trading partner New Zealand → NZ exports and Net Exports (Xn) increase → NZ AD shifts RIGHT → NZ real output increases (Y1 → Y2).'
+      },
+      {
+        part: 'Part (b)(i) & (ii)',
+        prompt: 'Using a money market graph for New Zealand, show the effect of the output change in (a)(ii) on (i) Demand for money (explain) and (ii) The nominal interest rate.',
+        question: 'How does higher real output in NZ affect NZ\'s Money Market?',
+        options: [
+          'MS shifts right → Nominal interest rate falls',
+          'Higher output increases transactions demand for money → MD shifts RIGHT → Nominal interest rate INCREASES',
+          'Higher output lowers money demand → MD shifts left → Nominal interest rate falls',
+          'MS shifts left → Nominal interest rate rises'
+        ],
+        correct: 1,
+        graph: 'mm_md_right',
+        explain: 'Higher real output/income means households and businesses make more transactions, so they want to hold more money → Demand for Money (MD) shifts RIGHT → with MS fixed, the Nominal Interest Rate INCREASES (i1 → i2).'
+      },
+      {
+        part: 'Part (c)',
+        prompt: 'Assume that the price level in New Zealand rises. Given your answer to part (b)(ii), explain what will happen to real interest rates.',
+        question: 'Both the nominal interest rate (b)(ii) AND the price level/inflation rose. What happens to the REAL interest rate?',
+        options: [
+          'Real interest rate definitely increases',
+          'Real interest rate definitely decreases',
+          'INDETERMINATE — since Real Rate = Nominal Rate − Inflation, and BOTH increased, it depends on which rose more',
+          'Real interest rate equals zero'
+        ],
+        correct: 2,
+        graph: 'mm_md_right',
+        explain: 'Fisher Equation check: Real Interest Rate (r) = Nominal Interest Rate (i) − Inflation Rate (π). Because i increased AND π/price level increased, the net impact on r is INDETERMINATE (we don\'t know whether i rose by more or less than inflation!).'
+      },
+      {
+        part: 'Part (d)(i) & (ii)',
+        prompt: 'Although recovering, Australia remains in recession and its government takes NO action. In the long run in Australia, what happens to (i) Aggregate Supply and (ii) Aggregate Demand?',
+        question: 'With Australia still in a recessionary gap and no government action, what shifts in the long run?',
+        options: [
+          'AS shifts LEFT; AD shifts right',
+          'SRAS shifts RIGHT (falling nominal wages); AD remains UNCHANGED',
+          'AS remains unchanged; AD shifts right',
+          'Both AS and AD shift left'
+        ],
+        correct: 1,
+        graph: 'adas_self_adjust',
+        explain: 'Classic self-adjustment! Because Australia remains in a recessionary gap with high unemployment and takes no policy action, nominal wages and input prices fall over time → Australia\'s SRAS shifts RIGHT while AD remains UNCHANGED.'
+      }
+    ]
+  },
+  {
+    id: '2008B_1',
+    short: '2008B #1',
+    title: '2008 AP Macro Form B FRQ #1 — Deficit Spending, Loanable Funds & FX',
+    premise: 'Assume the economy of Country Z is operating on the upward-sloping portion of its SRAS curve. Assume the government increases spending.',
+    steps: [
+      {
+        part: 'Part (a) & (b)',
+        prompt: '(a) How does increased government spending affect (i) AD and (ii) SRAS in the short run? (b) Show on an AD-AS graph the effect on real output and price level.',
+        question: 'What happens to AD, SRAS, real output, and price level in the short run?',
+        options: [
+          'AD increases (shifts right), SRAS is UNCHANGED → Real output rises & Price Level rises',
+          'Both AD and SRAS shift right → Output rises, Price level falls',
+          'AD decreases, SRAS unchanged → Output falls, Price level falls',
+          'AD unchanged, SRAS shifts right → Output rises'
+        ],
+        correct: 0,
+        graph: 'adas_ad_right',
+        explain: 'Government spending (G) is a direct component of AD (= C + I + G + Xn). Higher G shifts AD RIGHT, while SRAS does NOT shift. Along the upward-sloping SRAS, both Real Output and Price Level INCREASE.'
+      },
+      {
+        part: 'Part (c)',
+        prompt: 'Assume the government funded this increase in expenditure by borrowing from the public. Using a loanable-funds graph, show the effect on the real interest rate.',
+        question: 'How does government deficit borrowing affect the Loanable Funds market?',
+        options: [
+          'Demand for loanable funds shifts RIGHT (or SLF shifts left) → Real interest rate INCREASES',
+          'Supply of loanable funds shifts right → Real interest rate decreases',
+          'Demand for loanable funds shifts left → Real interest rate decreases',
+          'No change in the real interest rate'
+        ],
+        correct: 0,
+        graph: 'lf_d_right',
+        explain: 'When Country Z\'s government borrows from the public to finance spending, total borrowing demand rises → Demand for Loanable Funds (DLF) shifts RIGHT (alternatively, national saving/SLF shifts left) → the Real Interest Rate INCREASES (r1 → r2).'
+      },
+      {
+        part: 'Part (d)(i) & (ii)',
+        prompt: 'Given the change in real interest rate in (c), what happens on the FX market to (i) the SUPPLY of Country Z\'s currency (explain) and (ii) the value of Country Z\'s currency?',
+        question: 'How does Country Z\'s higher real interest rate affect the SUPPLY and VALUE of Z\'s currency?',
+        options: [
+          'Domestic investors invest more abroad → Supply shifts right → Currency depreciates',
+          'Higher domestic real interest rate keeps Z\'s investors home (buying fewer foreign assets) → Supply of Z\'s currency DECREASES (shifts left) → Z\'s currency APPRECIATES',
+          'Supply stays unchanged → Currency depreciates',
+          'Supply shifts left → Currency depreciates'
+        ],
+        correct: 1,
+        graph: 'fx_s_left',
+        explain: 'Pay close attention: the prompt asks about the SUPPLY of Country Z\'s currency! Higher domestic real interest rates make Z\'s financial assets more attractive to Z\'s own residents, so they buy fewer foreign assets and supply FEWER units of Z\'s currency to the FX market → Supply shifts LEFT → Z\'s currency APPRECIATES!'
+      },
+      {
+        part: 'Part (e)',
+        prompt: 'Given your answer in part (d)(ii), what will be the effect of the change in value of Country Z\'s currency on Country Z\'s exports? Explain.',
+        question: 'How does an appreciating currency affect Country Z\'s exports?',
+        options: [
+          'Exports increase because Z\'s goods are cheaper abroad',
+          'Exports DECREASE because the stronger currency makes Country Z\'s goods relatively more expensive to foreign buyers',
+          'Exports stay unchanged because exchange rates only affect imports',
+          'Exports increase because domestic interest rates are higher'
+        ],
+        correct: 1,
+        graph: 'fx_s_left',
+        explain: 'When Country Z\'s currency appreciates, foreigners must spend more of their own currency to buy Z\'s goods. Because Z\'s products become relatively more expensive abroad, Country Z\'s EXPORTS DECREASE.'
+      }
+    ]
+  },
+  {
+    id: '2008_1',
+    short: '2008 #1',
+    title: '2008 AP Macro FRQ #1 — Recession, Multipliers & Crowding Out',
+    premise: 'The US economy is operating at full-employment output with a balanced budget. A drop in consumer confidence reduces consumption spending, causing a recession.',
+    steps: [
+      {
+        part: 'Part (a)',
+        prompt: 'Using a correctly labeled graph of the short-run Phillips curve, show the effect of the decrease in consumption spending. Label initial position "A" and new position "B".',
+        question: 'How does a drop in consumption spending appear on the SRPC?',
+        options: [
+          'SRPC shifts right from A to B',
+          'Movement DOWN and RIGHT along the SRPC from Point A to Point B (lower inflation, higher unemployment)',
+          'Movement up and left along the SRPC from A to B',
+          'LRPC shifts right from A to B'
+        ],
+        correct: 1,
+        graph: 'pc_move_ab',
+        explain: 'A drop in consumption shifts AD left. Remember the Mirror Rule: any AD shift is a MOVEMENT ALONG the SRPC! Lower AD causes lower inflation and higher unemployment → move down and to the right from A to B.'
+      },
+      {
+        part: 'Part (b)',
+        prompt: 'What is the impact of the recession on the federal budget? Explain.',
+        question: 'Starting from a balanced budget, what happens to the federal budget during a recession?',
+        options: [
+          'Moves into a SURPLUS because government spends less',
+          'Remains balanced automatically',
+          'Moves into a DEFICIT because falling incomes reduce tax revenues while higher unemployment raises transfer payments',
+          'Moves into a surplus because interest rates fall'
+        ],
+        correct: 2,
+        graph: 'pc_move_ab',
+        explain: 'Automatic stabilizers kick in: during a recession, incomes fall → tax revenues FALL; unemployment rises → government transfer payments (like unemployment benefits) RISE. Starting from balanced, the budget moves into a DEFICIT.'
+      },
+      {
+        part: 'Part (c)(i)',
+        prompt: 'Assume current real GDP falls short of full-employment output by $500 billion and MPC = 0.8. Calculate the minimum increase in government spending to bring about full employment.',
+        question: 'With a $500B gap and MPC = 0.8, what is the minimum increase in G?',
+        options: [
+          '$500 billion',
+          '$100 billion (Multiplier = 1 / 0.2 = 5; $500B ÷ 5 = $100B)',
+          '$125 billion',
+          '$400 billion'
+        ],
+        correct: 1,
+        graph: 'adas_ad_right',
+        explain: 'Step 1: Spending Multiplier = 1 / (1 − MPC) = 1 / (1 − 0.8) = 1 / 0.2 = 5. Step 2: ΔG = Recessionary Gap / Multiplier = $500B / 5 = $100 billion!'
+      },
+      {
+        part: 'Part (c)(ii)',
+        prompt: 'Instead of increasing government spending, the government reduces personal income taxes. Will the tax reduction required be larger or smaller than $100B? Explain why.',
+        question: 'Is the required tax cut LARGER or SMALLER than $100 billion, and why?',
+        options: [
+          'SMALLER, because consumers spend faster than the government',
+          'EQUAL ($100B), because the spending and tax multipliers are identical',
+          'LARGER ($125B), because households SAVE part (20%) of a tax cut initially, making the tax multiplier smaller in magnitude (−4 vs 5)',
+          'SMALLER, because taxes shift SRAS too'
+        ],
+        correct: 2,
+        graph: 'adas_ad_right',
+        explain: '100% of government spending immediately enters AD in round 1. With a tax cut, households SAVE 20% (MPS = 0.2) and only spend 80% in round 1! Tax Multiplier = −MPC / MPS = −0.8 / 0.2 = −4, so you need a LARGER tax cut ($500B / 4 = $125B).'
+      },
+      {
+        part: 'Part (d) & (e)',
+        prompt: '(d) Show on a loanable funds graph the impact of increased government spending on the real interest rate. (e) How will this affect the growth rate of the US economy? Explain.',
+        question: 'How does deficit-financed government spending affect the real interest rate and long-run growth?',
+        options: [
+          'DLF shifts right → Real interest rate RISES → Crowds out private investment → Economic growth rate DECREASES',
+          'SLF shifts right → Real interest rate falls → Economic growth rate increases',
+          'DLF shifts left → Real interest rate falls → Investment rises',
+          'No effect on private investment or economic growth'
+        ],
+        correct: 0,
+        graph: 'lf_d_right',
+        explain: 'Higher government spending increases deficit borrowing → DLF shifts RIGHT → Real interest rate RISES. Higher borrowing costs crowd out private business investment → less physical capital accumulation → US economic growth rate DECREASES.'
+      }
+    ]
+  },
+  {
+    id: '2009_1',
+    short: '2009 #1',
+    title: '2009 AP Macro FRQ #1 — Disinflation, Money Market & Expected Inflation',
+    premise: 'The US economy is in long-run equilibrium with expected inflation = 6%, unemployment = 5%, and nominal interest rate = 8%.',
+    steps: [
+      {
+        part: 'Part (a) & (b)',
+        prompt: '(a) Draw SRPC and LRPC showing current long-run equilibrium as Point A with the numbers above. (b) Calculate the real interest rate in long-run equilibrium.',
+        question: 'Where is Point A plotted, and what is the real interest rate?',
+        options: [
+          'Point A at (6%, 5%); Real interest rate = 14%',
+          'Point A at intersection of vertical LRPC (5% unemployment) and SRPC at 6% inflation; Real interest rate = 8% − 6% = 2%',
+          'Point A at (8%, 5%); Real interest rate = 3%',
+          'Point A at (5%, 8%); Real interest rate = 2%'
+        ],
+        correct: 1,
+        graph: 'pc_2009',
+        explain: 'In long-run equilibrium, actual inflation = expected inflation (6%) and unemployment = NRU (5%), so LRPC is vertical at 5% and SRPC crosses LRPC at Point A = (5%, 6%). Real interest rate = Nominal (8%) − Expected Inflation (6%) = 2%.'
+      },
+      {
+        part: 'Part (c) & (d)',
+        prompt: '(c) The Fed decides to target an inflation rate of 3%. What open-market operation should the Fed undertake? (d) Show on a money market graph how this affects the nominal interest rate.',
+        question: 'How does the Fed lower inflation from 6% to 3%, and what happens in the Money Market?',
+        options: [
+          'Buy bonds → MS shifts right → Nominal interest rate falls',
+          'SELL government bonds → MS shifts LEFT → Nominal interest rate INCREASES',
+          'Sell bonds → MD shifts left → Nominal interest rate falls',
+          'Increase taxes → MS shifts left → Nominal interest rate rises'
+        ],
+        correct: 1,
+        graph: 'mm_ms_left',
+        explain: 'To reduce inflation (contractionary monetary policy), the Fed SELLS government bonds/securities ("Sell = Small money supply"). Money supply shifts LEFT (MS1 → MS2) → Nominal interest rate INCREASES (i1 → i2).'
+      },
+      {
+        part: 'Part (e)',
+        prompt: 'How will the interest rate change in part (d) affect aggregate demand in the short run? Explain.',
+        question: 'How does the higher interest rate affect Aggregate Demand?',
+        options: [
+          'Higher interest rate raises cost of borrowing → Investment & interest-sensitive consumption fall → AD DECREASES (shifts left)',
+          'Higher interest rate boosts saving → AD increases',
+          'Higher interest rate shifts SRAS left while AD is unchanged',
+          'Higher interest rate raises exports → AD shifts right'
+        ],
+        correct: 0,
+        graph: 'adas_ad_left',
+        explain: 'A higher nominal (and real) interest rate makes borrowing more expensive for businesses and households → Investment (I) and interest-sensitive consumption (C) decrease → Aggregate Demand DECREASES (shifts left).'
+      },
+      {
+        part: 'Part (f)(i) & (ii)',
+        prompt: 'Assume the Fed action is successful. As the economy approaches a new long-run equilibrium, what happens to (i) the SRPC (explain) and (ii) the natural rate of unemployment?',
+        question: 'When the Fed succeeds in lowering inflation to 3%, what happens to SRPC and NRU?',
+        options: [
+          'SRPC shifts UP/right; NRU increases to 8%',
+          'SRPC shifts DOWN/LEFT because expected inflation falls from 6% to 3%; Natural Rate of Unemployment remains UNCHANGED at 5%',
+          'SRPC stays unchanged; LRPC shifts left',
+          'Both SRPC and LRPC shift right'
+        ],
+        correct: 1,
+        graph: 'pc_2009',
+        explain: 'When disinflation succeeds and actual inflation drops to 3%, people revise their INFLATION EXPECTATIONS downward (from 6% to 3%) → SRPC shifts DOWN/LEFT to cross LRPC at (5%, 3%). Monetary policy does NOT change structural/frictional unemployment, so NRU stays UNCHANGED at 5%!'
+      }
+    ]
+  }
+];
+
+/* =========================================================
+   3. TOPIC QUIZZES (5 UNITS × 5 QUESTIONS = 25 QUESTIONS)
+========================================================= */
+const QUIZZES = [
+  {
+    id: 'q_adas',
+    title: 'Unit 1: AD–AS & Self-Adjustment',
+    questions: [
+      { q: 'If a major trading partner enters a recession (like Japan in 2005 #1), what happens to the domestic AD–AS graph in the short run?', opts: ['AD shifts left; real GDP and price level fall', 'AD shifts right; real GDP and price level rise', 'SRAS shifts left; price level rises', 'LRAS shifts left permanently'], ans: 0, exp: 'Lower foreign income reduces our exports → Net Exports (Xn) fall → AD shifts left → lower real GDP and lower price level.' },
+      { q: 'An economy is operating below full employment and policymakers take NO action. With flexible wages, how does the economy self-adjust in the long run?', opts: ['AD shifts right as consumers feel optimistic', 'Nominal wages fall, shifting SRAS right until Y = Yf', 'LRAS shifts left to meet current output', 'SRAS shifts left due to lower productivity'], ans: 1, exp: 'High unemployment puts downward pressure on nominal wages and input prices, shifting SRAS right back to full-employment output Yf.' },
+      { q: 'A sharp increase in the world price of oil causes which short-run outcome?', opts: ['Lower price level and higher real GDP', 'Higher price level, lower real GDP, and higher unemployment (stagflation)', 'Lower price level and higher unemployment', 'No change in price level'], ans: 1, exp: 'Oil is a major input, so higher oil prices shift SRAS left → Price Level rises, Real GDP falls, and unemployment rises.' },
+      { q: 'Which of the following shifts Long-Run Aggregate Supply (LRAS) to the right?', opts: ['An increase in government transfer payments', 'A decrease in the nominal interest rate from printing money', 'Higher private saving that lowers real interest rates and boosts capital accumulation', 'A temporary spike in consumer confidence'], ans: 2, exp: 'Long-run growth (LRAS right) requires more resources, capital stock, or technology. Higher investment from lower real interest rates builds physical capital (2006B #1).' },
+      { q: 'When Australia recovers from a recession, why does New Zealand\'s short-run real output increase?', opts: ['New Zealand\'s SRAS shifts right', 'Australia buys more New Zealand exports, shifting NZ\'s AD right', 'New Zealand\'s money supply automatically rises', 'Australia\'s LRAS shifts left'], ans: 1, exp: 'Higher income in Australia raises Australian imports, which are New Zealand\'s exports → NZ Net Exports rise → NZ AD shifts right.' }
+    ]
+  },
+  {
+    id: 'q_mon',
+    title: 'Unit 2: Money Market & Fisher Equation',
+    questions: [
+      { q: 'To fight a recession, what open-market operation does the Federal Reserve perform, and how does it shift the money market?', opts: ['Sell bonds; MS shifts left; nominal interest rate rises', 'Buy bonds; MS shifts right; nominal interest rate falls', 'Buy bonds; MD shifts right; nominal interest rate rises', 'Sell bonds; MD shifts left; nominal interest rate falls'], ans: 1, exp: 'Buying bonds injects reserves into banks → MS shifts right → nominal interest rate falls, stimulating investment and AD.' },
+      { q: 'If the nominal interest rate is 8% and expected inflation is 6%, what is the real interest rate?', opts: ['14%', '48%', '2%', '−2%'], ans: 2, exp: 'By the Fisher Equation: Real Interest Rate = Nominal Rate − Expected Inflation = 8% − 6% = 2% (exact 2009 #1 calculation!).' },
+      { q: 'When real GDP increases in New Zealand, how is the Money Market affected?', opts: ['Transactions demand for money rises → MD shifts right → nominal interest rate rises', 'MS shifts right → nominal interest rate falls', 'MD shifts left → nominal interest rate falls', 'No change in the money market'], ans: 0, exp: 'More real output means more transactions, increasing demand for money (MD shifts right) and pushing up the nominal interest rate.' },
+      { q: 'If BOTH the nominal interest rate and the inflation rate increase at the same time, what happens to the real interest rate?', opts: ['It definitely rises', 'It definitely falls', 'It stays constant', 'It is indeterminate without knowing which increased more'], ans: 3, exp: 'Since r = i − π, when both i and π increase, the net change in r is indeterminate unless we know the magnitudes (2007B #1!).' },
+      { q: 'To reduce inflation from 6% to 3%, the Fed should:', opts: ['Buy government securities to lower nominal interest rates', 'Sell government securities to raise nominal interest rates and reduce AD', 'Lower the reserve requirement to expand bank lending', 'Cut the discount rate'], ans: 1, exp: 'Contractionary monetary policy: Sell bonds → MS shifts left → nominal interest rate rises → Investment & AD decrease → inflation falls.' }
+    ]
+  },
+  {
+    id: 'q_fisc',
+    title: 'Unit 3: Fiscal Policy, Multipliers & Loanable Funds',
+    questions: [
+      { q: 'Real GDP is $500B below full employment and MPC = 0.8. What is the minimum increase in government spending needed to close the gap?', opts: ['$500 billion', '$125 billion', '$100 billion', '$80 billion'], ans: 2, exp: 'Spending Multiplier = 1 / (1 − 0.8) = 5. Minimum ΔG = $500B / 5 = $100 billion.' },
+      { q: 'With MPC = 0.8, why must a lump-sum tax cut be LARGER than an increase in government spending to close the same $500B recessionary gap?', opts: ['Tax cuts only affect businesses', 'Households save 20% (MPS) of the tax cut in the first round, so the tax multiplier (−4) is smaller in magnitude than the spending multiplier (5)', 'Government spending has a multiplier of 1', 'Tax cuts shift SRAS left'], ans: 1, exp: '100% of ΔG directly buys output in round 1, whereas households save part of a tax cut. Needed tax cut = $500B / 4 = $125B > $100B.' },
+      { q: 'When a country enters a recession starting from a balanced budget, what happens to the federal budget?', opts: ['Moves into a deficit as tax revenues fall and transfer payments rise', 'Moves into a surplus as interest rates fall', 'Remains balanced due to automatic stabilizers', 'Deficit shrinks because GDP is smaller'], ans: 0, exp: 'Recessions reduce taxable income (tax revenue drops) and increase unemployment claims (transfers rise), creating a budget deficit.' },
+      { q: 'When the government finances higher spending by borrowing from the public, what happens in the Loanable Funds market?', opts: ['SLF shifts right and real interest rate falls', 'DLF shifts right (or SLF shifts left) and real interest rate rises, crowding out private investment', 'DLF shifts left and real interest rate falls', 'Nominal wages immediately double'], ans: 1, exp: 'Government borrowing competes for loanable funds, driving up the real interest rate and crowding out private investment—slowing economic growth.' },
+      { q: 'A new tax incentive encourages households to save more for retirement. What is the effect on the Loanable Funds market?', opts: ['SLF shifts right → real interest rate decreases → quantity of loanable funds rises', 'DLF shifts right → real interest rate rises', 'SLF shifts left → real interest rate rises', 'No effect on real interest rates'], ans: 0, exp: 'More private saving increases the Supply of Loanable Funds (SLF shifts right), lowering the real interest rate and boosting investment (2006B #1).' }
+    ]
+  },
+  {
+    id: 'q_pc',
+    title: 'Unit 4: Phillips Curve & Unemployment',
+    questions: [
+      { q: 'A drop in consumer confidence reduces consumption spending. How is this shown on the short-run Phillips curve (SRPC)?', opts: ['SRPC shifts right', 'SRPC shifts left', 'Movement down and to the right along the SRPC (lower inflation, higher unemployment)', 'Movement up and to the left along the SRPC'], ans: 2, exp: 'A fall in consumption shifts AD left → lower inflation and higher unemployment → movement down/right along the same SRPC.' },
+      { q: 'If SRAS shifts to the left (e.g., oil price shock), how does the Phillips Curve respond?', opts: ['Movement down along SRPC', 'Entire SRPC shifts RIGHT / upward', 'Entire SRPC shifts left / downward', 'LRPC shifts left'], ans: 1, exp: 'Stagflation means higher inflation AND higher unemployment at once, which shifts the entire SRPC to the right/upward.' },
+      { q: 'Workers are involuntarily switched from full-time to part-time jobs. How does this change the number of officially unemployed people?', opts: ['Increases significantly', 'Decreases slightly', 'No change — part-time workers are still counted as employed', 'Increases the natural rate of unemployment'], ans: 2, exp: 'Official BLS statistics count part-time workers as employed, even if they prefer full-time hours (2006 #3!).' },
+      { q: 'If the government reduces unemployment compensation, what happens to the Natural Rate of Unemployment (NRU) and the LRPC?', opts: ['NRU increases; LRPC shifts right', 'NRU decreases; vertical LRPC shifts left', 'NRU stays unchanged; SRPC shifts up', 'NRU becomes zero'], ans: 1, exp: 'Lower benefits incentivize faster job acceptance, lowering frictional unemployment → NRU decreases → LRPC shifts left.' },
+      { q: 'When the Fed successfully lowers inflation from 6% to 3% and people expect 3% inflation going forward, what happens in the long run?', opts: ['SRPC shifts down/left; NRU remains unchanged', 'SRPC shifts up/right; NRU falls', 'LRPC shifts left; SRPC stays fixed', 'Unemployment stays permanently above NRU'], ans: 0, exp: 'Lower inflation expectations shift SRPC down/left to intersect the unchanged vertical LRPC at 3% inflation (2009 #1).' }
+    ]
+  },
+  {
+    id: 'q_fx',
+    title: 'Unit 5: Open Economy & Foreign Exchange',
+    questions: [
+      { q: 'US real GDP falls due to an oil shock. Based on this fall in US output/income, what happens to the SUPPLY of US dollars in the FX market?', opts: ['Increases (shifts right) because Americans travel more', 'Decreases (shifts left) because Americans buy fewer foreign imports', 'Stays unchanged', 'Demand for USD shifts left instead'], ans: 1, exp: 'Lower US income means Americans buy fewer Japanese imports, needing fewer yen → Supply of USD shifts left → USD appreciates (2006 #1).' },
+      { q: 'Higher real interest rates in Country Z make Country Z\'s financial assets more attractive to Country Z\'s residents. How does this affect the SUPPLY of Country Z\'s currency?', opts: ['Supply shifts right → currency depreciates', 'Supply shifts left → currency appreciates', 'Supply shifts left → currency depreciates', 'No change in currency value'], ans: 1, exp: 'Domestic investors keep funds at home instead of buying foreign assets → fewer units of Z\'s currency are supplied to FX → Supply shifts left → Z\'s currency appreciates (2008B #1).' },
+      { q: 'When Country Z\'s currency appreciates in the foreign exchange market, what happens to Country Z\'s exports?', opts: ['Exports increase because Z\'s goods are cheaper to foreigners', 'Exports decrease because Z\'s goods become relatively more expensive to foreigners', 'Exports are unaffected by exchange rates', 'Both exports and imports fall to zero'], ans: 1, exp: 'An appreciated (stronger) currency makes domestic goods more expensive for foreign buyers → exports decrease!' },
+      { q: 'In the foreign exchange market for US dollars relative to Japanese yen, what are the correct axis labels?', opts: ['Vertical: Dollars per Yen; Horizontal: Quantity of Yen', 'Vertical: Yen per Dollar (¥/$); Horizontal: Quantity of US Dollars', 'Vertical: Real Interest Rate; Horizontal: Quantity of Dollars', 'Vertical: Price Level; Horizontal: Net Exports'], ans: 1, exp: 'In the market for USD, the horizontal axis is Quantity of USD, and the vertical axis is the price of 1 USD in foreign currency: Yen per Dollar (¥/$).' },
+      { q: 'When expansionary fiscal policy causes deficit borrowing and higher real interest rates, what happens to Net Exports (Xn) via the FX market?', opts: ['Currency appreciates → Net Exports decrease (partial crowding out of Xn)', 'Currency depreciates → Net Exports increase', 'Currency appreciates → Net Exports increase', 'Exchange rate does not respond to real interest rates'], ans: 0, exp: 'Higher real interest rates attract financial inflows & reduce outflows → domestic currency appreciates → exports fall & imports rise → Net Exports decrease!' }
+    ]
+  }
+];
+
+/* =========================================================
+   4. INTERACTIVE FLASHCARDS (24 HIGH-YIELD CARDS)
+========================================================= */
+const FLASHCARDS = [
+  { cat: 'AD-AS', f: 'Full-Employment Equilibrium', b: 'AD, SRAS, and vertical LRAS all intersect at the same point (Yf, PL1). Actual unemployment equals the Natural Rate of Unemployment (NRU).' },
+  { cat: 'AD-AS', f: 'Recessionary Gap', b: 'Current equilibrium output (Y1) is to the LEFT of LRAS (Yf). Actual unemployment > NRU.' },
+  { cat: 'AD-AS', f: 'Long-Run Self-Adjustment (Recession)', b: 'With NO policy action and flexible wages: high unemployment lowers nominal wages & input costs → SRAS shifts RIGHT back to Yf at a lower price level. AD does NOT shift!' },
+  { cat: 'AD-AS', f: 'Stagflation', b: 'Simultaneous higher Price Level (inflation) and lower Real GDP (higher unemployment), caused by a LEFTWARD shift in SRAS (e.g., oil price spike).' },
+  { cat: 'AD-AS', f: 'What shifts LRAS right?', b: 'Increases in physical capital stock (via business investment), human capital, technology, or resource quantity/quality.' },
+  { cat: 'Monetary', f: 'Open-Market Purchase (Buy Bonds)', b: 'Expansionary Fed policy ("Buy = Big"): MS shifts RIGHT → Nominal interest rate FALLS → Investment & consumption rise → AD shifts right.' },
+  { cat: 'Monetary', f: 'Open-Market Sale (Sell Bonds)', b: 'Contractionary Fed policy ("Sell = Small"): MS shifts LEFT → Nominal interest rate RISES → Investment & consumption fall → AD shifts left.' },
+  { cat: 'Monetary', f: 'Money Market Axes', b: 'Vertical axis: NOMINAL Interest Rate (i). Horizontal axis: Quantity of Money (Q). MS is vertical; MD is downward-sloping.' },
+  { cat: 'Monetary', f: 'Transactions Demand for Money (MD)', b: 'When real GDP (output) or the price level increases, people need more money for purchases → MD shifts RIGHT → Nominal interest rate rises.' },
+  { cat: 'Monetary', f: 'Fisher Equation (Real Interest Rate)', b: 'Real Interest Rate (r) = Nominal Interest Rate (i) − Expected (or actual) Inflation (π). If both i and π rise, the effect on r is INDETERMINATE!' },
+  { cat: 'Fiscal', f: 'Spending Multiplier Formula', b: '1 / (1 − MPC) = 1 / MPS. Example: If MPC = 0.8, Multiplier = 1 / 0.2 = 5. A $100B increase in G shifts AD by $500B.' },
+  { cat: 'Fiscal', f: 'Tax Multiplier Formula', b: '−MPC / (1 − MPC) = −MPC / MPS. Example: If MPC = 0.8, Tax Multiplier = −0.8 / 0.2 = −4. Always 1 less in magnitude than the spending multiplier!' },
+  { cat: 'Fiscal', f: 'Why is a Tax Cut less powerful per dollar than ΔG?', b: '100% of government spending directly enters AD in round 1. Households SAVE part (MPS) of a tax cut in round 1, so less enters the spending stream initially.' },
+  { cat: 'Fiscal', f: 'Loanable Funds Market Axes', b: 'Vertical axis: REAL Interest Rate (r). Horizontal axis: Quantity of Loanable Funds. SLF = saving; DLF = borrowing.' },
+  { cat: 'Fiscal', f: 'Crowding Out Effect', b: 'Government deficit borrowing shifts DLF right (or SLF left) → Real interest rate RISES → Private business investment falls → slower capital accumulation & economic growth.' },
+  { cat: 'Fiscal', f: 'Saving Incentive & Long-Run Growth', b: 'Tax breaks for retirement saving shift SLF RIGHT → Real interest rate FALLS → Investment rises → Capital stock grows → LRAS shifts RIGHT.' },
+  { cat: 'Phillips', f: 'Phillips Curve Axes', b: 'Vertical axis: Inflation Rate (%). Horizontal axis: Unemployment Rate (%). SRPC slopes downward; LRPC is vertical at NRU.' },
+  { cat: 'Phillips', f: 'AD Shift on the Phillips Curve', b: 'MOVEMENT ALONG the SRPC! AD shifts left → move down & right (lower inflation, higher unemployment). AD shifts right → move up & left.' },
+  { cat: 'Phillips', f: 'SRAS Shift on the Phillips Curve', b: 'SHIFTS the entire SRPC in the OPPOSITE direction! SRAS left (oil shock) → SRPC shifts RIGHT/UP. SRAS right → SRPC shifts LEFT/DOWN.' },
+  { cat: 'Phillips', f: 'Expected Inflation & SRPC', b: 'Lower expected inflation (e.g., successful Fed disinflation from 6% to 3%) shifts SRPC DOWN/LEFT. Higher expected inflation shifts SRPC UP/RIGHT.' },
+  { cat: 'Phillips', f: 'Long-Run Relationship (Inflation vs Unemployment)', b: 'NO relationship / NO trade-off in the long run. LRPC is vertical at the Natural Rate of Unemployment (NRU).' },
+  { cat: 'Phillips', f: 'Involuntary Part-Time Workers (BLS Rule)', b: 'Officially counted as EMPLOYED! Switching full-time workers to involuntary part-time causes NO CHANGE in the official unemployment rate.' },
+  { cat: 'FX', f: 'Income Effect on FX Supply', b: 'If US real GDP falls, US consumers buy FEWER imports → they supply FEWER US dollars to buy foreign currency → Supply of USD shifts LEFT → USD appreciates.' },
+  { cat: 'FX', f: 'Real Interest Rate Effect on FX & Exports', b: 'Higher domestic real interest rate → domestic investors keep funds home (Supply of currency shifts LEFT) & foreigners buy our assets (Demand shifts RIGHT) → Currency APPRECIATES → Exports DECREASE!' }
+];
+
+/* =========================================================
+   5. FULL PRACTICE EXAM (20 COMPREHENSIVE QUESTIONS)
+========================================================= */
+const EXAM = [
+  { unit: 'AD-AS', q: 'The US is at full employment when Japan (a major buyer of US exports) enters a severe recession. What happens in the US in the short run?', opts: ['AD shifts left; real GDP falls and price level falls', 'AD shifts right; real GDP rises and price level rises', 'SRAS shifts left; real GDP falls and price level rises', 'LRAS shifts left permanently'], ans: 0, exp: 'Lower Japanese income cuts US exports → US Net Exports fall → AD shifts left → lower real GDP and lower price level (2005 #1).' },
+  { unit: 'Monetary', q: 'Following the drop in US output from Japan\'s recession, what open-market operation should the Fed undertake to restore full employment?', opts: ['Sell government bonds to raise nominal interest rates', 'Buy government bonds to increase MS and lower nominal interest rates', 'Raise the federal funds target rate', 'Increase personal income taxes'], ans: 1, exp: 'Buying bonds shifts MS right, lowering nominal interest rates, which stimulates investment and shifts AD right.' },
+  { unit: 'Monetary', q: 'When the Fed conducts an open-market purchase of bonds during a recession, what happens to the REAL interest rate?', opts: ['Increases', 'Decreases', 'Remains unchanged', 'Equals the inflation rate'], ans: 1, exp: 'Buying bonds lowers the nominal interest rate while stimulating AD/price level; since r = i − π, the real interest rate decreases (2005 #1e).' },
+  { unit: 'Phillips', q: 'Country X moves from (2% unemployment, 8% inflation) last year to (5% unemployment, 4% inflation) this year due to an AD shift. Which statement is true?', opts: ['AD shifted right', 'Country X moved down and right along its SRPC', 'SRPC shifted to the right', 'LRPC shifted to 2%'], ans: 1, exp: 'An AD shift causes movement along the SRPC. Higher unemployment (2%→5%) and lower inflation (8%→4%) is a move down/right along SRPC (2005 #3).' },
+  { unit: 'Phillips', q: 'In the long run, what is the relationship between the unemployment rate and the inflation rate?', opts: ['Inverse trade-off', 'Direct positive relationship', 'No relationship / independent (vertical LRPC at NRU)', 'They must always sum to 10%'], ans: 2, exp: 'In the long run, LRPC is vertical at the natural rate of unemployment—there is no trade-off between inflation and unemployment.' },
+  { unit: 'AD-AS', q: 'An economy operates below full employment. Policymakers take NO action, and wages/prices are flexible. What happens in the long run?', opts: ['SRAS shifts right and employment increases', 'SRAS shifts left and employment decreases', 'AD shifts right and price level rises', 'Neither curve shifts'], ans: 0, exp: 'High unemployment drives down nominal wages/input costs → SRAS shifts right → real output rises back to Yf → employment increases (2006B #1).' },
+  { unit: 'Fiscal', q: 'A government introduces a special tax incentive for retirement saving. How does this affect the Loanable Funds market and LRAS?', opts: ['SLF shifts right → real rate falls → investment rises → LRAS shifts right', 'DLF shifts right → real rate rises → LRAS shifts left', 'SLF shifts left → real rate rises → LRAS shifts right', 'No impact on real interest rates or LRAS'], ans: 0, exp: 'More private saving increases SLF, lowering the real interest rate, which encourages physical capital investment and shifts LRAS right (2006B #1).' },
+  { unit: 'AD-AS', q: 'The US is below full employment when world oil prices surge sharply. What happens to US real output, price level, and unemployment?', opts: ['Output rises, price level falls, unemployment falls', 'Output falls, price level rises, unemployment rises', 'Output falls, price level falls, unemployment rises', 'Output unchanged, price level rises, unemployment unchanged'], ans: 1, exp: 'Higher oil costs shift SRAS left → stagflation: lower output, higher price level, and higher unemployment (2006 #1).' },
+  { unit: 'FX', q: 'Because US real output/income falls after the oil price spike, what happens in the FX market for the US dollar relative to the Japanese yen?', opts: ['Supply of USD shifts right → USD depreciates', 'Supply of USD shifts left → USD appreciates', 'Demand for USD shifts right → USD depreciates', 'No change in the exchange rate'], ans: 1, exp: 'Lower US income means fewer Japanese imports purchased → Americans supply fewer USD to buy yen → Supply of USD shifts left → USD appreciates (2006 #1).' },
+  { unit: 'Phillips', q: 'Starting at full employment, expansionary fiscal policy is enacted. In the new short-run equilibrium, actual unemployment is:', opts: ['Higher than the natural rate of unemployment', 'Equal to the natural rate of unemployment', 'Lower than the natural rate of unemployment', 'Unaffected'], ans: 2, exp: 'Expansionary fiscal policy shifts AD right past Yf (inflationary gap), pushing actual unemployment below the natural rate (2006 #3a).' },
+  { unit: 'Phillips', q: 'Thousands of full-time factory workers are involuntarily cut to 15 hours per week (part-time). How does this change the number of officially unemployed people?', opts: ['Increases by thousands', 'Decreases by thousands', 'No change', 'Shifts LRPC right'], ans: 2, exp: 'Involuntary part-time workers are still officially classified as EMPLOYED by the BLS (2006 #3b).' },
+  { unit: 'Phillips', q: 'If the government cuts unemployment compensation benefits, what happens to the Natural Rate of Unemployment and the LRPC?', opts: ['NRU rises; LRPC shifts right', 'NRU falls; LRPC shifts left', 'NRU stays constant; SRPC shifts up', 'NRU falls; LRPC shifts right'], ans: 1, exp: 'Lower unemployment benefits shorten job searches (less frictional unemployment), reducing NRU and shifting LRPC left (2006 #3c).' },
+  { unit: 'Monetary', q: 'Australia recovers from recession, boosting New Zealand\'s exports and real output. How does NZ\'s higher output affect NZ\'s Money Market?', opts: ['MS shifts right; nominal interest rate falls', 'MD shifts right; nominal interest rate rises', 'MD shifts left; nominal interest rate falls', 'MS shifts left; nominal interest rate rises'], ans: 1, exp: 'Higher real GDP in NZ increases transactions demand for money → MD shifts right → nominal interest rate increases (2007B #1).' },
+  { unit: 'Monetary', q: 'In New Zealand, BOTH the nominal interest rate and the inflation/price level increase. What happens to the REAL interest rate?', opts: ['Definitely increases', 'Definitely decreases', 'Indeterminate', 'Remains unchanged'], ans: 2, exp: 'Real interest rate = nominal rate − inflation. When both increase, the net effect on the real rate is indeterminate (2007B #1c).' },
+  { unit: 'FX', q: 'Country Z funds higher government spending by borrowing from the public, raising Z\'s real interest rate. How does this affect the SUPPLY of Z\'s currency and Z\'s exports?', opts: ['Supply of Z\'s currency decreases → Z\'s currency appreciates → Z\'s exports decrease', 'Supply of Z\'s currency increases → Z\'s currency depreciates → Z\'s exports increase', 'Supply of Z\'s currency decreases → Z\'s currency depreciates → Z\'s exports increase', 'No effect on Z\'s currency or exports'], ans: 0, exp: 'Higher domestic real rates keep Z\'s investors home → Supply of Z\'s currency shifts left → Z\'s currency appreciates → Z\'s goods are costlier abroad → Exports decrease (2008B #1).' },
+  { unit: 'Fiscal', q: 'A country has a $500 billion recessionary gap and an MPC of 0.8. What lump-sum personal income TAX CUT would close the entire gap?', opts: ['$100 billion', '$125 billion', '$400 billion', '$500 billion'], ans: 1, exp: 'Tax multiplier = −MPC / MPS = −0.8 / 0.2 = −4. Needed tax cut = $500B / 4 = $125 billion (larger than the $100B ΔG!).' },
+  { unit: 'Fiscal', q: 'How does deficit-financed government spending affect the long-run economic growth rate of an economy?', opts: ['Increases growth by lowering real interest rates', 'Decreases growth by raising real interest rates and crowding out private investment', 'Has zero effect on loanable funds', 'Shifts SLF to the right'], ans: 1, exp: 'Deficit borrowing shifts DLF right → higher real interest rate → less private investment in capital stock → slower economic growth (2008 #1e).' },
+  { unit: 'Monetary', q: 'An economy is in long-run equilibrium with 6% expected inflation, 5% unemployment, and an 8% nominal interest rate. What is the real interest rate?', opts: ['14%', '3%', '2%', '1%'], ans: 2, exp: 'Real interest rate = Nominal (8%) − Expected Inflation (6%) = 2% (2009 #1b).' },
+  { unit: 'Monetary', q: 'To lower inflation from 6% to a 3% target, what open-market operation does the Fed use, and how does it affect AD?', opts: ['Buy bonds → lower interest rate → AD shifts right', 'Sell bonds → higher interest rate → Investment & consumption fall → AD shifts left', 'Sell bonds → lower interest rate → AD shifts right', 'Buy bonds → higher interest rate → AD shifts left'], ans: 1, exp: 'Selling bonds shifts MS left → nominal interest rate rises → borrowing costs rise → Investment & consumption fall → AD shifts left (2009 #1c–e).' },
+  { unit: 'Phillips', q: 'After the Fed successfully lowers inflation from 6% to 3% and people adjust their inflation expectations, what happens to SRPC and the Natural Rate of Unemployment?', opts: ['SRPC shifts down/left; NRU remains unchanged at 5%', 'SRPC shifts up/right; NRU rises to 8%', 'SRPC stays fixed; LRPC shifts left', 'Both SRPC and LRPC shift right'], ans: 0, exp: 'Lower expected inflation shifts SRPC down/left to intersect the unchanged LRPC at (5%, 3%). NRU stays 5% (2009 #1f).' }
+];
+
+/* =========================================================
+   PROGRESS CALCULATIONS & HEADER UI
+========================================================= */
+function totalFrqSteps() {
+  return FRQS.reduce((acc, f) => acc + f.steps.length, 0);
+}
+function updateProgressUI() {
+  const lessonsDone = S.completedLessons.length;
+  const frqDone = Object.keys(S.frqAnswers).length;
+  const frqTot = totalFrqSteps();
+  const quizzesDone = Object.keys(S.quizSubmitted).length;
+  const fcDone = S.fcMastered.length;
+  const examDone = S.examSubmitted ? 1 : 0;
+
+  const pct = Math.round(
+    ((lessonsDone / LESSONS.length) * 20) +
+    ((frqDone / frqTot) * 35) +
+    ((quizzesDone / QUIZZES.length) * 20) +
+    ((fcDone / FLASHCARDS.length) * 10) +
+    (examDone * 15)
+  );
+
+  document.getElementById('globalBar').style.width = pct + '%';
+  document.getElementById('globalPct').textContent = pct + '%';
+
+  // Stats strip
+  document.getElementById('statsStrip').innerHTML = `
+    <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm flex items-center justify-between">
+      <div><div class="text-[11px] font-bold uppercase text-slate-500">Visual Lessons</div><div class="text-lg font-extrabold text-navy">${lessonsDone} / ${LESSONS.length}</div></div>
+      <span class="w-9 h-9 rounded-lg bg-blue-50 text-royal flex items-center justify-center font-black text-sm">📊</span>
+    </div>
+    <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm flex items-center justify-between">
+      <div><div class="text-[11px] font-bold uppercase text-slate-500">FRQ Steps Done</div><div class="text-lg font-extrabold text-navy">${frqDone} / ${frqTot}</div></div>
+      <span class="w-9 h-9 rounded-lg bg-amber-50 text-gold flex items-center justify-center font-black text-sm">✍️</span>
+    </div>
+    <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm flex items-center justify-between">
+      <div><div class="text-[11px] font-bold uppercase text-slate-500">Flashcards Mastered</div><div class="text-lg font-extrabold text-navy">${fcDone} / ${FLASHCARDS.length}</div></div>
+      <span class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center font-black text-sm">⚡</span>
+    </div>
+    <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm flex items-center justify-between">
+      <div><div class="text-[11px] font-bold uppercase text-slate-500">Best Exam Score</div><div class="text-lg font-extrabold text-navy">${S.examBest !== null ? S.examBest + '%' : '—'}</div></div>
+      <span class="w-9 h-9 rounded-lg bg-slate-100 text-navy flex items-center justify-center font-black text-sm">🏆</span>
+    </div>
+  `;
+
+  // Active nav button
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('tab-active'));
+  const activeBtn = document.getElementById('nav-' + S.tab);
+  if (activeBtn) activeBtn.classList.add('tab-active');
+}
+
+function switchTab(tab) {
+  S.tab = tab;
+  saveState();
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* =========================================================
+   VIEW 1: VISUAL LESSONS
+========================================================= */
+function renderLessons() {
+  const L = LESSONS[S.activeLesson];
+  const mode = S.lessonState[L.id] || 'before';
+  const isDone = S.completedLessons.includes(L.id);
+
+  return `
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+    <!-- Sidebar Unit Selector -->
+    <div class="lg:col-span-4 space-y-2.5">
+      <div class="bg-navy text-white rounded-xl p-4 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-gold">Visual Concept Modules</div>
+        <h2 class="text-base font-extrabold mt-0.5">Master the 5 Core AP Macro Graphs</h2>
+        <p class="text-xs text-slate-300 mt-1">Every one of your 9 uploaded AP FRQs relies on these 5 graph toolkits. Toggle Before/After shifts to build intuition.</p>
+      </div>
+      ${LESSONS.map((item, idx) => {
+        const done = S.completedLessons.includes(item.id);
+        const active = idx === S.activeLesson;
+        return `
+        <button onclick="selectLesson(${idx})" class="w-full text-left p-3.5 rounded-xl border transition flex items-start justify-between gap-2 ${active ? 'bg-royal text-white border-royal shadow-md' : 'bg-white border-slate-200 hover:border-royal/50 text-navy'}">
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider ${active ? 'text-gold' : 'text-slate-500'}">${item.tag}</div>
+            <div class="text-sm font-bold leading-snug mt-0.5">${item.title}</div>
+          </div>
+          <span class="shrink-0 text-xs font-bold px-2 py-0.5 rounded-full ${done ? 'bg-emerald-500 text-white' : (active ? 'bg-white/15 text-white' : 'bg-slate-100 text-slate-500')}">${done ? '✓' : (idx + 1)}</span>
+        </button>`;
+      }).join('')}
+    </div>
+
+    <!-- Main Visual Lesson Card -->
+    <div class="lg:col-span-8 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
+        <div>
+          <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">${L.frqs}</span>
+          <h2 class="text-xl font-extrabold text-navy mt-2">${L.title}</h2>
+          <p class="text-sm text-slate-600 mt-1">${L.summary}</p>
+        </div>
+        <button onclick="toggleLessonDone(${L.id})" class="shrink-0 px-3.5 py-2 rounded-lg text-xs font-bold border transition ${isDone ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-50 text-navy border-slate-300 hover:bg-navy hover:text-white'}">
+          ${isDone ? '✓ Completed' : 'Mark Complete'}
+        </button>
+      </div>
+
+      <!-- Interactive Before / After Graph Explorer -->
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-royal">Interactive Visual Graph Switcher</div>
+          <div class="inline-flex rounded-lg bg-white border border-slate-200 p-1 gap-1">
+            <button onclick="setLessonMode(${L.id}, 'before')" class="px-3 py-1 rounded-md text-xs font-bold transition ${mode === 'before' ? 'bg-royal text-white' : 'text-slate-600 hover:bg-slate-100'}">${L.beforeLabel}</button>
+            <button onclick="setLessonMode(${L.id}, 'after')" class="px-3 py-1 rounded-md text-xs font-bold transition ${mode === 'after' ? 'bg-gold text-navy' : 'text-slate-600 hover:bg-slate-100'}">${L.afterLabel}</button>
+          </div>
+        </div>
+        ${renderGraph(mode === 'before' ? L.beforeGraph : L.afterGraph)}
+      </div>
+
+      <!-- Key Concept Breakdown -->
+      <div class="space-y-3">
+        ${L.keyPoints.map((kp, i) => `
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+            <div class="text-sm font-extrabold text-navy flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-royal text-white text-[11px] flex items-center justify-center shrink-0">${i + 1}</span>
+              ${kp.h}
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">${kp.p}</p>
+          </div>
+        `).join('')}
+      </div>
+
+      <!-- AP Exam Pro Tip -->
+      <div class="p-4 rounded-xl bg-amber-50 border-l-4 border-gold">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-amber-900">AP Exam Scorer Tip for Aiden</div>
+        <p class="text-xs sm:text-sm text-amber-950 mt-1 font-medium">${L.apTip}</p>
+      </div>
+
+      <div class="flex items-center justify-between pt-2">
+        <button onclick="selectLesson(${Math.max(0, S.activeLesson - 1)})" ${S.activeLesson === 0 ? 'disabled' : ''} class="px-4 py-2 rounded-lg text-xs font-bold border border-slate-300 text-navy disabled:opacity-40 hover:bg-slate-100">← Previous Unit</button>
+        <button onclick="${S.activeLesson < LESSONS.length - 1 ? `selectLesson(${S.activeLesson + 1})` : `switchTab('walkthrough')`}" class="px-4 py-2 rounded-lg text-xs font-bold bg-royal text-white hover:bg-navy transition">
+          ${S.activeLesson < LESSONS.length - 1 ? 'Next Unit →' : 'Start FRQ Walkthrough →'}
+        </button>
+      </div>
+    </div>
+  </div>`;
+}
+function selectLesson(i) { S.activeLesson = i; saveState(); render(); }
+function setLessonMode(id, m) { S.lessonState[id] = m; saveState(); render(); }
+function toggleLessonDone(id) {
+  if (S.completedLessons.includes(id)) S.completedLessons = S.completedLessons.filter(x => x !== id);
+  else S.completedLessons.push(id);
+  saveState(); render();
+}
+
+/* =========================================================
+   VIEW 2: STEP-BY-STEP WALKTHROUGH OF ALL 9 UPLOADED FRQs
+========================================================= */
+function renderWalkthrough() {
+  const F = FRQS[S.activeFrq];
+  const stepIdx = Math.min(S.frqStepIdx, F.steps.length - 1);
+  const step = F.steps[stepIdx];
+  const key = `${F.id}_${stepIdx}`;
+  const ansObj = S.frqAnswers[key];
+
+  return `
+  <div class="space-y-4">
+    <!-- Top Banner & FRQ Picker -->
+    <div class="bg-navy text-white rounded-2xl p-4 sm:p-5 shadow-md">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-gold">Step-by-Step Guided Walkthrough • All 9 Uploaded FRQs</span>
+          <h2 class="text-lg font-extrabold mt-0.5">Pick an Answer First → Reveal Visual AP Rubric Explanation</h2>
+        </div>
+        <div class="text-xs bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-lg text-slate-200 font-semibold">
+          FRQ ${S.activeFrq + 1} of ${FRQS.length} • Step ${stepIdx + 1} of ${F.steps.length}
+        </div>
+      </div>
+
+      <!-- 9 FRQ Pills -->
+      <div class="flex flex-wrap gap-1.5">
+        ${FRQS.map((frq, idx) => {
+          const doneCount = frq.steps.filter((_, si) => S.frqAnswers[`${frq.id}_${si}`]).length;
+          const allDone = doneCount === frq.steps.length;
+          const active = idx === S.activeFrq;
+          return `
+          <button onclick="selectFrq(${idx})" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 border ${active ? 'bg-gold text-navy border-gold shadow' : (allDone ? 'bg-emerald-900/60 text-emerald-200 border-emerald-700 hover:bg-emerald-800/70' : 'bg-slate-800 text-slate-200 border-slate-700 hover:bg-slate-700')}">
+            <span>${frq.short}</span>
+            <span class="text-[10px] opacity-80">${allDone ? '✓' : `${doneCount}/${frq.steps.length}`}</span>
+          </button>`;
+        }).join('')}
+      </div>
+    </div>
+
+    <!-- Active FRQ Card -->
+    <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+      <!-- FRQ Title + Premise -->
+      <div class="border-b border-slate-100 pb-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-extrabold text-navy">${F.title}</h3>
+          <div class="flex items-center gap-1.5">
+            ${F.steps.map((st, si) => {
+              const rec = S.frqAnswers[`${F.id}_${si}`];
+              let cls = 'bg-slate-100 text-slate-600 border-slate-200';
+              if (si === stepIdx) cls = 'bg-royal text-white border-royal';
+              else if (rec) cls = rec.correct ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-amber-100 text-amber-800 border-amber-300';
+              return `<button onclick="selectFrqStep(${si})" class="px-2.5 py-1 rounded-md text-xs font-bold border transition ${cls}">${st.part}</button>`;
+            }).join('')}
+          </div>
+        </div>
+        <div class="mt-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700">
+          <span class="font-extrabold text-royal uppercase text-[11px] tracking-wider mr-1.5">Given Scenario:</span>
+          ${F.premise}
+        </div>
+      </div>
+
+      <!-- Current Sub-Part Prompt -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-200">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-royal">Official Exam Prompt — ${step.part}</div>
+            <p class="text-sm font-semibold text-navy mt-1 leading-relaxed">${step.prompt}</p>
+          </div>
+
+          <div>
+            <div class="text-sm font-extrabold text-navy mb-2.5">Step Check for Aiden: ${step.question}</div>
+            <div class="space-y-2">
+              ${step.options.map((opt, oi) => {
+                let btnCls = 'bg-white border-slate-200 hover:border-royal hover:bg-blue-50/40 text-navy';
+                if (ansObj) {
+                  if (oi === step.correct) btnCls = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-bold';
+                  else if (oi === ansObj.picked && !ansObj.correct) btnCls = 'bg-rose-50 border-rose-400 text-rose-900';
+                  else btnCls = 'bg-slate-50 border-slate-200 text-slate-400';
+                }
+                return `
+                <button onclick="answerFrqStep(${oi})" ${ansObj ? 'disabled' : ''} class="w-full text-left p-3.5 rounded-xl border-2 text-xs sm:text-sm transition flex items-start gap-2.5 ${btnCls}">
+                  <span class="w-5 h-5 rounded-full border border-current flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">${String.fromCharCode(65 + oi)}</span>
+                  <span>${opt}</span>
+                </button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          ${ansObj ? `
+            <div class="p-4 rounded-xl border-l-4 fade-in ${ansObj.correct ? 'bg-emerald-50 border-emerald-600' : 'bg-amber-50 border-gold'}">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider ${ansObj.correct ? 'text-emerald-800' : 'text-amber-900'}">
+                  ${ansObj.correct ? '✓ Spot On, Aiden! Full AP Credit Logic:' : 'Almost! Review the Exact AP Scoring Chain:'}
+                </span>
+                <button onclick="retryFrqStep()" class="text-[11px] font-bold underline text-slate-600 hover:text-navy">Try Again</button>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-800 mt-1.5 leading-relaxed font-medium">${step.explain}</p>
+            </div>
+          ` : `
+            <div class="text-xs text-slate-500 italic">👆 Choose an option above to unlock the step-by-step AP explanation and visual diagram!</div>
+          `}
+        </div>
+
+        <!-- Visual Graph Panel -->
+        <div class="lg:col-span-5">
+          ${ansObj ? `
+            <div class="fade-in">
+              ${renderGraph(step.graph)}
+            </div>
+          ` : `
+            <div class="bg-slate-50 border-2 border-dashed border-slate-300 rounded-xl p-8 text-center flex flex-col items-center justify-center min-h-[260px]">
+              <div class="text-3xl mb-2">📈</div>
+              <div class="text-sm font-extrabold text-navy">Visual Graph Locked</div>
+              <p class="text-xs text-slate-500 mt-1 max-w-xs">Sketch the shift in your head (or on paper), pick your answer on the left, and the labeled AP graph will appear here!</p>
+            </div>
+          `}
+        </div>
+      </div>
+
+      <!-- Navigation Footer -->
+      <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+        <button onclick="prevFrqStep()" class="px-4 py-2 rounded-lg text-xs font-bold border border-slate-300 text-navy hover:bg-slate-100 disabled:opacity-40" ${S.activeFrq === 0 && stepIdx === 0 ? 'disabled' : ''}>← Previous Step</button>
+        <button onclick="nextFrqStep()" class="px-4 py-2 rounded-lg text-xs font-bold bg-royal text-white hover:bg-navy transition">
+          ${stepIdx < F.steps.length - 1 ? 'Next Part →' : (S.activeFrq < FRQS.length - 1 ? `Next FRQ (${FRQS[S.activeFrq + 1].short}) →` : 'Go to Topic Quizzes →')}
+        </button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function selectFrq(idx) { S.activeFrq = idx; S.frqStepIdx = 0; saveState(); render(); }
+function selectFrqStep(si) { S.frqStepIdx = si; saveState(); render(); }
+function answerFrqStep(oi) {
+  const F = FRQS[S.activeFrq];
+  const st = F.steps[S.frqStepIdx];
+  S.frqAnswers[`${F.id}_${S.frqStepIdx}`] = { picked: oi, correct: oi === st.correct };
+  saveState(); render();
+}
+function retryFrqStep() {
+  const F = FRQS[S.activeFrq];
+  delete S.frqAnswers[`${F.id}_${S.frqStepIdx}`];
+  saveState(); render();
+}
+function prevFrqStep() {
+  if (S.frqStepIdx > 0) S.frqStepIdx--;
+  else if (S.activeFrq > 0) { S.activeFrq--; S.frqStepIdx = FRQS[S.activeFrq].steps.length - 1; }
+  saveState(); render();
+}
+function nextFrqStep() {
+  const F = FRQS[S.activeFrq];
+  if (S.frqStepIdx < F.steps.length - 1) S.frqStepIdx++;
+  else if (S.activeFrq < FRQS.length - 1) { S.activeFrq++; S.frqStepIdx = 0; }
+  else { switchTab('quizzes'); return; }
+  saveState(); render();
+}
+
+/* =========================================================
+   VIEW 3: TOPIC QUIZZES (5 UNITS)
+========================================================= */
+function renderQuizzes() {
+  const Q = QUIZZES[S.activeQuiz];
+  const isSub = !!S.quizSubmitted[Q.id];
+  let score = 0;
+  if (isSub) {
+    Q.questions.forEach((item, qi) => {
+      if (S.quizAnswers[`${Q.id}_${qi}`] === item.ans) score++;
+    });
+  }
+
+  return `
+  <div class="space-y-5">
+    <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+      <div class="text-xs font-extrabold uppercase tracking-wider text-royal mb-2.5">Select Practice Quiz by AP Macro Unit</div>
+      <div class="flex flex-wrap gap-2">
+        ${QUIZZES.map((qz, idx) => {
+          const done = !!S.quizSubmitted[qz.id];
+          let sc = 0;
+          if (done) qz.questions.forEach((it, qi) => { if (S.quizAnswers[`${qz.id}_${qi}`] === it.ans) sc++; });
+          const active = idx === S.activeQuiz;
+          return `
+          <button onclick="selectQuiz(${idx})" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ${active ? 'bg-royal text-white border-royal shadow' : 'bg-slate-50 text-navy border-slate-200 hover:border-royal'}">
+            ${qz.title} ${done ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-emerald-500 text-white text-[10px]">${sc}/${qz.questions.length}</span>` : ''}
+          </button>`;
+        }).join('')}
+      </div>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-navy">${Q.title}</h2>
+          <p class="text-xs text-slate-500">5 AP-style questions with instant grading and full explanations.</p>
+        </div>
+        ${isSub ? `
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-900 font-extrabold text-sm">Score: ${score} / ${Q.questions.length} (${Math.round(score / Q.questions.length * 100)}%)</span>
+            <button onclick="retakeQuiz('${Q.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-300 hover:bg-slate-100">Retake</button>
+          </div>
+        ` : ''}
+      </div>
+
+      <div class="space-y-4">
+        ${Q.questions.map((item, qi) => {
+          const picked = S.quizAnswers[`${Q.id}_${qi}`];
+          return `
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <div class="text-sm font-bold text-navy">${qi + 1}. ${item.q}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${item.opts.map((opt, oi) => {
+                let cls = 'bg-white border-slate-200 hover:border-royal text-navy';
+                if (!isSub && picked === oi) cls = 'bg-blue-50 border-royal text-royal font-bold';
+                if (isSub) {
+                  if (oi === item.ans) cls = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-bold';
+                  else if (picked === oi) cls = 'bg-rose-50 border-rose-400 text-rose-900';
+                  else cls = 'bg-white border-slate-200 text-slate-400';
+                }
+                return `
+                <button onclick="pickQuizAns('${Q.id}', ${qi}, ${oi})" ${isSub ? 'disabled' : ''} class="text-left p-3 rounded-lg border-2 text-xs transition ${cls}">
+                  <span class="font-extrabold mr-1.5">${String.fromCharCode(65 + oi)}.</span>${opt}
+                </button>`;
+              }).join('')}
+            </div>
+            ${isSub ? `<div class="text-xs p-2.5 rounded-lg bg-white border border-slate-200 text-slate-700"><span class="font-extrabold text-royal">Explanation:</span> ${item.exp}</div>` : ''}
+          </div>`;
+        }).join('')}
+      </div>
+
+      ${!isSub ? `
+        <div class="flex justify-end">
+          <button onclick="submitQuiz('${Q.id}')" class="px-6 py-2.5 rounded-xl bg-royal hover:bg-navy text-white text-sm font-extrabold shadow transition">Grade This Unit Quiz →</button>
+        </div>
+      ` : ''}
+    </div>
+  </div>`;
+}
+function selectQuiz(i) { S.activeQuiz = i; saveState(); render(); }
+function pickQuizAns(qid, qi, oi) { S.quizAnswers[`${qid}_${qi}`] = oi; saveState(); render(); }
+function submitQuiz(qid) { S.quizSubmitted[qid] = true; saveState(); render(); }
+function retakeQuiz(qid) {
+  delete S.quizSubmitted[qid];
+  QUIZZES.find(x => x.id === qid).questions.forEach((_, qi) => delete S.quizAnswers[`${qid}_${qi}`]);
+  saveState(); render();
+}
+
+/* =========================================================
+   VIEW 4: INTERACTIVE FLASHCARDS
+========================================================= */
+function getFilteredCards() {
+  if (S.fcFilter === 'All') return FLASHCARDS.map((c, i) => ({ ...c, idx: i }));
+  return FLASHCARDS.map((c, i) => ({ ...c, idx: i })).filter(c => c.cat === S.fcFilter);
+}
+function renderFlashcards() {
+  const cats = ['All', 'AD-AS', 'Monetary', 'Fiscal', 'Phillips', 'FX'];
+  const list = getFilteredCards();
+  const safeIdx = Math.min(S.fcIdx, list.length - 1);
+  const card = list[safeIdx];
+  const mastered = S.fcMastered.includes(card.idx);
+
+  return `
+  <div class="max-w-2xl mx-auto space-y-5">
+    <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap gap-1.5">
+        ${cats.map(c => `
+          <button onclick="setFcFilter('${c}')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${S.fcFilter === c ? 'bg-royal text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${c}</button>
+        `).join('')}
+      </div>
+      <div class="text-xs font-extrabold text-slate-600">Card ${safeIdx + 1} of ${list.length}</div>
+    </div>
+
+    <!-- 3D Flip Card -->
+    <div class="card-flip cursor-pointer" onclick="flipCard()">
+      <div class="card-inner min-h-[270px] ${S.fcFlipped ? 'flipped' : ''}">
+        <!-- Front -->
+        <div class="card-face absolute inset-0 bg-navy text-white rounded-2xl p-7 shadow-lg border-2 border-royal flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-royal text-gold">${card.cat}</span>
+            <span class="text-xs font-bold ${mastered ? 'text-emerald-400' : 'text-slate-400'}">${mastered ? '✓ Mastered' : 'Tap to Flip'}</span>
+          </div>
+          <div class="text-center my-auto px-2">
+            <div class="text-[11px] uppercase tracking-widest text-slate-400 font-semibold mb-2">Term / AP Rule</div>
+            <div class="text-xl sm:text-2xl font-extrabold leading-snug">${card.f}</div>
+          </div>
+          <div class="text-center text-xs text-gold font-semibold">Click card to reveal answer ↻</div>
+        </div>
+        <!-- Back -->
+        <div class="card-face card-back absolute inset-0 bg-white text-navy rounded-2xl p-7 shadow-lg border-2 border-gold flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">${card.cat} • Answer</span>
+            <span class="text-xs font-bold text-slate-400">Tap to Flip Back</span>
+          </div>
+          <div class="text-center my-auto px-2">
+            <p class="text-sm sm:text-base font-semibold leading-relaxed text-slate-800">${card.b}</p>
+          </div>
+          <div class="text-center text-xs text-royal font-semibold">Click card to return to prompt ↻</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="flex items-center justify-between gap-2">
+      <button onclick="moveCard(-1)" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-xs font-bold text-navy hover:bg-slate-100">← Prev</button>
+      <button onclick="toggleMastered(${card.idx})" class="px-5 py-2.5 rounded-xl text-xs font-extrabold transition shadow-sm ${mastered ? 'bg-emerald-600 text-white' : 'bg-gold text-navy hover:bg-amber-400'}">
+        ${mastered ? '✓ Mastered (Click to Unmark)' : '★ Mark as Mastered'}
+      </button>
+      <button onclick="moveCard(1)" class="px-4 py-2.5 rounded-xl bg-royal text-white text-xs font-bold hover:bg-navy">Next →</button>
+    </div>
+  </div>`;
+}
+function setFcFilter(c) { S.fcFilter = c; S.fcIdx = 0; S.fcFlipped = false; saveState(); render(); }
+function flipCard() { S.fcFlipped = !S.fcFlipped; saveState(); render(); }
+function moveCard(delta) {
+  const len = getFilteredCards().length;
+  S.fcIdx = (S.fcIdx + delta + len) % len;
+  S.fcFlipped = false;
+  saveState(); render();
+}
+function toggleMastered(idx) {
+  if (S.fcMastered.includes(idx)) S.fcMastered = S.fcMastered.filter(x => x !== idx);
+  else S.fcMastered.push(idx);
+  saveState(); render();
+}
+
+/* =========================================================
+   VIEW 5: FULL PRACTICE EXAM (20 QUESTIONS + UNIT BREAKDOWN)
+========================================================= */
+function renderExam() {
+  const answeredCount = Object.keys(S.examAnswers).length;
+  let score = 0;
+  const unitStats = {};
+  if (S.examSubmitted) {
+    EXAM.forEach((item, i) => {
+      if (!unitStats[item.unit]) unitStats[item.unit] = { c: 0, t: 0 };
+      unitStats[item.unit].t++;
+      if (S.examAnswers[i] === item.ans) { score++; unitStats[item.unit].c++; }
+    });
+  }
+  const pct = Math.round((score / EXAM.length) * 100);
+  const apScore = pct >= 85 ? '5' : pct >= 70 ? '4' : pct >= 55 ? '3' : pct >= 40 ? '2' : '1';
+
+  return `
+  <div class="space-y-5">
+    <div class="bg-navy text-white rounded-2xl p-5 shadow-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-wider text-gold">Full AP Macroeconomics Practice Exam</span>
+        <h2 class="text-xl font-extrabold mt-0.5">20 Comprehensive Questions Covering All 9 FRQs</h2>
+        <p class="text-xs text-slate-300 mt-1">Answered: ${answeredCount} / ${EXAM.length} • Instant AP score estimate & unit-by-unit breakdown.</p>
+      </div>
+      ${S.examSubmitted ? `
+        <button onclick="retakeExam()" class="shrink-0 px-4 py-2.5 rounded-xl bg-gold text-navy font-extrabold text-xs hover:bg-amber-400">Retake Full Exam</button>
+      ` : `
+        <button onclick="submitExam()" class="shrink-0 px-5 py-2.5 rounded-xl bg-gold text-navy font-extrabold text-xs hover:bg-amber-400 shadow">Submit & Grade Exam (${answeredCount}/${EXAM.length})</button>
+      `}
+    </div>
+
+    ${S.examSubmitted ? `
+      <div class="bg-white border-2 border-royal rounded-2xl p-5 shadow-sm space-y-4 fade-in">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-royal">Aiden's Exam Results</div>
+            <div class="text-2xl font-extrabold text-navy mt-0.5">${score} / ${EXAM.length} Correct (${pct}%)</div>
+          </div>
+          <div class="px-4 py-2 rounded-xl bg-navy text-center border-2 border-gold">
+            <div class="text-[10px] uppercase font-bold text-slate-300">Estimated AP Score</div>
+            <div class="text-2xl font-black text-gold">${apScore}</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+          ${Object.entries(unitStats).map(([u, st]) => {
+            const p = Math.round((st.c / st.t) * 100);
+            return `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center">
+              <div class="text-[11px] font-extrabold text-slate-500 uppercase">${u}</div>
+              <div class="text-base font-extrabold ${p >= 75 ? 'text-emerald-700' : 'text-amber-700'} mt-0.5">${st.c}/${st.t} (${p}%)</div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+    ` : ''}
+
+    <div class="space-y-4">
+      ${EXAM.map((item, i) => {
+        const picked = S.examAnswers[i];
+        return `
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="text-sm font-extrabold text-navy">${i + 1}. ${item.q}</div>
+            <span class="shrink-0 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${item.unit}</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${item.opts.map((opt, oi) => {
+              let cls = 'bg-slate-50 border-slate-200 hover:border-royal text-navy';
+              if (!S.examSubmitted && picked === oi) cls = 'bg-blue-50 border-royal text-royal font-bold';
+              if (S.examSubmitted) {
+                if (oi === item.ans) cls = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-bold';
+                else if (picked === oi) cls = 'bg-rose-50 border-rose-400 text-rose-900';
+                else cls = 'bg-white border-slate-200 text-slate-400';
+              }
+              return `
+              <button onclick="pickExamAns(${i}, ${oi})" ${S.examSubmitted ? 'disabled' : ''} class="text-left p-3 rounded-xl border-2 text-xs transition ${cls}">
+                <span class="font-extrabold mr-1.5">${String.fromCharCode(65 + oi)}.</span>${opt}
+              </button>`;
+            }).join('')}
+          </div>
+          ${S.examSubmitted ? `
+            <div class="text-xs p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-700">
+              <span class="font-extrabold text-royal">Review Explanation:</span> ${item.exp}
+            </div>
+          ` : ''}
+        </div>`;
+      }).join('')}
+    </div>
+
+    ${!S.examSubmitted ? `
+      <div class="flex justify-center pt-2">
+        <button onclick="submitExam()" class="px-8 py-3 rounded-xl bg-royal hover:bg-navy text-white font-extrabold text-sm shadow-lg transition">Submit Full Practice Exam →</button>
+      </div>
+    ` : ''}
+  </div>`;
+}
+function pickExamAns(i, oi) { S.examAnswers[i] = oi; saveState(); render(); }
+function submitExam() {
+  let sc = 0;
+  EXAM.forEach((it, i) => { if (S.examAnswers[i] === it.ans) sc++; });
+  const pct = Math.round((sc / EXAM.length) * 100);
+  S.examSubmitted = true;
+  if (S.examBest === null || pct > S.examBest) S.examBest = pct;
+  saveState(); render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function retakeExam() {
+  S.examAnswers = {};
+  S.examSubmitted = false;
+  saveState(); render();
+}
+
+/* =========================================================
+   MASTER RENDER
+========================================================= */
+function render() {
+  updateProgressUI();
+  const root = document.getElementById('appView');
+  if (S.tab === 'lessons') root.innerHTML = renderLessons();
+  else if (S.tab === 'walkthrough') root.innerHTML = renderWalkthrough();
+  else if (S.tab === 'quizzes') root.innerHTML = renderQuizzes();
+  else if (S.tab === 'flashcards') root.innerHTML = renderFlashcards();
+  else if (S.tab === 'exam') root.innerHTML = renderExam();
+}
+
+render();
+</script>
+</body>
+</html>
