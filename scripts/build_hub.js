@@ -2,13 +2,13 @@
  * NEXT LEVEL STUDY HUBS — GITHUB ACTIONS WORKER (scripts/build_hub.js)
  * Zero npm dependencies (uses Node built-in https + fetch + fs).
  *
- * Runs inside GitHub Actions (no 6-min Apps Script timeout, no 5-min undici fetch timeout!):
+ * Runs inside GitHub Actions (no 6-min Apps Script timeout, no 5-min undici timeout):
  *   1. Privately fetches uploaded Drive photos/PDFs from TesterCode.js Web App
  *   2. Uploads files via Gemini Files API (avoids 20 MB inline limit on 8-10+ photos)
- *   3. Streams Gemini 4 Neon (HIGH thinking) via :streamGenerateContent?alt=sse over
- *      native Node `https` (zero timeout cap, live chunk logging, exact token usage)
- *   4. Saves HTML to drafts/<slug>/index.html for GitHub Pages
- *   5. Posts exact tokens, $ cost & build time back to Google Sheets + triggers Review Email
+ *   3. Streams Gemini 4 Neon (HIGH thinking) via :streamGenerateContent?alt=sse
+ *   4. Auto-continues if Gemini ever hits MAX_TOKENS & blocks truncated HTML from deploying
+ *   5. Saves HTML to drafts/<slug>/index.html for GitHub Pages
+ *   6. Posts exact tokens, $ cost & build time back to Google Sheets + triggers Review Email
  */
 
 const fs = require('fs');
@@ -19,6 +19,7 @@ const GEMINI_MODEL = 'gemini-4-neon';
 const GEMINI_THINKING_LEVEL = 'HIGH';
 const PRICE_INPUT_PER_M = 3.00;   // $3.00 / 1M input tokens
 const PRICE_OUTPUT_PER_M = 15.00; // $15.00 / 1M output + thinking tokens
+const MAX_CONTINUATIONS = 2;
 
 async function main() {
   const startTime = Date.now();
@@ -91,21 +92,20 @@ async function main() {
       // NEXT ITERATION: Add Anthropic Claude API + .HEIC -> JPEG conversion here
       throw new Error('Claude provider is reserved for Iteration 2.');
     } else {
-      aiResult = await streamGeminiNeon(geminiKey, promptText, uploadedParts);
+      aiResult = await generateCompleteHtmlWithGemini(geminiKey, promptText, uploadedParts);
     }
 
-    const cleanHtml = extractCleanHtml(aiResult.text);
+    const cleanHtml = extractAndValidateHtml(aiResult.text);
     const costUsd =
       (aiResult.inputTokens / 1_000_000) * PRICE_INPUT_PER_M +
       (aiResult.outputAndThinkTokens / 1_000_000) * PRICE_OUTPUT_PER_M;
 
     console.log(
-      `[3/4] Generated ${cleanHtml.length} chars | ` +
+      `[3/4] Verified complete HTML (${cleanHtml.length} chars) | ` +
       `In: ${aiResult.inputTokens} | Out+Think: ${aiResult.outputAndThinkTokens} | ` +
       `Cost: $${costUsd.toFixed(2)}`
     );
 
-    // Write index.html into drafts/<slug>/index.html (GitHub Actions commits & pushes)
     const relDir = outputPrefix ? path.join(outputPrefix, slug) : slug;
     const outDir = path.join(process.cwd(), relDir);
     fs.mkdirSync(outDir, { recursive: true });
@@ -118,7 +118,6 @@ async function main() {
     const liveUrl = `${baseUrl}/${urlPath}/`;
     const durationSec = (Date.now() - startTime) / 1000;
 
-    // Pass metadata to GitHub Actions step output so callback runs AFTER git push
     const meta = {
       ok: true,
       sheetName,
@@ -136,7 +135,9 @@ async function main() {
     fs.writeFileSync(path.join(process.cwd(), '.build_result.json'), JSON.stringify(meta, null, 2));
     console.log(`[4/4] Saved ${relDir}/index.html -> ${liveUrl}`);
   } catch (err) {
-    const detailedErr = err && err.cause ? `${err.message} (${err.cause.code || err.cause.message || err.cause})` : (err.message || String(err));
+    const detailedErr = err && err.cause
+      ? `${err.message} (${err.cause.code || err.cause.message || err.cause})`
+      : (err.message || String(err));
     console.error('BUILD FAILED:', detailedErr);
     await postCallback(webAppUrl, {
       ok: false,
@@ -147,6 +148,50 @@ async function main() {
     });
     process.exit(1);
   }
+}
+
+/**
+ * Generates HTML and automatically continues if Gemini hits MAX_TOKENS mid-file.
+ */
+async function generateCompleteHtmlWithGemini(apiKey, promptText, fileParts) {
+  const contents = [{ role: 'user', parts: [{ text: promptText }, ...fileParts] }];
+  let combinedText = '';
+  let totalInputTokens = 0;
+  let totalOutputAndThinkTokens = 0;
+
+  for (let attempt = 0; attempt <= MAX_CONTINUATIONS; attempt++) {
+    const thinkingLevel = attempt === 0 ? GEMINI_THINKING_LEVEL : 'MEDIUM';
+    if (attempt > 0) {
+      console.log(`  -> Output truncated (attempt ${attempt}/${MAX_CONTINUATIONS}). Requesting seamless continuation...`);
+    }
+
+    const res = await streamGeminiNeon(apiKey, contents, thinkingLevel);
+    totalInputTokens += res.inputTokens;
+    totalOutputAndThinkTokens += res.outputAndThinkTokens;
+    combinedText += res.text;
+
+    const hasClosingHtml = combinedText.toLowerCase().includes('</html>');
+    if (hasClosingHtml && res.finishReason !== 'MAX_TOKENS') {
+      break;
+    }
+
+    if (attempt < MAX_CONTINUATIONS) {
+      const tail = combinedText.slice(-1500);
+      contents.push({ role: 'model', parts: [{ text: tail }] });
+      contents.push({
+        role: 'user',
+        parts: [{
+          text: 'Your HTML was cut off mid-file. Continue seamlessly from the EXACT next character right after the end of your previous output (do NOT repeat anything already written, do NOT add markdown fences) until the closing </script>, </body>, and </html> tags.'
+        }]
+      });
+    }
+  }
+
+  return {
+    text: combinedText,
+    inputTokens: totalInputTokens,
+    outputAndThinkTokens: totalOutputAndThinkTokens
+  };
 }
 
 /**
@@ -196,15 +241,15 @@ async function uploadToGeminiFilesApi(apiKey, buffer, mimeType, displayName) {
 /**
  * Streams Gemini 4 Neon via SSE over native Node `https` (eliminates Node fetch's 5-min headersTimeout).
  */
-function streamGeminiNeon(apiKey, promptText, fileParts) {
+function streamGeminiNeon(apiKey, contents, thinkingLevel) {
   return new Promise((resolve, reject) => {
     const endpoint = `/v1beta/models/${GEMINI_MODEL}:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey)}`;
     const bodyStr = JSON.stringify({
-      contents: [{ parts: [{ text: promptText }, ...fileParts] }],
+      contents,
       generationConfig: {
         maxOutputTokens: 65536,
         thinkingConfig: {
-          thinkingLevel: GEMINI_THINKING_LEVEL
+          thinkingLevel: thinkingLevel || GEMINI_THINKING_LEVEL
         }
       }
     });
@@ -232,6 +277,7 @@ function streamGeminiNeon(apiKey, promptText, fileParts) {
         let sseBuffer = '';
         const textChunks = [];
         let lastUsage = {};
+        let finishReason = '';
         let chunkCount = 0;
 
         res.on('data', (chunk) => {
@@ -249,15 +295,16 @@ function streamGeminiNeon(apiKey, promptText, fileParts) {
               const parsed = JSON.parse(jsonStr);
               chunkCount++;
               if (chunkCount % 25 === 0) {
-                console.log(`  ...streaming chunk #${chunkCount} (${textChunks.join('').length} HTML chars so far)`);
+                console.log(`  ...streaming chunk #${chunkCount} (${textChunks.join('').length} chars so far)`);
               }
               if (parsed.usageMetadata) {
                 lastUsage = parsed.usageMetadata;
               }
-              const parts = parsed.candidates &&
-                parsed.candidates[0] &&
-                parsed.candidates[0].content &&
-                parsed.candidates[0].content.parts;
+              const cand = parsed.candidates && parsed.candidates[0];
+              if (cand && cand.finishReason) {
+                finishReason = cand.finishReason;
+              }
+              const parts = cand && cand.content && cand.content.parts;
               if (Array.isArray(parts)) {
                 for (const p of parts) {
                   if (!p.thought && p.text) {
@@ -266,7 +313,7 @@ function streamGeminiNeon(apiKey, promptText, fileParts) {
                 }
               }
             } catch (_) {
-              // Ignore partial SSE JSON lines; handled on next chunk
+              // Partial SSE line handled on next chunk
             }
           }
         });
@@ -281,10 +328,12 @@ function streamGeminiNeon(apiKey, promptText, fileParts) {
             ? Math.max(0, lastUsage.totalTokenCount - inputTokens)
             : (lastUsage.candidatesTokenCount || 0) + (lastUsage.thoughtsTokenCount || 0);
 
+          console.log(`  -> Stream finished (reason: ${finishReason || 'STOP'}, ${fullText.length} chars)`);
           resolve({
             text: fullText,
             inputTokens,
-            outputAndThinkTokens
+            outputAndThinkTokens,
+            finishReason
           });
         });
 
@@ -292,7 +341,6 @@ function streamGeminiNeon(apiKey, promptText, fileParts) {
       }
     );
 
-    // Disable socket idle timeout so long HIGH-thinking runs never abort
     req.setTimeout(0);
     req.on('error', (err) => reject(err));
     req.write(bodyStr);
@@ -305,33 +353,41 @@ function buildBrandedPrompt(studentName, subjectInfo, features, extraNotes) {
     `${studentName} has a ${subjectInfo}.`,
     `Use ALL attached study guides, worksheets, notes, diagrams, and photos to build a complete, interactive, single-file HTML Study Hub tailored specifically for ${studentName}.`,
     ``,
-    `NEXT LEVEL EDUCATION BRANDING REQUIREMENTS:`,
-    `- Top branded header bar with "NEXT LEVEL EDUCATION" badge (deep navy #0f172a to royal blue #1e3a8a gradient, warm gold #f59e0b accent) and "${studentName}'s Study Hub — ${subjectInfo}".`,
-    `- Clean modern UI with high contrast, crisp typography, mobile-first responsiveness (works great on iPhone and laptops), and a subtle footer: "Built by Next Level Education • nextleveleducate.com".`,
+    `NEXT LEVEL EDUCATION BRANDING:`,
+    `- Top branded header with a subtle "NEXT LEVEL EDUCATION" pill badge (deep navy #0f172a, royal blue #1e3a8a, warm gold #f59e0b accent) and "${studentName}'s Study Hub — ${subjectInfo}".`,
+    `- Crisp modern UI, mobile-first layout, and a clean footer: "Built by Next Level Education • nextleveleducate.com".`,
     ``,
     `REQUIRED STUDY HUB FEATURES:`,
     `- ${features}`,
-    `- Include clean inline SVG diagrams/visuals where helpful (never use broken external image URLs).`,
-    `- Include a "Step-by-Step Walkthrough" mode that covers the uploaded questions/topics one by one, letting ${studentName} enter or pick an answer before revealing a clear step-by-step explanation.`,
-    `- Include interactive practice tests by topic AND a full practice exam with instant grading, score tracking, and explanations for every question.`,
-    `- Save progress in localStorage with a clean Reset Progress button.`,
+    `- Include clean, compact inline SVG diagrams where helpful (no broken external image URLs).`,
+    `- Include a "Step-by-Step Walkthrough" mode covering uploaded questions/topics one by one (student enters/picks an answer first, then reveals a clear explanation).`,
+    `- Include interactive practice tests by topic AND a full practice exam with instant grading, score tracking, and explanations.`,
+    `- Save progress in localStorage with a Reset Progress button.`,
     extraNotes ? `\nADDITIONAL TUTOR INSTRUCTIONS:\n${extraNotes}` : '',
     ``,
-    `CRITICAL OUTPUT RULES:`,
+    `CRITICAL ARCHITECTURE & OUTPUT RULES (DO NOT TRUNCATE):`,
+    `- Keep total file size concise and well-structured (~35,000 to 65,000 characters max) by storing lesson/quiz/flashcard content in compact JS data arrays and rendering views with clean reusable JS functions—never bloat the file with repetitive raw HTML blocks.`,
     `- Return ONLY raw, complete, self-contained HTML starting with <!DOCTYPE html> and ending with </html>.`,
     `- Do NOT include markdown fences or prose before/after the HTML.`,
-    `- Embed all CSS and JavaScript inline (Tailwind CDN is allowed).`
+    `- Embed all CSS and JavaScript inline (Tailwind CDN is allowed) and ensure every <script> block is complete and syntactically valid.`
   ].join('\n');
 }
 
-function extractCleanHtml(text) {
+function extractAndValidateHtml(text) {
   let html = (text || '').trim();
   const fenced = html.match(/```(?:html)?\s*([\s\S]*?)```/i);
   if (fenced && fenced[1]) html = fenced[1].trim();
   const docStart = html.indexOf('<!DOCTYPE html');
   if (docStart > 0) html = html.slice(docStart);
-  if (!html.toLowerCase().includes('<html')) {
-    throw new Error('Generated output did not contain valid HTML.');
+
+  const lower = html.toLowerCase();
+  if (!lower.includes('<html') || !lower.includes('</html>')) {
+    throw new Error('Generated HTML was truncated (missing closing </html> tag).');
+  }
+  const openScripts = (lower.match(/<script\b/g) || []).length;
+  const closeScripts = (lower.match(/<\/script>/g) || []).length;
+  if (openScripts !== closeScripts) {
+    throw new Error(`Generated HTML has mismatched <script> tags (${openScripts} open vs ${closeScripts} closed).`);
   }
   return html;
 }
