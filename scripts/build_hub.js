@@ -1,17 +1,19 @@
 /**
  * NEXT LEVEL STUDY HUBS — GITHUB ACTIONS WORKER (scripts/build_hub.js)
- * Zero npm dependencies (uses Node 20 built-in fetch + fs).
+ * Zero npm dependencies (uses Node built-in https + fetch + fs).
  *
- * Runs inside GitHub Actions (no 6-minute Apps Script timeout!):
+ * Runs inside GitHub Actions (no 6-min Apps Script timeout, no 5-min undici fetch timeout!):
  *   1. Privately fetches uploaded Drive photos/PDFs from TesterCode.js Web App
  *   2. Uploads files via Gemini Files API (avoids 20 MB inline limit on 8-10+ photos)
- *   3. Calls Gemini 4 Neon (HIGH thinking) with Next Level Education branding prompt
+ *   3. Streams Gemini 4 Neon (HIGH thinking) via :streamGenerateContent?alt=sse over
+ *      native Node `https` (zero timeout cap, live chunk logging, exact token usage)
  *   4. Saves HTML to drafts/<slug>/index.html for GitHub Pages
  *   5. Posts exact tokens, $ cost & build time back to Google Sheets + triggers Review Email
  */
 
 const fs = require('fs');
 const path = require('path');
+const https = require('https');
 
 const GEMINI_MODEL = 'gemini-4-neon';
 const GEMINI_THINKING_LEVEL = 'HIGH';
@@ -81,7 +83,7 @@ async function main() {
       }
     }
 
-    console.log(`[2/4] Calling ${provider} (${GEMINI_MODEL}, ${GEMINI_THINKING_LEVEL} thinking)...`);
+    console.log(`[2/4] Streaming ${provider} (${GEMINI_MODEL}, ${GEMINI_THINKING_LEVEL} thinking)...`);
     const promptText = buildBrandedPrompt(studentName, subjectInfo, features, extraNotes);
 
     let aiResult;
@@ -89,7 +91,7 @@ async function main() {
       // NEXT ITERATION: Add Anthropic Claude API + .HEIC -> JPEG conversion here
       throw new Error('Claude provider is reserved for Iteration 2.');
     } else {
-      aiResult = await callGeminiNeon(geminiKey, promptText, uploadedParts);
+      aiResult = await streamGeminiNeon(geminiKey, promptText, uploadedParts);
     }
 
     const cleanHtml = extractCleanHtml(aiResult.text);
@@ -134,13 +136,14 @@ async function main() {
     fs.writeFileSync(path.join(process.cwd(), '.build_result.json'), JSON.stringify(meta, null, 2));
     console.log(`[4/4] Saved ${relDir}/index.html -> ${liveUrl}`);
   } catch (err) {
-    console.error('BUILD FAILED:', err);
+    const detailedErr = err && err.cause ? `${err.message} (${err.cause.code || err.cause.message || err.cause})` : (err.message || String(err));
+    console.error('BUILD FAILED:', detailedErr);
     await postCallback(webAppUrl, {
       ok: false,
       sheetName,
       row,
       token,
-      error: err.message || String(err)
+      error: detailedErr
     });
     process.exit(1);
   }
@@ -190,47 +193,111 @@ async function uploadToGeminiFilesApi(apiKey, buffer, mimeType, displayName) {
   return uri;
 }
 
-async function callGeminiNeon(apiKey, promptText, fileParts) {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
-  const payload = {
-    contents: [{ parts: [{ text: promptText }, ...fileParts] }],
-    generationConfig: {
-      maxOutputTokens: 65536,
-      thinkingConfig: {
-        thinkingLevel: GEMINI_THINKING_LEVEL
+/**
+ * Streams Gemini 4 Neon via SSE over native Node `https` (eliminates Node fetch's 5-min headersTimeout).
+ */
+function streamGeminiNeon(apiKey, promptText, fileParts) {
+  return new Promise((resolve, reject) => {
+    const endpoint = `/v1beta/models/${GEMINI_MODEL}:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey)}`;
+    const bodyStr = JSON.stringify({
+      contents: [{ parts: [{ text: promptText }, ...fileParts] }],
+      generationConfig: {
+        maxOutputTokens: 65536,
+        thinkingConfig: {
+          thinkingLevel: GEMINI_THINKING_LEVEL
+        }
       }
-    }
-  };
+    });
 
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload)
+    const req = https.request(
+      {
+        hostname: 'generativelanguage.googleapis.com',
+        path: endpoint,
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Content-Length': Buffer.byteLength(bodyStr)
+        }
+      },
+      (res) => {
+        if (res.statusCode !== 200) {
+          let errBody = '';
+          res.on('data', (chunk) => { errBody += chunk.toString('utf8'); });
+          res.on('end', () => {
+            reject(new Error(`Gemini Stream HTTP ${res.statusCode}: ${errBody.slice(0, 400)}`));
+          });
+          return;
+        }
+
+        let sseBuffer = '';
+        const textChunks = [];
+        let lastUsage = {};
+        let chunkCount = 0;
+
+        res.on('data', (chunk) => {
+          sseBuffer += chunk.toString('utf8');
+          const lines = sseBuffer.split('\n');
+          sseBuffer = lines.pop() || '';
+
+          for (const rawLine of lines) {
+            const line = rawLine.trim();
+            if (!line.startsWith('data:')) continue;
+            const jsonStr = line.slice(5).trim();
+            if (!jsonStr || jsonStr === '[DONE]') continue;
+
+            try {
+              const parsed = JSON.parse(jsonStr);
+              chunkCount++;
+              if (chunkCount % 25 === 0) {
+                console.log(`  ...streaming chunk #${chunkCount} (${textChunks.join('').length} HTML chars so far)`);
+              }
+              if (parsed.usageMetadata) {
+                lastUsage = parsed.usageMetadata;
+              }
+              const parts = parsed.candidates &&
+                parsed.candidates[0] &&
+                parsed.candidates[0].content &&
+                parsed.candidates[0].content.parts;
+              if (Array.isArray(parts)) {
+                for (const p of parts) {
+                  if (!p.thought && p.text) {
+                    textChunks.push(p.text);
+                  }
+                }
+              }
+            } catch (_) {
+              // Ignore partial SSE JSON lines; handled on next chunk
+            }
+          }
+        });
+
+        res.on('end', () => {
+          const fullText = textChunks.join('');
+          if (!fullText.trim()) {
+            return reject(new Error('Gemini stream completed with empty HTML output.'));
+          }
+          const inputTokens = lastUsage.promptTokenCount || 0;
+          const outputAndThinkTokens = lastUsage.totalTokenCount
+            ? Math.max(0, lastUsage.totalTokenCount - inputTokens)
+            : (lastUsage.candidatesTokenCount || 0) + (lastUsage.thoughtsTokenCount || 0);
+
+          resolve({
+            text: fullText,
+            inputTokens,
+            outputAndThinkTokens
+          });
+        });
+
+        res.on('error', (err) => reject(err));
+      }
+    );
+
+    // Disable socket idle timeout so long HIGH-thinking runs never abort
+    req.setTimeout(0);
+    req.on('error', (err) => reject(err));
+    req.write(bodyStr);
+    req.end();
   });
-
-  const bodyText = await res.text();
-  if (!res.ok) {
-    throw new Error(`Gemini API HTTP ${res.status}: ${bodyText.slice(0, 400)}`);
-  }
-
-  const json = JSON.parse(bodyText);
-  const candidate = json.candidates && json.candidates[0];
-  if (!candidate || !candidate.content || !candidate.content.parts) {
-    throw new Error('Gemini returned an empty response.');
-  }
-
-  const usage = json.usageMetadata || {};
-  const inputTokens = usage.promptTokenCount || 0;
-  const outputAndThinkTokens = usage.totalTokenCount
-    ? Math.max(0, usage.totalTokenCount - inputTokens)
-    : (usage.candidatesTokenCount || 0) + (usage.thoughtsTokenCount || 0);
-
-  const text = candidate.content.parts
-    .filter((p) => !p.thought)
-    .map((p) => p.text || '')
-    .join('\n');
-
-  return { text, inputTokens, outputAndThinkTokens };
 }
 
 function buildBrandedPrompt(studentName, subjectInfo, features, extraNotes) {
