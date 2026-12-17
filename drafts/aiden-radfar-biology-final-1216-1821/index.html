@@ -1,0 +1,2661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aiden Radfar's Study Hub — Biology Final | Next Level Education</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --nle-navy: #0f172a;
+    --nle-royal: #1e3a8a;
+    --nle-gold: #f59e0b;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+  .nle-header-bg {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  }
+  .card-flip-perspective {
+    perspective: 1200px;
+  }
+  .card-flip-inner {
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-style: preserve-3d;
+    position: relative;
+  }
+  .card-flip-inner.is-flipped {
+    transform: rotateY(180deg);
+  }
+  .card-face {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .card-face-back {
+    transform: rotateY(180deg);
+  }
+  .organelle-btn {
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s ease, filter 0.2s ease;
+  }
+  .organelle-btn:hover {
+    filter: brightness(1.12) drop-shadow(0 0 5px rgba(245, 158, 11, 0.7));
+  }
+  .organelle-active {
+    filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.95));
+    stroke: #f59e0b !important;
+    stroke-width: 3 !important;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade {
+    animation: fadeSlideIn 0.28s ease-out;
+  }
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<!-- TOP BRANDED HEADER -->
+<header class="nle-header-bg text-white shadow-lg sticky top-0 z-40 border-b-4 border-amber-500">
+  <div class="max-w-6xl mx-auto px-4 py-3.5">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-start sm:items-center gap-3">
+        <div class="shrink-0 bg-amber-500 text-slate-950 font-extrabold text-[11px] tracking-wider uppercase px-2.5 py-1.5 rounded-md shadow-sm flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zm0 7.5L4.5 6.2 2 7.5l10 5 10-5-2.5-1.3L12 9.5zm0 4.5l-7.5-3.3L2 12l10 5 10-5-2.5-1.3L12 14zm0 4.5l-7.5-3.3L2 16.5l10 5 10-5-2.5-1.3L12 18.5z"/></svg>
+          NEXT LEVEL EDUCATION
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight">Aiden Radfar's Study Hub — Biology Final</h1>
+          <p class="text-xs text-blue-200 mt-0.5">Visual Lessons • Step-by-Step Worksheet Walkthrough • Practice Tests • 50-Term Vocab Deck</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 self-end sm:self-auto">
+        <div class="text-right">
+          <div class="text-[11px] uppercase tracking-wider text-blue-200 font-semibold">Overall Mastery</div>
+          <div class="flex items-center gap-2 mt-0.5">
+            <div class="w-28 h-2.5 bg-slate-800 rounded-full overflow-hidden border border-blue-700">
+              <div id="global-progress-bar" class="h-full bg-amber-400 transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <span id="global-progress-pct" class="text-xs font-bold text-amber-400">0%</span>
+          </div>
+        </div>
+        <button onclick="resetAllProgress()" class="text-xs bg-slate-800/80 hover:bg-red-600/90 text-slate-200 hover:text-white border border-slate-600 px-2.5 py-1.5 rounded-lg transition font-medium" title="Clear all saved scores and progress">
+          Reset Progress
+        </button>
+      </div>
+    </div>
+
+    <!-- MAIN NAV TABS -->
+    <nav class="mt-3.5 flex gap-1.5 overflow-x-auto no-scrollbar pb-1" id="main-nav">
+      <button data-tab="lessons" onclick="switchTab('lessons')" class="nav-tab shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+        <span>🎨</span> Visual Lessons
+      </button>
+      <button data-tab="walkthrough" onclick="switchTab('walkthrough')" class="nav-tab shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+        <span>🧭</span> Step-by-Step Walkthrough
+      </button>
+      <button data-tab="quizzes" onclick="switchTab('quizzes')" class="nav-tab shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+        <span>🎯</span> Topic Practice Tests
+      </button>
+      <button data-tab="exam" onclick="switchTab('exam')" class="nav-tab shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+        <span>🏆</span> Full Final Exam
+      </button>
+      <button data-tab="vocab" onclick="switchTab('vocab')" class="nav-tab shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+        <span>🗂️</span> 50 Vocab Flashcards &amp; Cheat Sheet
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- MAIN CONTENT CONTAINER -->
+<main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+
+  <!-- ==================== TAB 1: VISUAL LESSONS ==================== -->
+  <section id="tab-lessons" class="tab-panel animate-fade">
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 mb-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-600 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">Visual Study Guide</span>
+          <h2 class="text-xl font-extrabold text-slate-900 mt-1">Master Every Unit on Your Study Packet</h2>
+          <p class="text-sm text-slate-600">Pick a unit below to explore interactive diagrams, completed worksheet charts, and memory tricks.</p>
+        </div>
+        <div id="lesson-count-badge" class="text-xs font-bold text-blue-900 bg-blue-50 border border-blue-200 px-3 py-1.5 rounded-lg self-start sm:self-auto">
+          0 / 6 Units Reviewed
+        </div>
+      </div>
+
+      <!-- Unit Selector Pills -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2" id="unit-pills"></div>
+    </div>
+
+    <!-- Active Lesson Content -->
+    <div id="lesson-stage" class="space-y-6"></div>
+  </section>
+
+  <!-- ==================== TAB 2: STEP-BY-STEP WALKTHROUGH ==================== -->
+  <section id="tab-walkthrough" class="tab-panel hidden animate-fade">
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 mb-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-800 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full">Guided Worksheet Mode</span>
+          <h2 class="text-xl font-extrabold text-slate-900 mt-1">Step-by-Step Walkthrough of Every Packet Question</h2>
+          <p class="text-sm text-slate-600">We walk through every single diagram and blank chart from Aiden's packet one question at a time. Try your answer first, then unlock the visual explanation!</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="wt-progress-pill" class="text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-lg">0 / 24 Completed</span>
+        </div>
+      </div>
+
+      <!-- Walkthrough Filter & Step Dots -->
+      <div class="mt-4 flex flex-wrap gap-1.5" id="wt-step-map"></div>
+    </div>
+
+    <!-- Active Walkthrough Card -->
+    <div id="wt-card" class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden"></div>
+  </section>
+
+  <!-- ==================== TAB 3: TOPIC PRACTICE TESTS ==================== -->
+  <section id="tab-quizzes" class="tab-panel hidden animate-fade">
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 mb-6">
+      <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-600 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">Targeted Practice</span>
+      <h2 class="text-xl font-extrabold text-slate-900 mt-1">Practice Tests by Unit</h2>
+      <p class="text-sm text-slate-600">Test yourself one topic at a time with instant grading and full explanations. Your best scores are saved automatically.</p>
+      <div id="quiz-selector-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-4"></div>
+    </div>
+
+    <div id="quiz-arena" class="hidden"></div>
+  </section>
+
+  <!-- ==================== TAB 4: FULL FINAL EXAM ==================== -->
+  <section id="tab-exam" class="tab-panel hidden animate-fade">
+    <div id="exam-intro" class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-100 border border-amber-300 px-3 py-1 rounded-full">Full Simulation</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Bio A Comprehensive Final Practice Exam</h2>
+          <p class="text-slate-600 mt-2 text-sm sm:text-base">30 exam-level questions covering every worksheet, diagram, chart, and vocabulary theme in your Biology Final packet: History of Life, Macromolecules, Enzymes, Cells &amp; Organelles, Cell Transport &amp; Tonicity, Photosynthesis, Cellular Respiration, and Vocabulary.</p>
+          <div class="grid grid-cols-3 gap-3 mt-5">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+              <div class="text-xl font-extrabold text-blue-900">30</div>
+              <div class="text-xs text-slate-500 font-medium">Questions</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+              <div class="text-xl font-extrabold text-blue-900" id="exam-best-display">—</div>
+              <div class="text-xs text-slate-500 font-medium">Best Score</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+              <div class="text-xl font-extrabold text-blue-900">Instant</div>
+              <div class="text-xs text-slate-500 font-medium">Unit Breakdown</div>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-col gap-3 shrink-0">
+          <button onclick="startFinalExam()" class="bg-blue-900 hover:bg-blue-800 text-white font-extrabold px-6 py-4 rounded-xl shadow-md transition text-base flex items-center justify-center gap-2">
+            <span>🚀</span> Start Full Practice Exam
+          </button>
+          <p class="text-xs text-slate-500 text-center">Includes step-by-step explanations after grading</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="exam-runner" class="hidden space-y-5"></div>
+  </section>
+
+  <!-- ==================== TAB 5: FLASHCARDS & 50 VOCAB TERMS ==================== -->
+  <section id="tab-vocab" class="tab-panel hidden animate-fade">
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 mb-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-purple-800 bg-purple-50 border border-purple-200 px-2.5 py-0.5 rounded-full">Fall Final Vocab List (All 50 Terms)</span>
+          <h2 class="text-xl font-extrabold text-slate-900 mt-1">Interactive Flashcards &amp; Cheat Sheet Builder</h2>
+          <p class="text-sm text-slate-600">Every single word (#1–#50) from your yellow Bio A Final Vocab "Cheat Sheet" with clear definitions and memory hooks.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setVocabMode('cards')" id="vmode-cards" class="px-3.5 py-2 rounded-lg text-xs font-bold transition">🃏 Flashcards</button>
+          <button onclick="setVocabMode('match')" id="vmode-match" class="px-3.5 py-2 rounded-lg text-xs font-bold transition">⚡ Quick Match Drill</button>
+          <button onclick="setVocabMode('sheet')" id="vmode-sheet" class="px-3.5 py-2 rounded-lg text-xs font-bold transition">📋 Full 50-Term Cheat Sheet</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="vocab-stage"></div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-slate-900 text-slate-400 text-xs py-5 px-4 mt-10 border-t border-slate-800">
+  <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+    <div class="font-semibold text-slate-300">Built by Next Level Education • <span class="text-amber-400">nextleveleducate.com</span></div>
+    <div>Custom Biology Final Study Hub prepared for Aiden Radfar</div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================================
+   STATE & STORAGE (localStorage)
+   ============================================================================ */
+const STORAGE_KEY = 'aiden_bio_final_hub_v1';
+
+const defaultState = {
+  activeTab: 'lessons',
+  activeUnit: 0,
+  reviewedUnits: [],
+  wtIndex: 0,
+  wtCompleted: [],
+  quizBestScores: {}, // { quizId: { score, total } }
+  examBest: null, // { score, total }
+  vocabKnown: [], // array of term numbers 1..50
+  vocabMode: 'cards',
+  tonicityState: 'hypotonic'
+};
+
+let appState = loadState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return JSON.parse(JSON.stringify(defaultState));
+    return Object.assign(JSON.parse(JSON.stringify(defaultState)), JSON.parse(raw));
+  } catch (e) {
+    return JSON.parse(JSON.stringify(defaultState));
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+  } catch (e) {}
+  updateGlobalProgress();
+}
+
+function resetAllProgress() {
+  if (!confirm("Reset all saved progress, quiz scores, walkthrough checkmarks, and flashcard mastery for Aiden?")) return;
+  localStorage.removeItem(STORAGE_KEY);
+  appState = JSON.parse(JSON.stringify(defaultState));
+  saveState();
+  renderAll();
+}
+
+/* ============================================================================
+   ALL 50 FALL FINAL VOCABULARY TERMS (Directly from Aiden's Packet)
+   ============================================================================ */
+const VOCAB_50 = [
+  { num: 1, term: "biology", cat: "Life & History", def: "The scientific study of life and living organisms.", hook: "Bio = life, -ology = study of." },
+  { num: 2, term: "metabolism", cat: "Life & History", def: "The sum of all chemical reactions inside a living organism that build up or break down molecules for energy.", hook: "Your body's total chemical engine (photosynthesis + cellular respiration)." },
+  { num: 3, term: "reproduction", cat: "Life & History", def: "The biological process by which organisms produce new offspring to continue their species.", hook: "Can be sexual (2 parents) or asexual (1 parent)." },
+  { num: 4, term: "stimulus", cat: "Life & History", def: "Any change in an organism's internal or external environment that causes a response.", hook: "Light, heat, or touch -> you react (response)." },
+  { num: 5, term: "cell", cat: "Cells", def: "The smallest basic structural and functional unit of all living organisms.", hook: "Every living thing is made of 1 or more cells." },
+  { num: 6, term: "homeostasis", cat: "Life & History", def: "The maintenance of stable internal conditions (like temperature, pH, and water balance) despite external changes.", hook: "Homeo = same, stasis = steady (sweating when hot!)." },
+  { num: 7, term: "growth", cat: "Life & History", def: "An increase in the size of an organism or in the number of its cells over time.", hook: "One cell dividing into trillions as you grow up." },
+  { num: 8, term: "evolution", cat: "Life & History", def: "The gradual change in inherited traits of a population over generations.", hook: "Shown across the Geologic Time Scale from prokaryotes to mammals." },
+  { num: 9, term: "death", cat: "Life & History", def: "The permanent end of all biological functions and metabolism that sustain a living organism.", hook: "Loss of homeostasis and cellular function." },
+  { num: 10, term: "matter", cat: "Biochemistry", def: "Anything that has mass and takes up space (volume).", hook: "Made of atoms — solids, liquids, gases." },
+  { num: 11, term: "organic", cat: "Biochemistry", def: "Molecules that contain carbon (C) bonded to hydrogen (H), typically found in living things.", hook: "All 4 macromolecules (carbs, lipids, proteins, nucleic acids) are organic!" },
+  { num: 12, term: "atom", cat: "Biochemistry", def: "The smallest basic unit of a chemical element that keeps its chemical properties.", hook: "Carbon (C), Hydrogen (H), Oxygen (O), Nitrogen (N)." },
+  { num: 13, term: "molecule", cat: "Biochemistry", def: "Two or more atoms held together by chemical bonds.", hook: "H₂O (water) or CO₂ (carbon dioxide)." },
+  { num: 14, term: "macromolecule", cat: "Biochemistry", def: "A very large organic molecule (polymer) made by joining many smaller subunits (monomers).", hook: "Macro = BIG. The 4 big ones: Carbs, Lipids, Proteins, Nucleic Acids." },
+  { num: 15, term: "organelle", cat: "Cells", def: "A specialized tiny structure inside a cell that performs a specific job to keep the cell alive.", hook: "Literally means 'little organ' (nucleus, mitochondria, chloroplast)." },
+  { num: 16, term: "tissue", cat: "Life & History", def: "A group of similar cells working together to perform a specific function.", hook: "Cells -> Tissue (e.g., muscle tissue)." },
+  { num: 17, term: "organ", cat: "Life & History", def: "A structure made of different tissues working together to do a specific job.", hook: "Tissues -> Organ (e.g., heart, stomach, leaf)." },
+  { num: 18, term: "organ system", cat: "Life & History", def: "A group of organs that work together to carry out a major life function.", hook: "Organs -> Organ System (e.g., digestive system)." },
+  { num: 19, term: "organism", cat: "Life & History", def: "A complete individual living thing made of one or more cells.", hook: "Organ Systems -> Organism (you, a dog, a bacterium)." },
+  { num: 20, term: "unicellular organism", cat: "Cells", def: "A living organism made up of only a single cell.", hook: "Uni = ONE (bacteria, amoeba, yeast)." },
+  { num: 21, term: "multicellular organism", cat: "Cells", def: "A living organism made up of many specialized cells working together.", hook: "Multi = MANY (humans, trees, mushrooms)." },
+  { num: 22, term: "prokaryote", cat: "Cells", def: "A simple, small unicellular organism whose cell lacks a nucleus and membrane-bound organelles (bacteria).", hook: "PRO rhymes with NO — NO nucleus!" },
+  { num: 23, term: "eukaryote", cat: "Cells", def: "A larger, complex organism whose cells HAVE a true nucleus and membrane-bound organelles.", hook: "EU rhymes with DO — DO have a nucleus! (Plants, animals, fungi, protists)." },
+  { num: 24, term: "chemical bond", cat: "Biochemistry", def: "The force of attraction that holds atoms together in a molecule (sharing or transferring electrons).", hook: "Breaking and forming bonds is what happens in reactions." },
+  { num: 25, term: "chemical reaction", cat: "Biochemistry", def: "A process that rearranges atoms by breaking and forming chemical bonds to turn reactants into new products.", hook: "Reactants -> Products (e.g., photosynthesis & respiration)." },
+  { num: 26, term: "reactant", cat: "Biochemistry", def: "The starting substance(s) that go INTO a chemical reaction (written on the LEFT side of the arrow).", hook: "Reactants = Raw ingredients going IN." },
+  { num: 27, term: "product", cat: "Biochemistry", def: "The new substance(s) MADE by a chemical reaction (written on the RIGHT side of the arrow).", hook: "Products = Produced coming OUT." },
+  { num: 28, term: "monomer", cat: "Biochemistry", def: "A single small building-block molecule that links together to form a polymer.", hook: "Mono = ONE brick (e.g., glucose, amino acid, nucleotide)." },
+  { num: 29, term: "polymer", cat: "Biochemistry", def: "A large molecule made of many repeating monomers bonded together in a chain.", hook: "Poly = MANY bricks linked into a wall (e.g., starch, protein, DNA)." },
+  { num: 30, term: "enzyme", cat: "Biochemistry", def: "A special protein catalyst that speeds up chemical reactions by lowering activation energy without being used up.", hook: "Fits its substrate like a lock and key; reusable!" },
+  { num: 31, term: "protein", cat: "Biochemistry", def: "A macromolecule made of amino acid monomers; builds structures, enzymes, antibodies, and membrane channels.", hook: "The 'workhorse' molecule (meat, muscles, enzymes)." },
+  { num: 32, term: "lipid", cat: "Biochemistry", def: "A hydrophobic (water-fearing) macromolecule made of glycerol and fatty acids; used for long-term energy storage, insulation, and cell membranes.", hook: "Fats, oils, waxes, phospholipids." },
+  { num: 33, term: "carbohydrate", cat: "Biochemistry", def: "A macromolecule made of monosaccharide (simple sugar) monomers; main source of quick/short-term energy and plant structure.", hook: "Sugars & starches (glucose, bread, pasta, cellulose)." },
+  { num: 34, term: "nucleic acid", cat: "Biochemistry", def: "A macromolecule made of nucleotide monomers that stores and transmits genetic information.", hook: "DNA and RNA." },
+  { num: 35, term: "cytoplasm", cat: "Cells", def: "The jelly-like fluid filling the inside of a cell that holds organelles and is where many chemical reactions (like glycolysis) occur.", hook: "Cell jelly!" },
+  { num: 36, term: "cell membrane", cat: "Cells", def: "The flexible phospholipid bilayer surrounding every cell that controls what enters and leaves (selectively permeable).", hook: "The cell's bouncer / gatekeeper." },
+  { num: 37, term: "diffusion", cat: "Transport", def: "The passive movement of particles from an area of HIGH concentration to an area of LOW concentration (requires NO energy).", hook: "Perfume spreading across a room: High -> Low, no ATP." },
+  { num: 38, term: "DNA", cat: "Cells", def: "Deoxyribonucleic acid; the double-helix nucleic acid molecule that carries the genetic instructions for building proteins and running the cell.", hook: "The cell's blueprint / instruction manual." },
+  { num: 39, term: "ribosomes", cat: "Cells", def: "Tiny non-membrane organelles found in ALL cells (prokaryotes & eukaryotes) that build proteins.", hook: "RIB-osomes make protein (like ribs have protein!)." },
+  { num: 40, term: "nucleus", cat: "Cells", def: "The membrane-bound control center of a eukaryotic cell that stores and protects DNA.", hook: "The boss's office holding the DNA blueprints." },
+  { num: 41, term: "mitochondria", cat: "Energy", def: "The 'powerhouse' organelle of eukaryotic cells where cellular respiration converts glucose into usable ATP energy.", hook: "Mighty Mitochondria makes ATP!" },
+  { num: 42, term: "chloroplasts", cat: "Energy", def: "Green chlorophyll-containing organelles in plant cells (and algae) where photosynthesis converts sunlight into glucose.", hook: "Solar panels of the plant cell." },
+  { num: 43, term: "autotroph", cat: "Energy", def: "An organism (producer) that makes its own food using sunlight (photosynthesis) or chemicals.", hook: "Auto = self (plants, algae)." },
+  { num: 44, term: "heterotroph", cat: "Energy", def: "An organism (consumer) that must eat other organisms to obtain food and energy.", hook: "Hetero = other (animals, fungi, humans)." },
+  { num: 45, term: "cell wall", cat: "Cells", def: "A rigid outer layer outside the cell membrane in plants, fungi, and bacteria that provides structural support and protection.", hook: "Made of cellulose in plants — gives rectangular shape!" },
+  { num: 46, term: "photosynthesis", cat: "Energy", def: "The process in chloroplasts where sunlight energy converts CO₂ and H₂O into glucose and O₂.", hook: "6CO₂ + 6H₂O + Light -> C₆H₁₂O₆ + 6O₂" },
+  { num: 47, term: "cellular respiration", cat: "Energy", def: "The process that breaks down glucose in the presence of oxygen (mainly in mitochondria) to release ATP energy, CO₂, and H₂O.", hook: "C₆H₁₂O₆ + 6O₂ -> 6CO₂ + 6H₂O + ATP" },
+  { num: 48, term: "glucose", cat: "Energy", def: "A simple monosaccharide sugar (C₆H₁₂O₆) produced by photosynthesis and broken down during cellular respiration for energy.", hook: "The #1 fuel molecule of life!" },
+  { num: 49, term: "aerobic respiration", cat: "Energy", def: "Cellular respiration that REQUIRES oxygen (O₂) and produces a large amount of ATP (~36–38 ATP per glucose).", hook: "Air-obic = needs AIR (oxygen) -> HUGE ATP payoff!" },
+  { num: 50, term: "anaerobic respiration/fermentation", cat: "Energy", def: "Energy release WITHOUT oxygen; happens in the cytoplasm after glycolysis and produces only 2 ATP plus lactic acid or alcohol.", hook: "An = without (without O₂) -> only 2 ATP (muscle burn = lactic acid!)." }
+];
+
+/* ============================================================================
+   UNIT VISUAL LESSONS (6 COMPREHENSIVE INTERACTIVE LESSONS)
+   ============================================================================ */
+const UNITS = [
+  { id: 0, short: "1. History of Life", icon: "🦖", title: "Geologic Time Scale & Characteristics of Life" },
+  { id: 1, short: "2. Macromolecules", icon: "🧬", title: "The 4 Organic Macromolecules" },
+  { id: 2, short: "3. Enzymes", icon: "🔑", title: "Enzymes: Biological Catalysts" },
+  { id: 3, short: "4. Cells & Organelles", icon: "🔬", title: "Prokaryotes, Eukaryotes, Animal & Plant Cells" },
+  { id: 4, short: "5. Cell Transport", icon: "💧", title: "Membrane Transport & Osmosis (Tonicity)" },
+  { id: 5, short: "6. Energy Cycle", icon: "☀️", title: "Photosynthesis & Cellular Respiration" }
+];
+
+function getLessonHTML(unitId) {
+  const isReviewed = appState.reviewedUnits.includes(unitId);
+  const reviewBtn = `
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 bg-blue-950 text-white rounded-2xl p-4 sm:p-5 mt-6">
+      <div>
+        <div class="text-sm font-bold">${isReviewed ? "✅ Awesome job, Aiden! Unit marked as reviewed." : "Finished studying this visual lesson?"}</div>
+        <div class="text-xs text-blue-200 mt-0.5">Mark it complete to boost your mastery bar, then test yourself in the Walkthrough or Practice Test!</div>
+      </div>
+      <div class="flex gap-2 shrink-0">
+        <button onclick="toggleUnitReviewed(${unitId})" class="px-4 py-2 rounded-xl text-xs font-extrabold transition ${isReviewed ? 'bg-emerald-500 text-slate-950' : 'bg-amber-400 hover:bg-amber-300 text-slate-950'}">
+          ${isReviewed ? '✓ Unit Reviewed' : 'Mark Unit Complete'}
+        </button>
+        ${unitId < UNITS.length - 1 ? `<button onclick="selectUnit(${unitId + 1})" class="px-4 py-2 rounded-xl text-xs font-bold bg-blue-800 hover:bg-blue-700 text-white transition">Next Unit →</button>` : ''}
+      </div>
+    </div>`;
+
+  if (unitId === 0) {
+    return `
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="text-2xl">🦖</span>
+          <h3 class="text-xl font-extrabold text-slate-900">Geologic Time Scale (Page 2 of Your Packet)</h3>
+        </div>
+        <p class="text-sm text-slate-600 mb-4">Earth is about <strong>4.6 billion years old (4,600 MYA)</strong>. Read the Geologic Time Scale from <strong>BOTTOM (oldest)</strong> to <strong>TOP (most recent)</strong>. Notice how <strong>Precambrian</strong> takes up nearly 88% of all Earth's history!</p>
+
+        <!-- SVG Geologic Time Scale -->
+        <div class="overflow-x-auto bg-slate-50 rounded-xl border border-slate-200 p-3">
+          <svg viewBox="0 0 780 390" class="w-full min-w-[600px] h-auto" role="img" aria-label="Geologic Time Scale Diagram">
+            <!-- Header bar -->
+            <rect x="10" y="10" width="760" height="32" rx="6" fill="#0f172a"/>
+            <text x="85" y="31" fill="#fbbf24" font-size="12" font-weight="bold" text-anchor="middle">ERA &amp; TIME (MYA)</text>
+            <text x="245" y="31" fill="#fbbf24" font-size="12" font-weight="bold" text-anchor="middle">PERIODS</text>
+            <text x="540" y="31" fill="#fbbf24" font-size="12" font-weight="bold" text-anchor="middle">KEY LIFE MILESTONES (ON YOUR CHART)</text>
+
+            <!-- CENOZOIC -->
+            <rect x="10" y="48" width="150" height="68" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="85" y="75" fill="#1e3a8a" font-size="13" font-weight="800" text-anchor="middle">CENOZOIC</text>
+            <text x="85" y="92" fill="#1d4ed8" font-size="10.5" font-weight="600" text-anchor="middle">65 MYA – Present</text>
+            <text x="85" y="106" fill="#334155" font-size="9.5" text-anchor="middle">"Age of Mammals"</text>
+
+            <rect x="168" y="48" width="155" height="31" rx="4" fill="#eff6ff" stroke="#93c5fd"/>
+            <text x="245" y="68" fill="#1e3a8a" font-size="11" font-weight="700" text-anchor="middle">Quaternary (2.5–0)</text>
+            <rect x="330" y="48" width="440" height="31" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+            <text x="342" y="68" fill="#0f172a" font-size="11" font-weight="600">Humans, mastodons, mammoths, large carnivores</text>
+
+            <rect x="168" y="84" width="155" height="32" rx="4" fill="#eff6ff" stroke="#93c5fd"/>
+            <text x="245" y="104" fill="#1e3a8a" font-size="11" font-weight="700" text-anchor="middle">Tertiary (65–2.5)</text>
+            <rect x="330" y="84" width="440" height="32" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+            <text x="342" y="104" fill="#0f172a" font-size="11">Earliest placental mammals, grazing &amp; running mammals</text>
+
+            <!-- MESOZOIC -->
+            <rect x="10" y="124" width="150" height="92" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+            <text x="85" y="160" fill="#92400e" font-size="13" font-weight="800" text-anchor="middle">MESOZOIC</text>
+            <text x="85" y="177" fill="#b45309" font-size="10.5" font-weight="600" text-anchor="middle">245 – 65 MYA</text>
+            <text x="85" y="192" fill="#78350f" font-size="9.5" text-anchor="middle">"Age of Dinosaurs"</text>
+
+            <rect x="168" y="124" width="155" height="28" rx="4" fill="#fffbeb" stroke="#fcd34d"/>
+            <text x="245" y="142" fill="#92400e" font-size="11" font-weight="700" text-anchor="middle">Cretaceous (135–65)</text>
+            <rect x="330" y="124" width="440" height="28" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+            <text x="342" y="142" fill="#0f172a" font-size="11">Earliest flowering plants; climax &amp; EXTINCTION of dinosaurs</text>
+
+            <rect x="168" y="156" width="155" height="28" rx="4" fill="#fffbeb" stroke="#fcd34d"/>
+            <text x="245" y="174" fill="#92400e" font-size="11" font-weight="700" text-anchor="middle">Jurassic (195–135)</text>
+            <rect x="330" y="156" width="440" height="28" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+            <text x="342" y="174" fill="#0f172a" font-size="11">Earliest birds &amp; mammals; abundant dinosaurs &amp; ammonites</text>
+
+            <rect x="168" y="188" width="155" height="28" rx="4" fill="#fffbeb" stroke="#fcd34d"/>
+            <text x="245" y="206" fill="#92400e" font-size="11" font-weight="700" text-anchor="middle">Triassic (245–195)</text>
+            <rect x="330" y="188" width="440" height="28" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+            <text x="342" y="206" fill="#0f172a" font-size="11">Earliest dinosaurs; abundant cycads &amp; conifers</text>
+
+            <!-- PALEOZOIC -->
+            <rect x="10" y="224" width="150" height="106" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="85" y="266" fill="#14532d" font-size="13" font-weight="800" text-anchor="middle">PALEOZOIC</text>
+            <text x="85" y="283" fill="#15803d" font-size="10.5" font-weight="600" text-anchor="middle">590 – 245 MYA</text>
+            <text x="85" y="298" fill="#166534" font-size="9.5" text-anchor="middle">"Ancient Life"</text>
+
+            <rect x="168" y="224" width="155" height="33" rx="4" fill="#f0fdf4" stroke="#86efac"/>
+            <text x="245" y="244" fill="#14532d" font-size="10.5" font-weight="700" text-anchor="middle">Permian &amp; Carboniferous</text>
+            <rect x="330" y="224" width="440" height="33" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+            <text x="342" y="238" fill="#0f172a" font-size="10.5"><tspan font-weight="700">Permian (285–245):</tspan> Mass marine extinction (trilobites die out)</text>
+            <text x="342" y="252" fill="#0f172a" font-size="10.5"><tspan font-weight="700">Carboniferous (345–285):</tspan> Earliest reptiles, coal-forming forests</text>
+
+            <rect x="168" y="261" width="155" height="33" rx="4" fill="#f0fdf4" stroke="#86efac"/>
+            <text x="245" y="281" fill="#14532d" font-size="10.5" font-weight="700" text-anchor="middle">Devonian &amp; Silurian</text>
+            <rect x="330" y="261" width="440" height="33" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+            <text x="342" y="275" fill="#0f172a" font-size="10.5"><tspan font-weight="700">Devonian (400–345):</tspan> Earliest amphibians; many fishes abundant</text>
+            <text x="342" y="289" fill="#0f172a" font-size="10.5"><tspan font-weight="700">Silurian (430–400):</tspan> Earliest terrestrial (land) plants &amp; animals</text>
+
+            <rect x="168" y="298" width="155" height="32" rx="4" fill="#f0fdf4" stroke="#86efac"/>
+            <text x="245" y="318" fill="#14532d" font-size="10.5" font-weight="700" text-anchor="middle">Ordovician &amp; Cambrian</text>
+            <rect x="330" y="298" width="440" height="32" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+            <text x="342" y="312" fill="#0f172a" font-size="10.5"><tspan font-weight="700">Ordovician (500–430):</tspan> Earliest fishes; invertebrates dominant</text>
+            <text x="342" y="326" fill="#0f172a" font-size="10.5"><tspan font-weight="700">Cambrian (590–500):</tspan> Earliest abundant marine life; trilobites dominant</text>
+
+            <!-- PRECAMBRIAN -->
+            <rect x="10" y="338" width="150" height="44" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+            <text x="85" y="358" fill="#0f172a" font-size="12.5" font-weight="800" text-anchor="middle">PRECAMBRIAN</text>
+            <text x="85" y="373" fill="#475569" font-size="10" font-weight="600" text-anchor="middle">~4,600 – 590 MYA (88%)</text>
+            <rect x="168" y="338" width="602" height="44" rx="4" fill="#f8fafc" stroke="#94a3b8"/>
+            <text x="180" y="357" fill="#0f172a" font-size="11" font-weight="700">Origin of Earth &amp; Solar System (~4.6 Billion Years Ago)</text>
+            <text x="180" y="373" fill="#334155" font-size="11">Fossils extremely rare; first simple prokaryotic cells &amp; primitive aquatic plants</text>
+          </svg>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+          <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+            <h4 class="font-extrabold text-blue-950 text-sm mb-2">📌 Order of Life Evolution (Bottom → Top)</h4>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold text-blue-900">
+              <span class="bg-white px-2 py-1 rounded border border-blue-200">Prokaryotes</span> →
+              <span class="bg-white px-2 py-1 rounded border border-blue-200">Trilobites</span> →
+              <span class="bg-white px-2 py-1 rounded border border-blue-200">Fishes</span> →
+              <span class="bg-white px-2 py-1 rounded border border-blue-200">Land Plants</span> →
+              <span class="bg-white px-2 py-1 rounded border border-blue-200">Amphibians</span> →
+              <span class="bg-white px-2 py-1 rounded border border-blue-200">Reptiles</span> →
+              <span class="bg-white px-2 py-1 rounded border border-blue-200">Dinosaurs</span> →
+              <span class="bg-white px-2 py-1 rounded border border-blue-200">Birds &amp; Mammals</span> →
+              <span class="bg-amber-100 px-2 py-1 rounded border border-amber-300">Humans</span>
+            </div>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+            <h4 class="font-extrabold text-amber-950 text-sm mb-2">🧱 Levels of Biological Organization (Small → Big)</h4>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold text-amber-950">
+              <span class="bg-white px-2 py-1 rounded border border-amber-200">Atom</span> →
+              <span class="bg-white px-2 py-1 rounded border border-amber-200">Molecule</span> →
+              <span class="bg-white px-2 py-1 rounded border border-amber-200">Macromolecule</span> →
+              <span class="bg-white px-2 py-1 rounded border border-amber-200">Organelle</span> →
+              <span class="bg-emerald-100 px-2 py-1 rounded border border-emerald-300">Cell (1st living!)</span> →
+              <span class="bg-white px-2 py-1 rounded border border-amber-200">Tissue</span> →
+              <span class="bg-white px-2 py-1 rounded border border-amber-200">Organ</span> →
+              <span class="bg-white px-2 py-1 rounded border border-amber-200">Organ System</span> →
+              <span class="bg-white px-2 py-1 rounded border border-amber-200">Organism</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Characteristics of Life -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <h3 class="text-lg font-extrabold text-slate-900 mb-3">🌱 Characteristics of Living Things (From Your Vocab #1–#9)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><div class="font-extrabold text-blue-900">1. Made of Cells</div><p class="text-xs text-slate-600 mt-1">Unicellular (1 cell) or multicellular (many cells).</p></div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><div class="font-extrabold text-blue-900">2. Metabolism</div><p class="text-xs text-slate-600 mt-1">Obtain and use energy via chemical reactions.</p></div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><div class="font-extrabold text-blue-900">3. Homeostasis</div><p class="text-xs text-slate-600 mt-1">Maintain stable internal conditions (temp, water, pH).</p></div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><div class="font-extrabold text-blue-900">4. Respond to Stimulus</div><p class="text-xs text-slate-600 mt-1">Detect and react to environmental changes.</p></div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><div class="font-extrabold text-blue-900">5. Growth &amp; Development</div><p class="text-xs text-slate-600 mt-1">Increase in size and cell number over time.</p></div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><div class="font-extrabold text-blue-900">6. Reproduction</div><p class="text-xs text-slate-600 mt-1">Produce offspring to pass on genetic DNA.</p></div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><div class="font-extrabold text-blue-900">7. Evolution</div><p class="text-xs text-slate-600 mt-1">Populations adapt and change over generations.</p></div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><div class="font-extrabold text-blue-900">8. Genetic Code (DNA)</div><p class="text-xs text-slate-600 mt-1">Universal instructions shared by all life.</p></div>
+        </div>
+      </div>
+      ${reviewBtn}`;
+  }
+
+  if (unitId === 1) {
+    return `
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-2xl">🧬</span>
+          <h3 class="text-xl font-extrabold text-slate-900">Types of Macromolecules (Page 1 Worksheet — Solved Visually!)</h3>
+        </div>
+        <p class="text-sm text-slate-600 mb-4">All 4 macromolecules are <strong>organic</strong> (contain Carbon). Small building blocks called <strong>monomers</strong> link together to make giant <strong>polymers</strong>.</p>
+
+        <!-- Visual SVG of the 4 Macromolecules -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+          <!-- Carb -->
+          <div class="rounded-xl border-2 border-amber-200 bg-amber-50/50 p-3.5">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800 mb-1">1. Carbohydrate (CHO)</div>
+            <svg viewBox="0 0 200 75" class="w-full h-16">
+              <polygon points="28,15 48,15 58,35 48,55 28,55 18,35" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+              <text x="38" y="39" font-size="9" font-weight="bold" fill="#78350f" text-anchor="middle">C6</text>
+              <line x1="58" y1="35" x2="74" y2="35" stroke="#b45309" stroke-width="2.5"/>
+              <polygon points="84,15 104,15 114,35 104,55 84,55 74,35" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+              <text x="94" y="39" font-size="9" font-weight="bold" fill="#78350f" text-anchor="middle">C6</text>
+              <line x1="114" y1="35" x2="130" y2="35" stroke="#b45309" stroke-width="2.5"/>
+              <polygon points="140,15 160,15 170,35 160,55 140,55 130,35" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+              <text x="150" y="39" font-size="9" font-weight="bold" fill="#78350f" text-anchor="middle">C6</text>
+              <text x="100" y="70" font-size="9" fill="#92400e" font-weight="bold" text-anchor="middle">Sugar Rings → Polysaccharide</text>
+            </svg>
+            <div class="text-xs text-slate-700 mt-1"><strong>Quick Energy!</strong> Ring-shaped sugars linked in chains.</div>
+          </div>
+
+          <!-- Lipid -->
+          <div class="rounded-xl border-2 border-emerald-200 bg-emerald-50/50 p-3.5">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 mb-1">2. Lipid (CHO)</div>
+            <svg viewBox="0 0 200 75" class="w-full h-16">
+              <rect x="20" y="12" width="24" height="44" rx="5" fill="#10b981" stroke="#065f46" stroke-width="2"/>
+              <text x="32" y="37" font-size="8" font-weight="bold" fill="#fff" text-anchor="middle">Gly</text>
+              <path d="M44,18 Q60,12 75,18 T105,18 T135,18 T165,18" fill="none" stroke="#047857" stroke-width="3"/>
+              <path d="M44,34 Q60,28 75,34 T105,34 T135,34 T165,34" fill="none" stroke="#047857" stroke-width="3"/>
+              <path d="M44,50 Q60,44 75,50 T105,50 T135,50 T165,50" fill="none" stroke="#047857" stroke-width="3"/>
+              <text x="100" y="70" font-size="9" fill="#065f46" font-weight="bold" text-anchor="middle">Glycerol + Fatty Acid Tails</text>
+            </svg>
+            <div class="text-xs text-slate-700 mt-1"><strong>Long-Term Energy</strong>, insulation &amp; cell membranes.</div>
+          </div>
+
+          <!-- Protein -->
+          <div class="rounded-xl border-2 border-blue-200 bg-blue-50/50 p-3.5">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-blue-800 mb-1">3. Protein (CHON)</div>
+            <svg viewBox="0 0 200 75" class="w-full h-16">
+              <circle cx="28" cy="34" r="12" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2"/>
+              <circle cx="56" cy="24" r="12" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2"/>
+              <circle cx="84" cy="38" r="12" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
+              <circle cx="112" cy="24" r="12" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/>
+              <circle cx="140" cy="36" r="12" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2"/>
+              <circle cx="168" cy="26" r="12" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2"/>
+              <text x="28" y="37" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">AA</text>
+              <text x="84" y="41" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">AA</text>
+              <text x="140" y="39" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">AA</text>
+              <text x="100" y="70" font-size="9" fill="#1e3a8a" font-weight="bold" text-anchor="middle">Amino Acid Chain (Polypeptide)</text>
+            </svg>
+            <div class="text-xs text-slate-700 mt-1"><strong>Workhorses!</strong> Enzymes, muscles, channels, antibodies.</div>
+          </div>
+
+          <!-- Nucleic Acid -->
+          <div class="rounded-xl border-2 border-purple-200 bg-purple-50/50 p-3.5">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-purple-800 mb-1">4. Nucleic Acid (CHONP)</div>
+            <svg viewBox="0 0 200 75" class="w-full h-16">
+              <circle cx="40" cy="22" r="9" fill="#a855f7" stroke="#581c87" stroke-width="2"/>
+              <text x="40" y="25" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">P</text>
+              <line x1="48" y1="26" x2="62" y2="33" stroke="#581c87" stroke-width="2"/>
+              <polygon points="72,22 86,31 81,47 63,47 58,31" fill="#c084fc" stroke="#581c87" stroke-width="2"/>
+              <text x="72" y="39" font-size="8" fill="#3b0764" font-weight="bold" text-anchor="middle">S</text>
+              <line x1="86" y1="31" x2="104" y2="31" stroke="#581c87" stroke-width="2"/>
+              <rect x="104" y="21" width="32" height="20" rx="4" fill="#7e22ce"/>
+              <text x="120" y="34" font-size="8" fill="#fff" font-weight="bold" text-anchor="middle">Base</text>
+              <text x="165" y="36" font-size="11" fill="#6b21a8" font-weight="800" text-anchor="middle">DNA</text>
+              <text x="100" y="70" font-size="9" fill="#581c87" font-weight="bold" text-anchor="middle">Nucleotide (Phosphate-Sugar-Base)</text>
+            </svg>
+            <div class="text-xs text-slate-700 mt-1"><strong>Genetic Code!</strong> Stores &amp; transmits DNA / RNA.</div>
+          </div>
+        </div>
+
+        <!-- Exact Worksheet Table Filled In -->
+        <h4 class="font-extrabold text-slate-900 text-sm mb-2">📋 Completed Worksheet Chart (Matches Your Blank Page 1 Table)</h4>
+        <div class="overflow-x-auto rounded-xl border border-slate-300">
+          <table class="w-full text-xs sm:text-sm border-collapse min-w-[640px]">
+            <thead>
+              <tr class="bg-slate-900 text-white">
+                <th class="p-3 text-left border-r border-slate-700 w-36">CATEGORY</th>
+                <th class="p-3 text-left border-r border-slate-700 text-amber-300">CARBOHYDRATE</th>
+                <th class="p-3 text-left border-r border-slate-700 text-emerald-300">LIPID</th>
+                <th class="p-3 text-left border-r border-slate-700 text-blue-300">PROTEIN</th>
+                <th class="p-3 text-left text-purple-300">NUCLEIC ACID</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr class="bg-white">
+                <td class="p-3 font-extrabold bg-slate-100 border-r border-slate-200">MONOMER</td>
+                <td class="p-3 border-r border-slate-200"><strong>Monosaccharide</strong> (simple sugar, e.g., glucose)</td>
+                <td class="p-3 border-r border-slate-200"><strong>Glycerol &amp; Fatty Acids</strong> (not a true repeating polymer)</td>
+                <td class="p-3 border-r border-slate-200"><strong>Amino Acid</strong> (20 different kinds)</td>
+                <td class="p-3"><strong>Nucleotide</strong> (phosphate + 5-carbon sugar + nitrogen base)</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-3 font-extrabold bg-slate-100 border-r border-slate-200">POLYMER / MACROMOLECULE NAMES</td>
+                <td class="p-3 border-r border-slate-200"><strong>Polysaccharide</strong> (starch, glycogen, cellulose)</td>
+                <td class="p-3 border-r border-slate-200"><strong>Triglycerides</strong>, Phospholipids, Steroids, Waxes</td>
+                <td class="p-3 border-r border-slate-200"><strong>Polypeptide</strong> / Protein</td>
+                <td class="p-3"><strong>DNA</strong> (Deoxyribonucleic acid) &amp; <strong>RNA</strong> (Ribonucleic acid)</td>
+              </tr>
+              <tr class="bg-white">
+                <td class="p-3 font-extrabold bg-slate-100 border-r border-slate-200">FUNCTION</td>
+                <td class="p-3 border-r border-slate-200"><strong>Quick / short-term energy</strong>; structural support in plant cell walls (cellulose)</td>
+                <td class="p-3 border-r border-slate-200"><strong>Long-term energy storage</strong>, insulation, waterproofing, builds cell membranes</td>
+                <td class="p-3 border-r border-slate-200"><strong>Enzymes</strong> (speed up reactions), muscle structure, membrane transport channels, immune defense</td>
+                <td class="p-3"><strong>Store and transmit genetic information</strong> (instructions for building proteins)</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-3 font-extrabold bg-slate-100 border-r border-slate-200">EXAMPLES</td>
+                <td class="p-3 border-r border-slate-200">Glucose, sucrose, starch (bread/pasta), glycogen, cellulose</td>
+                <td class="p-3 border-r border-slate-200">Butter, oils, waxes, cholesterol, phospholipids</td>
+                <td class="p-3 border-r border-slate-200">Enzymes (amylase, lactase), hemoglobin, collagen, meat, eggs, beans</td>
+                <td class="p-3">DNA, RNA (mRNA, tRNA, rRNA), ATP (modified nucleotide)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      ${reviewBtn}`;
+  }
+
+  if (unitId === 2) {
+    return `
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-2xl">🔑</span>
+          <h3 class="text-xl font-extrabold text-slate-900">Enzymes: Lock-and-Key Biological Catalysts (Page 3 Top)</h3>
+        </div>
+        <p class="text-sm text-slate-600 mb-4">Look at the exact diagram on Page 3 of your packet! Notice how the bottom shape (the <strong>Enzyme</strong>) NEVER changes shape — it binds a matching <strong>Substrate</strong> at its <strong>Active Site</strong>, breaks it into two <strong>Products</strong>, and is ready to work again!</p>
+
+        <!-- SVG Matching Aiden's Enzyme Worksheet Diagram -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 overflow-x-auto mb-5">
+          <svg viewBox="0 0 760 220" class="w-full min-w-[580px] h-auto" role="img" aria-label="Enzyme Substrate Mechanism Diagram">
+            <!-- Step 1 -->
+            <rect x="10" y="10" width="225" height="198" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+            <text x="122" y="32" font-size="12" font-weight="800" fill="#1e3a8a" text-anchor="middle">1. Substrate Enters Active Site</text>
+            <!-- Substrate (rounded dome with notch) -->
+            <path d="M90,82 A32,32 0 1,1 154,82 L144,82 L144,72 L132,72 L132,82 L112,82 L112,72 L100,72 L100,82 Z" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+            <text x="122" y="65" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">SUBSTRATE</text>
+            <!-- Down arrow -->
+            <path d="M122,88 L122,110 M116,104 L122,111 L128,104" stroke="#b45309" stroke-width="2.5" fill="none"/>
+            <!-- Enzyme -->
+            <path d="M40,178 L40,140 L76,140 Q90,140 94,128 L100,128 L100,142 L114,142 L114,124 L130,124 L130,142 L144,142 L144,128 L150,128 Q154,140 168,140 L204,140 L204,178 Z" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2"/>
+            <text x="122" y="166" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">ENZYME</text>
+            <text x="122" y="196" font-size="10" font-weight="700" fill="#2563eb" text-anchor="middle">Active Site = exact shape match</text>
+
+            <!-- Arrow 1->2 -->
+            <path d="M242,110 L262,110 M256,104 L263,110 L256,116" stroke="#0f172a" stroke-width="3" fill="none"/>
+
+            <!-- Step 2 -->
+            <rect x="268" y="10" width="225" height="198" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+            <text x="380" y="32" font-size="12" font-weight="800" fill="#1e3a8a" text-anchor="middle">2. Enzyme-Substrate Complex</text>
+            <!-- Bound substrate -->
+            <path d="M348,136 A32,32 0 1,1 412,136 L402,136 L402,126 L390,126 L390,136 L370,136 L370,126 L358,126 L358,136 Z" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+            <path d="M380,104 L375,116 L385,124 L378,135" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="3,2" fill="none"/>
+            <!-- Enzyme -->
+            <path d="M298,178 L298,140 L334,140 Q348,140 352,128 L358,128 L358,142 L372,142 L372,124 L388,124 L388,142 L402,142 L402,128 L408,128 Q412,140 426,140 L462,140 L462,178 Z" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2"/>
+            <text x="380" y="166" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">ENZYME</text>
+            <text x="380" y="196" font-size="10" font-weight="700" fill="#b45309" text-anchor="middle">Lowers activation energy → bond breaks!</text>
+
+            <!-- Arrow 2->3 -->
+            <path d="M500,110 L520,110 M514,104 L521,110 L514,116" stroke="#0f172a" stroke-width="3" fill="none"/>
+
+            <!-- Step 3 -->
+            <rect x="526" y="10" width="225" height="198" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+            <text x="638" y="32" font-size="12" font-weight="800" fill="#1e3a8a" text-anchor="middle">3. Products Released!</text>
+            <!-- Left product -->
+            <path d="M592,82 A28,28 0 0,1 624,52 L620,66 L628,74 L622,82 Z" fill="#10b981" stroke="#065f46" stroke-width="2"/>
+            <!-- Right product -->
+            <path d="M652,52 A28,28 0 0,1 684,82 L650,82 L656,74 L648,66 Z" fill="#10b981" stroke="#065f46" stroke-width="2"/>
+            <text x="638" y="98" font-size="10" font-weight="800" fill="#047857" text-anchor="middle">2 NEW PRODUCTS</text>
+            <!-- Unchanged Enzyme -->
+            <path d="M556,178 L556,140 L592,140 Q606,140 610,128 L616,128 L616,142 L630,142 L630,124 L646,124 L646,142 L660,142 L660,128 L666,128 Q670,140 684,140 L720,140 L720,178 Z" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2"/>
+            <text x="638" y="166" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">ENZYME (UNCHANGED!)</text>
+            <text x="638" y="196" font-size="10" font-weight="700" fill="#059669" text-anchor="middle">Reusable over and over again</text>
+          </svg>
+        </div>
+
+        <!-- Exact 4-Row Enzyme Table from Aiden's Page 3 -->
+        <h4 class="font-extrabold text-slate-900 text-sm mb-2">📋 Completed Enzyme Table (Matches Page 3 of Your Packet)</h4>
+        <div class="overflow-hidden rounded-xl border border-slate-300 mb-5">
+          <table class="w-full text-sm border-collapse">
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="p-3.5 font-extrabold bg-slate-100 text-slate-900 w-56 border-r border-slate-200">ENZYMES ARE A TYPE OF:</td>
+                <td class="p-3.5 bg-white"><strong>Protein</strong> (specifically, a biological catalyst — names often end in <em>-ase</em> like lactase, amylase)</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 font-extrabold bg-slate-100 text-slate-900 border-r border-slate-200">ENZYMES WORK TO:</td>
+                <td class="p-3.5 bg-slate-50"><strong>Speed up chemical reactions</strong> by <strong>lowering the activation energy</strong> needed to start the reaction</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 font-extrabold bg-slate-100 text-slate-900 border-r border-slate-200">ENZYMES ARE USED:</td>
+                <td class="p-3.5 bg-white"><strong>Over and over again (reusable)</strong> — they are NOT consumed or permanently changed by the reaction, and each enzyme is <strong>specific</strong> to one substrate</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 font-extrabold bg-slate-100 text-slate-900 border-r border-slate-200">ENZYMES ARE AFFECTED BY:</td>
+                <td class="p-3.5 bg-slate-50"><strong>Temperature</strong> and <strong>pH</strong> (plus enzyme/substrate concentration). Extreme heat or wrong pH causes <strong>DENATURATION</strong> — the enzyme loses its 3D shape so the substrate no longer fits the active site!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Activation Energy Graph -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+            <h4 class="font-extrabold text-blue-950 text-sm mb-2">📉 How Enzymes Lower Activation Energy</h4>
+            <svg viewBox="0 0 320 150" class="w-full h-36 bg-white rounded-lg border border-blue-100">
+              <line x1="35" y1="125" x2="300" y2="125" stroke="#334155" stroke-width="2"/>
+              <line x1="35" y1="15" x2="35" y2="125" stroke="#334155" stroke-width="2"/>
+              <text x="18" y="75" font-size="9" fill="#475569" transform="rotate(-90 18 75)" text-anchor="middle" font-weight="bold">Energy</text>
+              <text x="170" y="142" font-size="9" fill="#475569" text-anchor="middle" font-weight="bold">Progress of Reaction →</text>
+              <!-- Without enzyme -->
+              <path d="M45,85 C95,85 110,20 165,20 C220,20 225,110 290,110" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="5,3"/>
+              <text x="175" y="18" font-size="9" fill="#dc2626" font-weight="bold">Without Enzyme (High Hill)</text>
+              <!-- With enzyme -->
+              <path d="M45,85 C95,85 115,58 165,58 C215,58 225,110 290,110" fill="none" stroke="#10b981" stroke-width="3"/>
+              <text x="170" y="53" font-size="9" fill="#047857" font-weight="bold">With Enzyme (Low Hill!)</text>
+              <text x="50" y="79" font-size="8.5" fill="#1e293b" font-weight="bold">Reactants</text>
+              <text x="250" y="104" font-size="8.5" fill="#1e293b" font-weight="bold">Products</text>
+            </svg>
+          </div>
+          <div class="bg-red-50 border border-red-200 rounded-xl p-4 flex flex-col justify-center">
+            <h4 class="font-extrabold text-red-900 text-sm mb-2">🔥 Watch Out for DENATURATION!</h4>
+            <p class="text-xs sm:text-sm text-red-950 leading-relaxed">Think of frying an egg: egg whites are protein. When heat gets too high, the protein permanently changes shape and turns solid white. That's <strong>denaturation</strong>!</p>
+            <p class="text-xs sm:text-sm text-red-950 mt-2 leading-relaxed">If an enzyme denatures (from too much heat or extreme pH), its <strong>active site loses its shape</strong>, the substrate can't bind, and the reaction stops.</p>
+          </div>
+        </div>
+      </div>
+      ${reviewBtn}`;
+  }
+
+  if (unitId === 3) {
+    return `
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-2xl">🔬</span>
+          <h3 class="text-xl font-extrabold text-slate-900">Interactive Animal &amp; Plant Cells (Pages 3 &amp; 4)</h3>
+        </div>
+        <p class="text-sm text-slate-600 mb-4">Click ANY glowing organelle inside either cell diagram below to inspect its name, job, and exam nickname!</p>
+
+        <!-- Interactive Organelle Info Banner -->
+        <div id="organelle-inspector" class="bg-blue-950 text-white rounded-xl p-4 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-l-4 border-amber-400">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-amber-400 font-bold" id="org-where">Click an organelle below</div>
+            <div class="text-lg font-extrabold" id="org-name">Organelle Inspector Ready!</div>
+            <div class="text-sm text-blue-100 mt-0.5" id="org-desc">Tap any colored part inside the Animal Cell or Plant Cell to see what it does on your final exam.</div>
+          </div>
+          <span id="org-badge" class="shrink-0 bg-amber-500 text-slate-950 text-xs font-extrabold px-3 py-1.5 rounded-lg self-start sm:self-center">Interactive Diagram</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
+          <!-- ANIMAL CELL SVG -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <div class="text-center font-extrabold text-sm text-blue-900 mb-1">ANIMAL CELL (Flexible, Round Shape)</div>
+            <svg viewBox="0 0 380 280" class="w-full h-auto">
+              <!-- Outer Cell Membrane -->
+              <path class="organelle-btn" onclick="inspectOrganelle('membrane')" d="M55,140 C45,65 110,25 195,28 C280,30 340,75 335,145 C330,215 275,255 188,252 C100,250 65,215 55,140 Z" fill="#fef9c3" stroke="#ca8a04" stroke-width="5"/>
+              <!-- Cytoplasm click layer -->
+              <ellipse class="organelle-btn" onclick="inspectOrganelle('cytoplasm')" cx="195" cy="142" rx="125" ry="96" fill="#fefce8" stroke="none"/>
+              <!-- Rough ER -->
+              <path class="organelle-btn" onclick="inspectOrganelle('rer')" d="M138,162 Q175,186 220,168 Q232,162 230,178 Q178,198 134,174 Z" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"/>
+              <path class="organelle-btn" onclick="inspectOrganelle('rer')" d="M142,182 Q180,204 226,184 Q236,180 232,196 Q180,218 138,194 Z" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2"/>
+              <!-- Smooth ER -->
+              <path class="organelle-btn" onclick="inspectOrganelle('ser')" d="M234,132 C252,130 258,150 242,158 C258,164 252,182 236,178" fill="none" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/>
+              <!-- Nucleus -->
+              <circle class="organelle-btn" onclick="inspectOrganelle('nucleus')" cx="185" cy="112" r="44" fill="#c084fc" stroke="#6b21a8" stroke-width="3"/>
+              <!-- Nucleolus -->
+              <circle class="organelle-btn" onclick="inspectOrganelle('nucleolus')" cx="185" cy="112" r="15" fill="#581c87" stroke="#f3e8ff" stroke-width="1.5"/>
+              <!-- Mitochondria 1 & 2 -->
+              <g class="organelle-btn" onclick="inspectOrganelle('mitochondria')">
+                <ellipse cx="110" cy="198" rx="30" ry="15" transform="rotate(-15 110 198)" fill="#f97316" stroke="#9a3412" stroke-width="2"/>
+                <path d="M88,204 Q98,192 104,200 T118,194 T132,192" fill="none" stroke="#ffedd5" stroke-width="2"/>
+                <ellipse cx="282" cy="105" rx="26" ry="13" transform="rotate(15 282 105)" fill="#f97316" stroke="#9a3412" stroke-width="2"/>
+                <path d="M262,100 Q272,110 280,102 T298,108" fill="none" stroke="#ffedd5" stroke-width="2"/>
+              </g>
+              <!-- Golgi Apparatus -->
+              <g class="organelle-btn" onclick="inspectOrganelle('golgi')">
+                <path d="M250,180 Q278,170 302,184" fill="none" stroke="#ec4899" stroke-width="6" stroke-linecap="round"/>
+                <path d="M248,192 Q278,182 304,196" fill="none" stroke="#db2777" stroke-width="6" stroke-linecap="round"/>
+                <path d="M252,204 Q278,195 298,208" fill="none" stroke="#be185d" stroke-width="5.5" stroke-linecap="round"/>
+                <circle cx="308" cy="198" r="4" fill="#ec4899"/>
+              </g>
+              <!-- Lysosome -->
+              <g class="organelle-btn" onclick="inspectOrganelle('lysosome')">
+                <circle cx="235" cy="222" r="13" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+                <circle cx="231" cy="219" r="2" fill="#dcfce7"/><circle cx="239" cy="225" r="2" fill="#dcfce7"/>
+              </g>
+              <!-- Centrioles -->
+              <g class="organelle-btn" onclick="inspectOrganelle('centrioles')">
+                <rect x="92" y="112" width="12" height="26" rx="2" fill="#eab308" stroke="#854d0e" stroke-width="1.5"/>
+                <rect x="106" y="124" width="24" height="12" rx="2" fill="#facc15" stroke="#854d0e" stroke-width="1.5"/>
+              </g>
+              <!-- Ribosomes (dots) -->
+              <g class="organelle-btn" onclick="inspectOrganelle('ribosomes')">
+                <circle cx="152" cy="170" r="3" fill="#1e293b"/><circle cx="170" cy="176" r="3" fill="#1e293b"/>
+                <circle cx="195" cy="177" r="3" fill="#1e293b"/><circle cx="212" cy="172" r="3" fill="#1e293b"/>
+                <circle cx="115" cy="158" r="3.5" fill="#1e293b"/><circle cx="132" cy="84" r="3.5" fill="#1e293b"/>
+                <circle cx="255" cy="154" r="3.5" fill="#1e293b"/>
+              </g>
+              <!-- Labels -->
+              <text x="185" y="61" font-size="9.5" font-weight="800" fill="#581c87" text-anchor="middle">Nucleus</text>
+              <text x="104" y="106" font-size="9" font-weight="800" fill="#854d0e" text-anchor="middle">Centrioles</text>
+              <text x="110" y="225" font-size="9" font-weight="800" fill="#9a3412" text-anchor="middle">Mitochondria</text>
+              <text x="278" y="222" font-size="9" font-weight="800" fill="#9d174d" text-anchor="middle">Golgi</text>
+              <text x="235" y="246" font-size="9" font-weight="800" fill="#15803d" text-anchor="middle">Lysosome</text>
+              <text x="178" y="222" font-size="9" font-weight="800" fill="#1e40af" text-anchor="middle">Rough ER</text>
+              <text x="64" y="48" font-size="9" font-weight="800" fill="#a16207">Cell Membrane</text>
+            </svg>
+          </div>
+
+          <!-- PLANT CELL SVG -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <div class="text-center font-extrabold text-sm text-emerald-900 mb-1">PLANT CELL (Rigid, Rectangular Box Shape)</div>
+            <svg viewBox="0 0 380 280" class="w-full h-auto">
+              <!-- Outer Cell Wall -->
+              <rect class="organelle-btn" onclick="inspectOrganelle('cellwall')" x="28" y="22" width="324" height="236" rx="18" fill="#15803d" stroke="#14532d" stroke-width="4"/>
+              <!-- Cell Membrane -->
+              <rect class="organelle-btn" onclick="inspectOrganelle('membrane')" x="42" y="36" width="296" height="208" rx="12" fill="#f0fdf4" stroke="#ca8a04" stroke-width="3.5"/>
+              <!-- Large Central Vacuole -->
+              <path class="organelle-btn" onclick="inspectOrganelle('vacuole')" d="M128,125 C120,88 188,82 222,126 C250,162 246,216 184,218 C132,220 132,162 128,125 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>
+              <text x="182" y="165" font-size="10" font-weight="800" fill="#0369a1" text-anchor="middle">Large Central</text>
+              <text x="182" y="178" font-size="10" font-weight="800" fill="#0369a1" text-anchor="middle">Vacuole (H₂O)</text>
+              <!-- Nucleus (pushed to side) -->
+              <circle class="organelle-btn" onclick="inspectOrganelle('nucleus')" cx="268" cy="86" r="34" fill="#c084fc" stroke="#6b21a8" stroke-width="2.5"/>
+              <circle class="organelle-btn" onclick="inspectOrganelle('nucleolus')" cx="268" cy="86" r="11" fill="#581c87"/>
+              <!-- Rough ER -->
+              <path class="organelle-btn" onclick="inspectOrganelle('rer')" d="M235,118 Q268,134 306,120 Q314,126 305,134 Q268,148 232,128 Z" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.5"/>
+              <!-- Chloroplasts (2 green ovals with thylakoid stacks) -->
+              <g class="organelle-btn" onclick="inspectOrganelle('chloroplast')">
+                <ellipse cx="94" cy="186" rx="32" ry="18" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+                <rect x="74" y="178" width="12" height="16" rx="2" fill="#86efac"/><rect x="89" y="178" width="12" height="16" rx="2" fill="#86efac"/><rect x="104" y="178" width="12" height="16" rx="2" fill="#86efac"/>
+                <ellipse cx="290" cy="196" rx="30" ry="17" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+                <rect x="272" y="188" width="11" height="15" rx="2" fill="#86efac"/><rect x="286" y="188" width="11" height="15" rx="2" fill="#86efac"/><rect x="300" y="188" width="11" height="15" rx="2" fill="#86efac"/>
+              </g>
+              <!-- Mitochondrion -->
+              <g class="organelle-btn" onclick="inspectOrganelle('mitochondria')">
+                <ellipse cx="92" cy="118" rx="26" ry="13" transform="rotate(-12 92 118)" fill="#f97316" stroke="#9a3412" stroke-width="2"/>
+                <path d="M72,120 Q84,112 92,118 T112,115" fill="none" stroke="#ffedd5" stroke-width="2"/>
+              </g>
+              <!-- Golgi -->
+              <g class="organelle-btn" onclick="inspectOrganelle('golgi')">
+                <path d="M72,64 Q98,55 122,66" fill="none" stroke="#ec4899" stroke-width="5" stroke-linecap="round"/>
+                <path d="M72,74 Q98,66 122,76" fill="none" stroke="#db2777" stroke-width="5" stroke-linecap="round"/>
+                <path d="M76,84 Q98,77 118,86" fill="none" stroke="#be185d" stroke-width="4.5" stroke-linecap="round"/>
+              </g>
+              <!-- Ribosomes -->
+              <g class="organelle-btn" onclick="inspectOrganelle('ribosomes')">
+                <circle cx="248" cy="130" r="3" fill="#1e293b"/><circle cx="272" cy="136" r="3" fill="#1e293b"/><circle cx="296" cy="131" r="3" fill="#1e293b"/>
+              </g>
+              <!-- Labels -->
+              <text x="190" y="16" font-size="9.5" font-weight="800" fill="#14532d" text-anchor="middle">Rigid Cell Wall (Cellulose)</text>
+              <text x="94" y="216" font-size="9" font-weight="800" fill="#14532d" text-anchor="middle">Chloroplast</text>
+              <text x="290" y="226" font-size="9" font-weight="800" fill="#14532d" text-anchor="middle">Chloroplast</text>
+              <text x="92" y="142" font-size="8.5" font-weight="800" fill="#9a3412" text-anchor="middle">Mitochondria</text>
+              <text x="268" y="48" font-size="9" font-weight="800" fill="#581c87" text-anchor="middle">Nucleus</text>
+              <text x="96" y="54" font-size="9" font-weight="800" fill="#9d174d" text-anchor="middle">Golgi</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Two Worksheet Tables from Page 4 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="overflow-x-auto rounded-xl border border-slate-300">
+            <div class="bg-slate-900 text-amber-400 font-extrabold text-xs uppercase tracking-wider px-3.5 py-2.5">Prokaryotic vs Eukaryotic Cell (Page 4)</div>
+            <table class="w-full text-xs sm:text-sm border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-900 border-b border-slate-200">
+                  <th class="p-2.5 text-left">Prokaryotic ("PRO = NO")</th>
+                  <th class="p-2.5 text-center bg-slate-200">Feature</th>
+                  <th class="p-2.5 text-left">Eukaryotic ("EU = DO")</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="p-2.5">Free-floating circular DNA in cytoplasm (<strong>NO nucleus</strong>)</td>
+                  <td class="p-2.5 text-center font-extrabold bg-slate-50">DNA</td>
+                  <td class="p-2.5">Linear DNA enclosed <strong>inside a nucleus</strong></td>
+                </tr>
+                <tr>
+                  <td class="p-2.5"><strong>Smaller</strong> &amp; simpler (no membrane-bound organelles)</td>
+                  <td class="p-2.5 text-center font-extrabold bg-slate-50">GENERAL SIZE</td>
+                  <td class="p-2.5"><strong>Larger</strong> &amp; more complex (has membrane-bound organelles)</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5"><strong>Bacteria</strong> &amp; Archaea (always unicellular)</td>
+                  <td class="p-2.5 text-center font-extrabold bg-slate-50">ORGANISMS</td>
+                  <td class="p-2.5"><strong>Plants, Animals, Fungi, Protists</strong></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="bg-blue-50 text-blue-950 text-xs p-2.5 font-semibold border-t border-blue-200">
+              ⭐ What do ALL cells (Prokaryotes &amp; Eukaryotes) share? <strong>DNA, Ribosomes, Cytoplasm, Cell Membrane!</strong>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-300">
+            <div class="bg-slate-900 text-emerald-400 font-extrabold text-xs uppercase tracking-wider px-3.5 py-2.5">Animal vs Plant Cell (Page 4)</div>
+            <table class="w-full text-xs sm:text-sm border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-900 border-b border-slate-200">
+                  <th class="p-2.5 text-left">Animal Cells</th>
+                  <th class="p-2.5 text-center bg-slate-200">Feature</th>
+                  <th class="p-2.5 text-left">Plant Cells</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="p-2.5"><strong>Eukaryotic</strong></td>
+                  <td class="p-2.5 text-center font-extrabold bg-slate-50">TYPE OF CELL</td>
+                  <td class="p-2.5"><strong>Eukaryotic</strong></td>
+                </tr>
+                <tr>
+                  <td class="p-2.5"><strong>Cell membrane only</strong></td>
+                  <td class="p-2.5 text-center font-extrabold bg-slate-50">OUTER BOUNDARY</td>
+                  <td class="p-2.5"><strong>Cell wall</strong> + cell membrane</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5">Centrioles, lysosomes, many small vacuoles</td>
+                  <td class="p-2.5 text-center font-extrabold bg-slate-50">DISTINGUISHING ORGANELLES</td>
+                  <td class="p-2.5"><strong>Cell wall, chloroplasts, 1 large central vacuole</strong></td>
+                </tr>
+                <tr>
+                  <td class="p-2.5">Round / irregular / flexible</td>
+                  <td class="p-2.5 text-center font-extrabold bg-slate-50">SHAPE</td>
+                  <td class="p-2.5">Rectangular / rigid / box-like</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      ${reviewBtn}`;
+  }
+
+  if (unitId === 4) {
+    return `
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-2xl">💧</span>
+          <h3 class="text-xl font-extrabold text-slate-900">Cell Transport &amp; Solution Tonicity (Page 5 of Your Packet)</h3>
+        </div>
+        <p class="text-sm text-slate-600 mb-4">Look closely at the membrane diagram on Page 5! The top two mechanisms are bracketed together as <strong>Passive Transport</strong> (High → Low, NO ATP). The bottom one has an <strong>ATP lightning bolt</strong> — that's <strong>Active Transport</strong> (Low → High, USES ATP)!</p>
+
+        <!-- Cell Transport Diagram SVG Matching Page 5 -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 overflow-x-auto mb-6">
+          <svg viewBox="0 0 740 275" class="w-full min-w-[560px] h-auto" role="img" aria-label="Cell Transport Diagram">
+            <!-- Membrane bilayer column -->
+            <rect x="215" y="12" width="44" height="250" rx="8" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+            <line x1="237" y1="12" x2="237" y2="262" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,4"/>
+            <text x="237" y="272" font-size="9.5" font-weight="800" fill="#92400e" text-anchor="middle">Phospholipid Bilayer</text>
+
+            <!-- 1. SIMPLE DIFFUSION -->
+            <g>
+              <circle cx="95" cy="40" r="5" fill="#1e3a8a"/><circle cx="115" cy="30" r="5" fill="#1e3a8a"/>
+              <circle cx="132" cy="48" r="5" fill="#1e3a8a"/><circle cx="105" cy="58" r="5" fill="#1e3a8a"/>
+              <circle cx="145" cy="32" r="5" fill="#1e3a8a"/><circle cx="158" cy="54" r="5" fill="#1e3a8a"/>
+              <circle cx="122" cy="68" r="5" fill="#1e3a8a"/>
+              <text x="125" y="84" font-size="9.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">HIGH conc.</text>
+
+              <line x1="170" y1="50" x2="310" y2="50" stroke="#1e3a8a" stroke-width="3.5"/>
+              <polygon points="310,43 324,50 310,57" fill="#1e3a8a"/>
+
+              <circle cx="345" cy="42" r="5" fill="#1e3a8a"/><circle cx="362" cy="58" r="5" fill="#1e3a8a"/>
+              <text x="354" y="78" font-size="9.5" font-weight="800" fill="#64748b" text-anchor="middle">LOW conc.</text>
+
+              <rect x="400" y="22" width="185" height="58" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+              <text x="412" y="42" font-size="11.5" font-weight="800" fill="#1e3a8a">1. Simple Diffusion</text>
+              <text x="412" y="58" font-size="10" fill="#1e40af">Right through membrane</text>
+              <text x="412" y="72" font-size="10" fill="#1e40af">(High → Low, no protein)</text>
+            </g>
+
+            <!-- 2. FACILITATED DIFFUSION -->
+            <g>
+              <rect x="200" y="114" width="74" height="40" rx="10" fill="#0ea5e9" stroke="#0369a1" stroke-width="2"/>
+              <rect x="200" y="128" width="74" height="12" fill="#e0f2fe"/>
+              <!-- triangles -->
+              <polygon points="105,116 112,128 98,128" fill="#0284c7"/><polygon points="128,112 135,124 121,124" fill="#0284c7"/>
+              <polygon points="148,126 155,138 141,138" fill="#0284c7"/><polygon points="116,138 123,150 109,150" fill="#0284c7"/>
+              <polygon points="142,146 149,158 135,158" fill="#0284c7"/>
+              <line x1="168" y1="134" x2="310" y2="134" stroke="#0284c7" stroke-width="3.5"/>
+              <polygon points="310,127 324,134 310,141" fill="#0284c7"/>
+              <polygon points="350,125 357,137 343,137" fill="#0284c7"/>
+
+              <rect x="400" y="104" width="185" height="60" rx="8" fill="#e0f2fe" stroke="#0284c7"/>
+              <text x="412" y="124" font-size="11.5" font-weight="800" fill="#0c4a6e">2. Facilitated Diffusion</text>
+              <text x="412" y="140" font-size="10" fill="#0369a1">Uses a channel protein</text>
+              <text x="412" y="154" font-size="10" fill="#0369a1">(High → Low, NO ATP)</text>
+            </g>
+
+            <!-- BRACKET FOR PASSIVE TRANSPORT (Exact match to Page 5 bracket!) -->
+            <path d="M594,28 L608,28 L608,160 L594,160 M608,94 L620,94" fill="none" stroke="#1e3a8a" stroke-width="3"/>
+            <rect x="624" y="54" width="108" height="80" rx="10" fill="#1e3a8a"/>
+            <text x="678" y="80" font-size="11.5" font-weight="800" fill="#fbbf24" text-anchor="middle">PASSIVE</text>
+            <text x="678" y="96" font-size="11.5" font-weight="800" fill="#fbbf24" text-anchor="middle">TRANSPORT</text>
+            <text x="678" y="114" font-size="9.5" fill="#ffffff" text-anchor="middle">NO Energy (ATP)</text>
+            <text x="678" y="126" font-size="9.5" fill="#bfdbfe" text-anchor="middle">High → Low</text>
+
+            <!-- 3. ACTIVE TRANSPORT -->
+            <g>
+              <ellipse cx="237" cy="222" rx="34" ry="22" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+              <rect x="115" y="216" width="10" height="10" fill="#991b1b"/>
+              <text x="120" y="242" font-size="9.5" font-weight="800" fill="#64748b" text-anchor="middle">LOW conc.</text>
+              <line x1="168" y1="222" x2="310" y2="222" stroke="#dc2626" stroke-width="3.5"/>
+              <polygon points="310,215 324,222 310,229" fill="#dc2626"/>
+              <!-- high squares on right -->
+              <rect x="336" y="200" width="9" height="9" fill="#991b1b"/><rect x="354" y="205" width="9" height="9" fill="#991b1b"/>
+              <rect x="342" y="220" width="9" height="9" fill="#991b1b"/><rect x="362" y="224" width="9" height="9" fill="#991b1b"/>
+              <rect x="334" y="236" width="9" height="9" fill="#991b1b"/><rect x="352" y="240" width="9" height="9" fill="#991b1b"/>
+              <!-- ATP starburst -->
+              <polygon points="282,182 288,191 298,187 293,197 302,203 291,206 292,216 283,209 275,216 276,205 266,202 275,196 271,187 280,191" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+              <text x="284" y="203" font-size="8.5" font-weight="900" fill="#78350f" text-anchor="middle">ATP</text>
+
+              <rect x="400" y="190" width="332" height="64" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+              <text x="415" y="212" font-size="12" font-weight="800" fill="#991b1b">3. ACTIVE TRANSPORT (Protein Pump)</text>
+              <text x="415" y="229" font-size="10.5" fill="#7f1d1d">Pumps molecules AGAINST the gradient: <strong>LOW → HIGH</strong></text>
+              <text x="415" y="244" font-size="10.5" font-weight="700" fill="#b91c1c">⚡ REQUIRES ATP ENERGY!</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- INTERACTIVE TONICITY SIMULATOR -->
+        <div class="bg-blue-50/70 border-2 border-blue-200 rounded-2xl p-4 sm:p-5 mb-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <h4 class="font-extrabold text-blue-950 text-base">🧪 Interactive Osmosis Simulator (Water Follows Solute!)</h4>
+              <p class="text-xs text-slate-600">Tap a solution below to watch water move and see how Animal &amp; Plant cells react!</p>
+            </div>
+            <div class="flex gap-1.5">
+              <button onclick="setTonicity('hypotonic')" id="ton-btn-hypotonic" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition">Hypotonic</button>
+              <button onclick="setTonicity('isotonic')" id="ton-btn-isotonic" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition">Isotonic</button>
+              <button onclick="setTonicity('hypertonic')" id="ton-btn-hypertonic" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition">Hypertonic</button>
+            </div>
+          </div>
+          <div id="tonicity-visual"></div>
+        </div>
+
+        <!-- Completed Tonicity Table Matching Page 5 -->
+        <h4 class="font-extrabold text-slate-900 text-sm mb-2">📋 Completed Solution Concentration Table (Page 5 Worksheet)</h4>
+        <div class="overflow-x-auto rounded-xl border border-slate-300">
+          <table class="w-full text-xs sm:text-sm border-collapse min-w-[560px]">
+            <thead>
+              <tr class="bg-slate-900 text-white">
+                <th class="p-3 text-left border-r border-slate-700 w-48">QUESTION</th>
+                <th class="p-3 text-left border-r border-slate-700 text-sky-300">HYPOTONIC ("Hippo swells!")</th>
+                <th class="p-3 text-left border-r border-slate-700 text-emerald-300">ISOTONIC ("Iso = Equal")</th>
+                <th class="p-3 text-left text-rose-300">HYPERTONIC ("Hyper = More")</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr class="bg-white">
+                <td class="p-3 font-extrabold bg-slate-100 border-r border-slate-200">CONCENTRATION OF SOLUTE IS:</td>
+                <td class="p-3 border-r border-slate-200"><strong>Lower</strong> outside the cell (higher solute inside)</td>
+                <td class="p-3 border-r border-slate-200"><strong>Equal</strong> inside and outside the cell</td>
+                <td class="p-3"><strong>Higher</strong> outside the cell (lower solute inside)</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-3 font-extrabold bg-slate-100 border-r border-slate-200">WATER WILL MOVE:</td>
+                <td class="p-3 border-r border-slate-200"><strong>INTO</strong> the cell</td>
+                <td class="p-3 border-r border-slate-200"><strong>In &amp; out at equal rates</strong> (no net change)</td>
+                <td class="p-3"><strong>OUT OF</strong> the cell</td>
+              </tr>
+              <tr class="bg-white">
+                <td class="p-3 font-extrabold bg-slate-100 border-r border-slate-200">EFFECT ON A CELL:</td>
+                <td class="p-3 border-r border-slate-200">Cell <strong>swells</strong> (animal cell can <em>lyse/burst</em>; plant cell becomes firm/turgid)</td>
+                <td class="p-3 border-r border-slate-200">Cell stays the <strong>same size &amp; shape</strong> (dynamic equilibrium)</td>
+                <td class="p-3">Cell <strong>shrinks / shrivels</strong> (animal crenates; plant wilts/plasmolysis)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      ${reviewBtn}`;
+  }
+
+  // Unit 5: Photosynthesis & Cellular Respiration
+  return `
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="text-2xl">☀️</span>
+        <h3 class="text-xl font-extrabold text-slate-900">Photosynthesis &amp; Cellular Respiration (Pages 6 &amp; 7)</h3>
+      </div>
+      <p class="text-sm text-slate-600 mb-4">These two processes are exact chemical opposites that form a continuous loop! <strong>Chloroplasts</strong> store solar energy inside glucose, and <strong>Mitochondria</strong> unlock that glucose into usable <strong>ATP</strong>.</p>
+
+      <!-- TWO DETAILED DIAGRAMS MATCHING PAGE 6 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-5">
+        <!-- Photosynthesis Chloroplast Diagram -->
+        <div class="bg-emerald-50/70 border-2 border-emerald-200 rounded-xl p-4">
+          <div class="font-extrabold text-emerald-900 text-sm mb-2">🌿 PHOTOSYNTHESIS (Inside Chloroplast — Page 6)</div>
+          <svg viewBox="0 0 380 230" class="w-full h-auto bg-white rounded-lg border border-emerald-200">
+            <!-- Chloroplast outer oval -->
+            <ellipse cx="190" cy="122" rx="168" ry="82" fill="#ecfdf5" stroke="#059669" stroke-width="3"/>
+            <!-- Sunlight -->
+            <circle cx="38" cy="28" r="14" fill="#fbbf24" stroke="#d97706" stroke-width="2"/>
+            <text x="38" y="31" font-size="8" font-weight="800" fill="#78350f" text-anchor="middle">SUN</text>
+            <path d="M52,40 L76,66" stroke="#f59e0b" stroke-width="3" stroke-dasharray="4,2"/>
+            <!-- H2O input -->
+            <rect x="86" y="8" width="54" height="22" rx="11" fill="#0284c7"/>
+            <text x="113" y="23" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">H₂O IN</text>
+            <line x1="113" y1="30" x2="113" y2="76" stroke="#0284c7" stroke-width="3"/>
+            <polygon points="108,74 113,83 118,74" fill="#0284c7"/>
+            <!-- Thylakoids (Light Dependent) -->
+            <rect x="64" y="84" width="98" height="62" rx="10" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+            <text x="113" y="104" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">Light-Dependent</text>
+            <text x="113" y="118" font-size="8.5" fill="#dcfce7" text-anchor="middle">PS II → ETC → PS I</text>
+            <text x="113" y="133" font-size="8.5" font-weight="700" fill="#fef08a" text-anchor="middle">(Thylakoids)</text>
+            <!-- O2 output -->
+            <line x1="113" y1="146" x2="113" y2="196" stroke="#10b981" stroke-width="3"/>
+            <polygon points="108,194 113,203 118,194" fill="#10b981"/>
+            <rect x="82" y="203" width="62" height="22" rx="11" fill="#059669"/>
+            <text x="113" y="218" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">O₂ OUT</text>
+
+            <!-- Energy Shuttle (ATP & NADPH) -->
+            <path d="M164,132 L212,132" stroke="#d97706" stroke-width="2.5"/>
+            <polygon points="210,127 218,132 210,137" fill="#d97706"/>
+            <rect x="166" y="114" width="48" height="16" rx="4" fill="#fef3c7" stroke="#d97706"/>
+            <text x="190" y="125" font-size="8" font-weight="800" fill="#92400e" text-anchor="middle">ATP+NADPH</text>
+
+            <path d="M214,96 L166,96" stroke="#64748b" stroke-width="2" stroke-dasharray="3,2"/>
+            <polygon points="168,92 160,96 168,100" fill="#64748b"/>
+            <text x="190" y="90" font-size="7.5" font-weight="700" fill="#475569" text-anchor="middle">ADP + NADP⁺</text>
+
+            <!-- CO2 input -->
+            <rect x="248" y="8" width="58" height="22" rx="11" fill="#475569"/>
+            <text x="277" y="23" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">CO₂ IN</text>
+            <line x1="277" y1="30" x2="277" y2="76" stroke="#475569" stroke-width="3"/>
+            <polygon points="272,74 277,83 282,74" fill="#475569"/>
+
+            <!-- Calvin Cycle -->
+            <circle cx="277" cy="120" r="36" fill="#d1fae5" stroke="#047857" stroke-width="3" stroke-dasharray="14,4"/>
+            <text x="277" y="114" font-size="9.5" font-weight="800" fill="#065f46" text-anchor="middle">Calvin Cycle</text>
+            <text x="277" y="127" font-size="8" fill="#047857" text-anchor="middle">RuBP→PGA→PGAL</text>
+            <text x="277" y="139" font-size="8" font-weight="700" fill="#065f46" text-anchor="middle">(Stroma)</text>
+
+            <!-- Glucose output -->
+            <line x1="277" y1="156" x2="277" y2="196" stroke="#b45309" stroke-width="3"/>
+            <polygon points="272,194 277,203 282,194" fill="#b45309"/>
+            <rect x="220" y="203" width="116" height="22" rx="6" fill="#f59e0b"/>
+            <text x="278" y="218" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">GLUCOSE (C₆H₁₂O₆)</text>
+          </svg>
+        </div>
+
+        <!-- Cellular Respiration Diagram -->
+        <div class="bg-orange-50/70 border-2 border-orange-200 rounded-xl p-4">
+          <div class="font-extrabold text-orange-950 text-sm mb-2">⚡ CELLULAR RESPIRATION (Cytosol + Mitochondria — Page 6)</div>
+          <svg viewBox="0 0 380 230" class="w-full h-auto bg-white rounded-lg border border-orange-200">
+            <!-- Cytosol area -->
+            <rect x="8" y="42" width="102" height="145" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+            <text x="59" y="58" font-size="9" font-weight="800" fill="#475569" text-anchor="middle">CYTOSOL</text>
+            <!-- Mitochondrion area -->
+            <ellipse cx="246" cy="115" rx="124" ry="74" fill="#ffedd5" stroke="#ea580c" stroke-width="3"/>
+            <text x="246" y="57" font-size="9" font-weight="800" fill="#9a3412" text-anchor="middle">MITOCHONDRION</text>
+
+            <!-- NADH top carrier line -->
+            <path d="M59,90 L59,20 L300,20 L300,82" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+            <polygon points="295,80 300,88 305,80" fill="#2563eb"/>
+            <rect x="115" y="10" width="150" height="20" rx="5" fill="#dbeafe" stroke="#2563eb"/>
+            <text x="190" y="23" font-size="8.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">Electrons via NADH &amp; FADH₂</text>
+            <path d="M196,86 L196,20" fill="none" stroke="#2563eb" stroke-width="2"/>
+
+            <!-- Step 1: Glycolysis -->
+            <rect x="16" y="90" width="86" height="54" rx="7" fill="#1e3a8a"/>
+            <text x="59" y="108" font-size="9.5" font-weight="800" fill="#fbbf24" text-anchor="middle">1. Glycolysis</text>
+            <text x="59" y="122" font-size="8.5" fill="#fff" text-anchor="middle">Glucose →</text>
+            <text x="59" y="134" font-size="8.5" fill="#bfdbfe" text-anchor="middle">Pyruvate</text>
+            <!-- Arrow 1->2 -->
+            <line x1="102" y1="117" x2="144" y2="117" stroke="#0f172a" stroke-width="2.5"/>
+            <polygon points="142,112 150,117 142,122" fill="#0f172a"/>
+
+            <!-- Step 2: Krebs Cycle -->
+            <rect x="150" y="88" width="90" height="58" rx="7" fill="#ea580c"/>
+            <text x="195" y="106" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">2. Krebs Cycle</text>
+            <text x="195" y="120" font-size="8" fill="#ffedd5" text-anchor="middle">(Citric Acid)</text>
+            <text x="195" y="135" font-size="8" font-weight="700" fill="#fef08a" text-anchor="middle">Releases CO₂</text>
+
+            <!-- Step 3: ETC -->
+            <rect x="252" y="88" width="102" height="58" rx="7" fill="#dc2626"/>
+            <text x="303" y="105" font-size="9" font-weight="800" fill="#fff" text-anchor="middle">3. Electron</text>
+            <text x="303" y="117" font-size="9" font-weight="800" fill="#fff" text-anchor="middle">Transport Chain</text>
+            <text x="303" y="132" font-size="7.5" fill="#fecaca" text-anchor="middle">Oxidative Phos.</text>
+
+            <!-- ATP Bursts at bottom -->
+            <line x1="59" y1="144" x2="59" y2="188" stroke="#ca8a04" stroke-width="2.5"/>
+            <rect x="30" y="190" width="58" height="24" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+            <text x="59" y="206" font-size="10" font-weight="900" fill="#854d0e" text-anchor="middle">2 ATP</text>
+
+            <line x1="195" y1="146" x2="195" y2="188" stroke="#ca8a04" stroke-width="2.5"/>
+            <rect x="166" y="190" width="58" height="24" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+            <text x="195" y="206" font-size="10" font-weight="900" fill="#854d0e" text-anchor="middle">2 ATP</text>
+
+            <line x1="303" y1="146" x2="303" y2="186" stroke="#b45309" stroke-width="3.5"/>
+            <rect x="254" y="186" width="98" height="30" rx="8" fill="#f59e0b" stroke="#92400e" stroke-width="2.5"/>
+            <text x="303" y="205" font-size="11.5" font-weight="900" fill="#ffffff" text-anchor="middle">32–34 ATP! ⚡</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- COUPLED CYCLE DIAGRAM MATCHING PAGE 7 -->
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-5">
+        <div class="font-extrabold text-slate-900 text-sm mb-2 text-center">🔄 The Coupled Energy Cycle (Page 7 Diagram)</div>
+        <svg viewBox="0 0 680 155" class="w-full max-w-2xl mx-auto h-auto">
+          <!-- Top arrow: Glucose + O2 -->
+          <path d="M185,35 L490,35" stroke="#16a34a" stroke-width="4"/>
+          <polygon points="488,27 504,35 488,43" fill="#16a34a"/>
+          <rect x="248" y="12" width="184" height="24" rx="12" fill="#dcfce7" stroke="#16a34a"/>
+          <text x="340" y="28" font-size="11" font-weight="800" fill="#14532d" text-anchor="middle">Glucose (C₆H₁₂O₆) + O₂</text>
+
+          <!-- Chloroplast box -->
+          <rect x="20" y="45" width="165" height="68" rx="14" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/>
+          <text x="102" y="72" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">CHLOROPLAST</text>
+          <text x="102" y="88" font-size="10" fill="#dcfce7" text-anchor="middle">Photosynthesis</text>
+          <text x="102" y="103" font-size="9.5" font-weight="700" fill="#fef08a" text-anchor="middle">☀️ Takes in Sunlight</text>
+
+          <!-- Mitochondrion box -->
+          <rect x="495" y="45" width="165" height="68" rx="14" fill="#ea580c" stroke="#9a3412" stroke-width="2.5"/>
+          <text x="577" y="72" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">MITOCHONDRION</text>
+          <text x="577" y="88" font-size="10" fill="#ffedd5" text-anchor="middle">Cellular Respiration</text>
+          <text x="577" y="103" font-size="9.5" font-weight="700" fill="#fef08a" text-anchor="middle">⚡ Releases ATP Energy</text>
+
+          <!-- Bottom arrow: CO2 + H2O -->
+          <path d="M495,124 L190,124" stroke="#ea580c" stroke-width="4"/>
+          <polygon points="192,116 176,124 192,132" fill="#ea580c"/>
+          <rect x="260" y="112" width="160" height="24" rx="12" fill="#ffedd5" stroke="#ea580c"/>
+          <text x="340" y="128" font-size="11" font-weight="800" fill="#9a3412" text-anchor="middle">CO₂ + H₂O</text>
+        </svg>
+      </div>
+
+      <!-- Photosynthesis vs Respiration Table (Matches Page 7!) -->
+      <h4 class="font-extrabold text-slate-900 text-sm mb-2">📋 Completed Comparison Table (Page 7 Worksheet)</h4>
+      <div class="overflow-x-auto rounded-xl border border-slate-300 mb-4">
+        <table class="w-full text-xs sm:text-sm border-collapse min-w-[580px]">
+          <thead>
+            <tr class="bg-slate-900 text-white">
+              <th class="p-3 text-left text-emerald-300">PHOTOSYNTHESIS (Autotrophs)</th>
+              <th class="p-3 text-center bg-slate-800 w-32">CATEGORY</th>
+              <th class="p-3 text-left text-orange-300">CELLULAR RESPIRATION (All Eukaryotes)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr class="bg-white">
+              <td class="p-3">Converts <strong>sunlight energy</strong> into stored chemical energy (<strong>glucose</strong>)</td>
+              <td class="p-3 text-center font-extrabold bg-slate-100">FUNCTION</td>
+              <td class="p-3">Breaks down <strong>glucose</strong> to release usable chemical energy (<strong>ATP</strong>)</td>
+            </tr>
+            <tr class="bg-slate-50">
+              <td class="p-3"><strong>Chloroplast</strong> (thylakoids &amp; stroma)</td>
+              <td class="p-3 text-center font-extrabold bg-slate-100">LOCATION</td>
+              <td class="p-3"><strong>Cytoplasm</strong> (glycolysis) &amp; <strong>Mitochondria</strong> (Krebs &amp; ETC)</td>
+            </tr>
+            <tr class="bg-white">
+              <td class="p-3">1. <strong>Light-Dependent Reactions</strong> (thylakoids)<br>2. <strong>Calvin Cycle / Light-Independent</strong> (stroma)</td>
+              <td class="p-3 text-center font-extrabold bg-slate-100">STEPS</td>
+              <td class="p-3">1. <strong>Glycolysis</strong> (2 ATP)<br>2. <strong>Krebs / Citric Acid Cycle</strong> (2 ATP)<br>3. <strong>Electron Transport Chain</strong> (32–34 ATP)</td>
+            </tr>
+            <tr class="bg-slate-50">
+              <td class="p-3 font-mono text-xs font-bold text-emerald-900">6CO₂ + 6H₂O + Sunlight → C₆H₁₂O₆ + 6O₂</td>
+              <td class="p-3 text-center font-extrabold bg-slate-100">EQUATION</td>
+              <td class="p-3 font-mono text-xs font-bold text-orange-900">C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Aerobic vs Anaerobic Box -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5">
+          <div class="font-extrabold text-emerald-900 text-sm">🫁 Aerobic Respiration (WITH O₂)</div>
+          <p class="text-xs text-slate-700 mt-1">Uses oxygen in the mitochondria. Produces a massive <strong>~36–38 ATP</strong> per glucose molecule!</p>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5">
+          <div class="font-extrabold text-amber-900 text-sm">🏃 Anaerobic Respiration / Fermentation (NO O₂)</div>
+          <p class="text-xs text-slate-700 mt-1">Happens in the cytoplasm without oxygen. Produces only <strong>2 ATP</strong> + either <strong>lactic acid</strong> (human muscles) or <strong>alcohol + CO₂</strong> (yeast).</p>
+        </div>
+      </div>
+    </div>
+    ${reviewBtn}`;
+}
+
+/* Organelle Inspector Data */
+const ORGANELLES = {
+  nucleus: { name: "Nucleus", where: "Animal & Plant Cells (Eukaryotes ONLY)", badge: "Control Center", desc: "Stores and protects the cell's DNA blueprints and directs all cell activities." },
+  nucleolus: { name: "Nucleolus", where: "Inside the Nucleus", badge: "Ribosome Factory", desc: "Dense dark region inside the nucleus where ribosomes are assembled." },
+  ribosomes: { name: "Ribosomes", where: "ALL Cells (Prokaryotes & Eukaryotes!)", badge: "Protein Builders", desc: "Tiny dot-like organelles that read genetic code and assemble amino acids into proteins." },
+  rer: { name: "Rough Endoplasmic Reticulum (Rough ER)", where: "Animal & Plant Cells", badge: "Protein Highway", desc: "Folded membranes studded with ribosomes that fold, modify, and transport newly made proteins." },
+  ser: { name: "Smooth Endoplasmic Reticulum (Smooth ER)", where: "Animal & Plant Cells", badge: "Lipid Maker", desc: "Membrane tubules WITHOUT ribosomes; makes lipids/hormones and detoxifies harmful substances." },
+  golgi: { name: "Golgi Apparatus", where: "Animal & Plant Cells", badge: "Post Office", desc: "Stack of flattened sacs that modifies, sorts, packages, and ships proteins in vesicles." },
+  mitochondria: { name: "Mitochondria", where: "Animal & Plant Cells (YES, plants have them too!)", badge: "Powerhouse ⚡", desc: "Site of aerobic cellular respiration — breaks down glucose to generate usable ATP energy." },
+  chloroplast: { name: "Chloroplast", where: "PLANT Cells (and Algae) — NOT Animal Cells", badge: "Solar Panel ☀️", desc: "Contains green chlorophyll; performs photosynthesis to turn sunlight, CO₂, and H₂O into glucose." },
+  cellwall: { name: "Cell Wall", where: "PLANT Cells (plus Bacteria & Fungi) — NOT Animal Cells", badge: "Rigid Armor", desc: "Tough outer layer made of cellulose in plants that gives rectangular shape, protection, and support." },
+  membrane: { name: "Cell (Plasma) Membrane", where: "ALL Cells", badge: "Gatekeeper", desc: "Flexible phospholipid bilayer that controls what enters and exits the cell (selectively permeable) to maintain homeostasis." },
+  vacuole: { name: "Large Central Vacuole", where: "PLANT Cells (Animal cells have small vacuoles)", badge: "Water Tank 💧", desc: "Huge storage sac in plants that holds water, nutrients, and wastes, keeping the plant upright (turgor pressure)." },
+  lysosome: { name: "Lysosome", where: "Mainly Animal Cells", badge: "Cleanup Crew", desc: "Vesicle filled with digestive enzymes that breaks down worn-out cell parts, waste, and invaders." },
+  centrioles: { name: "Centrioles", where: "Animal Cells", badge: "Cell Division Helpers", desc: "Paired cylinder structures that organize spindle fibers to pull chromosomes apart during cell division (mitosis)." },
+  cytoplasm: { name: "Cytoplasm (Cytosol)", where: "ALL Cells", badge: "Cell Jelly", desc: "Watery jelly-like fluid filling the cell that cushions organelles and is where glycolysis takes place." }
+};
+
+function inspectOrganelle(key) {
+  const o = ORGANELLES[key];
+  if (!o) return;
+  document.getElementById('org-where').textContent = o.where;
+  document.getElementById('org-name').textContent = o.name;
+  document.getElementById('org-desc').textContent = o.desc;
+  document.getElementById('org-badge').textContent = o.badge;
+}
+
+/* Interactive Tonicity Simulator Renderer */
+function setTonicity(mode) {
+  appState.tonicityState = mode;
+  renderTonicityVisual();
+}
+
+function renderTonicityVisual() {
+  const container = document.getElementById('tonicity-visual');
+  if (!container) return;
+  const mode = appState.tonicityState || 'hypotonic';
+
+  ['hypotonic', 'isotonic', 'hypertonic'].forEach(m => {
+    const btn = document.getElementById('ton-btn-' + m);
+    if (!btn) return;
+    if (m === mode) {
+      btn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-blue-900 text-amber-300 shadow-sm';
+    } else {
+      btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white text-slate-700 border border-slate-300 hover:bg-slate-100';
+    }
+  });
+
+  const config = {
+    hypotonic: {
+      title: "HYPOTONIC Solution — Water Rushes INTO the Cell!",
+      solute: "LOW solute outside, HIGH solute inside",
+      animalStatus: "SWELLS UP (may burst / lyse!)",
+      plantStatus: "TURGID / FIRM (Happy plant! Cell wall prevents bursting)",
+      animalR: 46,
+      vacuoleScale: "1",
+      arrowDir: "in",
+      color: "#0284c7",
+      bg: "#e0f2fe"
+    },
+    isotonic: {
+      title: "ISOTONIC Solution — Balanced Dynamic Equilibrium!",
+      solute: "EQUAL solute inside and outside",
+      animalStatus: "NORMAL size (water enters & exits equally)",
+      plantStatus: "FLACCID / NORMAL (no net water gain)",
+      animalR: 34,
+      vacuoleScale: "0.78",
+      arrowDir: "both",
+      color: "#059669",
+      bg: "#ecfdf5"
+    },
+    hypertonic: {
+      title: "HYPERTONIC Solution — Water Leaves OUT OF the Cell!",
+      solute: "HIGH solute outside (salty/sugary!), LOW solute inside",
+      animalStatus: "SHRINKS / SHRIVELS (crenation)",
+      plantStatus: "WILTS / PLASMOLYSIS (membrane pulls away from cell wall)",
+      animalR: 22,
+      vacuoleScale: "0.48",
+      arrowDir: "out",
+      color: "#e11d48",
+      bg: "#ffe4e6"
+    }
+  }[mode];
+
+  const arrowsSVG = config.arrowDir === 'in'
+    ? `<path d="M35,75 L78,75 M70,68 L79,75 L70,82" stroke="#0284c7" stroke-width="4" fill="none"/>
+       <path d="M235,75 L192,75 M200,68 L191,75 L200,82" stroke="#0284c7" stroke-width="4" fill="none"/>`
+    : config.arrowDir === 'out'
+    ? `<path d="M88,75 L45,75 M53,68 L44,75 L53,82" stroke="#e11d48" stroke-width="4" fill="none"/>
+       <path d="M182,75 L225,75 M217,68 L226,75 L217,82" stroke="#e11d48" stroke-width="4" fill="none"/>`
+    : `<path d="M45,65 L82,65 M75,60 L82,65 L75,70" stroke="#059669" stroke-width="3" fill="none"/>
+       <path d="M82,85 L45,85 M52,80 L45,85 L52,90" stroke="#059669" stroke-width="3" fill="none"/>`;
+
+  container.innerHTML = `
+    <div class="bg-white rounded-xl border border-blue-200 p-4 grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+      <div>
+        <div class="text-sm font-extrabold" style="color:${config.color}">${config.title}</div>
+        <div class="text-xs text-slate-700 mt-1.5 space-y-1">
+          <div>• <strong>Solute:</strong> ${config.solute}</div>
+          <div>• <strong>Animal Cell:</strong> ${config.animalStatus}</div>
+          <div>• <strong>Plant Cell:</strong> ${config.plantStatus}</div>
+          <div class="text-blue-900 font-bold mt-2">💡 Golden Rule: Water ALWAYS moves toward where there is MORE solute!</div>
+        </div>
+      </div>
+      <div class="flex justify-center">
+        <svg viewBox="0 0 270 150" class="w-full max-w-[280px] h-auto rounded-lg border border-slate-200" style="background:${config.bg}">
+          <text x="135" y="18" font-size="10" font-weight="800" fill="#334155" text-anchor="middle">H₂O Movement Across Animal Cell</text>
+          <!-- Solute dots outside -->
+          ${mode === 'hypertonic' ? `
+            <circle cx="25" cy="38" r="3.5" fill="#9f1239"/><circle cx="52" cy="30" r="3.5" fill="#9f1239"/>
+            <circle cx="32" cy="118" r="3.5" fill="#9f1239"/><circle cx="240" cy="40" r="3.5" fill="#9f1239"/>
+            <circle cx="222" cy="118" r="3.5" fill="#9f1239"/><circle cx="248" cy="108" r="3.5" fill="#9f1239"/>
+            <circle cx="70" cy="128" r="3.5" fill="#9f1239"/><circle cx="198" cy="32" r="3.5" fill="#9f1239"/>
+          ` : mode === 'isotonic' ? `
+            <circle cx="38" cy="36" r="3.5" fill="#065f46"/><circle cx="230" cy="42" r="3.5" fill="#065f46"/>
+            <circle cx="48" cy="122" r="3.5" fill="#065f46"/><circle cx="224" cy="118" r="3.5" fill="#065f46"/>
+          ` : `
+            <circle cx="35" cy="38" r="3.5" fill="#0369a1"/><circle cx="235" cy="120" r="3.5" fill="#0369a1"/>
+          `}
+          <!-- Animal Cell -->
+          <circle cx="135" cy="78" r="${config.animalR}" fill="#fca5a5" stroke="#b91c1c" stroke-width="3"/>
+          <!-- Solute dots inside -->
+          <circle cx="126" cy="70" r="3.5" fill="#7f1d1d"/><circle cx="144" cy="74" r="3.5" fill="#7f1d1d"/>
+          <circle cx="134" cy="88" r="3.5" fill="#7f1d1d"/>
+          ${mode === 'hypotonic' ? `<circle cx="118" cy="84" r="3.5" fill="#7f1d1d"/><circle cx="150" cy="88" r="3.5" fill="#7f1d1d"/>` : ''}
+          ${arrowsSVG}
+          <text x="135" y="142" font-size="9.5" font-weight="800" fill="${config.color}" text-anchor="middle">${mode.toUpperCase()} SOLUTION</text>
+        </svg>
+      </div>
+    </div>`;
+}
+
+/* ============================================================================
+   STEP-BY-STEP WALKTHROUGH (24 GUIDED PACKET QUESTIONS)
+   ============================================================================ */
+const WALKTHROUGH_STEPS = [
+  // Page 1: Macromolecules
+  {
+    id: 1, page: "Page 1: Macromolecules", type: "choice",
+    prompt: "On your blank 'Types of Macromolecules' table, what is the MONOMER (building block) of a CARBOHYDRATE?",
+    options: ["Amino acid", "Monosaccharide (simple sugar like glucose)", "Nucleotide", "Glycerol & fatty acids"],
+    answer: 1,
+    steps: [
+      "Step 1: Look at the word root — 'Mono' means ONE and 'saccharide' means SUGAR.",
+      "Step 2: Carbohydrates are sugars and starches. Linking monosaccharides like glucose together builds polysaccharides (starch, cellulose, glycogen).",
+      "Step 3: Write 'Monosaccharide (simple sugar)' in the Carbohydrate -> Monomer box!"
+    ]
+  },
+  {
+    id: 2, page: "Page 1: Macromolecules", type: "choice",
+    prompt: "What is the MAIN FUNCTION of LIPIDS in living organisms (Row 3, Column 2)?",
+    options: ["Storing genetic instructions", "Speeding up chemical reactions", "Long-term energy storage, insulation, and building cell membranes", "Providing quick, immediate energy"],
+    answer: 2,
+    steps: [
+      "Step 1: Don't mix up Carbs and Lipids! Carbs = QUICK / short-term energy. Lipids = LONG-TERM energy storage.",
+      "Step 2: Lipids (fats, oils, phospholipids) also insulate animals and form the phospholipid bilayer of every cell membrane.",
+      "Step 3: Examples to write in Row 4: fats, oils, waxes, phospholipids, steroids."
+    ]
+  },
+  {
+    id: 3, page: "Page 1: Macromolecules", type: "choice",
+    prompt: "Which monomer builds PROTEINS, and what is the polymer name?",
+    options: ["Monomer: Amino acid | Polymer: Polypeptide", "Monomer: Nucleotide | Polymer: DNA/RNA", "Monomer: Glucose | Polymer: Starch", "Monomer: Fatty acid | Polymer: Triglyceride"],
+    answer: 0,
+    steps: [
+      "Step 1: There are 20 different amino acids that link together with peptide bonds.",
+      "Step 2: A long chain of amino acids is called a POLYPEPTIDE, which folds into a functional PROTEIN.",
+      "Step 3: Functions include enzymes, muscles, antibodies, and membrane channels."
+    ]
+  },
+  {
+    id: 4, page: "Page 1: Macromolecules", type: "choice",
+    prompt: "For NUCLEIC ACIDS (far right column), which monomer, function, and examples belong in the chart?",
+    options: [
+      "Monomer: Amino acid | Function: Quick energy | Examples: Bread & pasta",
+      "Monomer: Nucleotide | Function: Store & transmit genetic info | Examples: DNA & RNA",
+      "Monomer: Glycerol | Function: Cell membranes | Examples: Oils & butter",
+      "Monomer: Monosaccharide | Function: Build muscle | Examples: Enzymes"
+    ],
+    answer: 1,
+    steps: [
+      "Step 1: Notice the matching name: NUCLEIC acid is made of NUCLEOTIDES!",
+      "Step 2: Each nucleotide has 3 parts: a Phosphate, a 5-carbon Sugar, and a Nitrogen Base.",
+      "Step 3: Examples are DNA and RNA — they store and pass on your genetic code."
+    ]
+  },
+  // Page 2: Geologic Time Scale
+  {
+    id: 5, page: "Page 2: Geologic Time Scale", type: "choice",
+    prompt: "Looking at your Geologic Time Scale chart, which ERA spans the longest portion of Earth's history (from ~4,600 MYA to 590 MYA)?",
+    options: ["Paleozoic Era", "Mesozoic Era", "Cenozoic Era", "Precambrian"],
+    answer: 3,
+    steps: [
+      "Step 1: Check the left timeline column ('Millions of Years Before the Present').",
+      "Step 2: Earth formed around 4,600 MYA (near the bottom). The shaded Precambrian band runs all the way up to 590 MYA — nearly 88% of Earth's entire history!",
+      "Step 3: During Precambrian, fossils are extremely rare (only simple prokaryotes and primitive aquatic plants)."
+    ]
+  },
+  {
+    id: 6, page: "Page 2: Geologic Time Scale", type: "choice",
+    prompt: "According to the chart, in which ERA and PERIOD did the earliest dinosaurs first appear, and when did dinosaurs go extinct?",
+    options: [
+      "Appeared: Paleozoic (Cambrian) | Extinct: Permian",
+      "Appeared: Mesozoic (Triassic) | Extinct: End of Cretaceous (65 MYA)",
+      "Appeared: Cenozoic (Tertiary) | Extinct: Quaternary",
+      "Appeared: Mesozoic (Jurassic) | Extinct: End of Triassic"
+    ],
+    answer: 1,
+    steps: [
+      "Step 1: Find the MESOZOIC Era (245–65 MYA) — the 'Age of Dinosaurs'.",
+      "Step 2: Read from bottom to top inside Mesozoic: Triassic (245–195 MYA) says 'Earliest dinosaurs'.",
+      "Step 3: Move up to Cretaceous (135–65 MYA): 'Climax of dinosaurs and ammonites — followed by extinction' at 65 MYA!"
+    ]
+  },
+  {
+    id: 7, page: "Page 2: Geologic Time Scale", type: "choice",
+    prompt: "Use the Paleozoic Era section of your chart: Which of these appeared FIRST in Earth's history?",
+    options: ["Earliest fishes (Ordovician)", "Earliest terrestrial plants (Silurian)", "Trilobites dominant (Cambrian)", "Earliest reptiles (Carboniferous)"],
+    answer: 2,
+    steps: [
+      "Step 1: Always remember: OLDER = CLOSER TO THE BOTTOM of the Geologic Time Scale.",
+      "Step 2: Cambrian (590–500 MYA) is at the very bottom of Paleozoic -> 'Earliest abundant record of marine life; Trilobites dominant.'",
+      "Step 3: After Cambrian came Ordovician (fishes) -> Silurian (land plants) -> Devonian (amphibians) -> Carboniferous (reptiles)."
+    ]
+  },
+  {
+    id: 8, page: "Page 2: Geologic Time Scale", type: "choice",
+    prompt: "In which Era and Period do HUMANS appear on your Geologic Time Scale?",
+    options: ["Mesozoic — Cretaceous", "Cenozoic — Tertiary", "Cenozoic — Quaternary", "Paleozoic — Permian"],
+    answer: 2,
+    steps: [
+      "Step 1: Look at the very top row (2.5 MYA to Present).",
+      "Step 2: Era = CENOZOIC ('Age of Mammals'). Period = QUATERNARY.",
+      "Step 3: Life column says: 'Humans, mastodons, mammoths, large carnivores.'"
+    ]
+  },
+  // Page 3: Enzymes
+  {
+    id: 9, page: "Page 3: Enzymes", type: "choice",
+    prompt: "Look at the 3-step Enzyme diagram at the top of Page 3. What happens to the ENZYME (the bottom piece) after the substrate is split into two products?",
+    options: [
+      "The enzyme is destroyed and used up permanently",
+      "The enzyme turns into a carbohydrate",
+      "The enzyme remains UNCHANGED and can be reused over and over again",
+      "The enzyme merges permanently with the product"
+    ],
+    answer: 2,
+    steps: [
+      "Step 1: Compare the bottom shape in Picture 1, Picture 2, and Picture 3 of your worksheet.",
+      "Step 2: The top piece (substrate) breaks into two smaller products, while the bottom piece (enzyme) stays the EXACT same shape!",
+      "Step 3: That fills Row 3 of your table: 'ENZYMES ARE USED: over and over again (reusable, not consumed)'."
+    ]
+  },
+  {
+    id: 10, page: "Page 3: Enzymes", type: "choice",
+    prompt: "Fill in Rows 1 & 2 of your Enzyme table: Enzymes are a type of _______, and they work to _______.",
+    options: [
+      "Lipid; store long-term energy",
+      "Protein; speed up chemical reactions by lowering activation energy",
+      "Carbohydrate; raise activation energy",
+      "Nucleic acid; store DNA"
+    ],
+    answer: 1,
+    steps: [
+      "Step 1: Row 1 — ENZYMES ARE A TYPE OF: Protein (biological catalyst).",
+      "Step 2: Row 2 — ENZYMES WORK TO: Speed up chemical reactions by lowering the activation energy needed to start the reaction.",
+      "Step 3: Without enzymes, reactions inside your cells would happen way too slowly to keep you alive!"
+    ]
+  },
+  {
+    id: 11, page: "Page 3: Enzymes", type: "choice",
+    prompt: "Fill in Row 4: Enzymes are affected by Temperature and pH. What happens if temperature gets WAY too high?",
+    options: [
+      "The enzyme works infinitely faster forever",
+      "The enzyme denatures (loses its shape) so the substrate can no longer fit the active site",
+      "The enzyme turns into DNA",
+      "Temperature has zero effect on enzymes"
+    ],
+    answer: 1,
+    steps: [
+      "Step 1: Every enzyme has an optimal temperature and optimal pH where it works fastest.",
+      "Step 2: Extreme heat or wrong pH breaks the bonds holding the protein's 3D shape — this is called DENATURATION.",
+      "Step 3: Once the active site changes shape, the key (substrate) no longer fits the lock (enzyme)!"
+    ]
+  },
+  // Pages 3 & 4: Animal & Plant Cells
+  {
+    id: 12, page: "Page 3: Animal Cell Diagram", type: "choice",
+    prompt: "On the Animal Cell diagram (Page 3), you see bean-shaped organelles with zig-zag folded inner membranes. What are they, and what do they do?",
+    options: [
+      "Golgi apparatus — packages proteins",
+      "Mitochondria — performs cellular respiration to make ATP energy",
+      "Centrioles — helps with cell division",
+      "Chloroplasts — performs photosynthesis"
+    ],
+    answer: 1,
+    steps: [
+      "Step 1: Look for the jelly-bean / peanut shape with squiggly inner folds (cristae) — there are two of them on your Page 3 diagram!",
+      "Step 2: Those are MITOCHONDRIA — the 'powerhouse' of the cell.",
+      "Step 3: They break down glucose to produce usable ATP energy (Note: BOTH animal and plant cells have mitochondria!)."
+    ]
+  },
+  {
+    id: 13, page: "Page 3: Animal Cell Diagram", type: "choice",
+    prompt: "On the Animal Cell diagram, right next to the big round Nucleus are folded ribbons covered in tiny dots, and nearby is a stack of flattened pancake sacs with bubbles pinching off. Identify both!",
+    options: [
+      "Ribbons with dots = Rough ER | Pancake stack = Golgi Apparatus",
+      "Ribbons with dots = Chloroplast | Pancake stack = Cell Wall",
+      "Ribbons with dots = Lysosome | Pancake stack = Nucleus",
+      "Ribbons with dots = Vacuole | Pancake stack = Centrioles"
+    ],
+    answer: 0,
+    steps: [
+      "Step 1: The folded membranes hugging the nucleus covered with ribosome dots are the ROUGH ENDOPLASMIC RETICULUM (Rough ER) — makes & transports proteins.",
+      "Step 2: The pancake-like stack further out with little vesicles pinching off is the GOLGI APPARATUS — packages and ships proteins like a post office.",
+      "Step 3: And the tiny dots themselves are RIBOSOMES (protein builders)."
+    ]
+  },
+  {
+    id: 14, page: "Page 4: Plant Cell Diagram", type: "choice",
+    prompt: "Look at the Plant Cell diagram at the top of Page 4. What are the THREE distinguishing structures that Plant Cells have that Animal Cells do NOT?",
+    options: [
+      "Nucleus, Mitochondria, Ribosomes",
+      "Cell Wall, Chloroplasts, and a Large Central Vacuole",
+      "Centrioles, Lysosomes, and Cell Membrane",
+      "Cytoplasm, DNA, and Golgi Apparatus"
+    ],
+    answer: 1,
+    steps: [
+      "Step 1: Look at the outer thick box border -> CELL WALL (gives rigid rectangular shape).",
+      "Step 2: Look at the oval organelles with coin-like stacks inside -> CHLOROPLASTS (photosynthesis).",
+      "Step 3: Look at the giant water balloon taking up the middle of the cell -> LARGE CENTRAL VACUOLE."
+    ]
+  },
+  {
+    id: 15, page: "Page 4: Prokaryotic vs Eukaryotic", type: "choice",
+    prompt: "Fill in the Prokaryotic vs Eukaryotic table on Page 4: What is the #1 biggest difference between Prokaryotes and Eukaryotes?",
+    options: [
+      "Prokaryotes have NO nucleus and are small/simple (bacteria); Eukaryotes HAVE a nucleus and are larger/complex (plants, animals, fungi, protists)",
+      "Prokaryotes have chloroplasts; Eukaryotes do not have DNA",
+      "Prokaryotes are multicellular; Eukaryotes are always unicellular",
+      "Prokaryotes have mitochondria; Eukaryotes do not"
+    ],
+    answer: 0,
+    steps: [
+      "Step 1: Use the rhyme: PRO = NO nucleus! EU = DO have a nucleus!",
+      "Step 2: DNA row: Prokaryotes have free-floating DNA in cytoplasm; Eukaryotes have DNA inside a nucleus.",
+      "Step 3: Size & Organisms rows: Prokaryotes = small/simple bacteria; Eukaryotes = larger/complex plants, animals, fungi, protists."
+    ]
+  },
+  // Page 5: Cell Transport & Tonicity
+  {
+    id: 16, page: "Page 5: Cell Transport Diagram", type: "choice",
+    prompt: "Look at the Cell Transport diagram at the top of Page 5. The TOP two arrows move from HIGH to LOW concentration with NO ATP and are grouped by a bracket. What should you label the bracket?",
+    options: ["Active Transport", "Passive Transport (Simple Diffusion & Facilitated Diffusion)", "Endocytosis", "Photosynthesis"],
+    answer: 1,
+    steps: [
+      "Step 1: Top arrow: circles slip straight through the phospholipid bilayer from High → Low = SIMPLE DIFFUSION.",
+      "Step 2: Middle arrow: triangles pass through a protein channel from High → Low = FACILITATED DIFFUSION.",
+      "Step 3: Neither requires ATP energy, so the bracket linking both is labeled PASSIVE TRANSPORT!"
+    ]
+  },
+  {
+    id: 17, page: "Page 5: Cell Transport Diagram", type: "choice",
+    prompt: "Now look at the BOTTOM protein on Page 5 with the spiky 'ATP' burst next to it. Squares are moving from LOW concentration (left) to HIGH concentration (right). What type of transport is this?",
+    options: ["Simple Diffusion", "Osmosis", "Facilitated Diffusion", "Active Transport"],
+    answer: 3,
+    steps: [
+      "Step 1: Spot the giant clue on the diagram: ATP!",
+      "Step 2: Moving substances AGAINST the concentration gradient (from LOW → HIGH, like pushing a boulder uphill) requires energy.",
+      "Step 3: Label the bottom mechanism ACTIVE TRANSPORT."
+    ]
+  },
+  {
+    id: 18, page: "Page 5: Solution Tonicity Table", type: "choice",
+    prompt: "Fill in the HYPOTONIC column on Page 5: If a cell is placed in a HYPOTONIC solution, where is solute lower, which way does water move, and what happens to the cell?",
+    options: [
+      "Solute is LOWER outside → Water moves INTO the cell → Cell SWELLS (may burst/lyse)",
+      "Solute is HIGHER outside → Water moves OUT OF the cell → Cell SHRINKS",
+      "Solute is EQUAL → Water moves equally → Cell stays the SAME",
+      "Solute is LOWER outside → Water moves OUT OF the cell → Cell SHRINKS"
+    ],
+    answer: 0,
+    steps: [
+      "Step 1: Memory trick — HYPO sounds like HIPPO (big & swollen!).",
+      "Step 2: In a hypotonic solution, there is LESS solute outside (more water outside) and MORE solute inside the cell.",
+      "Step 3: Water follows solute → water rushes INTO the cell → the cell SWELLS up!"
+    ]
+  },
+  {
+    id: 19, page: "Page 5: Solution Tonicity Table", type: "choice",
+    prompt: "Now fill in the HYPERTONIC and ISOTONIC columns on Page 5. What happens to a cell in a HYPERTONIC (very salty) solution vs an ISOTONIC solution?",
+    options: [
+      "Hypertonic: cell swells | Isotonic: cell shrinks",
+      "Hypertonic: water leaves and cell SHRINKS | Isotonic: water moves equally and cell stays the SAME size",
+      "Hypertonic: cell stays the same | Isotonic: cell bursts",
+      "Both cause the cell to burst"
+    ],
+    answer: 1,
+    steps: [
+      "Step 1: HYPER = MORE solute outside the cell (like salty ocean water). Water moves OUT toward the higher solute, so the cell SHRINKS/SHRIVELS.",
+      "Step 2: ISO = EQUAL solute inside and outside. Water moves in and out at equal rates, so the cell stays the SAME size.",
+      "Step 3: That's why hospital IV bags use isotonic saline — so your red blood cells don't burst or shrivel!"
+    ]
+  },
+  // Page 6: Cellular Respiration & Photosynthesis Diagrams
+  {
+    id: 20, page: "Page 6: Cellular Respiration Diagram", type: "choice",
+    prompt: "Look at the Cellular Respiration diagram (Page 6 top). What are the 3 boxes from left to right, and which one produces the BIGGEST burst of ATP?",
+    options: [
+      "1. Calvin Cycle (Cytosol) → 2. Glycolysis → 3. Light Reactions (biggest ATP)",
+      "1. Glycolysis (Cytosol: 2 ATP) → 2. Krebs / Citric Acid Cycle (2 ATP) → 3. Electron Transport Chain & Oxidative Phosphorylation (32–34 ATP — BIGGEST!)",
+      "1. Photosynthesis → 2. Osmosis → 3. Fermentation (biggest ATP)",
+      "1. Electron Transport Chain → 2. Krebs Cycle → 3. Glycolysis (biggest ATP)"
+    ],
+    answer: 1,
+    steps: [
+      "Step 1: Left box (in Cytosol): Glucose → Pyruvate = GLYCOLYSIS (small ATP star = 2 ATP).",
+      "Step 2: Middle box (circle inside mitochondrion): KREBS / CITRIC ACID CYCLE (small ATP star = 2 ATP).",
+      "Step 3: Right box (receives NADH & FADH₂ electrons): ELECTRON TRANSPORT CHAIN AND OXIDATIVE PHOSPHORYLATION (huge ATP star = 32–34 ATP!)."
+    ]
+  },
+  {
+    id: 21, page: "Page 6: Photosynthesis Diagram", type: "choice",
+    prompt: "Look at the Photosynthesis diagram (Page 6 bottom). On the LEFT side (Light-Dependent Reactions in the thylakoid stack), what enters from the top oval and what exits from the bottom dark circle?",
+    options: [
+      "Enters: CO₂ | Exits: Glucose",
+      "Enters: H₂O (Water) + Sunlight | Exits: O₂ (Oxygen)",
+      "Enters: O₂ | Exits: H₂O",
+      "Enters: Glucose | Exits: ATP"
+    ],
+    answer: 1,
+    steps: [
+      "Step 1: Sunlight hits Photosystem II & I in the green thylakoid pancakes.",
+      "Step 2: WATER (H₂O) enters from the top oval and gets split to supply electrons.",
+      "Step 3: Splitting water releases OXYGEN (O₂) out the bottom dark circle — that's the oxygen we breathe! Meanwhile ATP & NADPH travel right to power the Calvin Cycle."
+    ]
+  },
+  {
+    id: 22, page: "Page 6: Photosynthesis Diagram", type: "choice",
+    prompt: "Now look at the RIGHT side of the Photosynthesis diagram (Calvin Cycle: RuBP → 2 PGA → PGAL). What gas enters at the top right oval, and what molecule fills the blank rectangle at the bottom?",
+    options: [
+      "Enters: O₂ | Bottom box: Water (H₂O)",
+      "Enters: CO₂ (Carbon Dioxide) | Bottom box: Glucose / Sugar (C₆H₁₂O₆)",
+      "Enters: H₂O | Bottom box: ATP",
+      "Enters: Nitrogen | Bottom box: Pyruvate"
+    ],
+    answer: 1,
+    steps: [
+      "Step 1: Carbon Dioxide (CO₂) enters the Calvin Cycle from the top right oval and attaches to RuBP.",
+      "Step 2: Using ATP and NADPH from the light reactions, the cycle builds PGAL (G3P).",
+      "Step 3: PGAL leaves the chloroplast to form GLUCOSE / SUGAR (the bottom blank rectangle), which plants also turn into starch, amino acids, and fatty acids!"
+    ]
+  },
+  // Page 7: Photosynthesis vs Respiration
+  {
+    id: 23, page: "Page 7: Photosynthesis vs Respiration", type: "choice",
+    prompt: "Fill in the EQUATION row on Page 7. Which pair of equations is 100% accurate?",
+    options: [
+      "Photosynthesis: 6CO₂ + 6H₂O + Light → C₆H₁₂O₆ + 6O₂  |  Respiration: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP",
+      "Photosynthesis: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O  |  Respiration: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂",
+      "Both equations have identical reactants and products",
+      "Photosynthesis produces ATP and CO₂; Respiration produces O₂ and Glucose"
+    ],
+    answer: 0,
+    steps: [
+      "Step 1: Notice they are exact mirrors! The PRODUCTS of photosynthesis (Glucose + O₂) become the REACTANTS of cellular respiration!",
+      "Step 2: And the PRODUCTS of cellular respiration (CO₂ + H₂O) become the REACTANTS of photosynthesis!",
+      "Step 3: Energy difference: Photosynthesis takes IN Sunlight; Cellular Respiration releases usable ATP."
+    ]
+  },
+  {
+    id: 24, page: "Page 7: Aerobic vs Anaerobic", type: "choice",
+    prompt: "Final walkthrough check (Vocab #49 & #50): When your muscle cells run out of oxygen during a hard sprint, they switch from Aerobic Respiration to Anaerobic Fermentation. How much ATP does fermentation yield per glucose?",
+    options: [
+      "36–38 ATP",
+      "Only 2 ATP (plus lactic acid in animals, or alcohol + CO₂ in yeast)",
+      "0 ATP",
+      "100 ATP"
+    ],
+    answer: 1,
+    steps: [
+      "Step 1: Aerobic = WITH oxygen (uses mitochondria → ~36–38 ATP).",
+      "Step 2: Anaerobic / Fermentation = WITHOUT oxygen (stays in cytoplasm after glycolysis → only 2 ATP).",
+      "Step 3: That's why aerobic respiration is ~18× more efficient — and why lactic acid builds up in your muscles when you sprint!"
+    ]
+  }
+];
+
+/* ============================================================================
+   TOPIC PRACTICE QUIZZES (6 UNITS)
+   ============================================================================ */
+const TOPIC_QUIZZES = [
+  {
+    id: "history",
+    title: "1. History & Characteristics of Life",
+    icon: "🦖",
+    desc: "Geologic time scale, eras/periods, hierarchy & characteristics of life",
+    questions: [
+      { q: "Which era is known as the 'Age of Dinosaurs' and includes the Triassic, Jurassic, and Cretaceous periods?", opts: ["Precambrian", "Paleozoic", "Mesozoic", "Cenozoic"], ans: 2, exp: "Mesozoic (245–65 MYA) includes Triassic, Jurassic, and Cretaceous — dinosaurs appeared in Triassic and went extinct at the end of Cretaceous." },
+      { q: "On the Geologic Time Scale, which period had the earliest abundant marine life with trilobites dominant?", opts: ["Cambrian", "Quaternary", "Jurassic", "Silurian"], ans: 0, exp: "Cambrian (590–500 MYA) is the first period of the Paleozoic Era, famous for trilobites and abundant marine life." },
+      { q: "Sweating on a hot day to keep body temperature around 98.6°F is an example of:", opts: ["Evolution", "Homeostasis", "Reproduction", "Photosynthesis"], ans: 1, exp: "Homeostasis is maintaining stable internal conditions despite changes outside the body." },
+      { q: "Which sequence correctly orders biological organization from SMALLEST to LARGEST?", opts: ["Organ → Tissue → Cell → Organelle", "Cell → Organ → Tissue → Organism", "Organelle → Cell → Tissue → Organ → Organ System", "Organism → Organ → Cell → Atom"], ans: 2, exp: "Smallest to largest: Atom → Molecule → Macromolecule → Organelle → Cell → Tissue → Organ → Organ System → Organism." },
+      { q: "During which Paleozoic period did the earliest terrestrial (land) plants and animals appear?", opts: ["Silurian", "Cambrian", "Cretaceous", "Tertiary"], ans: 0, exp: "According to Aiden's Geologic Time Scale chart, the Silurian period (430–400 MYA) shows 'Earliest terrestrial plants and animals'." },
+      { q: "The sum of all chemical reactions inside an organism that build up or break down molecules is called:", opts: ["Stimulus", "Metabolism", "Diffusion", "Growth"], ans: 1, exp: "Metabolism is the total of all chemical reactions occurring in a living organism." }
+    ]
+  },
+  {
+    id: "biochem",
+    title: "2. Macromolecules & Enzymes",
+    icon: "🧬",
+    desc: "Carbs, lipids, proteins, nucleic acids, monomers/polymers & enzyme action",
+    questions: [
+      { q: "All organic molecules found in living things must contain which element?", opts: ["Helium", "Carbon", "Iron", "Sodium"], ans: 1, exp: "Organic molecules are carbon-based compounds (containing carbon bonded to hydrogen)." },
+      { q: "Which macromolecule is built from amino acid monomers?", opts: ["Carbohydrate", "Lipid", "Protein", "Nucleic acid"], ans: 2, exp: "Amino acids are the monomers of proteins (polypeptides)." },
+      { q: "Starch, cellulose, and glycogen are all examples of:", opts: ["Polysaccharides (Carbohydrates)", "Nucleic acids", "Lipids", "Enzymes"], ans: 0, exp: "Starch, cellulose, and glycogen are complex carbohydrates (polysaccharides) made of glucose chains." },
+      { q: "How do enzymes speed up chemical reactions?", opts: ["By raising activation energy", "By lowering activation energy", "By turning into products", "By boiling the cell"], ans: 1, exp: "Enzymes act as biological catalysts by lowering the activation energy needed for a reaction to start." },
+      { q: "What happens to an enzyme after it catalyzes a reaction and releases products?", opts: ["It is destroyed", "It becomes part of the product", "It stays unchanged and can be reused", "It turns into a lipid"], ans: 2, exp: "Enzymes are NOT used up in reactions; they stay unchanged and work over and over again." },
+      { q: "Why does extreme heat stop an enzyme from working?", opts: ["It freezes the substrate", "It denatures the enzyme, changing the shape of its active site", "It adds too much oxygen", "It converts the enzyme into glucose"], ans: 1, exp: "High heat or extreme pH denatures (unfolds) the protein enzyme so the substrate no longer fits its active site." },
+      { q: "Which macromolecule stores genetic information and is built from nucleotides?", opts: ["Protein", "Carbohydrate", "Lipid", "Nucleic acid"], ans: 3, exp: "Nucleic acids (DNA and RNA) are polymers of nucleotides that store and transmit genetic info." }
+    ]
+  },
+  {
+    id: "cells",
+    title: "3. Cells & Organelles",
+    icon: "🔬",
+    desc: "Prokaryote vs eukaryote, animal vs plant cells & every organelle function",
+    questions: [
+      { q: "Which statement is TRUE about prokaryotic cells (like bacteria)?", opts: ["They have a nucleus and chloroplasts", "They lack a nucleus and membrane-bound organelles", "They are larger than eukaryotic cells", "They are only multicellular"], ans: 1, exp: "Prokaryotes ('PRO = NO') have NO nucleus and NO membrane-bound organelles — their DNA floats freely in the cytoplasm." },
+      { q: "Which 4 structures are found in BOTH prokaryotes AND eukaryotes?", opts: ["Nucleus, mitochondria, cell wall, DNA", "DNA, ribosomes, cytoplasm, cell membrane", "Chloroplasts, Golgi, lysosomes, ER", "Nucleus, vacuole, centrioles, DNA"], ans: 1, exp: "Every cell on Earth (prokaryotic and eukaryotic) has DNA, ribosomes, cytoplasm, and a cell membrane." },
+      { q: "Which organelle modifies, sorts, and packages proteins for shipping (the cell's 'post office')?", opts: ["Golgi apparatus", "Ribosome", "Lysosome", "Central vacuole"], ans: 0, exp: "The Golgi apparatus is the stack of flattened sacs that packages and ships proteins in vesicles." },
+      { q: "Which organelles are found in PLANT cells but NOT in animal cells?", opts: ["Mitochondria and ribosomes", "Nucleus and cell membrane", "Cell wall, chloroplasts, and a large central vacuole", "Centrioles and lysosomes"], ans: 2, exp: "Plant cells have a rigid cell wall, green chloroplasts, and one large central vacuole." },
+      { q: "Which organelle synthesizes (builds) proteins by linking amino acids together?", opts: ["Vacuole", "Ribosome", "Cell wall", "Smooth ER"], ans: 1, exp: "Ribosomes are the protein-building machines found free in the cytoplasm and on the Rough ER." },
+      { q: "Do plant cells contain mitochondria?", opts: ["No, they only have chloroplasts", "Yes! Plants need mitochondria to turn the glucose they make into ATP", "Only at night", "Only in the cell wall"], ans: 1, exp: "Common exam trap! Plant cells have BOTH chloroplasts (to make glucose) AND mitochondria (to break glucose down into ATP)." }
+    ]
+  },
+  {
+    id: "transport",
+    title: "4. Cell Transport & Tonicity",
+    icon: "💧",
+    desc: "Simple diffusion, facilitated diffusion, active transport & hypo/iso/hypertonic",
+    questions: [
+      { q: "Simple diffusion and facilitated diffusion are both forms of PASSIVE transport because they:", opts: ["Require ATP energy", "Move substances from High to Low concentration WITHOUT using ATP", "Move substances from Low to High concentration", "Only occur in plant cells"], ans: 1, exp: "Passive transport moves particles down the concentration gradient (High → Low) with zero ATP energy." },
+      { q: "How does FACILITATED diffusion differ from SIMPLE diffusion?", opts: ["Facilitated diffusion uses ATP", "Facilitated diffusion moves molecules through a membrane protein channel", "Facilitated diffusion moves from Low to High", "There is no difference"], ans: 1, exp: "Both are passive (High → Low, no ATP), but facilitated diffusion uses a transport/channel protein to help molecules cross." },
+      { q: "A membrane protein uses ATP to pump sodium ions from LOW concentration to HIGH concentration. This is:", opts: ["Simple diffusion", "Osmosis", "Facilitated diffusion", "Active transport"], ans: 3, exp: "Moving against the gradient (Low → High) using ATP energy is Active Transport." },
+      { q: "An animal cell is dropped into pure distilled water (a HYPOTONIC solution). What happens?", opts: ["Water rushes INTO the cell and it swells/may burst", "Water rushes OUT and it shrivels", "No water moves at all", "The cell builds a cell wall"], ans: 0, exp: "Hypotonic = lower solute outside, higher solute inside. Water flows INTO the cell, causing it to swell ('Hippo swells!')." },
+      { q: "A carrot stick placed in super salty water (HYPERTONIC solution) becomes limp and shrinks because:", opts: ["Salt enters and dissolves the nucleus", "Water moves OUT OF the plant cells toward the higher salt concentration", "Water rushes into the central vacuole", "It is in isotonic equilibrium"], ans: 1, exp: "In a hypertonic solution (more solute outside), water leaves the cell by osmosis, causing shrinking/wilting." },
+      { q: "In an ISOTONIC solution, what is true about water movement?", opts: ["Water only moves in", "Water only moves out", "Water stops moving completely", "Water moves in and out at equal rates (cell stays the same size)"], ans: 3, exp: "In isotonic solutions, solute concentration is equal inside and out, so water moves equally in both directions." }
+    ]
+  },
+  {
+    id: "energy",
+    title: "5. Photosynthesis & Respiration",
+    icon: "☀️",
+    desc: "Chloroplasts, mitochondria, equations, 3 steps of respiration & fermentation",
+    questions: [
+      { q: "What are the REACTANTS (inputs) of photosynthesis?", opts: ["Glucose and O₂", "CO₂, H₂O, and Sunlight", "ATP and Lactic acid", "Pyruvate and O₂"], ans: 1, exp: "6CO₂ + 6H₂O + Sunlight → C₆H₁₂O₆ + 6O₂. Reactants are on the LEFT side of the arrow." },
+      { q: "Where in the chloroplast do the Light-Dependent Reactions occur, and what gas do they release?", opts: ["Stroma; releases CO₂", "Thylakoids; releases O₂", "Mitochondria; releases H₂O", "Cytoplasm; releases Glucose"], ans: 1, exp: "Light-dependent reactions take place in the thylakoid membranes, splitting water (H₂O) and releasing oxygen (O₂)." },
+      { q: "Which step of photosynthesis takes in CO₂ and uses ATP & NADPH to build glucose (PGAL)?", opts: ["Glycolysis", "Krebs Cycle", "Calvin Cycle (Light-Independent Reactions) in the stroma", "Fermentation"], ans: 2, exp: "The Calvin Cycle occurs in the stroma, fixing CO₂ (RuBP → PGA → PGAL) to produce glucose." },
+      { q: "Which step of Cellular Respiration happens in the CYTOSOL and splits glucose into pyruvate?", opts: ["Glycolysis", "Krebs Cycle", "Electron Transport Chain", "Calvin Cycle"], ans: 0, exp: "Glycolysis takes place in the cytosol (outside the mitochondrion), splitting glucose into 2 pyruvate and making 2 ATP." },
+      { q: "Which stage of aerobic cellular respiration generates the MOST ATP (~32–34 ATP)?", opts: ["Glycolysis", "Krebs Cycle", "Electron Transport Chain & Oxidative Phosphorylation", "Lactic acid fermentation"], ans: 2, exp: "Using high-energy electrons carried by NADH and FADH₂, the Electron Transport Chain produces the huge ~32–34 ATP burst!" },
+      { q: "What is the key difference between AEROBIC and ANAEROBIC respiration?", opts: ["Aerobic requires O₂ and yields ~36–38 ATP; Anaerobic uses NO O₂ and yields only 2 ATP", "Anaerobic makes more ATP", "Aerobic happens only in plants", "Anaerobic occurs inside the nucleus"], ans: 0, exp: "Aerobic = with O₂ (~36–38 ATP). Anaerobic/fermentation = without O₂ (only 2 ATP + lactic acid or alcohol)." }
+    ]
+  },
+  {
+    id: "vocabquiz",
+    title: "6. Fall Final Vocab Drill",
+    icon: "📚",
+    desc: "Fast-paced matching practice inspired by your 40-question vocab exam section",
+    questions: [
+      { q: "An organism that makes its own food using sunlight (like plants and algae) is called a(n):", opts: ["Heterotroph", "Autotroph", "Prokaryote", "Polymer"], ans: 1, exp: "Autotroph ('auto' = self) makes its own food via photosynthesis." },
+      { q: "An organism that must eat other organisms to obtain food and energy is a(n):", opts: ["Autotroph", "Organelle", "Heterotroph", "Monomer"], ans: 2, exp: "Heterotroph ('hetero' = other) consumes other organisms for energy." },
+      { q: "Substances produced at the END of a chemical reaction (right side of the arrow) are called:", opts: ["Reactants", "Products", "Monomers", "Catalysts"], ans: 1, exp: "Reactants go IN (left); Products come OUT (right)." },
+      { q: "A group of similar cells working together to perform a specific job forms a:", opts: ["Organelle", "Tissue", "Organ system", "Macromolecule"], ans: 1, exp: "Cells → Tissue → Organ → Organ System → Organism." },
+      { q: "Any change in an organism's environment that triggers a reaction/response is a:", opts: ["Stimulus", "Homeostasis", "Metabolism", "Chemical bond"], ans: 0, exp: "A stimulus is an internal or external signal/change that causes an organism to respond." },
+      { q: "A single small building block molecule that joins with others to build a large polymer is a:", opts: ["Polymer", "Macromolecule", "Monomer", "Organelle"], ans: 2, exp: "Mono = one (monomer); Poly = many (polymer)." },
+      { q: "The simple sugar molecule (C₆H₁₂O₆) created in photosynthesis and broken down in respiration is:", opts: ["Glycerol", "Glucose", "DNA", "Cellulose"], ans: 1, exp: "Glucose (C₆H₁₂O₆) is the primary monosaccharide fuel molecule." }
+    ]
+  }
+];
+
+/* ============================================================================
+   FULL 30-QUESTION BIOLOGY A FINAL PRACTICE EXAM
+   ============================================================================ */
+const FINAL_EXAM = [
+  { unit: "History of Life", q: "Earth's Geologic Time Scale spans ~4.6 billion years. Which division accounts for nearly 88% of Earth's history before abundant marine fossils appeared?", opts: ["Paleozoic Era", "Mesozoic Era", "Cenozoic Era", "Precambrian"], ans: 3, exp: "Precambrian runs from ~4,600 MYA to 590 MYA — almost 88% of geologic time." },
+  { unit: "History of Life", q: "On your Geologic Time Scale chart, which group of organisms appeared EARLIEST?", opts: ["Earliest dinosaurs (Triassic)", "Earliest fishes (Ordovician)", "Earliest amphibians (Devonian)", "Earliest birds and mammals (Jurassic)"], ans: 1, exp: "Reading bottom to top: Ordovician (500–430 MYA, fishes) came long before Devonian (amphibians), Triassic (dinosaurs), and Jurassic (birds/mammals)." },
+  { unit: "History of Life", q: "During which Era did humans, mammoths, and modern placental mammals appear?", opts: ["Precambrian", "Paleozoic", "Mesozoic", "Cenozoic"], ans: 3, exp: "Cenozoic (65 MYA – Present) is the 'Age of Mammals', with humans appearing in the Quaternary period." },
+  { unit: "History of Life", q: "A plant bends its stem toward a sunny window. Sunlight is the _______, and bending is the _______.", opts: ["Homeostasis; metabolism", "Stimulus; response", "Product; reactant", "Evolution; growth"], ans: 1, exp: "Sunlight is an environmental change (stimulus) that causes the plant to react (response)." },
+  { unit: "History of Life", q: "What is the smallest level of biological organization that is officially considered ALIVE?", opts: ["Atom", "Macromolecule", "Organelle", "Cell"], ans: 3, exp: "The cell is the basic unit of life; atoms, molecules, and organelles are non-living components." },
+  { unit: "Macromolecules", q: "Which pair correctly matches a macromolecule with its monomer?", opts: ["Carbohydrate — Amino acid", "Protein — Monosaccharide", "Nucleic acid — Nucleotide", "Lipid — Polypeptide"], ans: 2, exp: "Nucleic acids (DNA/RNA) are made of nucleotide monomers. (Carbs = monosaccharide, Proteins = amino acid, Lipids = glycerol + fatty acids)." },
+  { unit: "Macromolecules", q: "A marathon runner eats a big bowl of pasta the night before a race mainly for which macromolecule and function?", opts: ["Carbohydrates for quick/accessible energy", "Nucleic acids for genetic storage", "Lipids for enzyme catalysis", "Proteins for photosynthesis"], ans: 0, exp: "Pasta is rich in starch (a complex carbohydrate), which breaks down into glucose for cellular energy." },
+  { unit: "Macromolecules", q: "Which macromolecule forms the waterproof phospholipid bilayer of cell membranes and provides long-term energy storage?", opts: ["Carbohydrate", "Lipid", "Protein", "Nucleic acid"], ans: 1, exp: "Lipids (including phospholipids, fats, oils, and waxes) build cell membranes and store long-term energy." },
+  { unit: "Macromolecules", q: "Which elements are found in ALL 4 organic macromolecules, and which one defines an 'organic' molecule?", opts: ["Carbon (C), Hydrogen (H), Oxygen (O) — Carbon defines organic", "Nitrogen and Phosphorus only", "Iron and Calcium", "Helium and Neon"], ans: 0, exp: "All organic molecules contain Carbon (bonded to Hydrogen). Carbs & Lipids = CHO; Proteins = CHON; Nucleic Acids = CHONP." },
+  { unit: "Enzymes", q: "Enzymes belong to which class of macromolecules?", opts: ["Carbohydrates", "Lipids", "Proteins", "Nucleic acids"], ans: 2, exp: "Enzymes are specialized proteins that act as biological catalysts." },
+  { unit: "Enzymes", q: "In an enzyme-catalyzed reaction, the specific region on the enzyme where the substrate fits like a lock and key is called the:", opts: ["Cell wall", "Active site", "Nucleolus", "Thylakoid"], ans: 1, exp: "The active site has a unique 3D shape complementary to its specific substrate." },
+  { unit: "Enzymes", q: "A stomach enzyme works best at pH 2. If it is placed in a beaker at pH 10, why does the reaction rate drop to zero?", opts: ["The enzyme multiplies too fast", "The enzyme denatures and its active site loses its shape", "The substrate turns into ATP", "Enzymes are unaffected by pH"], ans: 1, exp: "Extreme pH or temperature denatures the protein enzyme, ruining the active site shape." },
+  { unit: "Enzymes", q: "Which graph change correctly shows the effect of adding an enzyme to a chemical reaction?", opts: ["The activation energy hill becomes MUCH LOWER", "The activation energy hill becomes much higher", "The reactants disappear before starting", "No chemical bonds break"], ans: 0, exp: "Enzymes speed up reactions by lowering the activation energy barrier." },
+  { unit: "Cells & Organelles", q: "You view a mystery cell under a microscope. It is very small, has ribosomes and circular DNA, but has NO nucleus. What is it?", opts: ["Plant cell", "Animal cell", "Prokaryotic cell (bacterium)", "Fungus cell"], ans: 2, exp: "No nucleus + small + circular DNA + ribosomes = Prokaryote (bacteria)." },
+  { unit: "Cells & Organelles", q: "Which organelle is studded with ribosomes and helps fold and transport newly built proteins?", opts: ["Rough Endoplasmic Reticulum (Rough ER)", "Smooth ER", "Lysosome", "Chloroplast"], ans: 0, exp: "The Rough ER looks 'rough' because it is covered in protein-making ribosomes." },
+  { unit: "Cells & Organelles", q: "Which organelle contains digestive enzymes to break down worn-out cell parts and wastes in animal cells?", opts: ["Centriole", "Lysosome", "Ribosome", "Nucleolus"], ans: 1, exp: "Lysosomes are the 'cleanup crew' filled with digestive enzymes." },
+  { unit: "Cells & Organelles", q: "How do Animal and Plant cells compare in outer boundary and shape?", opts: ["Animal: cell wall, rectangular | Plant: membrane only, round", "Animal: cell membrane only, irregular/round | Plant: cell wall + membrane, rectangular/rigid", "Both have cell walls", "Neither has a cell membrane"], ans: 1, exp: "Animal cells have only a flexible cell membrane (irregular/round); Plant cells have a rigid cellulose cell wall around their cell membrane (box-like/rectangular)." },
+  { unit: "Cells & Organelles", q: "Which organelle is the 'control center' holding DNA in eukaryotic cells?", opts: ["Mitochondria", "Golgi apparatus", "Nucleus", "Cytoplasm"], ans: 2, exp: "The nucleus encloses and protects the cell's DNA." },
+  { unit: "Cell Transport", q: "Oxygen (O₂) slips directly through the phospholipid bilayer from high concentration in the lungs to low concentration in the blood without using ATP. This is:", opts: ["Active transport", "Simple diffusion", "Facilitated diffusion", "Fermentation"], ans: 1, exp: "Direct movement across the bilayer from High → Low without a protein or ATP is Simple Diffusion." },
+  { unit: "Cell Transport", q: "Glucose is too large to slip through the lipid bilayer directly, so it moves from High to Low concentration through a transport protein with NO energy required. This is:", opts: ["Simple diffusion", "Facilitated diffusion", "Active transport", "Plasmolysis"], ans: 1, exp: "Passive movement (High → Low, no ATP) helped by a channel/carrier protein is Facilitated Diffusion." },
+  { unit: "Cell Transport", q: "Which statement is ALWAYS true of Active Transport?", opts: ["Moves High → Low with no ATP", "Moves Low → High and requires ATP energy", "Only moves water molecules", "Does not use membrane proteins"], ans: 1, exp: "Active transport uses ATP energy to pump substances against the gradient (Low → High)." },
+  { unit: "Cell Transport", q: "A red blood cell (0.9% salt inside) is placed into a 5% salt solution. The solution is _______, so water will move _______ the cell.", opts: ["Hypotonic; into", "Isotonic; equally in and out of", "Hypertonic; out of", "Hypertonic; into"], ans: 2, exp: "5% salt outside is higher than 0.9% inside -> HYPERTONIC. Water moves OUT toward the higher solute, causing the cell to shrivel!" },
+  { unit: "Cell Transport", q: "Why doesn't a plant cell burst when placed in a hypotonic freshwater environment?", opts: ["Water cannot enter plant cells", "Its rigid cell wall pushes back and keeps it firm (turgid)", "Chloroplasts pump all water out", "Plant cells have no cell membrane"], ans: 1, exp: "Water enters the central vacuole, swelling the cell until it presses tightly against the rigid cell wall (turgor pressure) without bursting." },
+  { unit: "Photosynthesis & Respiration", q: "Which balanced chemical equation represents PHOTOSYNTHESIS?", opts: ["C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP", "6CO₂ + 6H₂O + Sunlight → C₆H₁₂O₆ + 6O₂", "6O₂ + 6H₂O → C₆H₁₂O₆ + 6CO₂", "C₆H₁₂O₆ → 2 Lactic acid + 2 ATP"], ans: 1, exp: "Photosynthesis uses carbon dioxide, water, and sunlight to produce glucose and oxygen." },
+  { unit: "Photosynthesis & Respiration", q: "In the chloroplast diagram, which two energy-carrying molecules travel from the Light-Dependent Reactions (thylakoids) to power the Calvin Cycle (stroma)?", opts: ["CO₂ and H₂O", "ATP and NADPH", "Glucose and O₂", "Pyruvate and FADH₂"], ans: 1, exp: "The light reactions charge up ATP and NADPH, which fuel the Calvin Cycle (and recycle back as ADP + Pi and NADP⁺)." },
+  { unit: "Photosynthesis & Respiration", q: "Where does the first stage of Cellular Respiration (Glycolysis: Glucose → Pyruvate) take place?", opts: ["Inside the chloroplast stroma", "In the cytosol (cytoplasm)", "Inside the nucleus", "In the cell wall"], ans: 1, exp: "Glycolysis always happens in the cytosol and produces 2 ATP without needing oxygen." },
+  { unit: "Photosynthesis & Respiration", q: "Which step of Cellular Respiration receives NADH and FADH₂ electrons and produces the vast majority (~32–34) of the cell's ATP?", opts: ["Glycolysis", "Krebs Cycle", "Electron Transport Chain & Oxidative Phosphorylation", "Alcoholic fermentation"], ans: 2, exp: "The Electron Transport Chain in the inner mitochondrial membrane generates ~32–34 ATP!" },
+  { unit: "Photosynthesis & Respiration", q: "How are the chloroplast and mitochondrion connected in the energy cycle?", opts: ["They have identical inputs and outputs", "The products of photosynthesis (glucose + O₂) are the reactants of cellular respiration, and vice versa", "Mitochondria make sunlight for chloroplasts", "Chloroplasts only work in animals"], ans: 1, exp: "Photosynthesis outputs Glucose + O₂ -> used by Respiration -> outputs CO₂ + H₂O -> used by Photosynthesis!" },
+  { unit: "Photosynthesis & Respiration", q: "After sprinting 400 meters, your leg muscles burn because your cells lacked oxygen and switched to:", opts: ["Aerobic respiration", "Photosynthesis", "Anaerobic respiration (lactic acid fermentation)", "Calvin Cycle"], ans: 2, exp: "Without enough O₂, animal muscle cells perform lactic acid fermentation (anaerobic), making 2 ATP + lactic acid." },
+  { unit: "Vocabulary", q: "Which pair of terms correctly matches a producer and a consumer?", opts: ["Producer = Heterotroph | Consumer = Autotroph", "Producer = Autotroph | Consumer = Heterotroph", "Producer = Prokaryote | Consumer = Eukaryote", "Producer = Monomer | Consumer = Polymer"], ans: 1, exp: "Autotrophs (plants/algae) are producers that make their own food; Heterotrophs (animals/fungi) are consumers that eat other organisms." }
+];
+
+/* ============================================================================
+   NAVIGATION & GLOBAL PROGRESS
+   ============================================================================ */
+function switchTab(tab) {
+  appState.activeTab = tab;
+  saveState();
+  renderTabs();
+}
+
+function renderTabs() {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+  const target = document.getElementById('tab-' + appState.activeTab);
+  if (target) target.classList.remove('hidden');
+
+  document.querySelectorAll('.nav-tab').forEach(btn => {
+    const isActive = btn.dataset.tab === appState.activeTab;
+    if (isActive) {
+      btn.className = 'nav-tab shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 bg-amber-400 text-slate-950 shadow-sm';
+    } else {
+      btn.className = 'nav-tab shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-slate-800/70 text-blue-100 hover:bg-blue-800/80';
+    }
+  });
+}
+
+function updateGlobalProgress() {
+  const unitScore = (appState.reviewedUnits.length / UNITS.length) * 25;
+  const wtScore = (appState.wtCompleted.length / WALKTHROUGH_STEPS.length) * 25;
+  const quizCompletedCount = Object.keys(appState.quizBestScores).length;
+  const quizScore = (quizCompletedCount / TOPIC_QUIZZES.length) * 25;
+  const vocabScore = (appState.vocabKnown.length / VOCAB_50.length) * 15;
+  const examScore = appState.examBest ? 10 : 0;
+  const total = Math.min(100, Math.round(unitScore + wtScore + quizScore + vocabScore + examScore));
+
+  const bar = document.getElementById('global-progress-bar');
+  const pct = document.getElementById('global-progress-pct');
+  if (bar) bar.style.width = total + '%';
+  if (pct) pct.textContent = total + '%';
+
+  const bestDisplay = document.getElementById('exam-best-display');
+  if (bestDisplay) {
+    bestDisplay.textContent = appState.examBest
+      ? `${appState.examBest.score}/${appState.examBest.total} (${Math.round(appState.examBest.score / appState.examBest.total * 100)}%)`
+      : '—';
+  }
+}
+
+/* ============================================================================
+   TAB 1: VISUAL LESSONS RENDERER
+   ============================================================================ */
+function selectUnit(id) {
+  appState.activeUnit = id;
+  saveState();
+  renderLessons();
+}
+
+function toggleUnitReviewed(id) {
+  const idx = appState.reviewedUnits.indexOf(id);
+  if (idx === -1) appState.reviewedUnits.push(id);
+  else appState.reviewedUnits.splice(idx, 1);
+  saveState();
+  renderLessons();
+}
+
+function renderLessons() {
+  const pillsEl = document.getElementById('unit-pills');
+  const badge = document.getElementById('lesson-count-badge');
+  if (badge) badge.textContent = `${appState.reviewedUnits.length} / ${UNITS.length} Units Reviewed`;
+
+  pillsEl.innerHTML = UNITS.map(u => {
+    const active = appState.activeUnit === u.id;
+    const done = appState.reviewedUnits.includes(u.id);
+    return `
+      <button onclick="selectUnit(${u.id})" class="text-left p-2.5 rounded-xl border-2 transition flex items-center justify-between gap-1.5 ${
+        active
+          ? 'bg-blue-950 text-white border-amber-400 shadow-sm'
+          : done
+            ? 'bg-emerald-50 text-emerald-950 border-emerald-300 hover:bg-emerald-100'
+            : 'bg-slate-50 text-slate-800 border-slate-200 hover:border-blue-300'
+      }">
+        <span class="text-xs font-extrabold truncate">${u.icon} ${u.short}</span>
+        ${done ? `<span class="text-[11px] shrink-0 ${active ? 'text-amber-400' : 'text-emerald-600'}">✓</span>` : ''}
+      </button>`;
+  }).join('');
+
+  document.getElementById('lesson-stage').innerHTML = getLessonHTML(appState.activeUnit);
+  if (appState.activeUnit === 4) {
+    renderTonicityVisual();
+  }
+}
+
+/* ============================================================================
+   TAB 2: STEP-BY-STEP WALKTHROUGH ENGINE
+   ============================================================================ */
+let wtCurrentSelection = null;
+let wtRevealed = false;
+
+function goToWalkthrough(idx) {
+  appState.wtIndex = idx;
+  wtCurrentSelection = null;
+  wtRevealed = false;
+  saveState();
+  renderWalkthrough();
+}
+
+function selectWtOption(optIdx) {
+  if (wtRevealed) return;
+  wtCurrentSelection = optIdx;
+  renderWalkthrough();
+}
+
+function checkWtAnswer() {
+  if (wtCurrentSelection === null) return;
+  wtRevealed = true;
+  const step = WALKTHROUGH_STEPS[appState.wtIndex];
+  if (!appState.wtCompleted.includes(step.id)) {
+    appState.wtCompleted.push(step.id);
+    saveState();
+  }
+  renderWalkthrough();
+}
+
+function renderWalkthrough() {
+  const step = WALKTHROUGH_STEPS[appState.wtIndex];
+  const pill = document.getElementById('wt-progress-pill');
+  if (pill) pill.textContent = `${appState.wtCompleted.length} / ${WALKTHROUGH_STEPS.length} Completed`;
+
+  const mapEl = document.getElementById('wt-step-map');
+  mapEl.innerHTML = WALKTHROUGH_STEPS.map((s, i) => {
+    const isCurrent = i === appState.wtIndex;
+    const isDone = appState.wtCompleted.includes(s.id);
+    return `
+      <button onclick="goToWalkthrough(${i})" class="w-8 h-8 rounded-lg text-xs font-extrabold transition border ${
+        isCurrent
+          ? 'bg-blue-900 text-amber-300 border-blue-950 scale-105 shadow-sm'
+          : isDone
+            ? 'bg-emerald-100 text-emerald-800 border-emerald-300 hover:bg-emerald-200'
+            : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200'
+      }" title="Step ${i + 1}: ${s.page}">${i + 1}</button>`;
+  }).join('');
+
+  const isCorrect = wtRevealed && wtCurrentSelection === step.answer;
+
+  const optionsHTML = step.options.map((opt, idx) => {
+    let cls = 'bg-slate-50 border-slate-200 hover:border-blue-400 text-slate-800';
+    let badge = String.fromCharCode(65 + idx);
+    if (!wtRevealed && wtCurrentSelection === idx) {
+      cls = 'bg-blue-50 border-blue-600 text-blue-950 ring-2 ring-blue-200';
+    } else if (wtRevealed) {
+      if (idx === step.answer) {
+        cls = 'bg-emerald-50 border-emerald-500 text-emerald-950 ring-2 ring-emerald-200';
+        badge = '✓';
+      } else if (idx === wtCurrentSelection && idx !== step.answer) {
+        cls = 'bg-red-50 border-red-400 text-red-950';
+        badge = '✕';
+      } else {
+        cls = 'bg-slate-50 border-slate-200 text-slate-400 opacity-75';
+      }
+    }
+    return `
+      <button onclick="selectWtOption(${idx})" class="w-full text-left p-3.5 rounded-xl border-2 transition flex items-start gap-3 ${cls}">
+        <span class="w-6 h-6 rounded-md shrink-0 flex items-center justify-center text-xs font-extrabold ${
+          wtRevealed && idx === step.answer ? 'bg-emerald-600 text-white' :
+          wtRevealed && idx === wtCurrentSelection ? 'bg-red-600 text-white' :
+          !wtRevealed && wtCurrentSelection === idx ? 'bg-blue-900 text-amber-300' : 'bg-slate-200 text-slate-700'
+        }">${badge}</span>
+        <span class="text-sm font-semibold leading-snug">${opt}</span>
+      </button>`;
+  }).join('');
+
+  const explanationHTML = wtRevealed ? `
+    <div class="mt-5 rounded-xl p-4 sm:p-5 border-2 animate-fade ${isCorrect ? 'bg-emerald-50 border-emerald-300' : 'bg-amber-50 border-amber-300'}">
+      <div class="font-extrabold text-sm flex items-center gap-2 ${isCorrect ? 'text-emerald-900' : 'text-amber-950'}">
+        <span>${isCorrect ? '🎉 Spot on, Aiden!' : '💡 Good try! Here is the step-by-step walkthrough:'}</span>
+      </div>
+      <div class="mt-3 space-y-2">
+        ${step.steps.map(st => `<div class="text-xs sm:text-sm text-slate-800 bg-white/80 rounded-lg p-2.5 border border-slate-200/80 font-medium">${st}</div>`).join('')}
+      </div>
+    </div>` : '';
+
+  document.getElementById('wt-card').innerHTML = `
+    <div class="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-md">Question ${appState.wtIndex + 1} of ${WALKTHROUGH_STEPS.length}</span>
+        <span class="text-xs sm:text-sm font-bold text-blue-200">${step.page}</span>
+      </div>
+      ${appState.wtCompleted.includes(step.id) ? '<span class="text-xs font-bold text-emerald-400">✓ Completed</span>' : ''}
+    </div>
+    <div class="p-5 sm:p-6">
+      <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug mb-4">${step.prompt}</h3>
+      <div class="space-y-2.5">${optionsHTML}</div>
+
+      ${explanationHTML}
+
+      <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <button onclick="goToWalkthrough(${Math.max(0, appState.wtIndex - 1)})" ${appState.wtIndex === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 text-slate-700 hover:bg-slate-100 disabled:opacity-40 transition">
+          ← Previous
+        </button>
+
+        <div class="flex gap-2">
+          ${!wtRevealed ? `
+            <button onclick="checkWtAnswer()" ${wtCurrentSelection === null ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-blue-900 hover:bg-blue-800 text-white disabled:opacity-40 shadow-sm transition">
+              Check Answer &amp; Reveal Walkthrough
+            </button>` : ''}
+          ${appState.wtIndex < WALKTHROUGH_STEPS.length - 1 ? `
+            <button onclick="goToWalkthrough(${appState.wtIndex + 1})" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-sm transition">
+              Next Question →
+            </button>` : `
+            <button onclick="switchTab('quizzes')" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition">
+              Go to Topic Practice Tests →
+            </button>`}
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ============================================================================
+   TAB 3: TOPIC PRACTICE TESTS ENGINE
+   ============================================================================ */
+let activeQuiz = null;
+let quizAnswers = {};
+let quizGraded = false;
+
+function renderQuizSelector() {
+  const grid = document.getElementById('quiz-selector-grid');
+  grid.innerHTML = TOPIC_QUIZZES.map(qz => {
+    const best = appState.quizBestScores[qz.id];
+    const isSelected = activeQuiz && activeQuiz.id === qz.id;
+    return `
+      <button onclick="startTopicQuiz('${qz.id}')" class="text-left p-4 rounded-xl border-2 transition flex flex-col justify-between ${
+        isSelected ? 'bg-blue-950 text-white border-amber-400 shadow-md' : 'bg-slate-50 hover:bg-blue-50/50 border-slate-200 hover:border-blue-400'
+      }">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xl">${qz.icon}</span>
+            ${best ? `<span class="text-xs font-extrabold px-2 py-0.5 rounded-full ${isSelected ? 'bg-amber-400 text-slate-950' : 'bg-emerald-100 text-emerald-800'}">Best: ${best.score}/${best.total}</span>` : `<span class="text-xs font-semibold ${isSelected ? 'text-blue-200' : 'text-slate-400'}">${qz.questions.length} Qs</span>`}
+          </div>
+          <div class="font-extrabold text-sm mt-2 ${isSelected ? 'text-white' : 'text-slate-900'}">${qz.title}</div>
+          <div class="text-xs mt-1 ${isSelected ? 'text-blue-200' : 'text-slate-600'}">${qz.desc}</div>
+        </div>
+      </button>`;
+  }).join('');
+}
+
+function startTopicQuiz(quizId) {
+  activeQuiz = TOPIC_QUIZZES.find(q => q.id === quizId);
+  quizAnswers = {};
+  quizGraded = false;
+  renderQuizSelector();
+  renderQuizArena();
+  document.getElementById('quiz-arena').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function pickQuizAns(qIdx, optIdx) {
+  if (quizGraded) return;
+  quizAnswers[qIdx] = optIdx;
+  renderQuizArena();
+}
+
+function gradeTopicQuiz() {
+  if (!activeQuiz) return;
+  quizGraded = true;
+  let score = 0;
+  activeQuiz.questions.forEach((q, i) => {
+    if (quizAnswers[i] === q.ans) score++;
+  });
+  const prev = appState.quizBestScores[activeQuiz.id];
+  if (!prev || score >= prev.score) {
+    appState.quizBestScores[activeQuiz.id] = { score, total: activeQuiz.questions.length };
+    saveState();
+  }
+  renderQuizSelector();
+  renderQuizArena();
+}
+
+function renderQuizArena() {
+  const arena = document.getElementById('quiz-arena');
+  if (!activeQuiz) {
+    arena.classList.add('hidden');
+    return;
+  }
+  arena.classList.remove('hidden');
+
+  const answeredCount = Object.keys(quizAnswers).length;
+  const total = activeQuiz.questions.length;
+  let score = 0;
+  if (quizGraded) {
+    activeQuiz.questions.forEach((q, i) => { if (quizAnswers[i] === q.ans) score++; });
+  }
+  const pct = Math.round((score / total) * 100);
+
+  arena.innerHTML = `
+    <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden animate-fade">
+      <div class="bg-slate-900 text-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <div class="text-xs uppercase tracking-wider text-amber-400 font-bold">Topic Practice Test</div>
+          <h3 class="text-lg font-extrabold">${activeQuiz.icon} ${activeQuiz.title}</h3>
+        </div>
+        <div class="text-xs font-bold bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-lg">
+          ${quizGraded ? `Score: ${score} / ${total} (${pct}%)` : `Answered: ${answeredCount} / ${total}`}
+        </div>
+      </div>
+
+      ${quizGraded ? `
+        <div class="p-4 sm:p-5 border-b ${pct >= 80 ? 'bg-emerald-50 border-emerald-200' : 'bg-amber-50 border-amber-200'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="text-lg font-extrabold ${pct >= 80 ? 'text-emerald-900' : 'text-amber-950'}">
+              ${pct >= 90 ? '🏆 Outstanding, Aiden!' : pct >= 75 ? '👏 Great work! Almost mastered!' : '💪 Good practice — review the explanations below and retry!'}
+            </div>
+            <div class="text-sm text-slate-700">You scored <strong>${score} out of ${total} (${pct}%)</strong>. Review every explanation below.</div>
+          </div>
+          <button onclick="startTopicQuiz('${activeQuiz.id}')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-blue-900 hover:bg-blue-800 text-white shrink-0">Retake Quiz</button>
+        </div>` : ''}
+
+      <div class="p-4 sm:p-6 space-y-6">
+        ${activeQuiz.questions.map((q, qi) => `
+          <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/50">
+            <div class="font-extrabold text-sm sm:text-base text-slate-900 mb-3">${qi + 1}. ${q.q}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${q.opts.map((o, oi) => {
+                let c = 'bg-white border-slate-200 hover:border-blue-400 text-slate-800';
+                if (!quizGraded && quizAnswers[qi] === oi) {
+                  c = 'bg-blue-50 border-blue-600 text-blue-950 ring-2 ring-blue-200';
+                } else if (quizGraded) {
+                  if (oi === q.ans) c = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-bold';
+                  else if (quizAnswers[qi] === oi) c = 'bg-red-50 border-red-400 text-red-900';
+                  else c = 'bg-white border-slate-200 text-slate-400';
+                }
+                return `
+                  <button onclick="pickQuizAns(${qi}, ${oi})" class="text-left p-3 rounded-lg border-2 text-xs sm:text-sm transition flex items-start gap-2 ${c}">
+                    <span class="font-extrabold shrink-0">${String.fromCharCode(65 + oi)}.</span>
+                    <span>${o}</span>
+                  </button>`;
+              }).join('')}
+            </div>
+            ${quizGraded ? `
+              <div class="mt-3 text-xs sm:text-sm p-3 rounded-lg border ${quizAnswers[qi] === q.ans ? 'bg-emerald-50 border-emerald-200 text-emerald-950' : 'bg-amber-50 border-amber-200 text-amber-950'}">
+                <strong>${quizAnswers[qi] === q.ans ? '✓ Correct!' : '✕ Review:'}</strong> ${q.exp}
+              </div>` : ''}
+          </div>
+        `).join('')}
+
+        ${!quizGraded ? `
+          <div class="flex justify-end pt-2">
+            <button onclick="gradeTopicQuiz()" class="px-6 py-3 rounded-xl font-extrabold text-sm bg-blue-900 hover:bg-blue-800 text-white shadow-md transition">
+              Grade Practice Test (${answeredCount}/${total} Answered)
+            </button>
+          </div>` : ''}
+      </div>
+    </div>`;
+}
+
+/* ============================================================================
+   TAB 4: FULL 30-QUESTION FINAL EXAM ENGINE
+   ============================================================================ */
+let examStarted = false;
+let examAnswers = {};
+let examGraded = false;
+
+function startFinalExam() {
+  examStarted = true;
+  examAnswers = {};
+  examGraded = false;
+  document.getElementById('exam-intro').classList.add('hidden');
+  document.getElementById('exam-runner').classList.remove('hidden');
+  renderExam();
+}
+
+function pickExamAns(qi, oi) {
+  if (examGraded) return;
+  examAnswers[qi] = oi;
+  renderExam();
+}
+
+function gradeFinalExam() {
+  const answered = Object.keys(examAnswers).length;
+  if (answered < FINAL_EXAM.length && !confirm(`You answered ${answered} of ${FINAL_EXAM.length} questions. Submit anyway?`)) {
+    return;
+  }
+  examGraded = true;
+  let score = 0;
+  FINAL_EXAM.forEach((q, i) => { if (examAnswers[i] === q.ans) score++; });
+  if (!appState.examBest || score >= appState.examBest.score) {
+    appState.examBest = { score, total: FINAL_EXAM.length };
+    saveState();
+  }
+  renderExam();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderExam() {
+  const runner = document.getElementById('exam-runner');
+  if (!examStarted) return;
+
+  const answered = Object.keys(examAnswers).length;
+  let score = 0;
+  const unitStats = {};
+
+  FINAL_EXAM.forEach((q, i) => {
+    if (!unitStats[q.unit]) unitStats[q.unit] = { correct: 0, total: 0 };
+    unitStats[q.unit].total++;
+    if (examAnswers[i] === q.ans) {
+      score++;
+      unitStats[q.unit].correct++;
+    }
+  });
+
+  const pct = Math.round((score / FINAL_EXAM.length) * 100);
+
+  let resultsBanner = '';
+  if (examGraded) {
+    const gradeLetter = pct >= 90 ? 'A' : pct >= 80 ? 'B' : pct >= 70 ? 'C' : pct >= 60 ? 'D' : 'Keep Studying!';
+    resultsBanner = `
+      <div class="bg-white rounded-2xl shadow-md border-2 ${pct >= 80 ? 'border-emerald-400' : 'border-amber-400'} p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full ${pct >= 80 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">Final Exam Graded</span>
+            <h3 class="text-2xl font-extrabold text-slate-900 mt-2">Aiden's Score: ${score} / ${FINAL_EXAM.length} (${pct}%) — Grade: ${gradeLetter}</h3>
+            <p class="text-sm text-slate-600 mt-1">Check your breakdown by unit below to see where you're already crushing it and what to review next!</p>
+          </div>
+          <button onclick="startFinalExam()" class="px-5 py-3 rounded-xl font-extrabold text-sm bg-blue-900 hover:bg-blue-800 text-white shrink-0">Retake Final Exam</button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mt-4">
+          ${Object.entries(unitStats).map(([u, st]) => {
+            const upct = Math.round((st.correct / st.total) * 100);
+            return `
+              <div class="p-3 rounded-xl border ${upct >= 80 ? 'bg-emerald-50 border-emerald-200' : 'bg-amber-50 border-amber-200'}">
+                <div class="text-[11px] font-bold text-slate-600 truncate">${u}</div>
+                <div class="text-base font-extrabold ${upct >= 80 ? 'text-emerald-800' : 'text-amber-900'} mt-0.5">${st.correct}/${st.total} (${upct}%)</div>
+              </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+  }
+
+  runner.innerHTML = `
+    <div class="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sticky top-[116px] sm:top-[110px] z-30 shadow-md">
+      <div>
+        <div class="text-xs uppercase tracking-wider text-amber-400 font-bold">Bio A Full Practice Final</div>
+        <div class="text-sm sm:text-base font-extrabold">${examGraded ? `Final Result: ${score}/${FINAL_EXAM.length} (${pct}%)` : `Progress: ${answered} of ${FINAL_EXAM.length} Answered`}</div>
+      </div>
+      <div class="flex items-center gap-2">
+        ${!examGraded ? `<button onclick="gradeFinalExam()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950 transition">Submit &amp; Grade Exam</button>` : ''}
+        <button onclick="examStarted=false;document.getElementById('exam-runner').classList.add('hidden');document.getElementById('exam-intro').classList.remove('hidden');" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200">Exit</button>
+      </div>
+    </div>
+
+    ${resultsBanner}
+
+    <div class="space-y-4">
+      ${FINAL_EXAM.map((q, qi) => `
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-blue-800 bg-blue-50 px-2.5 py-0.5 rounded-full">${q.unit}</span>
+            <span class="text-xs font-bold text-slate-400">Q${qi + 1} / ${FINAL_EXAM.length}</span>
+          </div>
+          <div class="font-extrabold text-sm sm:text-base text-slate-900 mb-3">${qi + 1}. ${q.q}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${q.opts.map((o, oi) => {
+              let c = 'bg-slate-50 border-slate-200 hover:border-blue-400 text-slate-800';
+              if (!examGraded && examAnswers[qi] === oi) {
+                c = 'bg-blue-50 border-blue-600 text-blue-950 ring-2 ring-blue-200 font-semibold';
+              } else if (examGraded) {
+                if (oi === q.ans) c = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-bold';
+                else if (examAnswers[qi] === oi) c = 'bg-red-50 border-red-400 text-red-900';
+                else c = 'bg-slate-50 border-slate-200 text-slate-400';
+              }
+              return `
+                <button onclick="pickExamAns(${qi}, ${oi})" class="text-left p-3 rounded-xl border-2 text-xs sm:text-sm transition flex items-start gap-2 ${c}">
+                  <span class="font-extrabold shrink-0">${String.fromCharCode(65 + oi)}.</span>
+                  <span>${o}</span>
+                </button>`;
+            }).join('')}
+          </div>
+          ${examGraded ? `
+            <div class="mt-3 p-3 rounded-xl text-xs sm:text-sm border ${examAnswers[qi] === q.ans ? 'bg-emerald-50 border-emerald-200 text-emerald-950' : 'bg-amber-50 border-amber-200 text-amber-950'}">
+              <strong>${examAnswers[qi] === q.ans ? '✓ Correct!' : '✕ Explanation:'}</strong> ${q.exp}
+            </div>` : ''}
+        </div>
+      `).join('')}
+    </div>
+
+    ${!examGraded ? `
+      <div class="flex justify-center pt-2">
+        <button onclick="gradeFinalExam()" class="px-8 py-4 rounded-2xl font-extrabold text-base bg-blue-900 hover:bg-blue-800 text-white shadow-lg transition">
+          🏁 Submit Full Practice Exam (${answered}/${FINAL_EXAM.length})
+        </button>
+      </div>` : ''}`;
+}
+
+/* ============================================================================
+   TAB 5: 50-TERM FLASHCARDS, MATCH DRILL & CHEAT SHEET
+   ============================================================================ */
+let fcDeck = [...VOCAB_50];
+let fcIndex = 0;
+let fcFlipped = false;
+let fcFilter = 'All';
+
+// Quick Match state
+let matchRoundTerms = [];
+let matchSelectedTerm = null;
+let matchSelectedDef = null;
+let matchSolved = [];
+let matchStreak = 0;
+
+function setVocabMode(mode) {
+  appState.vocabMode = mode;
+  saveState();
+  if (mode === 'match' && matchRoundTerms.length === 0) initMatchRound();
+  renderVocab();
+}
+
+function setFcFilter(cat) {
+  fcFilter = cat;
+  if (cat === 'All') fcDeck = [...VOCAB_50];
+  else if (cat === 'Learning') fcDeck = VOCAB_50.filter(v => !appState.vocabKnown.includes(v.num));
+  else fcDeck = VOCAB_50.filter(v => v.cat === cat);
+  if (fcDeck.length === 0) fcDeck = [...VOCAB_50];
+  fcIndex = 0;
+  fcFlipped = false;
+  renderVocab();
+}
+
+function shuffleFcDeck() {
+  for (let i = fcDeck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+  }
+  fcIndex = 0;
+  fcFlipped = false;
+  renderVocab();
+}
+
+function toggleFcFlip() {
+  fcFlipped = !fcFlipped;
+  const inner = document.getElementById('fc-inner');
+  if (inner) inner.classList.toggle('is-flipped', fcFlipped);
+}
+
+function stepFc(delta) {
+  fcIndex = (fcIndex + delta + fcDeck.length) % fcDeck.length;
+  fcFlipped = false;
+  renderVocab();
+}
+
+function markVocabKnown(num, known) {
+  const idx = appState.vocabKnown.indexOf(num);
+  if (known && idx === -1) appState.vocabKnown.push(num);
+  if (!known && idx !== -1) appState.vocabKnown.splice(idx, 1);
+  saveState();
+  stepFc(1);
+}
+
+function initMatchRound() {
+  const shuffled = [...VOCAB_50].sort(() => Math.random() - 0.5).slice(0, 6);
+  matchRoundTerms = shuffled;
+  matchSelectedTerm = null;
+  matchSelectedDef = null;
+  matchSolved = [];
+  window._matchDefOrder = [...shuffled].sort(() => Math.random() - 0.5);
+}
+
+function pickMatchTerm(num) {
+  if (matchSolved.includes(num)) return;
+  matchSelectedTerm = num;
+  tryResolveMatch();
+}
+
+function pickMatchDef(num) {
+  if (matchSolved.includes(num)) return;
+  matchSelectedDef = num;
+  tryResolveMatch();
+}
+
+function tryResolveMatch() {
+  if (matchSelectedTerm !== null && matchSelectedDef !== null) {
+    if (matchSelectedTerm === matchSelectedDef) {
+      matchSolved.push(matchSelectedTerm);
+      matchStreak++;
+      if (!appState.vocabKnown.includes(matchSelectedTerm)) {
+        appState.vocabKnown.push(matchSelectedTerm);
+        saveState();
+      }
+      matchSelectedTerm = null;
+      matchSelectedDef = null;
+    } else {
+      matchStreak = 0;
+      const errBox = document.getElementById('match-feedback');
+      if (errBox) {
+        errBox.textContent = "Not a match — check the wording and try again!";
+        errBox.className = "text-xs font-bold text-red-700 bg-red-50 border border-red-200 px-3 py-1.5 rounded-lg";
+      }
+      setTimeout(() => {
+        matchSelectedTerm = null;
+        matchSelectedDef = null;
+        renderVocab();
+      }, 450);
+      return;
+    }
+  }
+  renderVocab();
+}
+
+function renderVocab() {
+  ['cards', 'match', 'sheet'].forEach(m => {
+    const b = document.getElementById('vmode-' + m);
+    if (!b) return;
+    b.className = appState.vocabMode === m
+      ? 'px-3.5 py-2 rounded-lg text-xs font-extrabold transition bg-blue-900 text-amber-300 shadow-sm'
+      : 'px-3.5 py-2 rounded-lg text-xs font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200';
+  });
+
+  const stage = document.getElementById('vocab-stage');
+  const mode = appState.vocabMode;
+
+  if (mode === 'cards') {
+    const card = fcDeck[fcIndex] || VOCAB_50[0];
+    const isKnown = appState.vocabKnown.includes(card.num);
+    const cats = ['All', 'Learning', 'Life & History', 'Biochemistry', 'Cells', 'Transport', 'Energy'];
+
+    stage.innerHTML = `
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex flex-wrap gap-1.5">
+            ${cats.map(c => `
+              <button onclick="setFcFilter('${c}')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${
+                fcFilter === c ? 'bg-blue-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+              }">${c === 'Learning' ? `Still Learning (${50 - appState.vocabKnown.length})` : c}</button>
+            `).join('')}
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">Mastered: ${appState.vocabKnown.length}/50</span>
+            <button onclick="shuffleFcDeck()" class="text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 px-2.5 py-1 rounded-lg">🔀 Shuffle</button>
+          </div>
+        </div>
+
+        <!-- 3D Flip Card -->
+        <div class="max-w-xl mx-auto card-flip-perspective my-4">
+          <div id="fc-inner" onclick="toggleFcFlip()" class="card-flip-inner cursor-pointer min-h-[260px] sm:min-h-[280px] ${fcFlipped ? 'is-flipped' : ''}">
+            <!-- Front -->
+            <div class="card-face absolute inset-0 rounded-2xl bg-gradient-to-br from-slate-900 to-blue-900 text-white p-6 sm:p-8 flex flex-col justify-between shadow-lg border-2 border-amber-400">
+              <div class="flex items-center justify-between text-xs">
+                <span class="bg-amber-400 text-slate-950 font-extrabold px-2.5 py-0.5 rounded-full">Vocab #${card.num} • ${card.cat}</span>
+                <span class="text-blue-200 font-bold">Card ${fcIndex + 1} / ${fcDeck.length}</span>
+              </div>
+              <div class="text-center my-4">
+                <div class="text-2xl sm:text-3xl font-extrabold tracking-tight capitalize">${card.term}</div>
+                <div class="text-xs text-blue-200 mt-3">Tap card to flip for definition &amp; memory hook ↻</div>
+              </div>
+              <div class="flex justify-between items-center text-xs text-blue-200">
+                <span>${isKnown ? '✅ Marked as Known' : '📖 Still Learning'}</span>
+                <span>Click anywhere on card</span>
+              </div>
+            </div>
+
+            <!-- Back -->
+            <div class="card-face card-face-back absolute inset-0 rounded-2xl bg-white text-slate-900 p-6 sm:p-8 flex flex-col justify-between shadow-lg border-2 border-blue-900">
+              <div class="flex items-center justify-between text-xs">
+                <span class="bg-blue-100 text-blue-900 font-extrabold px-2.5 py-0.5 rounded-full capitalize">#${card.num}: ${card.term}</span>
+                <span class="text-slate-400 font-bold">Definition</span>
+              </div>
+              <div class="my-3 space-y-3">
+                <p class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">${card.def}</p>
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs sm:text-sm text-amber-950">
+                  <strong>💡 Memory Hook:</strong> ${card.hook}
+                </div>
+              </div>
+              <div class="text-center text-xs text-slate-400">Tap to flip back ↻</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="max-w-xl mx-auto flex flex-wrap items-center justify-between gap-2 mt-5">
+          <button onclick="stepFc(-1)" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800">← Prev</button>
+          <div class="flex gap-2">
+            <button onclick="markVocabKnown(${card.num}, false)" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-100 hover:bg-amber-200 text-amber-950">🔁 Still Learning</button>
+            <button onclick="markVocabKnown(${card.num}, true)" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white">✓ I Know This!</button>
+          </div>
+          <button onclick="stepFc(1)" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800">Next →</button>
+        </div>
+      </div>`;
+    return;
+  }
+
+  if (mode === 'match') {
+    if (matchRoundTerms.length === 0) initMatchRound();
+    const defs = window._matchDefOrder || matchRoundTerms;
+    const allSolved = matchSolved.length === matchRoundTerms.length;
+
+    stage.innerHTML = `
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">⚡ Fast Vocab Matching Drill</h3>
+            <p class="text-xs text-slate-600">Tap a vocab term on the left, then tap its matching definition on the right (just like the 40-term matching section on your final!).</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="match-feedback" class="text-xs font-extrabold bg-blue-50 text-blue-900 border border-blue-200 px-3 py-1.5 rounded-lg">🔥 Streak: ${matchStreak}</span>
+            <button onclick="initMatchRound();renderVocab();" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950">New 6 Terms ↻</button>
+          </div>
+        </div>
+
+        ${allSolved ? `
+          <div class="bg-emerald-50 border-2 border-emerald-300 rounded-xl p-5 text-center my-4">
+            <div class="text-xl font-extrabold text-emerald-900">🎉 Round Cleared! All 6 Matched!</div>
+            <p class="text-sm text-emerald-800 mt-1">Those 6 terms were added to your mastered flashcards.</p>
+            <button onclick="initMatchRound();renderVocab();" class="mt-3 px-5 py-2.5 rounded-xl font-extrabold text-sm bg-blue-900 hover:bg-blue-800 text-white">Play Next Round →</button>
+          </div>` : ''}
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="space-y-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Terms</div>
+            ${matchRoundTerms.map(t => {
+              const solved = matchSolved.includes(t.num);
+              const sel = matchSelectedTerm === t.num;
+              return `
+                <button onclick="pickMatchTerm(${t.num})" ${solved ? 'disabled' : ''} class="w-full text-left p-3.5 rounded-xl border-2 text-sm font-extrabold capitalize transition ${
+                  solved ? 'bg-emerald-50 border-emerald-300 text-emerald-700 opacity-60 line-through' :
+                  sel ? 'bg-blue-900 text-amber-300 border-blue-950 shadow-sm' :
+                  'bg-slate-50 border-slate-200 hover:border-blue-400 text-slate-900'
+                }">#${t.num}. ${t.term}</button>`;
+            }).join('')}
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Definitions</div>
+            ${defs.map(d => {
+              const solved = matchSolved.includes(d.num);
+              const sel = matchSelectedDef === d.num;
+              return `
+                <button onclick="pickMatchDef(${d.num})" ${solved ? 'disabled' : ''} class="w-full text-left p-3 rounded-xl border-2 text-xs sm:text-sm font-medium transition ${
+                  solved ? 'bg-emerald-50 border-emerald-300 text-emerald-700 opacity-60' :
+                  sel ? 'bg-amber-100 border-amber-500 text-amber-950 font-bold' :
+                  'bg-white border-slate-200 hover:border-amber-400 text-slate-800'
+                }">${d.def}</button>`;
+            }).join('')}
+          </div>
+        </div>
+      </div>`;
+    return;
+  }
+
+  // Cheat sheet table mode
+  stage.innerHTML = `
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+      <div class="flex flex-col
