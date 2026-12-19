@@ -15,10 +15,10 @@ Text formatting (all string fields):
 Fields:
 - type: "multiple_choice" if the question has answer choices, otherwise "grid_in" (the student types the answer).
 - choices: the choice texts without their letters, in order. Use [] for grid_in.
-- answer: the correct letter for multiple_choice; the exact value for grid_in (for example "83" or "3/2").
+- answer: for multiple_choice, the letter of the correct choice by position: A for the first choice, B for the second, and so on (ACT choices labeled F, G, H, J, K are A, B, C, D, E). For grid_in, the exact value (for example "83" or "3/2").
 - accept: for grid_in, every equivalent form the SAT would accept (for example ["3/2", "1.5"]); [] for multiple_choice.
 - steps: 3 to 6 steps. Each step is one or two sentences and moves the solution forward; the last step states the answer.
-- whyWrong: for multiple_choice, one entry for each wrong choice: its letter and one sentence naming the specific mistake that leads a student to pick it. [] for grid_in.
+- whyWrong: for multiple_choice, one entry for each wrong choice: its letter (by position, as in answer) and one sentence naming the specific mistake that leads a student to pick it. [] for grid_in.
 - commonMistake: one sentence on the most common mistake on this question.
 - figure: if the question includes a figure, graph, diagram, or table, set needed to true and draw it in svg: a clean, accurate, self-contained SVG with a viewBox, no external references and no scripts, with every label, angle mark, value, and length from the question and nothing that gives away the answer. Otherwise needed is false and svg is "".
 - figure.page and figure.box: if the figure comes from an attached page, the 1-based page or image number and the figure's bounding box [x0, y0, x1, y1] as fractions (0 to 1) of its width and height, measured from the top-left corner. Otherwise 0 and [0, 0, 0, 0].`;
@@ -69,9 +69,13 @@ function domainList(info) {
     .join(' | ');
 }
 
-function notesLine(job) {
+// forNew: these questions are new, so instructions about which uploaded questions to use don't apply.
+function notesLine(job, forNew = false) {
   const notes = String(job.aiNotes || '').trim();
-  return notes ? `\nTutor's instructions (follow them unless they conflict with the rules above): ${notes}` : '';
+  if (!notes) return '';
+  return forNew
+    ? `\nTutor's instructions (follow what applies to writing new questions; ignore anything about which uploaded questions or pages to use): ${notes}`
+    : `\nTutor's instructions (follow them unless they conflict with the rules above): ${notes}`;
 }
 
 // job.sections: the request's sections ([{ name }]); the older job.sectionName still works.
@@ -87,9 +91,10 @@ export function walkthroughPrompt(job) {
 ${infos.map((info) => `  - exam "${info.exam}", section "${info.section}": ${domainList(info)}`).join('\n')}`;
   }
   return `A tutor uploaded the attached homework pages for a student. Turn every question on them into a homework item.
-First, in "inventory", list the label of every question you can see, in order: its printed number or Question ID (for example "12" or "6d99b141"). Include every question, even one that is partly hard to read. Every label must be unique: if numbers repeat (for example, two modules that both start at 1), add the section or module, like "Math 1" and "Reading 1".
+First, in "inventory", list the label of every question you can see, in order: its printed number or Question ID (for example "12" or "6d99b141"). Include every question, even one that is partly hard to read. If the tutor's instructions below say which questions to use (for example, certain pages, a section, a passage, or question numbers) or that an upload is an answer key, follow them: list and write only the questions they ask for, and use an answer key only to confirm answers. Every label must be unique: if numbers repeat (for example, two modules that both start at 1), add the section or module, like "Math 1" and "Reading 1".
 Then write exactly one item in "questions" for each inventory entry, in the same order, with id set to that label.
 - Copy each question's text and answer choices faithfully; the student reads them on the page.
+- The student sees one item at a time, so each item must stand on its own. When questions share a passage, table, or graph, put the passage text first (for an English test, the paragraph with the underlined part; otherwise the whole passage), then a blank line, then the question. Redraw any table or graph the question needs as that item's figure.
 ${sectionText}
 - Then solve each question yourself and fill in answer, accept, steps, whyWrong, commonMistake, and figure.${notesLine(job)}`;
 }
@@ -117,7 +122,7 @@ Rules:
 - For multiple_choice, build each wrong choice from a specific, realistic student mistake.
 - Every figure must match its text exactly: labels, values, and plotted points.
 - Use varied, realistic contexts. Do not copy or lightly reword official test questions.
-- Set exam "${info.exam}" and section "${info.section}". In "inventory" list "q1" to "q${n}"; use those as the ids.${notesLine(job)}`;
+- Set exam "${info.exam}" and section "${info.section}". In "inventory" list "q1" to "q${n}"; use those as the ids.${notesLine(job, true)}`;
 }
 
 export function missingPrompt(labels) {
@@ -141,9 +146,9 @@ Return the complete corrected JSON with every item, fixing only what is needed.`
 
 export const SYSTEM_CHECKER = `You check SAT and ACT homework before a tutor sends it to a student. You get questions without their answer key. Solve each one independently and carefully. Report any problem you notice: a question that is ambiguous, has no correct answer or more than one, is missing information, or whose figure does not match the text.`;
 
-export const CHECK_WALK = `Solve every question below. The original pages are attached; use them for figures and to read each question exactly. For multiple_choice, answer with the letter; for grid_in, give the exact value. Set problem to "" when the question is fine.`;
+export const CHECK_WALK = `Solve every question below. The original pages are attached; use them for figures and to read each question exactly. For multiple_choice, answer with the letter of the choice by position (A, B, C, D, or E, in the order the choices are listed below); for grid_in, give the exact value. Set problem to "" when the question is fine.`;
 
-export const CHECK_GEN = `Solve every question below. Figures are given as SVG markup in figureSvg. For multiple_choice, answer with the letter; for grid_in, give the exact value. Set problem to "" when the question is fine.`;
+export const CHECK_GEN = `Solve every question below. Figures are given as SVG markup in figureSvg. For multiple_choice, answer with the letter of the choice by position (A, B, C, D, or E, in the order the choices are listed below); for grid_in, give the exact value. Set problem to "" when the question is fine.`;
 
 export const CHECK_SCHEMA = {
   type: 'object',

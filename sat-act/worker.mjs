@@ -22,7 +22,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { buildPage, loadBrand, checkQuestions } from './build-page.mjs';
+import { buildPage, loadBrand, checkQuestions, positionLetter } from './build-page.mjs';
 import { callGemini, callClaude, geminiUploadFile, costOf, providerOf } from './lib/models.mjs';
 import * as P from './lib/prompts.mjs';
 import { sectionInfo } from './lib/taxonomy.mjs';
@@ -294,7 +294,8 @@ async function fetchBank(job, p) {
 
 // ---------------------------------------------------------------- checker
 
-const letterOf = (v) => { const m = String(v ?? '').toUpperCase().replace(/CHOICE/g, '').match(/[A-E]/); return m ? m[0] : null; };
+// The checker's letter by position (ACT's F, G, H, J, K count as A, B, C, D, E).
+const letterOf = (v) => positionLetter(v) || null;
 function numberOf(v) {
   let s = String(v ?? '').trim().replace(/\\\(|\\\)|\\\[|\\\]|\$/g, '').replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, '$1/$2');
   s = s.replace(/\\left|\\right|\\,|\s|,/g, '').replace(/\^\{?\\circ\}?|\\circ|°/g, '').replace(/[()]/g, '').replace(/\u2212/g, '-');
@@ -336,7 +337,14 @@ async function checkAnswers(final, files, usage) {
     { kind: 'generate', questions: final.filter((q) => q.origin === 'new') },
   ].filter((g) => g.questions.length);
   if (!groups.length) return { ran: false, reason: 'not needed for bank questions', flags: [] };
-  const replies = await Promise.all(groups.map((g) => askChecker(g.kind, g.questions, files, usage)));
+  const replies = await Promise.all(groups.map(async (g) => {
+    const reply = await askChecker(g.kind, g.questions, files, usage);
+    if (reply.ok || g.kind !== 'walkthrough' || !files.length) return reply;
+    // Long PDFs can be too big to attach; then check the written-out questions on their own.
+    log(`  checker could not take the uploads (${reply.reason}); checking the written questions without them`);
+    const retry = await askChecker('generate', g.questions, [], usage);
+    return retry.ok ? { ...retry, note: 'The walkthrough answers were checked from the written-out questions, because the uploads were too large to send to the checker.' } : reply;
+  }));
   const pageNo = (q) => final.indexOf(q) + 1;
   const flags = [];
   const reasons = [];
@@ -360,7 +368,8 @@ async function checkAnswers(final, files, usage) {
   });
   if (!total) return { ran: false, reason: reasons.join('; '), flags: [] };
   flags.sort((a, b) => a.n - b.n);
-  return { ran: true, agree, total, flags };
+  const note = replies.map((r) => r.note).filter(Boolean).join(' ');
+  return { ran: true, agree, total, flags, ...(note ? { note } : {}) };
 }
 
 // ---------------------------------------------------------------- build

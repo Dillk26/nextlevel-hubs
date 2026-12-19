@@ -72,6 +72,7 @@ const TAB_REQUESTS = 'Requests';
 const TAB_SUBMISSIONS = 'Submissions';
 const TAB_BANK = 'Question Bank';
 const TAB_TUTORS = 'Approved Tutors';
+const TAB_SAMPLES = 'Samples'; // filled by Samples.gs (optional), never by the form
 
 const TRACKING = ['Status', 'Assignment ID', 'Mode', 'Page URL', 'Model', 'Cost ($)', 'Build Time (s)', 'Questions', 'Checker', 'Sent To', 'Last Score', 'Last Submitted', 'Page Slug', 'Approval Token', 'Submit Token', 'Source File IDs'];
 const SUBMISSION_HEADERS = ['Submitted', 'Assignment ID', 'Student', 'Tutor', 'Section', 'Score', 'Percent', 'Answered', 'Time (min)', 'Missed', 'Guessed', 'Confused', 'Student Note', 'Attempt', 'Page URL', 'Details (JSON)'];
@@ -162,12 +163,18 @@ function checkSetup() {
 /* =============================== FORM SUBMIT =============================== */
 
 function onFormSubmit(e) {
-  const sheet = e.range.getSheet();
-  const row = e.range.getRow();
-  const nv = e.namedValues || {};
+  startRequest(e.range.getSheet(), e.range.getRow(), e.namedValues || {}, {});
+}
+
+// Starts one homework build from a row of answers (a form response, or a sample from Samples.gs).
+//   opts.title: page title instead of the one made from the answers
+//   opts.trusted: skip the Approved Tutors check (only for requests the owner starts from the editor)
+function startRequest(sheet, row, nv, opts) {
+  opts = opts || {};
   const val = (title) => getFirstVal(nv, [title]);
   const cols = ensureColumns(sheet, TRACKING);
   const set = (name, value) => sheet.getRange(row, cols[name]).setValue(value);
+  const stop = (status) => { set('Status', status); return status; };
 
   const tutorName = capitalize(val(F.TUTOR_NAME)) || 'Tutor';
   const tutorEmail = val(F.TUTOR_EMAIL).toLowerCase();
@@ -179,23 +186,21 @@ function onFormSubmit(e) {
 
   const approved = getApprovedTutors();
   const who = submitter || tutorEmail;
-  if (approved.length && approved.indexOf(who) === -1) {
-    set('Status', 'NOT STARTED: ' + who + ' is not on the Approved Tutors tab');
+  if (!opts.trusted && approved.length && approved.indexOf(who) === -1) {
     notifyReviewer('[SAT/ACT] Request from an unapproved email (' + who + ')',
       'A homework request for ' + studentName + ' was not started because ' + who + ' is not on the Approved Tutors tab. Add them there and resubmit if this is a tutor.');
-    return;
+    return stop('NOT STARTED: ' + who + ' is not on the Approved Tutors tab');
   }
-  if (!sectionNames.length) { set('Status', 'NOT STARTED: no test section picked (' + val(F.SECTION) + ')'); return; }
-  if (!modes.length) { set('Status', 'NOT STARTED: no homework type picked (' + val(F.MODE) + ')'); return; }
+  if (!sectionNames.length) return stop('NOT STARTED: no test section picked (' + val(F.SECTION) + ')');
+  if (!modes.length) return stop('NOT STARTED: no homework type picked (' + val(F.MODE) + ')');
 
   const joinedTopics = (nv[F.TOPICS] || []).join(', ');
   const sections = sectionNames.map((name) => ({ name: name, domains: SECTIONS[name].filter((d) => joinedTopics.indexOf(name + TOPIC_SEP + d) !== -1) }));
   const fileIds = [];
   extractDriveFileUrls(nv).forEach((u) => { const id = extractDriveFileId(u); if (id && fileIds.indexOf(id) === -1) fileIds.push(id); });
   if (modes.indexOf('walkthrough') !== -1 && !fileIds.length) {
-    set('Status', 'NOT STARTED: a walkthrough needs uploaded homework pages');
     notifyReviewer('[SAT/ACT] Walkthrough request without uploads (' + studentName + ')', 'The request for ' + studentName + ' asked for a walkthrough but had no uploaded pages.');
-    return;
+    return stop('NOT STARTED: a walkthrough needs uploaded homework pages');
   }
 
   const assignmentId = 'hw_' + randomId(12);
@@ -204,7 +209,7 @@ function onFormSubmit(e) {
   const submitToken = Utilities.getUuid();
   const walk = modes.indexOf('walkthrough') !== -1;
   const typeLabel = walk ? (modes.length > 1 ? 'Walkthrough + practice' : 'Homework walkthrough') : 'Practice set';
-  const title = sectionNames.join(' + ') + ' · ' + typeLabel + (sections.length === 1 && sections[0].domains.length ? ' · ' + sections[0].domains.join(', ') : '');
+  const title = opts.title || (sectionNames.join(' + ') + ' · ' + typeLabel + (sections.length === 1 && sections[0].domains.length ? ' · ' + sections[0].domains.join(', ') : ''));
 
   set('Assignment ID', assignmentId);
   set('Mode', modes.map((m) => MODE_NAMES[m]).join(' + '));
@@ -253,10 +258,10 @@ function onFormSubmit(e) {
     });
     const code = res.getResponseCode();
     if (code !== 204 && code !== 200) throw new Error('GitHub dispatch HTTP ' + code + ': ' + res.getContentText().slice(0, 300));
-    set('Status', 'BUILDING ON GITHUB...');
+    return stop('BUILDING ON GITHUB...');
   } catch (err) {
-    set('Status', 'DISPATCH ERROR: ' + err.message);
     notifyReviewer('[SAT/ACT] Could not start the build for ' + studentName, err.stack || err.message);
+    return stop('DISPATCH ERROR: ' + err.message);
   }
 }
 
@@ -375,8 +380,13 @@ function handleBuildResult(body) {
 
 function handleSubmission(body) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const req = ss.getSheetByName(TAB_REQUESTS) || ss.getSheets()[0];
-  const found = findRowBy(req, 'Assignment ID', String(body.assignmentId || ''));
+  let req = null;
+  let found = 0;
+  [ss.getSheetByName(TAB_REQUESTS) || ss.getSheets()[0], ss.getSheetByName(TAB_SAMPLES)].some((sh) => {
+    const r = sh ? findRowBy(sh, 'Assignment ID', String(body.assignmentId || '')) : 0;
+    if (r) { req = sh; found = r; }
+    return !!r;
+  });
   if (!found) return { ok: false, error: 'Unknown assignment' };
   const d = getRowObject(req, found);
   if (!body.token || d['Submit Token'] !== body.token) return { ok: false, error: 'Invalid submission token' };
@@ -517,12 +527,13 @@ function sendReviewEmail(x) {
       ? '<p style="margin:0 0 6px 0;font-size:13px;color:' + BRAND.red + ';"><b>Check these before sending:</b> the checker disagreed or noted a problem on ' + x.flags.length + ' question(s).</p>' +
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:12px;border:1px solid #e2e8f0;border-radius:8px;margin-bottom:14px;"><tr style="background:#f8fafc;"><td style="padding:6px 8px;"><b>#</b></td><td style="padding:6px 8px;"><b>Key</b></td><td style="padding:6px 8px;"><b>Checker</b></td><td style="padding:6px 8px;"><b>Note</b></td></tr>' + flagRows + '</table>'
       : '<p style="margin:0 0 12px 0;font-size:13px;color:' + BRAND.green + ';"><b>Answer check:</b> the checker agreed with all ' + b.checker.total + ' answers.</p>';
+  const checkerNote = b.checker && b.checker.note ? '<p style="margin:0 0 12px 0;font-size:12px;color:#64748b;">' + escapeHtml(b.checker.note) + '</p>' : '';
   const missingBlock = x.missing.length ? '<p style="margin:0 0 12px 0;font-size:13px;color:' + BRAND.red + ';"><b>Missing:</b> ' + escapeHtml(x.missing.join(', ')) + ' did not make it onto the page.</p>' : '';
   const stats = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;margin-bottom:16px;font-size:13px;"><tr>' +
     statCell('Questions', String(b.questionCount || 0)) + statCell('Cost', '$' + Number(b.costUsd || 0).toFixed(2)) + statCell('Build time', Number(b.durationSec || 0) + 's') + '</tr></table>';
   const htmlBody = emailShell('SAT/ACT Homework · ' + x.status, student + ' — ' + (d[F.SECTION] || ''),
     '<p style="margin:0 0 14px 0;font-size:14px;color:#475569;">Requested by <b>' + escapeHtml(capitalize(d[F.TUTOR_NAME])) + '</b> · ' + escapeHtml(d['Mode'] || '') + ' · ' + escapeHtml(b.modelUsed || '') + '</p>' +
-    stats + missingBlock + checkerBlock +
+    stats + missingBlock + checkerBlock + checkerNote +
     '<table role="presentation" cellpadding="0" cellspacing="0"><tr><td>' + emailButton(b.liveUrl, 'Preview homework →', BRAND.navy) + '</td><td style="padding-left:10px;">' + emailButton(x.approveUrl, 'Approve & Send', BRAND.green) + '</td></tr></table>' +
     '<p style="margin:14px 0 0 0;font-size:12px;color:#64748b;">The page goes live about a minute after this email. Emails left today: ' + MailApp.getRemainingDailyQuota() + '</p>');
   MailApp.sendEmail({ to: prop('REVIEW_EMAIL') || Session.getEffectiveUser().getEmail(), subject: '[SAT/ACT Review] ' + student + ' — ' + (d[F.SECTION] || '') + ' ($' + Number(b.costUsd || 0).toFixed(2) + ')', htmlBody: htmlBody, name: 'Next Level Homework Bot' });

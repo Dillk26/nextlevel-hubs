@@ -33,6 +33,12 @@ export function loadBrand(file = DEFAULT_BRAND) {
 }
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+// The ACT labels even-numbered questions F, G, H, J (K); the page always shows A–E by position.
+const ACT_LETTERS = { F: 'A', G: 'B', H: 'C', J: 'D', K: 'E' };
+export function positionLetter(v) {
+  const m = String(v ?? '').toUpperCase().replace(/CHOICE/g, ' ').match(/\b([A-HJK])\b/);
+  return m ? ACT_LETTERS[m[1]] || m[1] : '';
+}
 
 // Models sometimes write HTML line breaks or entities; the page expects plain text (plus <u> for underlines).
 const cleanText = (v) => String(v ?? '').replace(/<br\s*\/?>/gi, '\n').replace(/&nbsp;/g, ' ').replace(/\r\n?/g, '\n');
@@ -49,12 +55,13 @@ export function checkQuestions(input) {
     if (!q || typeof q !== 'object') { problems.push(`${where}: not an object`); return null; }
     const type = q.type === 'grid_in' ? 'grid_in' : 'multiple_choice';
     const choices = Array.isArray(q.choices) ? q.choices.map(cleanText) : [];
-    const answer = String(q.answer ?? '').trim();
+    let answer = String(q.answer ?? '').trim();
     if (!cleanText(q.stem).trim()) problems.push(`${where}: empty question text`);
     if (type === 'multiple_choice') {
       if (choices.length < 2) problems.push(`${where}: multiple choice needs at least 2 choices`);
-      const letter = answer.toUpperCase().replace(/^CHOICE\s*/, '').charAt(0);
+      const letter = positionLetter(answer);
       if (!LETTERS.slice(0, choices.length).includes(letter)) problems.push(`${where}: answer "${answer}" is not one of the choices`);
+      else answer = letter;
     } else if (!answer) {
       problems.push(`${where}: missing answer`);
     }
@@ -79,7 +86,7 @@ export function checkQuestions(input) {
       answer,
       accept: Array.isArray(q.accept) ? q.accept.map(String) : [],
       steps: Array.isArray(q.steps) ? q.steps.map(cleanText) : [],
-      whyWrong: Array.isArray(q.whyWrong) ? q.whyWrong.filter((w) => w && w.reason).map((w) => ({ choice: String(w.choice || ''), reason: cleanText(w.reason) })) : [],
+      whyWrong: Array.isArray(q.whyWrong) ? q.whyWrong.filter((w) => w && w.reason).map((w) => ({ choice: positionLetter(w.choice) || String(w.choice || ''), reason: cleanText(w.reason) })) : [],
       commonMistake: cleanText(q.commonMistake),
       figure,
     };
