@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import https from 'node:https';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 import Anthropic from '@anthropic-ai/sdk';
 import { jsonSchemaOutputFormat } from '@anthropic-ai/sdk/helpers/json-schema';
 import * as P from './prompts.mjs';
@@ -359,6 +360,21 @@ function checkerCall(writer, task, parsed) {
   return guardedCall(meta, () => callClaude({ name, model: config.checker.model, effort: config.checker.effort, system: P.SYSTEM_CHECKER, content, schema: P.CHECK_SCHEMA }));
 }
 
+// ---------- page images (for checking figures against the original) ----------
+function renderPages() {
+  if (DRY || !Array.isArray(config.renderPages) || !config.renderPages.length) return;
+  try {
+    const dir = path.join(outDir, 'pages');
+    fs.mkdirSync(dir, { recursive: true });
+    for (const key of config.renderPages) {
+      execFileSync('pdftoppm', ['-r', '80', '-png', path.join(here, config.packets[key].file), path.join(dir, key)], { stdio: 'ignore' });
+    }
+    log(`page images: ${fs.readdirSync(dir).length} saved`);
+  } catch (err) {
+    log(`page images skipped: ${err.message}`);
+  }
+}
+
 // ---------- main ----------
 async function main() {
   preflight();
@@ -381,6 +397,7 @@ async function main() {
     }
   }
 
+  renderPages();
   log(`finished | spent $${spent.toFixed(2)} of the $${config.budgetUsd} cap`);
   writeSummary(true);
 }

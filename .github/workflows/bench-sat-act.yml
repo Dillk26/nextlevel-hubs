@@ -40,7 +40,9 @@ jobs:
           [ -n "$GEMINI_API_KEY" ] || { echo "::error::The GEMINI_API_KEY repository secret is missing."; exit 1; }
 
       - name: Install
-        run: npm ci --no-audit --no-fund
+        run: |
+          npm ci --no-audit --no-fund
+          command -v pdftoppm || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils) || echo "pdftoppm unavailable; page images will be skipped"
 
       - name: Download the test PDFs from Google Drive
         run: node fetch-pdfs.mjs
