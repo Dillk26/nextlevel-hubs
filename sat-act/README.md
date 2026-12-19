@@ -4,13 +4,14 @@ Interactive SAT/ACT homework pages. The AI writes only the questions; every page
 
 ## How it works
 
-1. **A tutor fills out the form:** student, section, homework type, topics, difficulty, number of questions, and uploads for walkthroughs.
+1. **A tutor fills out the form:** student, one or more test sections, one or more homework types, topics, difficulty, number of questions, and uploads for walkthroughs.
 2. **The Apps Script starts a GitHub build** in about 3 seconds.
 3. **GitHub builds the page:**
-   - **Gemini 4 Neon writes the questions:** step-by-step explanations, why each wrong choice is wrong, and figures. The source depends on the homework type:
-     - *Walkthrough:* every question on the uploaded pages.
-     - *New questions:* written from the chosen topics.
+   - **Gemini 4 Neon writes the questions:** step-by-step explanations, why each wrong choice is wrong, and figures. Each homework type the tutor ticks adds questions, in this order:
+     - *Walkthrough:* every question on the uploaded pages, first.
      - *Bank:* approved questions from the bank, with no AI.
+     - *New questions:* written from the chosen topics.
+   - **How the number of questions is used:** it's the total of bank and new questions, split evenly across the chosen sections (10 over two sections is 5 each). With both bank and new ticked, about half come from the bank and Gemini writes the rest, plus any the bank is short. A walkthrough is always added in full on top. With a walkthrough and no topics picked, the practice questions follow the homework's own topics.
    - **Missing or broken questions are caught.** The writer first lists every question it sees. Any it skipped are requested again, and broken items go back for one fix.
    - **Claude Haiku 5.5 checks every answer** without seeing the key. Disagreements are flagged.
    - **The page is published** at `hw/<first-name>-<random code>/`.
@@ -39,7 +40,7 @@ Typical cost is about 20–50¢ for a 10-question homework, and bank sets cost $
 2. **Optional GitHub variables:** under Settings → Secrets and variables → Actions → Variables, set `SATACT_WRITER_MODEL` to switch the writer, for example `gemini-4-carbon` or `claude-opus-5-5`. The default is `gemini-4-neon`.
 3. **Sheet and script:** create a new Google Sheet, then go to Extensions → Apps Script and paste `apps-script/sat-act/Code.js` into `Code.gs`.
 4. **Script Properties:** add `GITHUB_TOKEN`, `GITHUB_OWNER` (`dillk26`), `GITHUB_REPO` (`nextlevel-hubs`) and `REVIEW_EMAIL`. `SITE_BASE` is optional and only needed for a custom domain.
-5. **Form:** run `setupSatActForm`. Open the form's edit link from the log and add a **File upload** question titled `Homework pages (photos or PDF)`.
+5. **Form:** run `setupSatActForm`. Open the form's edit link from the log and add a **File upload** question titled `Homework pages (photos or PDF)`. A form made before sections and types became multi-select needs one change: in the form editor, switch **Test Section** and **Homework Type** to **Checkboxes**.
 6. **Web app:** go to Deploy → New deployment → Web app, with Execute as **Me** and Who has access **Anyone**. Put the `/exec` URL in Script Properties as `WEB_APP_URL`. After any later code change, use Deploy → Manage deployments → Edit → New version.
 7. **Approved Tutors:** list tutor emails on that tab. Only these emails can start builds.
 8. **Check:** run `checkSetup` from the menu (SAT/ACT Homework → Check setup).
@@ -50,4 +51,4 @@ Typical cost is about 20–50¢ for a 10-question homework, and bank sets cost $
 node sat-act/worker.mjs --local job.json --fake writer-output.json --out /tmp/hw-test
 ```
 
-This builds a page from a saved writer output with no API calls. `node sat-act/build-page.mjs --help` shows how to build a single page by hand.
+This builds a page from a saved writer output with no API calls; add `--fake-bank bank.json` to stand in for the question bank. The job file takes `modes` (any of `walkthrough`, `bank`, `generate`) and `sections` (`[{ "name": "SAT Math", "domains": [] }]`). `node sat-act/build-page.mjs --help` shows how to build a single page by hand.

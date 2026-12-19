@@ -1177,7 +1177,11 @@
   var tStart = null, ticks = 0, sending = false;
 
   function tutorName() { return A.tutorFirstName || 'your tutor'; }
-  function sectionLabel(q) { return q.section || A.section || q.exam || A.exam || ''; }
+  // With SAT and ACT questions on one page, each label says which test it's from.
+  function sectionLabel(q) {
+    var s = q.section || A.section || '';
+    return (/&/.test(A.exam || '') && q.exam ? q.exam + ' ' : '') + (s || q.exam || A.exam || '');
+  }
 
   /* =====================================================================
      6. BRANDING (white-label)
