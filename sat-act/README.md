@@ -8,7 +8,7 @@ Interactive SAT/ACT homework pages. The AI writes only the questions; every page
 2. **The Apps Script starts a GitHub build** in about 3 seconds.
 3. **GitHub builds the page:**
    - **Gemini 4 Neon writes the questions:** step-by-step explanations, why each wrong choice is wrong, and figures. Each homework type the tutor ticks adds questions, in this order:
-     - *Walkthrough:* every question on the uploaded pages, first.
+     - *Walkthrough:* every question on the uploaded pages, first. For a long PDF such as a full practice test, the tutor can use **Instructions for the AI** to pick part of it, for example "Use only questions 1–10 of Math Module 1" or "Use only Passage I of the Science test".
      - *Bank:* approved questions from the bank, with no AI.
      - *New questions:* written from the chosen topics.
    - **How the number of questions is used:** it's the total of bank and new questions, split evenly across the chosen sections (10 over two sections is 5 each). With both bank and new ticked, about half come from the bank and Gemini writes the rest, plus any the bank is short. A walkthrough is always added in full on top. With a walkthrough and no topics picked, the practice questions follow the homework's own topics.
@@ -44,6 +44,10 @@ Typical cost is about 20–50¢ for a 10-question homework, and bank sets cost $
 6. **Web app:** go to Deploy → New deployment → Web app, with Execute as **Me** and Who has access **Anyone**. Put the `/exec` URL in Script Properties as `WEB_APP_URL`. After any later code change, use Deploy → Manage deployments → Edit → New version.
 7. **Approved Tutors:** list tutor emails on that tab. Only these emails can start builds.
 8. **Check:** run `checkSetup` from the menu (SAT/ACT Homework → Check setup).
+
+## Sample homework set (optional)
+
+`../apps-script/sat-act/Samples.js` builds 12 sample pages through the normal pipeline from PDFs in your Drive. They include walkthroughs of College Board and ACT practice questions, new AI questions, and mixes of both. In Apps Script, add it as a second script file named `Samples`. Run `previewSampleHomework` to check that the PDFs are found, then run `buildSampleHomework`. The requests go on a **Samples** tab, separate from real ones. Each sample sends a review email, and its link appears in the tab's **Page URL** column. The set costs about $4 in AI usage.
 
 ## Testing without the Sheet
 

@@ -9,9 +9,9 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: sat-act-publish
-  cancel-in-progress: false
+# No concurrency group: with one, GitHub keeps a single waiting build and cancels the rest, so requests
+# sent close together would be lost. Builds run side by side; each one only adds its own hw/<slug>/ folder,
+# and the publish step below rebases and retries when another build pushed first.
 
 jobs:
   build:
@@ -49,9 +49,9 @@ jobs:
           git add hw/
           MSG=$(node -e "console.log(JSON.parse(require('fs').readFileSync('.build_result.json','utf8')).commitMessage)")
           git commit -m "$MSG" || echo "Nothing to commit"
-          for i in 1 2 3 4; do
+          for i in 1 2 3 4 5 6 7 8; do
             git pull --rebase origin "${GITHUB_REF_NAME:-main}" && git push origin "HEAD:${GITHUB_REF_NAME:-main}" && touch .publish_ok && break
-            sleep $((i * 5))
+            sleep $((i * 3 + RANDOM % 8))
           done
 
       - name: Report back to the Sheet (always, so failures are emailed too)
