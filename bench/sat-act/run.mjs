@@ -29,6 +29,14 @@ const TASKS = [
   { id: 'gen-rw', kind: 'generate', packet: 'rw', prompt: P.GEN_RW },
 ];
 
+// Optional per-run overrides from run-request.json: { "tasks": ["walk-math"], "repeats": 2 }
+const request = (() => {
+  try { return JSON.parse(fs.readFileSync(path.join(here, 'run-request.json'), 'utf8')); } catch { return {}; }
+})();
+const SELECTED = TASKS.filter((t) => !Array.isArray(request.tasks) || request.tasks.includes(t.id));
+const REPEATS = Math.max(1, Math.min(5, Number(request.repeats) || 1));
+const suffix = (r) => (REPEATS > 1 ? `.r${r}` : '');
+
 // ---------- logging, budget, summary ----------
 const logLines = [];
 function log(msg) {
@@ -314,8 +322,8 @@ async function guardedCall(meta, fn) {
 }
 
 // ---------- writers ----------
-function writerCall(writer, task) {
-  const name = `${task.id}.${writer.id}`;
+function writerCall(writer, task, r = 1) {
+  const name = `${task.id}.${writer.id}${suffix(r)}`;
   const meta = { phase: 'writer', task: task.id, kind: task.kind, packet: task.packet, writer: writer.id, provider: writer.provider, model: writer.model, file: name };
   const data = pdfBase64(task.packet);
   if (writer.provider === 'gemini') {
@@ -342,8 +350,8 @@ function writerCall(writer, task) {
 }
 
 // ---------- checker (Haiku solves without the key) ----------
-function checkerCall(writer, task, parsed) {
-  const name = `check.${task.id}.${writer.id}`;
+function checkerCall(writer, task, parsed, r = 1) {
+  const name = `check.${task.id}.${writer.id}${suffix(r)}`;
   const meta = { phase: 'checker', task: task.id, kind: task.kind, packet: task.packet, writer: writer.id, provider: config.checker.provider, model: config.checker.model, file: name };
   const blind = parsed.questions.map((q) => ({
     id: q.id,
@@ -378,22 +386,24 @@ function renderPages() {
 // ---------- main ----------
 async function main() {
   preflight();
-  log(`run ${runId}${DRY ? ' (dry run)' : ''} | cap $${config.budgetUsd} | writers ${config.writers.map((w) => w.model).join(' vs ')} | checker ${config.checker.model}`);
+  log(`run ${runId}${DRY ? ' (dry run)' : ''} | tasks ${SELECTED.map((t) => t.id).join(',')} x${REPEATS} | cap $${config.budgetUsd} | writers ${config.writers.map((w) => w.model).join(' vs ')} | checker ${config.checker.model}`);
   writeSummary();
 
   // Each writer works through the four tasks in order; the two writers run side by side.
   const outputs = [];
   await Promise.all(config.writers.map(async (writer) => {
-    for (const task of TASKS) {
-      const parsed = await writerCall(writer, task);
-      outputs.push({ writer, task, parsed });
+    for (const task of SELECTED) {
+      for (let r = 1; r <= REPEATS; r++) {
+        const parsed = await writerCall(writer, task, r);
+        outputs.push({ writer, task, parsed, r });
+      }
     }
   }));
 
   // Blind answer checks, one at a time.
-  for (const { writer, task, parsed } of outputs) {
+  for (const { writer, task, parsed, r } of outputs) {
     if (DRY || (parsed && Array.isArray(parsed.questions) && parsed.questions.length)) {
-      await checkerCall(writer, task, DRY ? { questions: [{ id: 'x', type: 'grid_in', stem: 's', choices: [], figure: { needed: false, svg: '' } }] } : parsed);
+      await checkerCall(writer, task, DRY ? { questions: [{ id: 'x', type: 'grid_in', stem: 's', choices: [], figure: { needed: false, svg: '' } }] } : parsed, r);
     }
   }
 

@@ -1,5 +1,7 @@
 {
   "note": "Changing this file on the claude/friendly-lamport-qg7vpg branch starts a new test run on GitHub Actions.",
-  "run": 2,
-  "requested": "Gemini 4 Neon vs Claude Opus 5.5 on the two Drive packets, $14 cap"
+  "run": 3,
+  "requested": "Consistency check: repeat the Math walkthrough twice per model (run 1: Opus skipped 3 of 10 questions)",
+  "tasks": ["walk-math"],
+  "repeats": 2
 }
