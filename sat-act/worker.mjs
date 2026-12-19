@@ -43,10 +43,14 @@ const log = (msg) => console.log(`[${new Date().toISOString().slice(11, 19)}] ${
 
 // ---------------------------------------------------------------- job
 
+// The request comes from the event file GitHub writes on the runner (GITHUB_EVENT_PATH), so its private
+// codes never appear in the build log, which anyone can read on a public repository.
+// CLIENT_PAYLOAD (an environment variable) still works for local runs and older workflow files.
 function readJob() {
   if (opt('local')) return JSON.parse(fs.readFileSync(opt('local'), 'utf8'));
-  const raw = process.env.CLIENT_PAYLOAD || '{}';
-  const payload = JSON.parse(raw);
+  let payload = {};
+  if (process.env.CLIENT_PAYLOAD) payload = JSON.parse(process.env.CLIENT_PAYLOAD);
+  else if (process.env.GITHUB_EVENT_PATH && fs.existsSync(process.env.GITHUB_EVENT_PATH)) payload = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8')).client_payload || {};
   return payload.job || payload;
 }
 
@@ -206,7 +210,13 @@ function writerSession(job, files, usage) {
         fileParts = files.length ? await geminiFileParts(files) : [];
         history.push({ role: 'user', parts: [...fileParts, { text }] });
       } else history.push({ role: 'user', parts: [{ text }] });
-      res = await callGemini({ model: WRITER_MODEL, thinkingLevel: THINKING, system: P.SYSTEM_WRITER, contents: history, schema: P.WRITER_SCHEMA, log });
+      for (let attempt = 1; ; attempt++) {
+        res = await callGemini({ model: WRITER_MODEL, thinkingLevel: THINKING, system: P.SYSTEM_WRITER, contents: history, schema: P.WRITER_SCHEMA, log });
+        if (res.stop !== 'RECITATION' || attempt === 3) break;
+        // Gemini's recitation filter sometimes stops an answer that looks too close to published text; a fresh try usually passes.
+        usage.push({ role: 'writer', model: WRITER_MODEL, inputTokens: res.inputTokens, outputTokens: res.outputTokens, seconds: res.seconds, stop: res.stop });
+        log(`  writer ${WRITER_MODEL}: RECITATION after ${res.seconds.toFixed(0)}s (output too close to published text); trying again`);
+      }
       history.push({ role: 'model', parts: [{ text: res.text }] });
     } else {
       history.push({ role: 'user', content: history.length ? [{ type: 'text', text }] : [...claudeFileBlocks(files), { type: 'text', text }] });

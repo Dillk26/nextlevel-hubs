@@ -121,7 +121,7 @@ Rules:
 - Every question must have exactly one correct answer, and everything needed to solve it must be in the text or the figure. Double-check every answer.
 - For multiple_choice, build each wrong choice from a specific, realistic student mistake.
 - Every figure must match its text exactly: labels, values, and plotted points.
-- Use varied, realistic contexts. Do not copy or lightly reword official test questions.
+- Use varied, realistic contexts. Write every passage, table, and data set yourself: do not quote or closely paraphrase published articles, books, or test questions.
 - Set exam "${info.exam}" and section "${info.section}". In "inventory" list "q1" to "q${n}"; use those as the ids.${notesLine(job, true)}`;
 }
 
