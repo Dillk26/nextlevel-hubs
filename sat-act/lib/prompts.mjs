@@ -74,13 +74,23 @@ function notesLine(job) {
   return notes ? `\nTutor's instructions (follow them unless they conflict with the rules above): ${notes}` : '';
 }
 
+// job.sections: the request's sections ([{ name }]); the older job.sectionName still works.
 export function walkthroughPrompt(job) {
-  const info = sectionInfo(job.sectionName) || { exam: job.exam || 'SAT', section: job.sectionName || '', domains: {} };
+  const names = Array.isArray(job.sections) && job.sections.length ? job.sections.map((s) => s.name) : [job.sectionName];
+  const infos = names.map((n) => sectionInfo(n)).filter(Boolean);
+  let sectionText;
+  if (infos.length <= 1) {
+    const info = infos[0] || { exam: job.exam || 'SAT', section: job.sectionName || '', domains: {} };
+    sectionText = `- exam is "${info.exam}" and section is "${info.section}". Take domain, skill, and difficulty from a question's header if it shows them; otherwise choose the closest from: ${domainList(info) || 'the official section topics'}.`;
+  } else {
+    sectionText = `- The pages can include questions from any of these sections. Set each question's exam and section to the one it belongs to. Take domain, skill, and difficulty from a question's header if it shows them; otherwise choose the closest from that section's list:
+${infos.map((info) => `  - exam "${info.exam}", section "${info.section}": ${domainList(info)}`).join('\n')}`;
+  }
   return `A tutor uploaded the attached homework pages for a student. Turn every question on them into a homework item.
-First, in "inventory", list the label of every question you can see, in order: its printed number or Question ID (for example "12" or "6d99b141"). Include every question, even one that is partly hard to read.
+First, in "inventory", list the label of every question you can see, in order: its printed number or Question ID (for example "12" or "6d99b141"). Include every question, even one that is partly hard to read. Every label must be unique: if numbers repeat (for example, two modules that both start at 1), add the section or module, like "Math 1" and "Reading 1".
 Then write exactly one item in "questions" for each inventory entry, in the same order, with id set to that label.
 - Copy each question's text and answer choices faithfully; the student reads them on the page.
-- exam is "${info.exam}" and section is "${info.section}". Take domain, skill, and difficulty from a question's header if it shows them; otherwise choose the closest from: ${domainList(info) || 'the official section topics'}.
+${sectionText}
 - Then solve each question yourself and fill in answer, accept, steps, whyWrong, commonMistake, and figure.${notesLine(job)}`;
 }
 

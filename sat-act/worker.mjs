@@ -3,12 +3,20 @@
 //
 //   node sat-act/worker.mjs              build from CLIENT_PAYLOAD; writes hw/<slug>/index.html and .build_result.json
 //   node sat-act/worker.mjs --callback   posts .build_result.json back to the Apps Script web app
-//   node sat-act/worker.mjs --local job.json --fake writer.json [--out dir]
-//                                        offline test: no Apps Script, no API calls; the writer's JSON comes from a file
+//   node sat-act/worker.mjs --local job.json --fake writer.json [--fake-bank bank.json] [--out dir]
+//                                        offline test: no Apps Script, no API calls; every writer answer comes from
+//                                        writer.json and bank questions from bank.json
 //
-// Flow: get the questions (Gemini writes them from uploads or from a topic list, or they come from the
-// approved bank) -> make sure none were skipped and every one is valid -> Haiku solves each one blind and
-// disagreements are flagged for review -> the questions go into the fixed template -> one page per assignment.
+// A request has one or more sections (job.sections) and one or more homework types (job.modes):
+//   walkthrough  every question on the uploaded pages, first on the page
+//   bank         approved questions from the question bank (no AI)
+//   generate     new questions written by the AI
+// "count" is the number of bank + new questions, split evenly across the sections. With both bank and
+// new picked, about half come from the bank and the AI writes the rest (plus any the bank is short).
+//
+// Flow: get the questions -> make sure none were skipped and every one is valid -> Haiku solves the
+// walkthrough and new ones blind and disagreements are flagged for review -> the questions go into the
+// fixed template -> one page per assignment.
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -42,15 +50,77 @@ function readJob() {
   return payload.job || payload;
 }
 
+const MODES = ['walkthrough', 'bank', 'generate'];
+
+// Accepts the current shape ({ modes: [...], sections: [{ name, domains }] }) and the older
+// single-choice one ({ mode, sectionName, domains }).
+function normalizeJob(job) {
+  const modes = (Array.isArray(job.modes) && job.modes.length ? job.modes : job.mode ? [job.mode] : []).map(String);
+  const raw = Array.isArray(job.sections) && job.sections.length ? job.sections : job.sectionName ? [{ name: job.sectionName, domains: job.domains || [] }] : [];
+  const sections = raw.map((s) => (typeof s === 'string' ? { name: s, domains: [] } : { name: String(s.name || ''), domains: Array.isArray(s.domains) ? s.domains.map(String) : [] }));
+  return { ...job, modes, sections };
+}
+
 function checkJob(job) {
-  const need = ['assignmentId', 'slug', 'mode', 'sectionName'];
+  const need = ['assignmentId', 'slug'];
   if (!opt('local')) need.push('webAppUrl', 'token', 'sheetName', 'row', 'submitToken');
   const missing = need.filter((k) => job[k] === undefined || job[k] === null || job[k] === '');
   if (missing.length) throw new Error(`Job is missing: ${missing.join(', ')}`);
-  if (!['walkthrough', 'generate', 'bank'].includes(job.mode)) throw new Error(`Unknown mode "${job.mode}"`);
+  if (!job.modes.length) throw new Error('No homework type was picked.');
+  const badMode = job.modes.find((m) => !MODES.includes(m));
+  if (badMode) throw new Error(`Unknown homework type "${badMode}"`);
+  if (!job.sections.length) throw new Error('No test section was picked.');
+  const badSection = job.sections.find((s) => !sectionInfo(s.name));
+  if (badSection) throw new Error(`Unknown section "${badSection.name}"`);
   if (!/^[a-z0-9-]{3,60}$/.test(job.slug)) throw new Error(`Unsafe slug "${job.slug}"`);
-  if (!sectionInfo(job.sectionName)) throw new Error(`Unknown section "${job.sectionName}"`);
-  if (job.mode === 'walkthrough' && !(job.fileIds || []).length && !opt('local')) throw new Error('Walkthrough needs at least one uploaded file.');
+  if (job.modes.includes('walkthrough') && !(job.fileIds || []).length && !opt('local')) throw new Error('Walkthrough needs at least one uploaded file.');
+}
+
+// Splits n into k near-equal whole parts, larger parts first: 10 over 3 -> [4, 3, 3].
+function splitEvenly(n, k) {
+  const base = Math.floor(n / k);
+  return Array.from({ length: k }, (_, i) => base + (i < n % k ? 1 : 0));
+}
+
+// How many bank and new questions each section gets.
+function practicePlan(job) {
+  const wantNew = job.modes.includes('generate');
+  const wantBank = job.modes.includes('bank');
+  if (!wantNew && !wantBank) return [];
+  const total = Math.max(1, Math.min(30, Number(job.count) || 10));
+  const shares = splitEvenly(total, job.sections.length);
+  return job.sections
+    .map((s, i) => {
+      const bank = wantBank ? (wantNew ? Math.floor(shares[i] / 2) : shares[i]) : 0;
+      return { name: s.name, domains: [...s.domains], bank, fresh: shares[i] - bank, bankQuestions: [], newQuestions: [] };
+    })
+    .filter((p) => p.bank + p.fresh > 0);
+}
+
+// The request section a walkthrough question belongs to, from the exam and section the writer gave it.
+function sectionOf(job, q) {
+  const infos = job.sections.map((s) => sectionInfo(s.name));
+  if (infos.length === 1) return infos[0];
+  const exam = String(q.exam || '').toLowerCase();
+  const section = String(q.section || '').toLowerCase();
+  let best = infos[0];
+  let bestScore = -1;
+  for (const info of infos) {
+    const s = info.section.toLowerCase();
+    const score = (exam === info.exam.toLowerCase() ? 2 : 0) + (section && (section === s || section.includes(s) || s.includes(section)) ? 1 : 0);
+    if (score > bestScore) { best = info; bestScore = score; }
+  }
+  return best;
+}
+
+// With a walkthrough and no topics picked, practice questions follow the homework's own topics and skills.
+function walkthroughFocus(walk, name) {
+  const info = sectionInfo(name);
+  const mine = walk.filter((q) => q.exam === info.exam && q.section === info.section);
+  return {
+    domains: [...new Set(mine.map((q) => q.domain).filter((d) => info.domains[d] !== undefined))],
+    skills: [...new Set(mine.map((q) => q.skill).filter(Boolean))].slice(0, 8),
+  };
 }
 
 // ---------------------------------------------------------------- uploads (walkthrough)
@@ -120,7 +190,12 @@ function parseJson(text, who) {
 }
 
 // One conversation with the writer model; follow-up turns reuse the history so the model keeps its context.
+// In an offline test (--fake) every turn answers with the same saved writer output.
 function writerSession(job, files, usage) {
+  if (opt('fake')) {
+    const fake = JSON.parse(fs.readFileSync(opt('fake'), 'utf8'));
+    return async () => ({ inventory: (fake.inventory || []).map(String), questions: structuredClone(fake.questions || fake) });
+  }
   const provider = providerOf(WRITER_MODEL);
   const history = [];
   let fileParts = null;
@@ -148,14 +223,15 @@ function writerSession(job, files, usage) {
 
 const norm = (s) => String(s || '').trim().toLowerCase().replace(/^(question|q|#)\s*/i, '');
 
-async function writeQuestions(job, files, usage) {
+// kind "walkthrough": every question on the uploads. kind "generate": job.count new questions for job.sectionName.
+async function writeQuestions(kind, job, files, usage) {
   const turn = writerSession(job, files, usage);
-  const first = await turn(job.mode === 'walkthrough' ? P.walkthroughPrompt(job) : P.generatePrompt(job));
+  const first = await turn(kind === 'walkthrough' ? P.walkthroughPrompt(job) : P.generatePrompt(job));
   let inventory = first.inventory;
   let questions = first.questions;
   let missing = [];
 
-  if (job.mode === 'walkthrough') {
+  if (kind === 'walkthrough') {
     // Completeness: every question the writer saw must have an item.
     const missingOf = () => {
       const have = new Set(questions.map((q) => norm(q.id)));
@@ -165,8 +241,11 @@ async function writeQuestions(job, files, usage) {
     if (missing.length) {
       log(`  writer skipped ${missing.length} of ${inventory.length}: ${missing.join(', ')}; asking for them`);
       const more = await turn(P.missingPrompt(missing));
-      const byId = new Map([...questions, ...more.questions].map((q) => [norm(q.id), q]));
-      questions = inventory.map((label) => byId.get(norm(label))).filter(Boolean);
+      // Add only the requested items and keep the inventory's order; repeated labels are never merged.
+      const asked = new Set(missing.map(norm));
+      const order = new Map(inventory.map((label, i) => [norm(label), i]));
+      questions = [...questions, ...more.questions.filter((q) => asked.has(norm(q.id)))]
+        .sort((a, b) => (order.get(norm(a.id)) ?? Infinity) - (order.get(norm(b.id)) ?? Infinity));
       missing = missingOf();
     }
   } else {
@@ -196,13 +275,21 @@ async function writeQuestions(job, files, usage) {
 
 // ---------------------------------------------------------------- bank
 
-async function fetchBank(job) {
-  const url = `${job.webAppUrl}?action=getBank&sheet=${encodeURIComponent(job.sheetName)}&row=${encodeURIComponent(job.row)}&token=${encodeURIComponent(job.token)}`;
-  const res = await fetch(url, { redirect: 'follow' });
-  const body = await res.json().catch(() => ({}));
-  if (!body.ok) throw new Error(`Could not load bank questions: ${body.error || `HTTP ${res.status}`}`);
-  if (!Array.isArray(body.questions) || !body.questions.length) throw new Error('The question bank has no approved questions for these settings yet.');
-  return checkQuestions(body.questions);
+// Up to p.bank approved questions for one section; fewer (even none) when the bank doesn't have enough yet.
+async function fetchBank(job, p) {
+  let list;
+  if (opt('fake-bank')) {
+    const info = sectionInfo(p.name);
+    const all = JSON.parse(fs.readFileSync(opt('fake-bank'), 'utf8'));
+    list = (all.questions || all).filter((q) => q.exam === info.exam && q.section === info.section && (!p.domains.length || p.domains.includes(q.domain))).slice(0, p.bank);
+  } else {
+    const params = new URLSearchParams({ action: 'getBank', sheet: job.sheetName, row: String(job.row), token: job.token, section: p.name, count: String(p.bank), domains: p.domains.join('|') });
+    const res = await fetch(`${job.webAppUrl}?${params}`, { redirect: 'follow' });
+    const body = await res.json().catch(() => ({}));
+    if (!body.ok) throw new Error(`Could not load bank questions: ${body.error || `HTTP ${res.status}`}`);
+    list = Array.isArray(body.questions) ? body.questions.slice(0, p.bank) : [];
+  }
+  return list.length ? checkQuestions(list) : [];
 }
 
 // ---------------------------------------------------------------- checker
@@ -223,29 +310,57 @@ function sameAnswer(q, other) {
   return [q.answer, ...q.accept].map(numberOf).some((t) => t !== null && Math.abs(t - o) <= 1e-6 * Math.max(1, Math.abs(t)));
 }
 
-async function checkAnswers(job, questions, files, usage) {
+// The checker solves one group of questions blind. Returns its answers by id, or why it couldn't.
+async function askChecker(kind, questions, files, usage) {
   const blind = questions.map((q) => ({ id: q.id, type: q.type, stem: q.stem, choices: q.choices, figureSvg: q.figure && q.figure.needed ? q.figure.svg : '' }));
-  const content = job.mode === 'walkthrough' ? claudeFileBlocks(files) : [];
-  content.push({ type: 'text', text: `${job.mode === 'walkthrough' ? P.CHECK_WALK : P.CHECK_GEN}\n\nQUESTIONS:\n${JSON.stringify(blind, null, 1)}` });
+  const content = kind === 'walkthrough' ? claudeFileBlocks(files) : [];
+  content.push({ type: 'text', text: `${kind === 'walkthrough' ? P.CHECK_WALK : P.CHECK_GEN}\n\nQUESTIONS:\n${JSON.stringify(blind, null, 1)}` });
   try {
     const res = await callClaude({ model: CHECKER_MODEL, effort: 'high', system: P.SYSTEM_CHECKER, messages: [{ role: 'user', content }], schema: P.CHECK_SCHEMA });
     usage.push({ role: 'checker', model: CHECKER_MODEL, inputTokens: res.inputTokens, outputTokens: res.outputTokens, seconds: res.seconds, stop: res.stop });
-    log(`  checker ${CHECKER_MODEL}: ${res.stop} | ${res.seconds.toFixed(0)}s`);
-    if (!res.ok) return { ran: false, reason: `checker stopped early (${res.stop})`, flags: [] };
-    const answers = new Map(parseJson(res.text, 'The checker').answers.map((a) => [norm(a.id), a]));
-    const flags = [];
-    let agree = 0;
-    questions.forEach((q, i) => {
-      const a = answers.get(norm(q.id));
+    log(`  checker ${CHECKER_MODEL} (${kind}): ${res.stop} | ${res.seconds.toFixed(0)}s`);
+    if (!res.ok) return { ok: false, reason: `checker stopped early (${res.stop})` };
+    return { ok: true, answers: new Map(parseJson(res.text, 'The checker').answers.map((a) => [norm(a.id), a])) };
+  } catch (err) {
+    log(`  checker failed (${kind}): ${err.message}`);
+    return { ok: false, reason: err.message.slice(0, 200) };
+  }
+}
+
+// Haiku checks the walkthrough questions (against the uploads) and the new ones. Bank questions were
+// checked before they were approved. Flags carry page numbers, so the review email matches the page.
+async function checkAnswers(final, files, usage) {
+  if (opt('fake')) return { ran: false, reason: 'offline test', flags: [] };
+  const groups = [
+    { kind: 'walkthrough', questions: final.filter((q) => q.origin === 'walkthrough') },
+    { kind: 'generate', questions: final.filter((q) => q.origin === 'new') },
+  ].filter((g) => g.questions.length);
+  if (!groups.length) return { ran: false, reason: 'not needed for bank questions', flags: [] };
+  const replies = await Promise.all(groups.map((g) => askChecker(g.kind, g.questions, files, usage)));
+  const pageNo = (q) => final.indexOf(q) + 1;
+  const flags = [];
+  const reasons = [];
+  let agree = 0;
+  let total = 0;
+  groups.forEach((g, i) => {
+    const reply = replies[i];
+    if (!reply.ok) {
+      // Questions the checker never saw are flagged, so they get reviewed and never go into the bank unchecked.
+      reasons.push(reply.reason);
+      g.questions.forEach((q) => flags.push({ n: pageNo(q), id: q.id, writerAnswer: q.answer, checkerAnswer: '(not checked)', confidence: '', problem: `The answer check did not run: ${reply.reason}` }));
+      return;
+    }
+    total += g.questions.length;
+    g.questions.forEach((q) => {
+      const a = reply.answers.get(norm(q.id));
       const same = a ? sameAnswer(q, a.answer) : false;
       if (same) agree++;
-      if (!a || !same || a.problem) flags.push({ n: i + 1, id: q.id, writerAnswer: q.answer, checkerAnswer: a ? a.answer : '(no answer)', confidence: a ? a.confidence : '', problem: a ? a.problem : 'checker skipped this question' });
+      if (!a || !same || a.problem) flags.push({ n: pageNo(q), id: q.id, writerAnswer: q.answer, checkerAnswer: a ? a.answer : '(no answer)', confidence: a ? a.confidence : '', problem: a ? a.problem : 'checker skipped this question' });
     });
-    return { ran: true, agree, total: questions.length, flags };
-  } catch (err) {
-    log(`  checker failed: ${err.message}`);
-    return { ran: false, reason: err.message.slice(0, 200), flags: [] };
-  }
+  });
+  if (!total) return { ran: false, reason: reasons.join('; '), flags: [] };
+  flags.sort((a, b) => a.n - b.n);
+  return { ran: true, agree, total, flags };
 }
 
 // ---------------------------------------------------------------- build
@@ -258,38 +373,83 @@ function siteBase(job) {
 
 async function build() {
   const t0 = Date.now();
-  const job = readJob();
+  const job = normalizeJob(readJob());
   const usage = [];
   const base = { action: 'buildResult', sheetName: job.sheetName, row: job.row, token: job.token, webAppUrl: job.webAppUrl, assignmentId: job.assignmentId };
   try {
     checkJob(job);
-    const info = sectionInfo(job.sectionName);
-    log(`assignment ${job.assignmentId} | ${job.mode} | ${job.sectionName} | writer ${WRITER_MODEL} | checker ${CHECKER_MODEL}`);
+    const names = job.sections.map((s) => s.name);
+    log(`assignment ${job.assignmentId} | ${job.modes.join(' + ')} | ${names.join(', ')} | count ${job.count} | writer ${WRITER_MODEL} | checker ${CHECKER_MODEL}`);
 
     let files = [];
-    let written = { inventory: [], questions: [], missing: [] };
-    let checker = { ran: false, reason: 'not needed for bank questions', flags: [] };
+    let walk = [];
+    let inventory = [];
+    const missing = [];
 
-    if (job.mode === 'bank') {
-      written.questions = await fetchBank(job);
-    } else if (opt('fake')) {
-      const fake = JSON.parse(fs.readFileSync(opt('fake'), 'utf8'));
-      written = { inventory: fake.inventory || [], questions: checkQuestions(fake.questions || fake), missing: [] };
-      checker = { ran: false, reason: 'offline test', flags: [] };
-    } else {
-      if (job.mode === 'walkthrough') files = await fetchUploads(job);
-      written = await writeQuestions(job, files, usage);
-      checker = await checkAnswers(job, written.questions, files, usage);
+    // 1. Walkthrough: every question on the uploaded pages, tagged with the request section it belongs to.
+    if (job.modes.includes('walkthrough')) {
+      if (!opt('fake')) files = await fetchUploads(job);
+      const w = await writeQuestions('walkthrough', job, files, usage);
+      inventory = w.inventory;
+      missing.push(...w.missing);
+      walk = w.questions.map((q) => {
+        const info = sectionOf(job, q);
+        return { ...q, exam: info.exam, section: info.section, origin: 'walkthrough' };
+      });
     }
 
-    const questions = written.questions.map((q) => ({ ...q, exam: q.exam || info.exam, section: q.section || info.section }));
+    // 2. Practice: bank questions first, since a short bank means more new ones; then new ones, one writer per section.
+    const plan = practicePlan(job);
+    for (const p of plan) {
+      const focus = walk.length ? walkthroughFocus(walk, p.name) : { domains: [], skills: [] };
+      if (!p.domains.length) p.domains = focus.domains;
+      p.skills = String(job.skills || '').trim() || focus.skills.join('; ');
+      if (!p.bank) continue;
+      p.bankQuestions = await fetchBank(job, p);
+      const short = p.bank - p.bankQuestions.length;
+      log(`  bank ${p.name}: ${p.bankQuestions.length} of ${p.bank}`);
+      if (short > 0) {
+        if (job.modes.includes('generate')) p.fresh += short;
+        else missing.push(`${short} of ${p.bank} ${p.name} bank questions (the bank doesn't have enough approved ones yet)`);
+      }
+    }
+    await Promise.all(plan.filter((p) => p.fresh > 0).map(async (p) => {
+      const w = await writeQuestions('generate', { ...job, sectionName: p.name, domains: p.domains, skills: p.skills, count: p.fresh }, [], usage);
+      p.newQuestions = w.questions;
+      missing.push(...w.missing.map((m) => `${p.name}: ${m}`));
+    }));
+
+    // 3. Page order: the walkthrough, then each section's practice questions from easy to hard.
+    const RANK = { Easy: 0, Medium: 1, Hard: 2 };
+    const used = new Set(walk.map((q) => norm(q.id)));
+    const counter = { bank: 0, new: 0 };
+    const nextId = (kind) => {
+      let id;
+      do { id = `${kind}-${++counter[kind]}`; } while (used.has(norm(id)));
+      used.add(norm(id));
+      return id;
+    };
+    const practice = plan.flatMap((p) => {
+      const info = sectionInfo(p.name);
+      const fromBank = p.bankQuestions.map((q) => ({ ...q, id: nextId('bank'), origin: 'bank' }));
+      const fresh = p.newQuestions.map((q) => ({ ...q, id: nextId('new'), exam: info.exam, section: info.section, origin: 'new' }));
+      return [...fromBank, ...fresh].sort((a, b) => (RANK[a.difficulty] ?? 1) - (RANK[b.difficulty] ?? 1));
+    });
+    const final = [...walk, ...practice];
+    if (!final.length) throw new Error(job.modes.length === 1 && job.modes[0] === 'bank' ? 'The question bank has no approved questions for these settings yet.' : 'No questions were produced.');
+    const counts = { walkthrough: walk.length, bank: practice.filter((q) => q.origin === 'bank').length, new: practice.filter((q) => q.origin === 'new').length };
+
+    // 4. Answer check, then the page.
+    const checker = await checkAnswers(final, files, usage);
+    const questions = final.map(({ origin, ...q }) => q);
+    const infos = job.sections.map((s) => sectionInfo(s.name));
     const html = buildPage({
       brand: loadBrand(),
       assignment: {
         id: job.assignmentId,
-        title: job.title || `${info.exam} ${info.section} homework`,
-        exam: info.exam,
-        section: info.section,
+        title: job.title || `${names.join(' + ')} homework`,
+        exam: [...new Set(infos.map((i) => i.exam))].join(' & '),
+        section: infos.length === 1 ? infos[0].section : '',
         studentFirstName: job.studentFirstName || '',
         tutorFirstName: job.tutorFirstName || '',
         note: job.studentNote || '',
@@ -310,24 +470,25 @@ async function build() {
     const result = {
       ...base,
       ok: true,
-      mode: job.mode,
+      mode: job.modes.join('+'),
       liveUrl: `${siteBase(job)}/hw/${job.slug}/`,
       pagePath: rel,
-      modelUsed: job.mode === 'bank' ? 'question bank (no AI)' : `${WRITER_MODEL} (${THINKING}) + ${CHECKER_MODEL} check`,
+      modelUsed: counts.walkthrough + counts.new ? `${WRITER_MODEL} (${THINKING}) + ${CHECKER_MODEL} check${counts.bank ? ' + question bank' : ''}` : 'question bank (no AI)',
       inputTokens,
       outputTokens,
       costUsd: +costUsd.toFixed(4),
       durationSec: Math.round((Date.now() - t0) / 1000),
       questionCount: questions.length,
-      inventoryCount: written.inventory.length,
-      missing: written.missing,
+      questionSources: counts,
+      inventoryCount: inventory.length,
+      missing,
       checker,
-      // New questions go to the bank as "pending" until the homework is approved; uploaded ones never do.
-      bankQuestions: job.mode === 'generate' ? questions.map((q) => ({ ...q, model: WRITER_MODEL })) : [],
-      commitMessage: `SAT/ACT homework: ${job.studentFirstName || 'student'} - ${job.title || job.sectionName} (${job.assignmentId})`,
+      // New questions go to the bank as "pending" until the homework is approved; uploaded and bank ones never do.
+      bankQuestions: final.filter((q) => q.origin === 'new').map(({ origin, ...q }) => ({ ...q, model: WRITER_MODEL })),
+      commitMessage: `SAT/ACT homework: ${job.studentFirstName || 'student'} - ${job.title || names.join(' + ')} (${job.assignmentId})`,
     };
     fs.writeFileSync(opt('out') ? path.join(outRoot, '.build_result.json') : RESULT_FILE, JSON.stringify(result, null, 2));
-    log(`built ${rel}: ${questions.length} questions | missing ${written.missing.length} | checker ${checker.ran ? `${checker.agree}/${checker.total} agree` : `not run (${checker.reason})`} | $${costUsd.toFixed(3)}`);
+    log(`built ${rel}: ${questions.length} questions (walkthrough ${counts.walkthrough}, bank ${counts.bank}, new ${counts.new}) | missing ${missing.length} | checker ${checker.ran ? `${checker.agree}/${checker.total} agree` : `not run (${checker.reason})`} | $${costUsd.toFixed(3)}`);
   } catch (err) {
     const error = (err && err.message) || String(err);
     log(`BUILD FAILED: ${error}`);

@@ -5,6 +5,7 @@
  *
  * What it does
  *   1. Tutor submits the form -> this script sends the request to GitHub Actions (about 3 seconds).
+ *      Test Section and Homework Type are checkboxes, so one request can mix sections and types.
  *   2. GitHub: Gemini writes the questions, Claude Haiku checks every answer, the page is published.
  *   3. GitHub reports back -> you get a review email with the cost and any answers the checker disputes.
  *   4. You click Approve & Send -> the student gets the link, with the tutor CC'd.
@@ -18,10 +19,11 @@
  *        GITHUB_TOKEN  : GitHub token with Contents read/write on the repo (same kind as the tester uses)
  *        GITHUB_OWNER  : dillk26
  *        GITHUB_REPO   : nextlevel-hubs
- *        REVIEW_EMAIL  : khoubiandillon@gmail.com
+ *        REVIEW_EMAIL  : the email that gets the review email for each homework
  *        SITE_BASE     : (optional) e.g. https://hubs.nextleveleducate.com
  *   4. Run setupSatActForm once (approve the permissions). The Execution log prints the form links.
  *      Open the form's edit link and add a "File upload" question titled: Homework pages (photos or PDF)
+ *      (A form made before multi-select: change "Test Section" and "Homework Type" to Checkboxes.)
  *   5. Deploy > New deployment > Web app: Execute as Me, Who has access Anyone. Copy the /exec URL
  *      into Script Properties as WEB_APP_URL. After later code edits: Deploy > Manage deployments >
  *      Edit > New version (keeps the same URL).
@@ -52,6 +54,9 @@ const F = {
 const MODE_WALK = 'Walk through uploaded homework (photos or PDF)';
 const MODE_NEW = 'New practice questions written by AI';
 const MODE_BANK = 'Questions from the question bank';
+// Form label -> the builder's name for that homework type, in the order the page shows them.
+const MODES = [[MODE_WALK, 'walkthrough'], [MODE_BANK, 'bank'], [MODE_NEW, 'generate']];
+const MODE_NAMES = { walkthrough: 'walkthrough', bank: 'bank questions', generate: 'new questions' };
 
 const SECTIONS = {
   'SAT Math': ['Algebra', 'Advanced Math', 'Problem-Solving and Data Analysis', 'Geometry and Trigonometry'],
@@ -98,14 +103,16 @@ function setupSatActForm() {
   form.addTextItem().setTitle(F.STUDENT_EMAIL).setRequired(true)
     .setHelpText('The homework link is emailed here. A parent\'s email works too.')
     .setValidation(FormApp.createTextValidation().requireTextIsEmail().build());
-  form.addMultipleChoiceItem().setTitle(F.SECTION).setChoiceValues(Object.keys(SECTIONS)).setRequired(true);
-  form.addMultipleChoiceItem().setTitle(F.MODE).setChoiceValues([MODE_WALK, MODE_NEW, MODE_BANK]).setRequired(true);
+  form.addCheckboxItem().setTitle(F.SECTION).setChoiceValues(Object.keys(SECTIONS)).setRequired(true)
+    .setHelpText('Pick one or more. With several, the new and bank questions are split evenly between them.');
+  form.addCheckboxItem().setTitle(F.MODE).setChoiceValues([MODE_WALK, MODE_NEW, MODE_BANK]).setRequired(true)
+    .setHelpText('Pick one or more. A walkthrough comes first, then the practice questions. With both new and bank questions, about half come from the bank.');
   form.addCheckboxItem().setTitle(F.TOPICS).setChoiceValues(topicChoices())
-    .setHelpText('For new or bank questions. Pick topics from the section above, or leave blank to cover the whole section.');
+    .setHelpText('For new or bank questions. Pick topics from the sections above, or leave a section\'s topics blank to cover all of it (or, with a walkthrough, the skills on the uploaded pages).');
   form.addParagraphTextItem().setTitle(F.SKILLS).setHelpText('For example: circles, systems of equations, comma splices.');
   form.addMultipleChoiceItem().setTitle(F.DIFFICULTY).setChoiceValues(['Mixed', 'Easy', 'Medium', 'Hard']).setRequired(true);
   form.addListItem().setTitle(F.COUNT).setChoiceValues(['5', '10', '15', '20']).setRequired(true)
-    .setHelpText('For walkthroughs, every question on the uploaded pages is included.');
+    .setHelpText('How many new and bank questions in total. A walkthrough always includes every question on the uploaded pages, on top of this.');
   form.addTextItem().setTitle(F.DUE).setHelpText('Shown to the student, e.g. "Before Thursday\'s session".');
   form.addParagraphTextItem().setTitle(F.STUDENT_NOTE).setHelpText('Shown at the top of the homework page.');
   form.addParagraphTextItem().setTitle(F.AI_NOTES).setHelpText('For example: "Focus on word problems" or "Only questions 1-12 on the first page".');
@@ -166,9 +173,9 @@ function onFormSubmit(e) {
   const tutorEmail = val(F.TUTOR_EMAIL).toLowerCase();
   const studentName = val(F.STUDENT_NAME) || 'Student';
   const submitter = (val('Email Address') || '').toLowerCase();
-  const sectionName = val(F.SECTION);
-  const modeLabel = val(F.MODE);
-  const mode = modeLabel === MODE_WALK ? 'walkthrough' : modeLabel === MODE_BANK ? 'bank' : 'generate';
+  // Both are checkbox questions: one or more answers each.
+  const sectionNames = pickedFrom((nv[F.SECTION] || []).join(', '), Object.keys(SECTIONS));
+  const modes = pickedFrom((nv[F.MODE] || []).join(', '), MODES.map((m) => m[0])).map((label) => MODES.filter((m) => m[0] === label)[0][1]);
 
   const approved = getApprovedTutors();
   const who = submitter || tutorEmail;
@@ -178,13 +185,14 @@ function onFormSubmit(e) {
       'A homework request for ' + studentName + ' was not started because ' + who + ' is not on the Approved Tutors tab. Add them there and resubmit if this is a tutor.');
     return;
   }
-  if (!SECTIONS[sectionName]) { set('Status', 'NOT STARTED: unknown section "' + sectionName + '"'); return; }
+  if (!sectionNames.length) { set('Status', 'NOT STARTED: no test section picked (' + val(F.SECTION) + ')'); return; }
+  if (!modes.length) { set('Status', 'NOT STARTED: no homework type picked (' + val(F.MODE) + ')'); return; }
 
   const joinedTopics = (nv[F.TOPICS] || []).join(', ');
-  const domains = SECTIONS[sectionName].filter((d) => joinedTopics.indexOf(sectionName + TOPIC_SEP + d) !== -1);
+  const sections = sectionNames.map((name) => ({ name: name, domains: SECTIONS[name].filter((d) => joinedTopics.indexOf(name + TOPIC_SEP + d) !== -1) }));
   const fileIds = [];
   extractDriveFileUrls(nv).forEach((u) => { const id = extractDriveFileId(u); if (id && fileIds.indexOf(id) === -1) fileIds.push(id); });
-  if (mode === 'walkthrough' && !fileIds.length) {
+  if (modes.indexOf('walkthrough') !== -1 && !fileIds.length) {
     set('Status', 'NOT STARTED: a walkthrough needs uploaded homework pages');
     notifyReviewer('[SAT/ACT] Walkthrough request without uploads (' + studentName + ')', 'The request for ' + studentName + ' asked for a walkthrough but had no uploaded pages.');
     return;
@@ -194,16 +202,17 @@ function onFormSubmit(e) {
   const slug = slugify(studentName) + '-' + randomId(7);
   const approvalToken = Utilities.getUuid();
   const submitToken = Utilities.getUuid();
-  const modeShort = mode === 'walkthrough' ? 'Homework walkthrough' : mode === 'bank' ? 'Practice set' : 'Practice set';
-  const title = sectionName + ' · ' + modeShort + (domains.length ? ' · ' + domains.join(', ') : '');
+  const walk = modes.indexOf('walkthrough') !== -1;
+  const typeLabel = walk ? (modes.length > 1 ? 'Walkthrough + practice' : 'Homework walkthrough') : 'Practice set';
+  const title = sectionNames.join(' + ') + ' · ' + typeLabel + (sections.length === 1 && sections[0].domains.length ? ' · ' + sections[0].domains.join(', ') : '');
 
   set('Assignment ID', assignmentId);
-  set('Mode', mode);
+  set('Mode', modes.map((m) => MODE_NAMES[m]).join(' + '));
   set('Page Slug', slug);
   set('Approval Token', approvalToken);
   set('Submit Token', submitToken);
   set('Source File IDs', fileIds.join(','));
-  set('Model', mode === 'bank' ? 'question bank' : 'queued');
+  set('Model', modes.length === 1 && modes[0] === 'bank' ? 'question bank' : 'queued');
   set('Status', 'QUEUED');
   SpreadsheetApp.flush();
 
@@ -215,9 +224,8 @@ function onFormSubmit(e) {
     assignmentId: assignmentId,
     slug: slug,
     submitToken: submitToken,
-    mode: mode,
-    sectionName: sectionName,
-    domains: domains,
+    modes: modes,
+    sections: sections,
     skills: val(F.SKILLS),
     difficulty: val(F.DIFFICULTY) || 'Mixed',
     count: Number(val(F.COUNT) || 10),
@@ -275,16 +283,23 @@ function handleGetFile(p) {
   }
 }
 
-// GitHub asks for approved bank questions matching the request (no AI used).
+// GitHub asks for approved bank questions for one section of the request (no AI used).
+//   section: one of the request's sections; count: how many (never more than the request's number);
+//   domains: optional "|"-separated topics (the builder sends the walkthrough's topics when none were picked).
+// An empty list is not an error: the builder fills the gap with new questions or reports it.
 function handleGetBank(p) {
   try {
     const ctx = rowContext(p.sheet, p.row, p.token);
-    const sectionName = ctx.data[F.SECTION];
-    const domains = SECTIONS[sectionName] ? SECTIONS[sectionName].filter((d) => String(ctx.data[F.TOPICS] || '').indexOf(sectionName + TOPIC_SEP + d) !== -1) : [];
+    const requested = pickedFrom(ctx.data[F.SECTION], Object.keys(SECTIONS));
+    const sectionName = p.section ? String(p.section) : requested[0];
+    if (!sectionName || requested.indexOf(sectionName) === -1) return jsonOut({ ok: false, error: 'Section not part of this request' });
+    const asked = String(p.domains || '').split('|').map((s) => s.trim()).filter((d) => SECTIONS[sectionName].indexOf(d) !== -1);
+    const domains = asked.length ? asked : SECTIONS[sectionName].filter((d) => String(ctx.data[F.TOPICS] || '').indexOf(sectionName + TOPIC_SEP + d) !== -1);
     const difficulty = ctx.data[F.DIFFICULTY] || 'Mixed';
-    const count = Number(ctx.data[F.COUNT] || 10);
+    const limit = Math.max(1, Math.min(30, Number(ctx.data[F.COUNT] || 10)));
+    const count = Math.max(1, Math.min(limit, Number(p.count || limit)));
     const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TAB_BANK);
-    if (!sheet || sheet.getLastRow() < 2) return jsonOut({ ok: false, error: 'The question bank is empty' });
+    if (!sheet || sheet.getLastRow() < 2) return jsonOut({ ok: true, questions: [], note: 'The question bank is empty' });
     const values = sheet.getRange(1, 1, sheet.getLastRow(), sheet.getLastColumn()).getValues();
     const h = headerIndex(values[0]);
     const exam = sectionName.split(' ')[0];
@@ -298,7 +313,7 @@ function handleGetBank(p) {
       if (difficulty !== 'Mixed' && v[h['Difficulty']] !== difficulty) continue;
       pool.push({ r: r + 1, used: Number(v[h['Times Used']] || 0), json: v[h['Question JSON']] });
     }
-    if (!pool.length) return jsonOut({ ok: false, error: 'No approved bank questions match ' + sectionName + (domains.length ? ' (' + domains.join(', ') + ')' : '') + ', ' + difficulty });
+    if (!pool.length) return jsonOut({ ok: true, questions: [], note: 'No approved bank questions match ' + sectionName + (domains.length ? ' (' + domains.join(', ') + ')' : '') + ', ' + difficulty });
     pool.sort((a, b) => a.used - b.used || Math.random() - 0.5);
     const picked = pool.slice(0, count);
     picked.forEach((q) => sheet.getRange(q.r, h['Times Used'] + 1).setValue(q.used + 1));
@@ -442,7 +457,7 @@ function approveAndSend(sheetName, row, token, to, cc, note) {
   const tutor = d[F.TUTOR_NAME] || 'your tutor';
   const intro = note
     ? escapeHtml(note)
-    : 'Here is your new ' + escapeHtml(d[F.SECTION] || 'SAT/ACT') + ' homework from ' + escapeHtml(tutor) + '. Answer each question first, then check it to see the step-by-step explanation. When you finish, press <b>Send my results</b> so ' + escapeHtml(tutor.split(/\s+/)[0]) + ' can see how it went.';
+    : 'Here is your new ' + escapeHtml(d[F.SECTION] || 'SAT/ACT') + ' homework from ' + escapeHtml(tutor) + '. Answer each question first, then check it to see the step-by-step explanation. When you finish, press <b>Review &amp; Submit</b> so ' + escapeHtml(tutor.split(/\s+/)[0]) + ' can see how it went.';
   const htmlBody = emailShell('Next Level Education', student + '\u2019s ' + (d[F.SECTION] || 'SAT/ACT') + ' homework',
     '<p style="margin:0 0 16px 0;font-size:15px;line-height:1.6;color:#334155;">' + intro + '</p>' +
     (d[F.DUE] ? '<p style="margin:0 0 16px 0;font-size:14px;color:#334155;"><b>Due:</b> ' + escapeHtml(d[F.DUE]) + '</p>' : '') +
@@ -636,6 +651,13 @@ function findRowBy(sheet, header, value) {
   const col = sheet.getRange(2, h[header] + 1, sheet.getLastRow() - 1, 1).getValues();
   for (let i = 0; i < col.length; i++) if (String(col[i][0]) === value) return i + 2;
   return 0;
+}
+
+// The choices, in their own order, that appear in a checkbox answer such as "SAT Math, ACT Science".
+// No choice is part of another, so a plain text search is safe.
+function pickedFrom(text, choices) {
+  const s = String(text || '');
+  return choices.filter((c) => s.indexOf(c) !== -1);
 }
 
 function getFirstVal(named, keys) {
