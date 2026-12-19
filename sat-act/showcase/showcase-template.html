@@ -180,7 +180,7 @@
   function split(q) {
     var ps = paragraphs(q.stem), isRW = /read|writ|english|science/i.test(q.section || '');
     if (ps.length === 1 && isRW) {
-      var m = ps[0].match(/^([\s\S]*?[.!?"\u201d\u2019)\]])\s+((?:Which|What|As used|Based on|According to|How|Why)\b[^?]*\?)\s*$/);
+      var m = ps[0].match(/^([\s\S]*?[.!?"\u201d\u2019)\]])\s+((?:Which|What|As used|Based on|According to|How|Why|Should|Where)\b[^?]*\?)\s*$/);
       if (m) ps = [m[1], m[2]];
     }
     if (ps.length < 2) return { passage: [], prompt: ps[0] || '' };
