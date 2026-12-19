@@ -1,0 +1,504 @@
+{
+  "questions": [
+    {
+      "id": "080610b4",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "Wildfires likely never happened in Antarctica. That’s what scientists used to think. But then a team of researchers discovered charcoal from the Cretaceous period in Antarctica. The team analyzed the charcoal and found that it likely came from a tree that burned in a fire. This suggests that wildfires may have indeed ______ in Antarctica millions of years ago. Which choice completes the text with the most logical and precise word or phrase?",
+      "choices": [
+        "returned",
+        "rotated",
+        "occurred",
+        "offended"
+      ],
+      "answer": "C",
+      "accept": [],
+      "steps": [
+        "Read the opening claim: scientists used to think wildfires \"never happened\" in Antarctica.",
+        "Notice the contrast word \"But\" and the new evidence: researchers found ancient charcoal from a tree that burned in a fire.",
+        "Predict a word for the blank that directly contrasts with \"never happened\"—something meaning \"happened\" or \"took place.\"",
+        "Match that prediction to the choices: \"occurred\" means happened, so the correct answer is C."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "Choosing \"returned\" wrongly implies that wildfires had already happened earlier and came back, rather than simply happening at all."
+        },
+        {
+          "choice": "B",
+          "reason": "Choosing \"rotated\" treats wildfires as something that spins or cycles in sequence, which does not fit the context."
+        },
+        {
+          "choice": "D",
+          "reason": "Choosing \"offended\" does not make logical sense because wildfires cannot insult or upset a continent."
+        }
+      ],
+      "commonMistake": "Students sometimes pick \"returned\" without noticing that the passage contrasts \"never happened\" with happening at all, not happening a second time.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "f0be91b2",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "Drivers who strongly believe that the toll they must pay to use the Lewis and Clark Bridge, which spans the Ohio River to connect Indiana and Kentucky, is currently too high are unlikely to be ______ a proposal to increase the toll. Advocates for a higher toll are likely to have more success if they instead direct their arguments toward a more persuadable segment of the population. Which choice completes the text with the most logical and precise word or phrase?",
+      "choices": [
+        "receptive to",
+        "apprised of",
+        "incensed by",
+        "cited in"
+      ],
+      "answer": "A",
+      "accept": [],
+      "steps": [
+        "Identify the drivers’ attitude: they strongly believe the bridge toll is already too high, and the next sentence says advocates should target a \"more persuadable\" group instead.",
+        "Pay close attention to the words \"unlikely to be\" right before the blank, which flip the direction of the phrase you need.",
+        "Predict a phrase meaning \"open to\" or \"willing to accept,\" since drivers who think the toll is too high are unlikely to welcome an increase.",
+        "Match your prediction to the choices: \"receptive to\" means open and willing to consider, so the correct answer is A."
+      ],
+      "whyWrong": [
+        {
+          "choice": "B",
+          "reason": "Choosing \"apprised of\" (informed about) misses the focus on persuasion, since disagreeing with a toll does not keep drivers from hearing about a proposal."
+        },
+        {
+          "choice": "C",
+          "reason": "Choosing \"incensed by\" (angered by) reverses the logic of \"unlikely to be,\" because those drivers would be very likely, not unlikely, to be angry about a higher toll."
+        },
+        {
+          "choice": "D",
+          "reason": "Choosing \"cited in\" (quoted or referenced in) does not fit the context of persuading people to support a policy."
+        }
+      ],
+      "commonMistake": "Students often miss the negative cue \"unlikely\" and pick \"incensed by\" because they expect those drivers to feel angry about a toll increase.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "82cb7dda",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "Hard",
+      "type": "multiple_choice",
+      "stem": "The field of study called affective neuroscience seeks instinctive, physiological causes for feelings such as pleasure or displeasure. Because these sensations are linked to a chemical component (for example, the release of the neurotransmitter dopamine in the brain when one receives or expects a reward), they can be said to have a partly physiological basis. These processes have been described in mammals, but Jingnan Huang and his colleagues have recently observed that some behaviors of honeybees (such as foraging) are also motivated by a dopamine-based signaling process. What choice best describes the main purpose of the text?",
+      "choices": [
+        "It describes an experimental method of measuring the strength of physiological responses in humans.",
+        "It illustrates processes by which certain insects can express how they are feeling.",
+        "It summarizes a finding suggesting that some mechanisms in the brains of certain insects resemble mechanisms in mammalian brains.",
+        "It presents research showing that certain insects and mammals behave similarly when there is a possibility of a reward for their actions."
+      ],
+      "answer": "C",
+      "accept": [],
+      "steps": [
+        "Break down the first two sentences: they introduce affective neuroscience and explain that feelings like pleasure have a physiological brain mechanism, such as dopamine release linked to rewards.",
+        "Read the final sentence carefully: it notes that these dopamine processes have been described in mammals, and then highlights Jingnan Huang and colleagues’ finding that honeybee behaviors like foraging are also driven by a dopamine-based signaling process.",
+        "Put the two halves together: the passage sets up background on mammalian brain mechanisms in order to present a finding that honeybees (certain insects) share a similar brain mechanism.",
+        "Check the choices against that main purpose: choice C accurately captures this shared brain mechanism between certain insects and mammals, so the correct answer is C."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "Picking A adds unsupported details, since the passage never mentions humans or an experimental method for measuring response strength."
+        },
+        {
+          "choice": "B",
+          "reason": "Picking B misreads the focus, because the passage discusses an internal chemical process that motivates foraging rather than how insects express feelings."
+        },
+        {
+          "choice": "D",
+          "reason": "Picking D confuses a shared internal brain mechanism with shared outward behavior, since the text never claims mammals and honeybees act the same way when expecting a reward."
+        }
+      ],
+      "commonMistake": "Students often choose D because the passage mentions both \"reward\" and \"behaviors,\" overlooking that the similarity is in the internal dopamine mechanism rather than in outward behaviors.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "ca50de52",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "Hard",
+      "type": "multiple_choice",
+      "stem": "<u>“How lifelike are they?”</u> Many computer animators prioritize this question as they strive to create ever more realistic environments and lighting. Generally, while characters in computer-animated films appear highly exaggerated, environments and lighting are carefully engineered to mimic reality. But some animators, such as Pixar’s Sanjay Patel, are focused on a different question. Rather than asking first whether the environments and lighting they’re creating are convincingly lifelike, Patel and others are asking whether these elements reflect their films’ unique stories. Which choice best describes the function of the underlined question in the text as a whole?",
+      "choices": [
+        "It reflects a primary goal that many computer animators have for certain components of the animations they produce.",
+        "It represents a concern of computer animators who are more interested in creating unique backgrounds and lighting effects than realistic ones.",
+        "It conveys the uncertainty among many computer animators about how to create realistic animations using current technology.",
+        "It illustrates a reaction that audiences typically have to the appearance of characters created by computer animators."
+      ],
+      "answer": "A",
+      "accept": [],
+      "steps": [
+        "Read the sentence right after the underlined question: \"Many computer animators prioritize this question as they strive to create ever more realistic environments and lighting.\"",
+        "Notice which parts of an animation the question applies to: the next sentence specifies that characters are exaggerated, while environments and lighting—certain components—are engineered to mimic reality.",
+        "Note how the rest of the passage contrasts this mainstream priority with a different approach taken by Sanjay Patel and others.",
+        "Match this function to the choices: the underlined question captures a primary goal (realism) that many animators have for specific elements (environments and lighting), so the correct answer is A."
+      ],
+      "whyWrong": [
+        {
+          "choice": "B",
+          "reason": "Picking B confuses the two groups of animators, since the underlined question belongs to animators aiming for realism rather than to Patel’s group aiming for unique story-driven visuals."
+        },
+        {
+          "choice": "C",
+          "reason": "Picking C misinterprets a guiding artistic question as doubt about technology, which the passage never mentions."
+        },
+        {
+          "choice": "D",
+          "reason": "Picking D misidentifies both who asks the question and what it is about, because animators ask it about environments and lighting rather than audiences reacting to characters."
+        }
+      ],
+      "commonMistake": "Students sometimes pick B by confusing the first group of animators with the second group introduced after \"But,\" who prioritize unique stories over realism.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "22a41819",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "Hard",
+      "type": "multiple_choice",
+      "stem": "Rejecting the premise that the literary magazine Ebony and Topaz (1927) should present a unified vision of Black American identity, editor Charles S. Johnson fostered his contributors’ diverse perspectives by promoting their authorial autonomy. Johnson’s self-effacement diverged from the editorial stances of W.E.B. Du Bois and Alain Locke, whose decisions for their publications were more ______. Which choice completes the text with the most logical and precise word or phrase?",
+      "choices": [
+        "proficient",
+        "dogmatic",
+        "ambiguous",
+        "unpretentious"
+      ],
+      "answer": "B",
+      "accept": [],
+      "steps": [
+        "Summarize Johnson’s editorial style: he rejected a single \"unified vision,\" encouraged \"diverse perspectives\" and \"authorial autonomy,\" and showed \"self-effacement\" (keeping himself in the background).",
+        "Spot the contrast cue \"diverged from,\" which tells you that W.E.B. Du Bois and Alain Locke took the opposite editorial approach.",
+        "Predict a word meaning rigid, controlling, or insistent on a single viewpoint or set of principles.",
+        "Match that meaning to the choices: \"dogmatic\" means rigidly insisting on a particular set of beliefs or principles, so the correct answer is B."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "Choosing \"proficient\" (skilled) misses the contrast because the sentence compares editorial philosophies, not how capable the editors were."
+        },
+        {
+          "choice": "C",
+          "reason": "Choosing \"ambiguous\" (unclear or vague) does not contrast with promoting diverse perspectives and contributor independence."
+        },
+        {
+          "choice": "D",
+          "reason": "Choosing \"unpretentious\" (modest) is similar to Johnson’s \"self-effacement\" instead of contrasting with it as \"diverged from\" requires."
+        }
+      ],
+      "commonMistake": "Students who are unfamiliar with \"self-effacement\" or miss \"diverged from\" often pick \"unpretentious,\" which echoes Johnson’s style instead of opposing it.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "5fe53347",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "Botanist Al Kovaleski has pointed out that maple trees already thrive in a wide variety of climates and thus may ______ changes in climate better than some other tree species do. The alterations maples may undergo in response to a changing climate are likely to be relatively small and easily achieved. Which choice completes the text with the most logical and precise word or phrase?",
+      "choices": [
+        "relocate from",
+        "refer to",
+        "originate from",
+        "adapt to"
+      ],
+      "answer": "D",
+      "accept": [],
+      "steps": [
+        "Look at the cause-and-effect clue \"thus\": because maple trees already thrive in many climates, they should handle climate changes better than other species.",
+        "Read the second sentence for confirmation: it explains that the \"alterations maples may undergo in response to a changing climate\" will be small and easily achieved.",
+        "Predict a phrase meaning \"adjust to\" or \"change in response to.\"",
+        "Match your prediction to the choices: \"adapt to\" means adjust to new conditions, so the correct answer is D."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "Choosing \"relocate from\" suggests trees physically move away from climate changes rather than making small internal adjustments to them."
+        },
+        {
+          "choice": "B",
+          "reason": "Choosing \"refer to\" does not make sense because trees cannot mention or allude to climate changes."
+        },
+        {
+          "choice": "C",
+          "reason": "Choosing \"originate from\" wrongly implies that maple trees come into existence because of climate changes rather than responding to them."
+        }
+      ],
+      "commonMistake": "Students sometimes pick \"relocate from\" thinking about species shifting habitats, overlooking the second sentence’s direct clue about undergoing \"alterations\" in response to climate change.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "359902ae",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "The following text is adapted from Nathaniel Hawthorne’s 1837 story “Dr. Heidegger’s Experiment.” The main character, a physician, is experimenting with rehydrating a dried flower. At first [the rose] lay lightly on the surface of the fluid, appearing to imbibe none of its moisture. Soon, however, <u>a singular</u> change began to be visible. The crushed and dried petals stirred and assumed a deepening tinge of crimson, as if the flower were reviving from a deathlike slumber. As used in the text, what does the phrase “a singular” most nearly mean?",
+      "choices": [
+        "A lonely",
+        "A disagreeable",
+        "An acceptable",
+        "An extraordinary"
+      ],
+      "answer": "D",
+      "accept": [],
+      "steps": [
+        "Read the sentences surrounding the underlined phrase to see what kind of change happens to the rose.",
+        "Notice the vivid description immediately afterward: crushed, dried petals begin to move and turn deep crimson, \"as if the flower were reviving from a deathlike slumber.\"",
+        "Predict a word that describes a dead, dried flower seemingly coming back to life—something remarkable, unusual, or extraordinary.",
+        "Match that prediction to the choices: \"An extraordinary\" captures this secondary meaning of \"singular,\" so the correct answer is D."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "Choosing \"A lonely\" relies on the everyday meaning of \"single\" (alone), which does not logically describe a dramatic change in a flower."
+        },
+        {
+          "choice": "B",
+          "reason": "Choosing \"A disagreeable\" adds an unpleasant tone that clashes with the wondrous image of a rose reviving into crimson life."
+        },
+        {
+          "choice": "C",
+          "reason": "Choosing \"An acceptable\" is far too mild and ordinary to describe a dried flower seeming to wake from a \"deathlike slumber.\""
+        }
+      ],
+      "commonMistake": "Students often lock onto the familiar meaning of \"single\" and pick \"A lonely\" instead of using the context of a miraculous-looking revival to recognize that \"singular\" means remarkable or extraordinary.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "fa014d2d",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "The invention in 1958 of the integrated circuit (or microchip) radically altered the semiconductor industry. In fact, some historians argue that it fundamentally ______ the industry by enabling it to take advantage of mass production methods for the first time. Which choice completes the text with the most logical and precise word or phrase?",
+      "choices": [
+        "overwhelmed",
+        "bypassed",
+        "obstructed",
+        "transformed"
+      ],
+      "answer": "D",
+      "accept": [],
+      "steps": [
+        "Read the first sentence for the main idea: the integrated circuit \"radically altered\" the semiconductor industry.",
+        "Notice the transition \"In fact,\" which signals that the second sentence reinforces and builds on that same idea of major change.",
+        "Check the tone of the second sentence: \"enabling it to take advantage of mass production methods\" describes a major, beneficial shift rather than harm or blockage.",
+        "Match a word meaning \"radically altered\" to the choices: \"transformed\" fits both the meaning and the positive context, so the correct answer is D."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "Choosing \"overwhelmed\" suggests the industry was overloaded or harmed, which conflicts with the helpful result of enabling mass production."
+        },
+        {
+          "choice": "B",
+          "reason": "Choosing \"bypassed\" (went around or skipped) contradicts the statement that the invention directly and radically altered the industry."
+        },
+        {
+          "choice": "C",
+          "reason": "Choosing \"obstructed\" (blocked or slowed down) reverses the passage’s claim that the microchip enabled mass production for the first time."
+        }
+      ],
+      "commonMistake": "Students sometimes pick \"overwhelmed\" because it sounds intense, without checking that its negative connotation clashes with \"enabling it to take advantage of mass production.\"",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "dd0aada1",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "Science fiction has long served as a ______ real-world technological advancements. Indeed, from Jules Verne’s 1865 novel From the Earth to the Moon inspiring developments in aerospace engineering to the television show Star Trek sparking the design of the ancestor of today’s smartphones, these narratives have spurred many actual innovations. Which choice completes the text with the most logical and precise word or phrase?",
+      "choices": [
+        "constraint to",
+        "sponsor of",
+        "catalyst of",
+        "diversion from"
+      ],
+      "answer": "C",
+      "accept": [],
+      "steps": [
+        "Notice the transition \"Indeed,\" which signals that the second sentence provides concrete examples proving the first sentence.",
+        "Highlight the action verbs in the second sentence: science fiction narratives have been \"inspiring\" developments, \"sparking\" designs, and \"spurred\" actual innovations.",
+        "Predict a phrase for something that triggers, sparks, or speeds up new developments.",
+        "Match your prediction to the choices: a \"catalyst of\" something is a person or thing that precipitates or sparks an event or change, so the correct answer is C."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "Choosing \"constraint to\" (a limit or restriction on) directly contradicts \"inspiring,\" \"sparking,\" and \"spurred.\""
+        },
+        {
+          "choice": "B",
+          "reason": "Choosing \"sponsor of\" implies financial funding or official backing, whereas science fiction inspires ideas rather than paying for research."
+        },
+        {
+          "choice": "D",
+          "reason": "Choosing \"diversion from\" (a distraction away from) opposes the passage’s point that science fiction actively drove real innovations."
+        }
+      ],
+      "commonMistake": "Students who are unsure of the meaning of \"catalyst\" often pick \"sponsor of\" because it has a positive tone, overlooking that sponsoring means providing funding rather than sparking ideas.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "84b5125b",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "Artist Marilyn Dingle’s intricate, coiled baskets are ______ sweetgrass and palmetto palm. Following a Gullah technique that originated in West Africa, Dingle skillfully winds a thin palm frond around a bunch of sweetgrass with the help of a “sewing bone” to create the basket’s signature look that no factory can reproduce. Which choice completes the text with the most logical and precise word or phrase?",
+      "choices": [
+        "indicated by",
+        "handmade from",
+        "represented by",
+        "collected with"
+      ],
+      "answer": "B",
+      "accept": [],
+      "steps": [
+        "Read the second sentence to see how the baskets relate to sweetgrass and palmetto palm: Dingle \"skillfully winds a thin palm frond around a bunch of sweetgrass\" using a traditional tool.",
+        "Notice the closing clue \"that no factory can reproduce,\" which emphasizes that the baskets are crafted by hand rather than by machines.",
+        "Predict a phrase meaning \"made by hand out of\" to connect the baskets to their raw materials.",
+        "Match your prediction to the choices: \"handmade from\" fits both the materials and the non-factory craftsmanship, so the correct answer is B."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "Choosing \"indicated by\" (pointed out or signaled by) does not describe the physical materials used to build the baskets."
+        },
+        {
+          "choice": "C",
+          "reason": "Choosing \"represented by\" (symbolized by) misses that sweetgrass and palmetto palm are the actual physical ingredients of the baskets."
+        },
+        {
+          "choice": "D",
+          "reason": "Choosing \"collected with\" suggests the baskets are simply gathered alongside the plants rather than woven out of them."
+        }
+      ],
+      "commonMistake": "Students occasionally gloss over the phrase \"that no factory can reproduce\" and miss how directly it points to \"handmade from.\"",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

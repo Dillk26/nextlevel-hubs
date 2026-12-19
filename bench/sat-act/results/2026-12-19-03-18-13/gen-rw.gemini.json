@@ -1,0 +1,504 @@
+{
+  "questions": [
+    {
+      "id": "new-1",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "For decades, historians believed that ancient Roman glassmakers produced only small bottles and bowls. Recently, however, archaeologists excavated large, flat panes of Roman glass from the ruins of a bathhouse in Pompeii. This evidence shows that Roman artisans actually ______ window glass nearly two thousand years ago. Which choice completes the text with the most logical and precise word or phrase?",
+      "choices": [
+        "imported",
+        "manufactured",
+        "prohibited",
+        "repaired"
+      ],
+      "answer": "B",
+      "accept": [],
+      "steps": [
+        "Read the first sentence to see the old belief: historians thought Roman glassmakers produced only small bottles and bowls.",
+        "Notice the contrast word 'however' and the new evidence: archaeologists found large, flat panes of Roman glass in Pompeii.",
+        "Predict a word for the blank that parallels 'produced' and shows that Roman artisans made window glass themselves.",
+        "Match your prediction to the choices: 'manufactured' means made or produced, so the correct answer is B."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "This choice assumes Rome bought the glass from elsewhere, overlooking the passage's focus on what Roman glassmakers themselves produced."
+        },
+        {
+          "choice": "C",
+          "reason": "This choice misreads the contrast in the passage as a ban on window glass rather than proof that Romans made it."
+        },
+        {
+          "choice": "D",
+          "reason": "This choice picks an action artisans sometimes do, but finding glass panes shows they produced window glass rather than merely fixing broken pieces."
+        }
+      ],
+      "commonMistake": "Students sometimes pick 'imported' because ancient Rome is famous for trade, even though the first sentence focuses specifically on what Roman glassmakers produced.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "new-2",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "Traditional Japanese kintsugi is an art form in which broken pottery is ______ gold-dusted lacquer. Rather than hiding the cracks in a shattered bowl, skilled craftspeople highlight the breaks with shimmering metallic seams, turning a damaged object into a celebrated work of art. Which choice completes the text with the most logical and precise word or phrase?",
+      "choices": [
+        "mended with",
+        "carved from",
+        "traded for",
+        "hidden beneath"
+      ],
+      "answer": "A",
+      "accept": [],
+      "steps": [
+        "Identify what is happening to the broken pottery in the passage: craftspeople turn a shattered bowl into a celebrated artwork by joining the breaks with metallic seams.",
+        "Predict a phrase for the blank meaning 'repaired using' to connect the broken pottery to the gold-dusted lacquer.",
+        "Test the choices against the second sentence, which rules out hiding the cracks and confirms the bowl is being repaired.",
+        "'Mended with' means repaired using, making A the correct answer."
+      ],
+      "whyWrong": [
+        {
+          "choice": "B",
+          "reason": "This choice describes shaping a new object out of a material, whereas the passage explains how already broken pottery is put back together."
+        },
+        {
+          "choice": "C",
+          "reason": "This choice focuses on the monetary value of gold rather than how the lacquer is physically used on the shattered bowl."
+        },
+        {
+          "choice": "D",
+          "reason": "This choice echoes the word 'hiding' in the next sentence while missing the key phrase 'Rather than,' which says the cracks are highlighted instead of hidden."
+        }
+      ],
+      "commonMistake": "Students often fall for 'hidden beneath' by spotting the word 'hiding' in the second sentence without noticing that 'Rather than' negates it.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "new-3",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "In the scorching heat of the Sonoran Desert, the saguaro cactus survives long droughts by storing thousands of liters of water inside its pleated stem. After a rare rainstorm, the cactus's shallow roots quickly ______ the moisture before the desert sun can evaporate it. Which choice completes the text with the most logical and precise word or phrase?",
+      "choices": [
+        "release",
+        "measure",
+        "absorb",
+        "block"
+      ],
+      "answer": "C",
+      "accept": [],
+      "steps": [
+        "Look at the first sentence for context: the cactus survives droughts by storing water inside its stem.",
+        "Consider what the roots must do right after a rainstorm so the plant can store that water before it evaporates: they must take the moisture in.",
+        "Compare your prediction ('take in' or 'soak up') with the four answer choices.",
+        "'Absorb' means to soak up or take in liquid, so the correct answer is C."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "This choice gives the opposite action, describing roots letting water go instead of collecting it for storage."
+        },
+        {
+          "choice": "B",
+          "reason": "This choice sounds scientific, but plant roots physically take in rainwater rather than measuring it."
+        },
+        {
+          "choice": "D",
+          "reason": "This choice confuses preventing evaporation with keeping water out, which would stop the cactus from storing moisture."
+        }
+      ],
+      "commonMistake": "Students sometimes choose 'block' because they think about stopping evaporation, forgetting that the blank describes what the roots do to the moisture itself.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "new-4",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "When the city of Utrecht built the world's largest underground bicycle parking garage beneath its main train station, planners hoped it would ease crowded sidewalks. Within months, thousands of commuters began leaving their bikes in the spacious facility, showing that the project successfully ______ the problem of street congestion. Which choice completes the text with the most logical and precise word or phrase?",
+      "choices": [
+        "predicted",
+        "repeated",
+        "recorded",
+        "addressed"
+      ],
+      "answer": "D",
+      "accept": [],
+      "steps": [
+        "Find the planners' original goal in the first sentence: they wanted the garage to ease crowded sidewalks.",
+        "Read the second sentence to see the result: thousands of commuters used the garage, meaning the project succeeded in dealing with the congestion problem.",
+        "Predict a verb like 'solved' or 'dealt with' for the blank.",
+        "'Addressed' means dealt with or tackled a problem, so the correct answer is D."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "This choice means forecasted in advance, whereas the garage actively helped solve an existing congestion issue."
+        },
+        {
+          "choice": "B",
+          "reason": "This choice contradicts the positive outcome ('successfully') by suggesting the project caused the problem all over again."
+        },
+        {
+          "choice": "C",
+          "reason": "This choice means documented or wrote down, which does not capture how the new garage actually reduced crowded sidewalks."
+        }
+      ],
+      "commonMistake": "Students sometimes pick 'predicted' because they see the word 'planners' and think about planning ahead rather than solving a current problem.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "new-5",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "The following text is from a fictional story about a young astronomer watching an eclipse from a hilltop observatory. As the moon slid across the sun, the familiar hillside grew eerily hushed. Birds abandoned their evening songs, and a <u>keen</u> chill swept across the grass, making Elena pull her woolen coat tightly around her shoulders. As used in the text, what does the word \"keen\" most nearly mean?",
+      "choices": [
+        "Enthusiastic",
+        "Sharp",
+        "Brief",
+        "Distant"
+      ],
+      "answer": "B",
+      "accept": [],
+      "steps": [
+        "Ignore the everyday meaning of 'keen' for a moment and focus on the noun it describes: a 'chill' sweeping across the grass.",
+        "Use the rest of the sentence as a clue: the chill makes Elena pull her woolen coat tightly around her shoulders, so it must feel intense or biting.",
+        "Check which choice fits a biting, intense chill when plugged back into the sentence.",
+        "'Sharp' accurately describes a piercing, biting chill, so the correct answer is B."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "This choice gives the common meaning of 'keen' when describing a person's attitude, which makes no sense for a cold breeze."
+        },
+        {
+          "choice": "C",
+          "reason": "This choice relies on outside knowledge that eclipses are short rather than any clue in the sentence about how long the chill lasted."
+        },
+        {
+          "choice": "D",
+          "reason": "This choice pulls from the hilltop setting and the moon in the sky, even though the chill swept right across the grass around Elena."
+        }
+      ],
+      "commonMistake": "Students often pick 'Enthusiastic' because it is the most familiar definition of 'keen,' without checking whether it makes sense in context.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "new-6",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "Although remote work promised to give office employees more control over their daily schedules, several workplace studies reveal an unexpected downside. Without a physical commute to separate home from the office, many workers struggle to stop checking messages at night, making the boundary between personal time and professional duties increasingly ______. Which choice completes the text with the most logical and precise word or phrase?",
+      "choices": [
+        "rigid",
+        "predictable",
+        "indistinct",
+        "formal"
+      ],
+      "answer": "C",
+      "accept": [],
+      "steps": [
+        "Trace the cause-and-effect relationship in the second sentence: without a physical commute to separate home and office, workers keep checking work messages at night.",
+        "Determine what happens to the boundary between personal time and work duties when the two overlap: the dividing line becomes blurry or unclear.",
+        "Evaluate the choices to find a word that means blurry, faint, or hard to separate.",
+        "'Indistinct' means not clearly defined or blurry, so the correct answer is C."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "This choice means strict and inflexible, which is the opposite of a boundary that is breaking down as work spills into the evening."
+        },
+        {
+          "choice": "B",
+          "reason": "This choice connects to 'daily schedules' in the first sentence, but the downside described is a blurred division rather than a routine one."
+        },
+        {
+          "choice": "D",
+          "reason": "This choice fits a general workplace theme, yet checking messages at night weakens the line between home and work rather than making it more official."
+        }
+      ],
+      "commonMistake": "Students sometimes pick 'rigid' by misreading 'struggle to stop' as strict control over workers instead of a fading boundary between work and home.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "new-7",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "In the late nineteenth century, astronomer Henrietta Swan Leavitt meticulously cataloged thousands of variable stars on glass photographic plates at the Harvard College Observatory. Her discovery of a predictable link between a star's pulsing rate and its true brightness proved ______ later cosmologists, who used her formula to measure the vast distances to other galaxies. Which choice completes the text with the most logical and precise word or phrase?",
+      "choices": [
+        "indispensable to",
+        "indifferent to",
+        "redundant for",
+        "controversial among"
+      ],
+      "answer": "A",
+      "accept": [],
+      "steps": [
+        "Look at the clause right after the blank for the key clue: later cosmologists 'used her formula to measure the vast distances to other galaxies.'",
+        "Because later scientists relied on her discovery to achieve a major breakthrough, the blank must express that her work was extremely useful or essential to them.",
+        "Eliminate choices that introduce negativity, repetition, or conflict not supported by the passage.",
+        "'Indispensable to' means absolutely necessary for, so the correct answer is A."
+      ],
+      "whyWrong": [
+        {
+          "choice": "B",
+          "reason": "This choice means uncaring toward, which does not logically describe how a scientific discovery affected later researchers."
+        },
+        {
+          "choice": "C",
+          "reason": "This choice means unnecessary or repetitive, misinterpreting the thousands of stars she cataloged as wasted effort."
+        },
+        {
+          "choice": "D",
+          "reason": "This choice introduces a scientific dispute that is never mentioned anywhere in the text."
+        }
+      ],
+      "commonMistake": "Students often pick 'controversial among' on history-of-science passages because famous discoveries frequently sparked debate, even when the passage mentions no disagreement.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "new-8",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "Hard",
+      "type": "multiple_choice",
+      "stem": "While many nineteenth-century political pamphlets relied on fiery, urgent exhortations to rally readers immediately, essayist Lydia Maria Child often adopted a more measured approach when addressing undecided audiences. Aware that skeptical readers might dismiss overtly emotional appeals, Child was notably ______ in framing her arguments, anticipating objections and answering them with calm, deliberate restraint. Which choice completes the text with the most logical and precise word or phrase?",
+      "choices": [
+        "impetuous",
+        "apathetic",
+        "garrulous",
+        "circumspect"
+      ],
+      "answer": "D",
+      "accept": [],
+      "steps": [
+        "Note the opening contrast: unlike pamphlets that used 'fiery, urgent exhortations,' Child used 'a more measured approach.'",
+        "Read the clues surrounding the blank: she was aware of skeptical readers, anticipated objections, and answered them with 'calm, deliberate restraint.'",
+        "Predict a word meaning cautious, careful, and mindful of how her audience would react.",
+        "'Circumspect' means wary and careful to consider all circumstances and possible reactions, so the correct answer is D."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "This choice means hasty and driven by sudden emotion, which matches the fiery pamphlets Child contrasted herself against."
+        },
+        {
+          "choice": "B",
+          "reason": "This choice misreads 'calm' and 'restraint' as a lack of caring, even though Child carefully crafted her arguments to persuade undecided readers."
+        },
+        {
+          "choice": "C",
+          "reason": "This choice means excessively talkative, which contradicts the passage's emphasis on deliberate restraint."
+        }
+      ],
+      "commonMistake": "Students sometimes choose 'apathetic' by mistaking a calm, restrained writing style for indifference toward the topic.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "new-9",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "Hard",
+      "type": "multiple_choice",
+      "stem": "In forest ecosystems, mycorrhizal fungi form vast underground networks that link the roots of neighboring trees, allowing nutrients such as carbon and phosphorus to pass between them. Ecologists have long debated whether these fungal threads act primarily as cooperative highways that help struggling saplings survive or as self-interested conduits controlled by the fungi themselves. Recently, however, biologist Justine Karst and her team reviewed dozens of field studies and found surprisingly little evidence that nutrient transfers consistently improve the growth of recipient trees, suggesting that popular accounts of altruistic forest networks may outpace the available data. Which choice best describes the main purpose of the text?",
+      "choices": [
+        "To argue that underground fungal networks play no meaningful role in moving carbon and phosphorus through forest soil.",
+        "To describe a new experimental method that biologists used to trace nutrient exchanges between mature trees and saplings.",
+        "To highlight research questioning whether underground fungal connections reliably benefit trees as much as widely believed.",
+        "To resolve a longstanding dispute by demonstrating that mycorrhizal fungi distribute nutrients solely for their own survival."
+      ],
+      "answer": "C",
+      "accept": [],
+      "steps": [
+        "Break the passage into its main moves: first, it introduces fungal root networks and an ecological debate over whether they cooperatively help trees or mainly serve the fungi.",
+        "Look at the turning point signaled by 'Recently, however': Justine Karst's team reviewed field studies and found little evidence that nutrient transfers consistently boost recipient tree growth.",
+        "Identify the concluding takeaway: popular claims about altruistic forest networks may go beyond what current data support.",
+        "Match this central purpose to the choices: only C accurately captures how the text highlights research challenging widely held assumptions about benefits to trees, so the correct answer is C."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "This choice goes too far by denying nutrient movement altogether, whereas the first sentence explicitly confirms that carbon and phosphorus pass between roots."
+        },
+        {
+          "choice": "B",
+          "reason": "This choice misrepresents the researchers' work, which was a review of existing field studies rather than a new experimental tracing technique."
+        },
+        {
+          "choice": "D",
+          "reason": "This choice overstates the conclusion by claiming the review proved fungi act solely for themselves, when it only showed weak evidence for consistent benefits to recipient trees."
+        }
+      ],
+      "commonMistake": "Students often pick D because the passage mentions 'self-interested conduits' in the debate, assuming that casting doubt on one side automatically proves the other side.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "new-10",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "Hard",
+      "type": "multiple_choice",
+      "stem": "When restoring historic concert halls, acoustic engineers often strive to reproduce the exact sound qualities that nineteenth-century audiences heard. <u>Yet replicating a building's original materials does not guarantee an identical listening experience.</u> Compared with concertgoers of the 1800s, modern audiences generally wear lighter, less sound-absorbent clothing, and contemporary safety codes often require wider aisles and fewer packed seats—changes that measurably alter how sound waves reflect inside a hall. Consequently, many acousticians argue that preserving a venue's renowned acoustics requires adjusting seat fabrics and subtle wall surfaces for today's crowds rather than following historical blueprints to the letter. Which choice best describes the function of the underlined sentence in the text as a whole?",
+      "choices": [
+        "It introduces a limitation of faithful reconstruction that the following sentences explain and address.",
+        "It criticizes nineteenth-century architects for choosing building materials that failed to age well over time.",
+        "It suggests that acoustic engineers no longer consider the sound qualities of historic concert halls worth preserving.",
+        "It summarizes a disagreement between acoustic engineers and safety inspectors over how concert halls should be renovated."
+      ],
+      "answer": "A",
+      "accept": [],
+      "steps": [
+        "Identify what comes before the underlined sentence: sentence 1 states the common goal of reproducing nineteenth-century concert hall acoustics.",
+        "Examine the transition word 'Yet' in the underlined sentence: it introduces a catch—simply copying original building materials will not guarantee the same sound.",
+        "See how the remaining sentences build on this point: sentence 3 explains why (changes in clothing and seating codes alter sound reflection), and sentence 4 explains how acousticians solve it (adjusting fabrics and surfaces for modern crowds).",
+        "Choice A accurately describes this role as introducing a limitation that the rest of the passage explains and addresses, so the correct answer is A."
+      ],
+      "whyWrong": [
+        {
+          "choice": "B",
+          "reason": "This choice blames the original materials for aging poorly, whereas the passage explains that changes in modern audiences and safety codes alter the sound."
+        },
+        {
+          "choice": "C",
+          "reason": "This choice contradicts the final sentence, which shows that acousticians still aim to preserve a venue's renowned acoustics."
+        },
+        {
+          "choice": "D",
+          "reason": "This choice invents a conflict between engineers and safety inspectors even though safety codes are simply mentioned as one modern factor affecting sound reflection."
+        }
+      ],
+      "commonMistake": "Students sometimes pick C because the underlined sentence questions replicating original materials, confusing a shift in method with abandoning the goal of preserving historic sound.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}
