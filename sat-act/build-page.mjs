@@ -34,6 +34,9 @@ export function loadBrand(file = DEFAULT_BRAND) {
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
 
+// Models sometimes write HTML line breaks or entities; the page expects plain text (plus <u> for underlines).
+const cleanText = (v) => String(v ?? '').replace(/<br\s*\/?>/gi, '\n').replace(/&nbsp;/g, ' ').replace(/\r\n?/g, '\n');
+
 // Normalises the writer's questions and rejects anything a student page can't use safely.
 export function checkQuestions(input) {
   const list = Array.isArray(input) ? input : input && input.questions;
@@ -45,9 +48,9 @@ export function checkQuestions(input) {
     const where = `question ${n}${q && q.id ? ` (${q.id})` : ''}`;
     if (!q || typeof q !== 'object') { problems.push(`${where}: not an object`); return null; }
     const type = q.type === 'grid_in' ? 'grid_in' : 'multiple_choice';
-    const choices = Array.isArray(q.choices) ? q.choices.map(String) : [];
+    const choices = Array.isArray(q.choices) ? q.choices.map(cleanText) : [];
     const answer = String(q.answer ?? '').trim();
-    if (!String(q.stem || '').trim()) problems.push(`${where}: empty question text`);
+    if (!cleanText(q.stem).trim()) problems.push(`${where}: empty question text`);
     if (type === 'multiple_choice') {
       if (choices.length < 2) problems.push(`${where}: multiple choice needs at least 2 choices`);
       const letter = answer.toUpperCase().replace(/^CHOICE\s*/, '').charAt(0);
@@ -71,13 +74,13 @@ export function checkQuestions(input) {
       skill: String(q.skill || ''),
       difficulty: String(q.difficulty || ''),
       type,
-      stem: String(q.stem || ''),
+      stem: cleanText(q.stem),
       choices,
       answer,
       accept: Array.isArray(q.accept) ? q.accept.map(String) : [],
-      steps: Array.isArray(q.steps) ? q.steps.map(String) : [],
-      whyWrong: Array.isArray(q.whyWrong) ? q.whyWrong.filter((w) => w && w.reason).map((w) => ({ choice: String(w.choice || ''), reason: String(w.reason) })) : [],
-      commonMistake: String(q.commonMistake || ''),
+      steps: Array.isArray(q.steps) ? q.steps.map(cleanText) : [],
+      whyWrong: Array.isArray(q.whyWrong) ? q.whyWrong.filter((w) => w && w.reason).map((w) => ({ choice: String(w.choice || ''), reason: cleanText(w.reason) })) : [],
+      commonMistake: cleanText(q.commonMistake),
       figure,
     };
   });
