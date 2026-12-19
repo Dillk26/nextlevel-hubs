@@ -1,0 +1,215 @@
+// Model calls for the SAT/ACT builder.
+// Gemini: REST + SSE streaming over node:https (no time limit; same approach as scripts/build_hub.js).
+// Claude: official Anthropic SDK, streaming.
+import https from 'node:https';
+import Anthropic from '@anthropic-ai/sdk';
+import { jsonSchemaOutputFormat } from '@anthropic-ai/sdk/helpers/json-schema';
+
+// Dollars per million tokens (output includes thinking). Check provider pricing pages before changing models.
+export const PRICES = {
+  'gemini-4-neon': { in: 3.0, out: 15.0 },
+  'gemini-4-carbon': { in: 4.0, out: 20.0 },
+  'claude-opus-5-5': { in: 4.0, out: 20.0 },
+  'claude-sonnet-5-5': { in: 2.0, out: 10.0 },
+  'claude-haiku-5-5': { in: 0.1, out: 0.5 },
+};
+
+export const providerOf = (model) => (String(model).startsWith('claude') ? 'anthropic' : 'gemini');
+
+export function costOf(model, inputTokens, outputTokens) {
+  const p = PRICES[model];
+  if (!p) return 0;
+  return (inputTokens / 1e6) * p.in + (outputTokens / 1e6) * p.out;
+}
+
+const MAX_OUTPUT = 64000;
+
+// ---------------------------------------------------------------- Gemini
+
+function geminiKey() {
+  const key = (process.env.GEMINI_API_KEY || '').trim();
+  if (!key) throw new Error('Missing GEMINI_API_KEY repository secret.');
+  return key;
+}
+
+function toOpenApiSchema(s) {
+  if (Array.isArray(s)) return s.map(toOpenApiSchema);
+  if (!s || typeof s !== 'object') return s;
+  const out = {};
+  for (const [k, v] of Object.entries(s)) {
+    if (k === 'additionalProperties') continue;
+    if (k === 'type') out.type = String(v).toUpperCase();
+    else if (k === 'properties') out.properties = Object.fromEntries(Object.entries(v).map(([pk, pv]) => [pk, toOpenApiSchema(pv)]));
+    else if (k === 'items') out.items = toOpenApiSchema(v);
+    else out[k] = v;
+  }
+  return out;
+}
+
+function geminiStreamOnce(model, body) {
+  return new Promise((resolve, reject) => {
+    const bodyStr = JSON.stringify(body);
+    const t0 = Date.now();
+    const req = https.request(
+      {
+        hostname: 'generativelanguage.googleapis.com',
+        path: `/v1beta/models/${model}:streamGenerateContent?alt=sse`,
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(bodyStr), 'x-goog-api-key': geminiKey() },
+      },
+      (res) => {
+        if (res.statusCode !== 200) {
+          let errBody = '';
+          res.on('data', (c) => { errBody += c.toString('utf8'); });
+          res.on('end', () => {
+            const err = new Error(`Gemini HTTP ${res.statusCode}: ${errBody.slice(0, 600)}`);
+            err.status = res.statusCode;
+            reject(err);
+          });
+          return;
+        }
+        let buf = '';
+        const chunks = [];
+        let usage = {};
+        let finish = '';
+        const handle = (raw) => {
+          const line = raw.trim();
+          if (!line.startsWith('data:')) return;
+          const json = line.slice(5).trim();
+          if (!json || json === '[DONE]') return;
+          let parsed;
+          try { parsed = JSON.parse(json); } catch { return; }
+          if (parsed.usageMetadata) usage = parsed.usageMetadata;
+          const cand = parsed.candidates && parsed.candidates[0];
+          if (cand && cand.finishReason) finish = cand.finishReason;
+          const parts = cand && cand.content && cand.content.parts;
+          if (Array.isArray(parts)) for (const p of parts) if (!p.thought && p.text) chunks.push(p.text);
+          if (parsed.promptFeedback && parsed.promptFeedback.blockReason) finish = `BLOCKED_${parsed.promptFeedback.blockReason}`;
+        };
+        res.on('data', (c) => {
+          buf += c.toString('utf8');
+          const lines = buf.split('\n');
+          buf = lines.pop() || '';
+          lines.forEach(handle);
+        });
+        res.on('end', () => {
+          if (buf) handle(buf);
+          const prompt = usage.promptTokenCount || 0;
+          const out = usage.totalTokenCount ? Math.max(0, usage.totalTokenCount - prompt) : (usage.candidatesTokenCount || 0) + (usage.thoughtsTokenCount || 0);
+          resolve({ text: chunks.join(''), stop: finish || 'STOP', inputTokens: prompt, outputTokens: out, seconds: (Date.now() - t0) / 1000 });
+        });
+        res.on('error', reject);
+      },
+    );
+    req.setTimeout(0);
+    req.on('error', reject);
+    req.write(bodyStr);
+    req.end();
+  });
+}
+
+async function geminiStream(model, body, log) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await geminiStreamOnce(model, body);
+    } catch (err) {
+      if (![429, 500, 502, 503, 504].includes(err.status) || attempt >= 5) throw err;
+      const wait = Math.min(90, 10 * 2 ** (attempt - 1));
+      log(`  Gemini HTTP ${err.status}; retrying in ${wait}s`);
+      await new Promise((r) => setTimeout(r, wait * 1000));
+    }
+  }
+}
+
+// Large uploads go through the Gemini Files API so a stack of phone photos never hits the inline size limit.
+export async function geminiUploadFile(buffer, mimeType, displayName) {
+  const start = await fetch('https://generativelanguage.googleapis.com/upload/v1beta/files', {
+    method: 'POST',
+    headers: {
+      'x-goog-api-key': geminiKey(),
+      'X-Goog-Upload-Protocol': 'resumable',
+      'X-Goog-Upload-Command': 'start',
+      'X-Goog-Upload-Header-Content-Length': String(buffer.length),
+      'X-Goog-Upload-Header-Content-Type': mimeType,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ file: { display_name: displayName || 'upload' } }),
+  });
+  if (!start.ok) throw new Error(`Gemini Files API start HTTP ${start.status}: ${(await start.text()).slice(0, 300)}`);
+  const uploadUrl = start.headers.get('x-goog-upload-url');
+  if (!uploadUrl) throw new Error('Gemini Files API did not return an upload URL.');
+  const up = await fetch(uploadUrl, {
+    method: 'POST',
+    headers: { 'Content-Length': String(buffer.length), 'X-Goog-Upload-Offset': '0', 'X-Goog-Upload-Command': 'upload, finalize' },
+    body: buffer,
+  });
+  if (!up.ok) throw new Error(`Gemini Files API upload HTTP ${up.status}: ${(await up.text()).slice(0, 300)}`);
+  const json = await up.json();
+  if (!json.file || !json.file.uri) throw new Error('Gemini Files API response missing file.uri');
+  return json.file.uri;
+}
+
+// contents: Gemini "contents" array (user/model turns). Tries JSON-schema output, then the older schema
+// field, then schema-in-prompt; drops thinkingLevel if the model rejects it.
+export async function callGemini({ model, thinkingLevel = 'HIGH', system, contents, schema, log = () => {} }) {
+  let useThinking = Boolean(thinkingLevel);
+  const modes = ['responseJsonSchema', 'responseSchema', 'promptOnly'];
+  let lastErr;
+  for (let i = 0; i < modes.length; i++) {
+    const mode = modes[i];
+    const generationConfig = { maxOutputTokens: 65536, responseMimeType: 'application/json' };
+    if (useThinking) generationConfig.thinkingConfig = { thinkingLevel };
+    if (mode === 'responseJsonSchema') generationConfig.responseJsonSchema = schema;
+    if (mode === 'responseSchema') generationConfig.responseSchema = toOpenApiSchema(schema);
+    const systemText = mode === 'promptOnly' ? `${system}\n\nReturn only JSON that matches this JSON Schema:\n${JSON.stringify(schema)}` : system;
+    try {
+      const res = await geminiStream(model, { systemInstruction: { parts: [{ text: systemText }] }, contents, generationConfig }, log);
+      return { ...res, model, ok: res.stop === 'STOP' };
+    } catch (err) {
+      lastErr = err;
+      if (err.status === 400 && useThinking && /thinking/i.test(err.message)) { useThinking = false; i--; continue; }
+      if (err.status === 400 && /schema/i.test(err.message)) { log(`  Gemini rejected ${mode}; trying the next output mode`); continue; }
+      throw err;
+    }
+  }
+  throw lastErr;
+}
+
+// ---------------------------------------------------------------- Claude
+
+let anthropicClient = null;
+function anthropic() {
+  if (!process.env.ANTHROPIC_API_KEY) throw new Error('Missing ANTHROPIC_API_KEY repository secret.');
+  if (!anthropicClient) anthropicClient = new Anthropic({ maxRetries: 4, timeout: 30 * 60 * 1000 });
+  return anthropicClient;
+}
+
+// messages: Claude conversation (earlier assistant turns must be passed back as returned, thinking
+// blocks included). Writers on Opus/Sonnet/Fable get server-side refusal fallbacks; Haiku (the
+// checker) does not support them.
+export async function callClaude({ model, effort = 'high', system, messages, schema }) {
+  const t0 = Date.now();
+  const params = {
+    model,
+    max_tokens: MAX_OUTPUT,
+    system,
+    messages,
+    output_config: { effort, format: jsonSchemaOutputFormat(schema) },
+  };
+  const withFallback = /^claude-(opus|sonnet|fable)/.test(model);
+  const stream = withFallback
+    ? anthropic().beta.messages.stream({ ...params, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' })
+    : anthropic().messages.stream(params);
+  const msg = await stream.finalMessage();
+  const u = msg.usage || {};
+  return {
+    text: msg.content.filter((b) => b.type === 'text').map((b) => b.text).join(''),
+    assistantContent: msg.content,
+    stop: msg.stop_reason,
+    ok: msg.stop_reason === 'end_turn',
+    model: msg.model || model,
+    inputTokens: (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0),
+    outputTokens: u.output_tokens || 0,
+    seconds: (Date.now() - t0) / 1000,
+  };
+}

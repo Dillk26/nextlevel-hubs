@@ -116,9 +116,10 @@ export function buildPage({ brand, assignment, questions, encode = false, templa
     brand && /^https:/.test(brand.icon || '') ? `<meta property="og:image" content="${escAttr(brand.icon)}">` : '',
   ].filter(Boolean).join('\n');
 
-  const parts = template.split('__HOMEWORK_JSON__');
-  if (parts.length !== 2) throw new Error('The template must contain __HOMEWORK_JSON__ exactly once.');
-  let html = parts[0] + json + parts[1];
+  const SLOT = '<script type="application/json" id="homework-data">__HOMEWORK_JSON__</script>';
+  const parts = template.split(SLOT);
+  if (parts.length !== 2) throw new Error(`The template must contain this data slot exactly once: ${SLOT}`);
+  let html = parts[0] + SLOT.replace('__HOMEWORK_JSON__', () => json) + parts[1];
   html = html.replace('<title>Homework</title>', () => `<title>${escAttr(title)}</title>`);
   html = html.replace('<!--__HEAD_META__-->', () => head);
   const primary = brand && brand.colors && brand.colors.primary;
