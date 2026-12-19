@@ -22,6 +22,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # The request's private codes stay out of the public log: the builder reads the request from the event
+      # file on the runner, and these values are masked in case anything ever prints them.
+      - name: Hide the request's private codes in this log
+        run: |
+          node -e '
+            const e = JSON.parse(require("fs").readFileSync(process.env.GITHUB_EVENT_PATH, "utf8"));
+            const j = (e.client_payload && e.client_payload.job) || {};
+            for (const v of [j.token, j.submitToken, j.webAppUrl]) if (v) console.log("::add-mask::" + v);
+          '
+
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
@@ -39,7 +49,6 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SATACT_WRITER_MODEL: ${{ vars.SATACT_WRITER_MODEL }}
           SATACT_CHECKER_MODEL: ${{ vars.SATACT_CHECKER_MODEL }}
-          CLIENT_PAYLOAD: ${{ toJson(github.event.client_payload) }}
         run: node sat-act/worker.mjs
 
       - name: Publish the page to GitHub Pages
@@ -56,6 +65,4 @@ jobs:
 
       - name: Report back to the Sheet (always, so failures are emailed too)
         if: always()
-        env:
-          CLIENT_PAYLOAD: ${{ toJson(github.event.client_payload) }}
         run: node sat-act/worker.mjs --callback
