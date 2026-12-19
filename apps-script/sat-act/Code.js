@@ -169,9 +169,9 @@ function onFormSubmit(e) {
   const cols = ensureColumns(sheet, TRACKING);
   const set = (name, value) => sheet.getRange(row, cols[name]).setValue(value);
 
-  const tutorName = val(F.TUTOR_NAME) || 'Tutor';
+  const tutorName = capitalize(val(F.TUTOR_NAME)) || 'Tutor';
   const tutorEmail = val(F.TUTOR_EMAIL).toLowerCase();
-  const studentName = val(F.STUDENT_NAME) || 'Student';
+  const studentName = capitalize(val(F.STUDENT_NAME)) || 'Student';
   const submitter = (val('Email Address') || '').toLowerCase();
   // Both are checkbox questions: one or more answers each.
   const sectionNames = pickedFrom((nv[F.SECTION] || []).join(', '), Object.keys(SECTIONS));
@@ -346,7 +346,7 @@ function handleBuildResult(body) {
   const cols = ensureColumns(ctx.sheet, TRACKING);
   const set = (name, value) => ctx.sheet.getRange(ctx.row, cols[name]).setValue(value);
   const d = ctx.data;
-  const student = d[F.STUDENT_NAME] || 'Student';
+  const student = capitalize(d[F.STUDENT_NAME]) || 'Student';
 
   if (!body.ok) {
     set('Status', 'ERROR: ' + String(body.error || 'unknown').slice(0, 150));
@@ -423,7 +423,7 @@ function approvalCard(p) {
   let ctx;
   try { ctx = rowContext(p.sheet, p.row, p.token); } catch (err) { return HtmlService.createHtmlOutput('<h3>This approval link is not valid.</h3>'); }
   const d = ctx.data;
-  const student = d[F.STUDENT_NAME] || 'Student';
+  const student = capitalize(d[F.STUDENT_NAME]) || 'Student';
   const html = '<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"><style>' +
     'body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:' + BRAND.navy + ';margin:0;padding:20px;color:#14212C}' +
     '.card{max-width:520px;margin:20px auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.3)}' +
@@ -453,8 +453,8 @@ function approveAndSend(sheetName, row, token, to, cc, note) {
   const ctx = rowContext(sheetName, row, token);
   const d = ctx.data;
   if (!d['Page URL']) throw new Error('This homework has no page yet.');
-  const student = d[F.STUDENT_NAME] || 'Student';
-  const tutor = d[F.TUTOR_NAME] || 'your tutor';
+  const student = capitalize(d[F.STUDENT_NAME]) || 'Student';
+  const tutor = capitalize(d[F.TUTOR_NAME]) || 'your tutor';
   const intro = note
     ? escapeHtml(note)
     : 'Here is your new ' + escapeHtml(d[F.SECTION] || 'SAT/ACT') + ' homework from ' + escapeHtml(tutor) + '. Answer each question first, then check it to see the step-by-step explanation. When you finish, press <b>Review &amp; Submit</b> so ' + escapeHtml(tutor.split(/\s+/)[0]) + ' can see how it went.';
@@ -509,7 +509,7 @@ function approveBankQuestions(assignmentId) {
 function sendReviewEmail(x) {
   const d = x.d;
   const b = x.body;
-  const student = d[F.STUDENT_NAME] || 'Student';
+  const student = capitalize(d[F.STUDENT_NAME]) || 'Student';
   const flagRows = x.flags.map((f) => '<tr><td style="padding:6px 8px;border-top:1px solid #e2e8f0;">Q' + f.n + '</td><td style="padding:6px 8px;border-top:1px solid #e2e8f0;">' + escapeHtml(f.writerAnswer) + '</td><td style="padding:6px 8px;border-top:1px solid #e2e8f0;">' + escapeHtml(f.checkerAnswer) + '</td><td style="padding:6px 8px;border-top:1px solid #e2e8f0;">' + escapeHtml(f.problem || '') + '</td></tr>').join('');
   const checkerBlock = !b.checker || !b.checker.ran
     ? '<p style="margin:0 0 12px 0;font-size:13px;color:#8F5A06;"><b>Answer check not run:</b> ' + escapeHtml((b.checker && b.checker.reason) || '') + '</p>'
@@ -521,7 +521,7 @@ function sendReviewEmail(x) {
   const stats = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;margin-bottom:16px;font-size:13px;"><tr>' +
     statCell('Questions', String(b.questionCount || 0)) + statCell('Cost', '$' + Number(b.costUsd || 0).toFixed(2)) + statCell('Build time', Number(b.durationSec || 0) + 's') + '</tr></table>';
   const htmlBody = emailShell('SAT/ACT Homework · ' + x.status, student + ' — ' + (d[F.SECTION] || ''),
-    '<p style="margin:0 0 14px 0;font-size:14px;color:#475569;">Requested by <b>' + escapeHtml(d[F.TUTOR_NAME] || '') + '</b> · ' + escapeHtml(d['Mode'] || '') + ' · ' + escapeHtml(b.modelUsed || '') + '</p>' +
+    '<p style="margin:0 0 14px 0;font-size:14px;color:#475569;">Requested by <b>' + escapeHtml(capitalize(d[F.TUTOR_NAME])) + '</b> · ' + escapeHtml(d['Mode'] || '') + ' · ' + escapeHtml(b.modelUsed || '') + '</p>' +
     stats + missingBlock + checkerBlock +
     '<table role="presentation" cellpadding="0" cellspacing="0"><tr><td>' + emailButton(b.liveUrl, 'Preview homework →', BRAND.navy) + '</td><td style="padding-left:10px;">' + emailButton(x.approveUrl, 'Approve & Send', BRAND.green) + '</td></tr></table>' +
     '<p style="margin:14px 0 0 0;font-size:12px;color:#64748b;">The page goes live about a minute after this email. Emails left today: ' + MailApp.getRemainingDailyQuota() + '</p>');
@@ -530,7 +530,7 @@ function sendReviewEmail(x) {
 
 function sendResultsEmail(x) {
   const d = x.d;
-  const student = d[F.STUDENT_NAME] || 'Student';
+  const student = capitalize(d[F.STUDENT_NAME]) || 'Student';
   const rows = x.items.map((q) => {
     const result = q.correct === true ? '<span style="color:' + BRAND.green + ';font-weight:700;">✓</span>' : q.correct === false ? '<span style="color:' + BRAND.red + ';font-weight:700;">✗</span>' : '<span style="color:#94a3b8;">—</span>';
     const flags = [q.guessed ? 'guessed' : '', q.confused ? 'confused' : '', q.retried ? 'retried' : ''].filter(Boolean).join(', ');
@@ -681,6 +681,12 @@ function extractDriveFileId(url) {
 
 function randomId(n) {
   return Utilities.getUuid().replace(/-/g, '').slice(0, n).toLowerCase();
+}
+
+// "dillon" -> "Dillon"; the rest is left as typed (so "McKenzie" stays "McKenzie").
+function capitalize(s) {
+  const t = String(s || '').trim();
+  return t ? t.charAt(0).toUpperCase() + t.slice(1) : '';
 }
 
 function slugify(name) {
