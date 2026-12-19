@@ -1,0 +1,61 @@
+name: Build SAT/ACT Homework
+
+# Started by the SAT/ACT Apps Script (repository_dispatch "build-sat-act-hw") when a tutor submits the form.
+# Writes only hw/<slug>/index.html. Never runs on push, so the other study-hub pipelines are unaffected.
+on:
+  repository_dispatch:
+    types: [build-sat-act-hw]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sat-act-publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install
+        working-directory: sat-act
+        run: |
+          npm ci --no-audit --no-fund
+          python3 -m pip install --quiet --disable-pip-version-check pillow pillow-heif || echo "Image tools unavailable; photos will be sent as uploaded"
+
+      - name: Write the questions and build the page
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SATACT_WRITER_MODEL: ${{ vars.SATACT_WRITER_MODEL }}
+          SATACT_CHECKER_MODEL: ${{ vars.SATACT_CHECKER_MODEL }}
+          CLIENT_PAYLOAD: ${{ toJson(github.event.client_payload) }}
+        run: node sat-act/worker.mjs
+
+      - name: Publish the page to GitHub Pages
+        run: |
+          git config user.name "Next Level Study Hub Bot"
+          git config user.email "bot@nextleveleducate.com"
+          git add hw/
+          MSG=$(node -e "console.log(JSON.parse(require('fs').readFileSync('.build_result.json','utf8')).commitMessage)")
+          git commit -m "$MSG" || echo "Nothing to commit"
+          for i in 1 2 3 4; do
+            git pull --rebase origin "${GITHUB_REF_NAME:-main}" && git push origin "HEAD:${GITHUB_REF_NAME:-main}" && touch .publish_ok && break
+            sleep $((i * 5))
+          done
+
+      - name: Report back to the Sheet (always, so failures are emailed too)
+        if: always()
+        env:
+          CLIENT_PAYLOAD: ${{ toJson(github.event.client_payload) }}
+        run: node sat-act/worker.mjs --callback

@@ -1,0 +1,13 @@
+{
+  "name": "Next Level Education",
+  "tagline": "Personalized tutoring",
+  "website": "https://nextleveleducate.com",
+  "logoOnDark": "next-level-wordmark-on-dark.png",
+  "logoOnLight": "next-level-wordmark.png",
+  "icon": "next-level-icon.png",
+  "colors": {
+    "primary": "#1D3445",
+    "secondary": "#43596B",
+    "accent": "#DAD0BB"
+  }
+}

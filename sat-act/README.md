@@ -1,0 +1,53 @@
+# SAT/ACT Homework (Lane 2)
+
+Interactive SAT/ACT homework pages. The AI writes only the questions; every page uses the same fixed, tested template. This lane is separate from the v1.0 study hubs and the v1.2 tester: it has its own form, Sheet, Apps Script and GitHub workflow, and writes only to `hw/`.
+
+## How it works
+
+1. **A tutor fills out the form:** student, section, homework type, topics, difficulty, number of questions, and uploads for walkthroughs.
+2. **The Apps Script starts a GitHub build** in about 3 seconds.
+3. **GitHub builds the page:**
+   - **Gemini 4 Neon writes the questions:** step-by-step explanations, why each wrong choice is wrong, and figures. The source depends on the homework type:
+     - *Walkthrough:* every question on the uploaded pages.
+     - *New questions:* written from the chosen topics.
+     - *Bank:* approved questions from the bank, with no AI.
+   - **Missing or broken questions are caught.** The writer first lists every question it sees. Any it skipped are requested again, and broken items go back for one fix.
+   - **Claude Haiku 5.5 checks every answer** without seeing the key. Disagreements are flagged.
+   - **The page is published** at `hw/<first-name>-<random code>/`.
+4. **You get a review email** with a preview, the cost, and any flagged answers. **Approve & Send** emails the student the link, with the tutor CC'd.
+5. **The student finishes and presses Send.** Results go to the **Submissions** tab and are emailed to the tutor, with the student CC'd. The email shows the score, missed questions, time per question, and the "guessed" and "confused" flags.
+6. **New questions from approved homework are saved** in the **Question Bank** tab, but only if the checker agreed with them. Later homework can reuse them at no AI cost.
+
+Typical cost is about 20–50¢ for a 10-question homework, and bank sets cost $0. On a personal Gmail account, Apps Script can email 100 recipients a day, shared with your other scripts, which is roughly 20 homeworks a day.
+
+## Files
+
+| Path | What it is |
+|---|---|
+| `template/homework.html` | The student page. It is replaced by the final Gemini-designed template, and the build fills its `homework-data` block. |
+| `brand/` | Logo files and brand settings (`next-level.json`). Swap these to white-label the pages. |
+| `build-page.mjs` | Puts one set of questions into the template. It refuses questions that can't be shown or graded. |
+| `worker.mjs` | The GitHub Actions builder: writer → completeness and validity checks → answer check → page → report back. |
+| `lib/` | Model calls, prompts and schema, and the SAT/ACT topic lists. |
+| `tools/prep_images.py` | Rotates, converts (HEIC→JPEG) and resizes phone photos. |
+| `../apps-script/sat-act/Code.js` | The Apps Script for the new Google Sheet. |
+| `../.github/workflows/build-sat-act-hw.yml` | The workflow, started only by the Apps Script. |
+
+## Setup (once)
+
+1. **GitHub secrets:** `GEMINI_API_KEY` (already there) and `ANTHROPIC_API_KEY`.
+2. **Optional GitHub variables:** under Settings → Secrets and variables → Actions → Variables, set `SATACT_WRITER_MODEL` to switch the writer, for example `gemini-4-carbon` or `claude-opus-5-5`. The default is `gemini-4-neon`.
+3. **Sheet and script:** create a new Google Sheet, then go to Extensions → Apps Script and paste `apps-script/sat-act/Code.js` into `Code.gs`.
+4. **Script Properties:** add `GITHUB_TOKEN`, `GITHUB_OWNER` (`dillk26`), `GITHUB_REPO` (`nextlevel-hubs`) and `REVIEW_EMAIL`. `SITE_BASE` is optional and only needed for a custom domain.
+5. **Form:** run `setupSatActForm`. Open the form's edit link from the log and add a **File upload** question titled `Homework pages (photos or PDF)`.
+6. **Web app:** go to Deploy → New deployment → Web app, with Execute as **Me** and Who has access **Anyone**. Put the `/exec` URL in Script Properties as `WEB_APP_URL`. After any later code change, use Deploy → Manage deployments → Edit → New version.
+7. **Approved Tutors:** list tutor emails on that tab. Only these emails can start builds.
+8. **Check:** run `checkSetup` from the menu (SAT/ACT Homework → Check setup).
+
+## Testing without the Sheet
+
+```bash
+node sat-act/worker.mjs --local job.json --fake writer-output.json --out /tmp/hw-test
+```
+
+This builds a page from a saved writer output with no API calls. `node sat-act/build-page.mjs --help` shows how to build a single page by hand.

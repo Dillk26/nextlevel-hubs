@@ -1,0 +1,12 @@
+{
+  "name": "nextlevel-sat-act",
+  "private": true,
+  "description": "Builds SAT/ACT homework pages: AI writes the questions, a fixed template displays them.",
+  "scripts": {
+    "build-page": "node build-page.mjs",
+    "worker": "node worker.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.23.0"
+  }
+}
