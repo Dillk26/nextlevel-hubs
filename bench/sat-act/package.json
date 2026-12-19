@@ -1,0 +1,13 @@
+{
+  "name": "nextlevel-sat-act-bench",
+  "private": true,
+  "description": "SAT/ACT model test: two writer models and a blind answer checker, as set in config.json.",
+  "scripts": {
+    "fetch": "node fetch-pdfs.mjs",
+    "test-run": "node run.mjs",
+    "dry": "node run.mjs --dry"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.23.0"
+  }
+}

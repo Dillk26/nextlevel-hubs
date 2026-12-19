@@ -1,0 +1,392 @@
+// SAT/ACT model test: the two writer models in config.json each turn the test packets into
+// homework data and write new questions; the checker model then solves every question blind.
+//
+//   node run.mjs          real run (needs ANTHROPIC_API_KEY and GEMINI_API_KEY)
+//   node run.mjs --dry    builds every request and writes it to results/dry-run/ without calling any API
+//
+// Spending guard: before each call the worst case (estimated input + max output tokens)
+// is reserved against config.budgetUsd; a call that could push past the cap is skipped.
+import fs from 'node:fs';
+import path from 'node:path';
+import https from 'node:https';
+import { fileURLToPath } from 'node:url';
+import Anthropic from '@anthropic-ai/sdk';
+import { jsonSchemaOutputFormat } from '@anthropic-ai/sdk/helpers/json-schema';
+import * as P from './prompts.mjs';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const DRY = process.argv.includes('--dry');
+const config = JSON.parse(fs.readFileSync(path.join(here, 'config.json'), 'utf8'));
+const runId = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
+const outDir = path.join(here, 'results', DRY ? 'dry-run' : runId);
+fs.mkdirSync(outDir, { recursive: true });
+
+const TASKS = [
+  { id: 'walk-math', kind: 'walkthrough', packet: 'math', prompt: P.WALKTHROUGH },
+  { id: 'walk-rw', kind: 'walkthrough', packet: 'rw', prompt: P.WALKTHROUGH },
+  { id: 'gen-math', kind: 'generate', packet: 'math', prompt: P.GEN_MATH },
+  { id: 'gen-rw', kind: 'generate', packet: 'rw', prompt: P.GEN_RW },
+];
+
+// ---------- logging, budget, summary ----------
+const logLines = [];
+function log(msg) {
+  const line = `[${new Date().toISOString().slice(11, 19)}] ${msg}`;
+  console.log(line);
+  logLines.push(line);
+}
+
+let spent = 0;
+let reserved = 0;
+const calls = [];
+
+function costOf(model, inTok, outTok) {
+  const p = config.prices[model];
+  if (!p) throw new Error(`No price configured for ${model}`);
+  return (inTok / 1e6) * p.in + (outTok / 1e6) * p.out;
+}
+
+function writeSummary(finished = false) {
+  const summary = {
+    runId,
+    dryRun: DRY,
+    finished,
+    budgetUsd: config.budgetUsd,
+    spentUsd: +spent.toFixed(4),
+    writers: config.writers.map((w) => w.model),
+    checker: config.checker.model,
+    calls,
+  };
+  fs.writeFileSync(path.join(outDir, 'summary.json'), JSON.stringify(summary, null, 2));
+  fs.writeFileSync(path.join(outDir, 'log.txt'), logLines.join('\n') + '\n');
+}
+
+// ---------- inputs ----------
+const pdfCache = {};
+function pdfBase64(packet) {
+  if (!pdfCache[packet]) pdfCache[packet] = fs.readFileSync(path.join(here, config.packets[packet].file)).toString('base64');
+  return pdfCache[packet];
+}
+
+function preflight() {
+  for (const [key, packet] of Object.entries(config.packets)) {
+    const file = path.join(here, packet.file);
+    if (!fs.existsSync(file)) throw new Error(`Missing ${packet.file}. Run "node fetch-pdfs.mjs" first.`);
+    if (fs.readFileSync(file).subarray(0, 5).toString('latin1') !== '%PDF-') throw new Error(`${packet.file} is not a PDF.`);
+    log(`packet ${key}: ${packet.label}`);
+  }
+  if (!DRY) {
+    if (!process.env.ANTHROPIC_API_KEY) throw new Error('ANTHROPIC_API_KEY is not set.');
+    if (!process.env.GEMINI_API_KEY) throw new Error('GEMINI_API_KEY is not set.');
+  }
+}
+
+function dryResult(name, body) {
+  const clipped = JSON.stringify(body, (k, v) => (typeof v === 'string' && v.length > 300 ? `${v.slice(0, 120)}...[${v.length} chars]` : v), 2);
+  fs.writeFileSync(path.join(outDir, `${name}.request.json`), clipped);
+  return { text: '{"questions":[],"answers":[]}', inputTokens: 0, outputTokens: 0, thinkingTokens: null, seconds: 0, stopReason: 'dry_run' };
+}
+
+// ---------- Claude (official SDK, streaming) ----------
+const anthropic = DRY ? null : new Anthropic({ maxRetries: 6, timeout: 40 * 60 * 1000 });
+
+async function callClaude({ name, model, effort, system, content, schema }) {
+  const params = {
+    model,
+    max_tokens: config.maxOutputTokens,
+    system,
+    messages: [{ role: 'user', content }],
+    output_config: { effort, format: jsonSchemaOutputFormat(schema) },
+  };
+  if (DRY) return dryResult(name, params);
+  const t0 = Date.now();
+  const stream = anthropic.messages.stream(params);
+  const msg = await stream.finalMessage();
+  const text = msg.content.filter((b) => b.type === 'text').map((b) => b.text).join('');
+  const u = msg.usage || {};
+  return {
+    text,
+    stopReason: msg.stop_reason,
+    stopDetails: msg.stop_details || null,
+    inputTokens: (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0),
+    outputTokens: u.output_tokens || 0, // includes thinking
+    thinkingTokens: null,
+    seconds: (Date.now() - t0) / 1000,
+    servedModel: msg.model,
+  };
+}
+
+// ---------- Gemini (REST, SSE streaming over node:https, same approach as scripts/build_hub.js) ----------
+function toOpenApiSchema(s) {
+  if (Array.isArray(s)) return s.map(toOpenApiSchema);
+  if (!s || typeof s !== 'object') return s;
+  const out = {};
+  for (const [k, v] of Object.entries(s)) {
+    if (k === 'additionalProperties') continue;
+    if (k === 'type') out.type = String(v).toUpperCase();
+    else if (k === 'properties') out.properties = Object.fromEntries(Object.entries(v).map(([pk, pv]) => [pk, toOpenApiSchema(pv)]));
+    else if (k === 'items') out.items = toOpenApiSchema(v);
+    else out[k] = v;
+  }
+  return out;
+}
+
+function geminiStreamOnce(model, body) {
+  return new Promise((resolve, reject) => {
+    const bodyStr = JSON.stringify(body);
+    const t0 = Date.now();
+    const req = https.request(
+      {
+        hostname: 'generativelanguage.googleapis.com',
+        path: `/v1beta/models/${model}:streamGenerateContent?alt=sse`,
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Content-Length': Buffer.byteLength(bodyStr),
+          'x-goog-api-key': process.env.GEMINI_API_KEY,
+        },
+      },
+      (res) => {
+        if (res.statusCode !== 200) {
+          let errBody = '';
+          res.on('data', (c) => { errBody += c.toString('utf8'); });
+          res.on('end', () => {
+            const err = new Error(`Gemini HTTP ${res.statusCode}: ${errBody.slice(0, 600)}`);
+            err.status = res.statusCode;
+            reject(err);
+          });
+          return;
+        }
+        let buf = '';
+        const chunks = [];
+        let usage = {};
+        let finishReason = '';
+        const handleLine = (raw) => {
+          const line = raw.trim();
+          if (!line.startsWith('data:')) return;
+          const json = line.slice(5).trim();
+          if (!json || json === '[DONE]') return;
+          let parsed;
+          try { parsed = JSON.parse(json); } catch { return; }
+          if (parsed.usageMetadata) usage = parsed.usageMetadata;
+          const cand = parsed.candidates && parsed.candidates[0];
+          if (cand && cand.finishReason) finishReason = cand.finishReason;
+          const parts = cand && cand.content && cand.content.parts;
+          if (Array.isArray(parts)) for (const p of parts) if (!p.thought && p.text) chunks.push(p.text);
+          if (parsed.promptFeedback && parsed.promptFeedback.blockReason) finishReason = `BLOCKED_${parsed.promptFeedback.blockReason}`;
+        };
+        res.on('data', (c) => {
+          buf += c.toString('utf8');
+          const lines = buf.split('\n');
+          buf = lines.pop() || '';
+          lines.forEach(handleLine);
+        });
+        res.on('end', () => {
+          if (buf) handleLine(buf);
+          const prompt = usage.promptTokenCount || 0;
+          const out = usage.totalTokenCount ? Math.max(0, usage.totalTokenCount - prompt) : (usage.candidatesTokenCount || 0) + (usage.thoughtsTokenCount || 0);
+          resolve({
+            text: chunks.join(''),
+            stopReason: finishReason || 'STOP',
+            inputTokens: prompt,
+            outputTokens: out, // includes thinking
+            thinkingTokens: usage.thoughtsTokenCount || 0,
+            seconds: (Date.now() - t0) / 1000,
+            servedModel: model,
+          });
+        });
+        res.on('error', reject);
+      },
+    );
+    req.setTimeout(0);
+    req.on('error', reject);
+    req.write(bodyStr);
+    req.end();
+  });
+}
+
+async function geminiStream(model, body) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await geminiStreamOnce(model, body);
+    } catch (err) {
+      const retryable = [429, 500, 502, 503, 504].includes(err.status);
+      if (!retryable || attempt >= 6) throw err;
+      const wait = Math.min(120, 10 * 2 ** (attempt - 1));
+      log(`  gemini HTTP ${err.status}, retrying in ${wait}s (attempt ${attempt})`);
+      await new Promise((r) => setTimeout(r, wait * 1000));
+    }
+  }
+}
+
+async function callGemini({ name, model, thinkingLevel, system, parts, schema }) {
+  let lastErr;
+  for (const mode of ['responseJsonSchema', 'responseSchema', 'promptOnly']) {
+    const generationConfig = {
+      maxOutputTokens: 65536,
+      thinkingConfig: { thinkingLevel },
+      responseMimeType: 'application/json',
+    };
+    if (mode === 'responseJsonSchema') generationConfig.responseJsonSchema = schema;
+    if (mode === 'responseSchema') generationConfig.responseSchema = toOpenApiSchema(schema);
+    const systemText = mode === 'promptOnly' ? `${system}\n\nReturn only JSON that matches this JSON Schema:\n${JSON.stringify(schema)}` : system;
+    const body = {
+      systemInstruction: { parts: [{ text: systemText }] },
+      contents: [{ role: 'user', parts }],
+      generationConfig,
+    };
+    if (DRY) return dryResult(name, body);
+    try {
+      const res = await geminiStream(model, body);
+      res.schemaMode = mode;
+      return res;
+    } catch (err) {
+      lastErr = err;
+      if (err.status === 400 && /schema/i.test(err.message)) {
+        log(`  gemini rejected ${mode}: ${err.message.slice(0, 200)}; trying the next structured-output mode`);
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw lastErr;
+}
+
+// ---------- one guarded call ----------
+async function guardedCall(meta, fn) {
+  const estIn = meta.provider === 'gemini' ? config.estInputTokens.gemini : config.estInputTokens.anthropic;
+  const worst = costOf(meta.model, estIn, config.maxOutputTokens);
+  const rec = { ...meta };
+  if (spent + reserved + worst > config.budgetUsd) {
+    rec.ok = false;
+    rec.error = `skipped: could exceed the $${config.budgetUsd} cap`;
+    calls.push(rec);
+    writeSummary();
+    log(`SKIP  ${meta.file}: ${rec.error}`);
+    return null;
+  }
+  reserved += worst;
+  log(`START ${meta.file} (${meta.model})`);
+  try {
+    const res = await fn();
+    const cost = costOf(meta.model, res.inputTokens, res.outputTokens);
+    spent += cost;
+    Object.assign(rec, {
+      ok: true,
+      costUsd: +cost.toFixed(4),
+      inputTokens: res.inputTokens,
+      outputTokens: res.outputTokens,
+      thinkingTokens: res.thinkingTokens,
+      seconds: +res.seconds.toFixed(1),
+      stopReason: res.stopReason,
+      stopDetails: res.stopDetails || null,
+      servedModel: res.servedModel || null,
+      schemaMode: res.schemaMode || null,
+    });
+    if (!DRY) fs.writeFileSync(path.join(outDir, `${meta.file}.raw.txt`), res.text);
+    const goodStop = ['end_turn', 'STOP', 'dry_run'].includes(res.stopReason);
+    if (!goodStop) {
+      rec.ok = false;
+      rec.error = `stopped early: ${res.stopReason}`;
+    }
+    let parsed = null;
+    try {
+      parsed = JSON.parse(res.text);
+      if (!DRY) fs.writeFileSync(path.join(outDir, `${meta.file}.json`), JSON.stringify(parsed, null, 2));
+    } catch (err) {
+      rec.ok = false;
+      rec.error = `${rec.error ? `${rec.error}; ` : ''}invalid JSON: ${err.message}`;
+    }
+    const n = parsed && (parsed.questions || parsed.answers || []).length;
+    log(`DONE  ${meta.file}: ${rec.ok ? 'ok' : rec.error} | items ${n ?? '-'} | in ${res.inputTokens} out ${res.outputTokens} | $${cost.toFixed(3)} | ${rec.seconds}s | spent $${spent.toFixed(2)}`);
+    return parsed;
+  } catch (err) {
+    rec.ok = false;
+    rec.error = (err.message || String(err)).slice(0, 600);
+    log(`FAIL  ${meta.file}: ${rec.error}`);
+    return null;
+  } finally {
+    reserved -= worst;
+    calls.push(rec);
+    writeSummary();
+  }
+}
+
+// ---------- writers ----------
+function writerCall(writer, task) {
+  const name = `${task.id}.${writer.id}`;
+  const meta = { phase: 'writer', task: task.id, kind: task.kind, packet: task.packet, writer: writer.id, provider: writer.provider, model: writer.model, file: name };
+  const data = pdfBase64(task.packet);
+  if (writer.provider === 'gemini') {
+    return guardedCall(meta, () => callGemini({
+      name,
+      model: writer.model,
+      thinkingLevel: writer.thinkingLevel,
+      system: P.SYSTEM_WRITER,
+      parts: [{ inlineData: { mimeType: 'application/pdf', data } }, { text: task.prompt }],
+      schema: P.WRITER_SCHEMA,
+    }));
+  }
+  return guardedCall(meta, () => callClaude({
+    name,
+    model: writer.model,
+    effort: writer.effort,
+    system: P.SYSTEM_WRITER,
+    content: [
+      { type: 'document', source: { type: 'base64', media_type: 'application/pdf', data } },
+      { type: 'text', text: task.prompt },
+    ],
+    schema: P.WRITER_SCHEMA,
+  }));
+}
+
+// ---------- checker (Haiku solves without the key) ----------
+function checkerCall(writer, task, parsed) {
+  const name = `check.${task.id}.${writer.id}`;
+  const meta = { phase: 'checker', task: task.id, kind: task.kind, packet: task.packet, writer: writer.id, provider: config.checker.provider, model: config.checker.model, file: name };
+  const blind = parsed.questions.map((q) => ({
+    id: q.id,
+    type: q.type,
+    stem: q.stem,
+    choices: q.choices,
+    figureSvg: q.figure && q.figure.needed ? q.figure.svg : '',
+  }));
+  const content = [];
+  if (task.kind === 'walkthrough') {
+    content.push({ type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: pdfBase64(task.packet) } });
+  }
+  content.push({ type: 'text', text: `${task.kind === 'walkthrough' ? P.CHECK_WALK : P.CHECK_GEN}\n\nQUESTIONS:\n${JSON.stringify(blind, null, 1)}` });
+  return guardedCall(meta, () => callClaude({ name, model: config.checker.model, effort: config.checker.effort, system: P.SYSTEM_CHECKER, content, schema: P.CHECK_SCHEMA }));
+}
+
+// ---------- main ----------
+async function main() {
+  preflight();
+  log(`run ${runId}${DRY ? ' (dry run)' : ''} | cap $${config.budgetUsd} | writers ${config.writers.map((w) => w.model).join(' vs ')} | checker ${config.checker.model}`);
+  writeSummary();
+
+  // Each writer works through the four tasks in order; the two writers run side by side.
+  const outputs = [];
+  await Promise.all(config.writers.map(async (writer) => {
+    for (const task of TASKS) {
+      const parsed = await writerCall(writer, task);
+      outputs.push({ writer, task, parsed });
+    }
+  }));
+
+  // Blind answer checks, one at a time.
+  for (const { writer, task, parsed } of outputs) {
+    if (DRY || (parsed && Array.isArray(parsed.questions) && parsed.questions.length)) {
+      await checkerCall(writer, task, DRY ? { questions: [{ id: 'x', type: 'grid_in', stem: 's', choices: [], figure: { needed: false, svg: '' } }] } : parsed);
+    }
+  }
+
+  log(`finished | spent $${spent.toFixed(2)} of the $${config.budgetUsd} cap`);
+  writeSummary(true);
+}
+
+main().catch((err) => {
+  log(`FATAL ${err.message}`);
+  writeSummary();
+  process.exit(1);
+});

@@ -1,0 +1,66 @@
+name: SAT/ACT model test (bench)
+
+# Runs only when bench/sat-act/run-request.json changes on this side branch.
+# It never runs on main and never touches the live study hubs or GitHub Pages.
+on:
+  push:
+    branches: [claude/friendly-lamport-qg7vpg]
+    paths: [bench/sat-act/run-request.json]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bench-sat-act
+  cancel-in-progress: false
+
+jobs:
+  model-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    defaults:
+      run:
+        working-directory: bench/sat-act
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check API keys
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          [ -n "$ANTHROPIC_API_KEY" ] || { echo "::error::Add ANTHROPIC_API_KEY under Settings > Secrets and variables > Actions."; exit 1; }
+          [ -n "$GEMINI_API_KEY" ] || { echo "::error::The GEMINI_API_KEY repository secret is missing."; exit 1; }
+
+      - name: Install
+        run: npm ci --no-audit --no-fund
+
+      - name: Download the test PDFs from Google Drive
+        run: node fetch-pdfs.mjs
+
+      - name: Run the model test (hard cap from config.json)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node run.mjs
+
+      - name: Save results to this branch
+        if: always()
+        run: |
+          git config user.name "Next Level Bench Bot"
+          git config user.email "bot@nextleveleducate.com"
+          git add results/ || true
+          if git diff --cached --quiet; then echo "No results to save"; exit 0; fi
+          git commit -m "Bench results: SAT/ACT model test (run ${{ github.run_number }})"
+          for i in 1 2 3; do
+            git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep 5
+          done
+          exit 1
