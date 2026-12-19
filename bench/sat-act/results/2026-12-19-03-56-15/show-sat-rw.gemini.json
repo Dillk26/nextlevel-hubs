@@ -1,0 +1,404 @@
+{
+  "questions": [
+    {
+      "id": "srw-1",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "Biologist Elena Morales studies parrotfish along coral reefs in Belize. Although parrotfish are often noticed for their bright colors, Morales notes that their feeding habits are vital to reef health. By scraping algae off coral surfaces with their beaklike teeth, the fish prevent fast-growing algae from smothering young corals. In areas where overfishing has reduced parrotfish populations, researchers have observed rapid algal overgrowth and a sharp decline in coral cover.\n\nWhich choice best states the main idea of the text?",
+      "choices": [
+        "Parrotfish have brightly colored scales that help biologists identify them in Belize.",
+        "Parrotfish play an essential role in protecting coral reefs by keeping algae growth under control.",
+        "Overfishing in Belize has completely eliminated young corals from local reefs.",
+        "Researchers are developing new methods to scrape algae off coral reefs by hand."
+      ],
+      "answer": "B",
+      "accept": [],
+      "steps": [
+        "Read the passage to find what most of the sentences focus on rather than minor side details.",
+        "The second sentence states the core point: parrotfish feeding habits are vital to reef health. The third and fourth sentences support this by explaining how parrotfish scrape away algae and what happens when parrotfish populations drop.",
+        "Match this central message to the choices. Choice B accurately summarizes why parrotfish matter to coral reefs.",
+        "Therefore, the correct answer is B."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "This focuses on a minor introductory detail about bright colors and adds an unsupported claim that those colors help biologists identify the fish."
+        },
+        {
+          "choice": "C",
+          "reason": "This exaggerates the passage, which describes a sharp decline in coral cover rather than the complete elimination of young corals."
+        },
+        {
+          "choice": "D",
+          "reason": "This introduces an outside idea about researchers scraping algae by hand that never appears in the text."
+        }
+      ],
+      "commonMistake": "Students often pick a choice that mentions a real detail from the first or last sentence without capturing the passage's overall point.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "srw-2",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "Hard",
+      "type": "multiple_choice",
+      "stem": "Architectural acoustics researchers often note that thicker sound-absorbing panels perform better at low frequencies than thinner panels do, though increased thickness does not guarantee superior performance at high frequencies. In a study comparing four panel materials, engineers measured each material's sound absorption coefficient—where higher values indicate greater sound absorption—at both 250 Hz (low frequency) and 2,000 Hz (high frequency). The engineers concluded that while thickness strongly predicted low-frequency absorption across the four materials, material composition could outweigh thickness at high frequencies, as demonstrated by the fact that ______\n\nWhich choice most effectively uses data from the table to complete the statement?",
+      "choices": [
+        "both 50 mm materials achieved higher absorption coefficients at 250 Hz than either 25 mm material did.",
+        "at 2,000 Hz, 25 mm mineral wool achieved a higher absorption coefficient than either of the two 50 mm materials did.",
+        "perforated wood achieved a higher absorption coefficient at 2,000 Hz than it did at 250 Hz, despite being 50 mm thick.",
+        "at 2,000 Hz, 50 mm hemp fiber had a lower absorption coefficient than 25 mm recycled cotton did."
+      ],
+      "answer": "B",
+      "accept": [],
+      "steps": [
+        "Identify the exact claim immediately before the blank: material composition could outweigh thickness at high frequencies (2,000 Hz).",
+        "Look for table data showing a thinner panel (25 mm) outperforming thicker panels (50 mm) in the High Frequency (2,000 Hz) column.",
+        "In the 2,000 Hz column, 25 mm mineral wool has a coefficient of 0.89, which is higher than both 50 mm perforated wood (0.62) and 50 mm hemp fiber (0.86).",
+        "Check the other choices to confirm they either support the wrong part of the sentence or misstate the table. Choice B is both accurate and directly supports the claim, so the correct answer is B."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "Although accurate according to the table, this data supports the earlier claim about low-frequency absorption rather than the claim about material composition outweighing thickness at high frequencies."
+        },
+        {
+          "choice": "C",
+          "reason": "Comparing perforated wood's performance at two different frequencies does not compare different materials or thicknesses to show that composition outweighs thickness."
+        },
+        {
+          "choice": "D",
+          "reason": "This misreads the table: at 2,000 Hz, 50 mm hemp fiber had a higher coefficient (0.86) than 25 mm recycled cotton (0.84), not a lower one."
+        }
+      ],
+      "commonMistake": "Students often pick choice A because it accurately describes the table, forgetting to check whether the data supports the specific clause right before the blank.",
+      "figure": {
+        "needed": true,
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 230' width='600' height='230'><rect x='0' y='0' width='600' height='230' fill='#ffffff'/><text x='300' y='28' text-anchor='middle' font-family='Arial, Helvetica, sans-serif' font-size='15' font-weight='bold' fill='#111827'>Sound Absorption Coefficients of Four Panel Materials</text><rect x='20' y='45' width='560' height='50' fill='#e8eef5'/><rect x='20' y='125' width='560' height='30' fill='#f8fafc'/><rect x='20' y='185' width='560' height='30' fill='#f8fafc'/><line x1='20' y1='95' x2='580' y2='95' stroke='#334155' stroke-width='1.5'/><line x1='20' y1='125' x2='580' y2='125' stroke='#cbd5e1' stroke-width='1'/><line x1='20' y1='155' x2='580' y2='155' stroke='#cbd5e1' stroke-width='1'/><line x1='20' y1='185' x2='580' y2='185' stroke='#cbd5e1' stroke-width='1'/><line x1='185' y1='45' x2='185' y2='215' stroke='#cbd5e1' stroke-width='1'/><line x1='305' y1='45' x2='305' y2='215' stroke='#cbd5e1' stroke-width='1'/><line x1='440' y1='45' x2='440' y2='215' stroke='#cbd5e1' stroke-width='1'/><rect x='20' y='45' width='560' height='170' fill='none' stroke='#334155' stroke-width='1.5'/><text x='32' y='75' font-family='Arial, Helvetica, sans-serif' font-size='13' font-weight='bold' fill='#0f172a'>Material</text><text x='245' y='66' text-anchor='middle' font-family='Arial, Helvetica, sans-serif' font-size='13' font-weight='bold' fill='#0f172a'>Thickness</text><text x='245' y='83' text-anchor='middle' font-family='Arial, Helvetica, sans-serif' font-size='13' font-weight='bold' fill='#0f172a'>(mm)</text><text x='372' y='66' text-anchor='middle' font-family='Arial, Helvetica, sans-serif' font-size='13' font-weight='bold' fill='#0f172a'>Low Frequency</text><text x='372' y='83' text-anchor='middle' font-family='Arial, Helvetica, sans-serif' font-size='13' font-weight='bold' fill='#0f172a'>(250 Hz)</text><text x='510' y='66' text-anchor='middle' font-family='Arial, Helvetica, sans-serif' font-size='13' font-weight='bold' fill='#0f172a'>High Frequency</text><text x='510' y='83' text-anchor='middle' font-family='Arial, Helvetica, sans-serif' font-size='13' font-weight='bold' fill='#0f172a'>(2,000 Hz)</text><text x='32' y='115' font-family='Arial, Helvetica, sans-serif' font-size='13' fill='#1e293b'>Recycled Cotton</text><text x='245' y='115' text-anchor='middle' font-family='Arial, Helvetica, sans-serif' font-size='13' fill='#1e293b'>25</text><text x='372' y='115' text-anchor='middle' font-family='Arial, Helvetica, sans-serif' font-size='13' fill='#1e293b'>0.28</text><text x='510' y='115' text-anchor='middle' font-family='Arial, Helvetica, sans-serif' font-size='13' fill='#1e293b'>0.84</text><text x='32' y='145' font-family='Arial, Helvetica, sans-serif' font-size='13' fill='#1e293b'>Mineral Wool</text><text x='245' y='145' text-anchor='middle' font-family='Arial, Helvetica, sans-serif' font-size='13' fill='#1e293b'>25</text><text x='372' y='145' text-anchor='middle' font-family='Arial, Helvetica, sans-serif' font-size='13' fill='#1e293b'>0.36</text><text x='510' y='145' text-anchor='middle' font-family='Arial, Helvetica, sans-serif' font-size='13' fill='#1e293b'>0.89</text><text x='32' y='175' font-family='Arial, Helvetica, sans-serif' font-size='13' fill='#1e293b'>Perforated Wood</text><text x='245' y='175' text-anchor='middle' font-family='Arial, Helvetica, sans-serif' font-size='13' fill='#1e293b'>50</text><text x='372' y='175' text-anchor='middle' font-family='Arial, Helvetica, sans-serif' font-size='13' fill='#1e293b'>0.54</text><text x='510' y='175' text-anchor='middle' font-family='Arial, Helvetica, sans-serif' font-size='13' fill='#1e293b'>0.62</text><text x='32' y='205' font-family='Arial, Helvetica, sans-serif' font-size='13' fill='#1e293b'>Hemp Fiber</text><text x='245' y='205' text-anchor='middle' font-family='Arial, Helvetica, sans-serif' font-size='13' fill='#1e293b'>50</text><text x='372' y='205' text-anchor='middle' font-family='Arial, Helvetica, sans-serif' font-size='13' fill='#1e293b'>0.49</text><text x='510' y='205' text-anchor='middle' font-family='Arial, Helvetica, sans-serif' font-size='13' fill='#1e293b'>0.86</text></svg>",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "srw-3",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "When textile conservators examined a sixteenth-century tapestry from Flanders, they noticed that the sky appeared uniformly pale gray rather than blue. Chemical analysis revealed that the original indigo-dyed threads had faded unevenly after centuries of exposure to sunlight, making the weaver's subtle cloud patterns nearly ______ to the naked eye until ultraviolet imaging restored their outlines digitally.\n\nWhich choice completes the text with the most logical and precise word or phrase?",
+      "choices": [
+        "conspicuous",
+        "immutable",
+        "indiscernible",
+        "impervious"
+      ],
+      "answer": "C",
+      "accept": [],
+      "steps": [
+        "Use the context clues around the blank before looking at the choices. Because the sky looked uniformly pale gray and the threads had faded, the subtle cloud patterns could barely be seen until ultraviolet imaging revealed them.",
+        "Predict a word for the blank, such as 'invisible' or 'impossible to see.'",
+        "Match your prediction to the choices: 'indiscernible' means impossible to see or clearly distinguish, which fits 'nearly ______ to the naked eye.'",
+        "Therefore, the correct answer is C."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "'Conspicuous' means easily seen or noticeable, which directly contradicts the idea that the faded patterns needed ultraviolet imaging to be seen."
+        },
+        {
+          "choice": "B",
+          "reason": "'Immutable' means unchanging over time, which does not fit because the threads did change and fade over centuries."
+        },
+        {
+          "choice": "D",
+          "reason": "'Impervious' means unaffected by or unable to be penetrated by something, not invisible; students often confuse it with 'imperceptible.'"
+        }
+      ],
+      "commonMistake": "Students often pick 'impervious' because it looks and sounds similar to 'imperceptible,' even though the two words have very different meanings.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "srw-4",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "Hard",
+      "type": "multiple_choice",
+      "stem": "Text 1\nHistorians have long argued that installing mechanical tower clocks in fourteenth-century European towns transformed daily labor by replacing flexible, solar-based routines with rigid hourly schedules. Because municipal bells struck equal hours regardless of season, merchants and guild masters could standardize workshop shifts and coordinate markets. In this view, public timepieces quickly eroded older rhythms tied to sunrise, sunset, and church liturgy.\n\nText 2\nExamining guild statutes and wage ledgers from northern Italy and Flanders between 1330 and 1450, historian Mara Lindholm found a more gradual shift. Although mechanical clocks quickly became prized symbols of civic prestige, most artisan workshops continued setting work hours by daylight and seasonal feasts for decades after clocks appeared, reserving strict hourly schedules mainly for night watchmen and council meetings.\n\nBased on the texts, how would Lindholm (Text 2) most likely respond to the view described in Text 1?",
+      "choices": [
+        "By arguing that mechanical tower clocks in the fourteenth century were too unreliable to measure equal hours consistently",
+        "By contending that merchants and guild masters resisted installing tower clocks because they preferred traditional church bells",
+        "By agreeing that public clocks rapidly standardized workshop shifts, while adding that the change began in northern Italy and Flanders",
+        "By suggesting that although mechanical clocks quickly gained civic prominence, their effect on everyday workshop schedules was much slower and more limited than that view claims"
+      ],
+      "answer": "D",
+      "accept": [],
+      "steps": [
+        "Summarize Text 1's claim: mechanical tower clocks rapidly replaced solar-based workshop routines with rigid hourly schedules.",
+        "Summarize Text 2's findings: Lindholm saw a 'more gradual shift'—clocks quickly gained civic prestige, yet most workshops kept using daylight and seasonal feasts for decades, using strict hours mainly for watchmen and council meetings.",
+        "Compare the two views: Lindholm does not reject clocks' civic importance, but she challenges Text 1's claim that clocks quickly transformed everyday workshop hours.",
+        "Match this nuanced qualification to the choices. Choice D accurately captures both the civic prominence of clocks and their slower, more limited effect on workshops, so the correct answer is D."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "Text 2 never claims that mechanical clocks were mechanically unreliable, and it notes they were used for strict schedules by watchmen and town councils."
+        },
+        {
+          "choice": "B",
+          "reason": "Text 2 states that clocks were prized symbols of civic prestige and does not suggest that merchants or guild masters opposed installing them."
+        },
+        {
+          "choice": "C",
+          "reason": "This reverses Text 2's main finding, which directly disputes the idea that public clocks rapidly standardized workshop shifts."
+        }
+      ],
+      "commonMistake": "On hard Cross-Text Connections questions, students often pick an overly extreme disagreement (like choices A or B) instead of a nuanced qualification that reflects what Text 2 actually says.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "srw-5",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "During her lifetime, American poet Emily Dickinson wrote nearly 1,800 poems, carefully binding hundreds of them into small hand-sewn booklets. Although she shared a few verses with close friends, only about ten of her poems were published during her lifetime, and she remained virtually unknown to the public. ______ following her death in 1886, her sister Lavinia discovered the hidden booklets and helped publish them, bringing Dickinson lasting acclaim.\n\nWhich choice completes the text with the most logical transition?",
+      "choices": [
+        "However,",
+        "Therefore,",
+        "For instance,",
+        "Similarly,"
+      ],
+      "answer": "A",
+      "accept": [],
+      "steps": [
+        "Read the sentence before the blank and the sentence containing the blank to determine how the two ideas relate.",
+        "The sentence before the blank says Dickinson published only about ten poems and remained virtually unknown during her lifetime. The sentence after the blank says her sister published the hidden booklets after her death, bringing Dickinson lasting acclaim.",
+        "Those two ideas present a clear contrast between obscurity in life and acclaim after death, so a contrast transition is needed.",
+        "'However,' signals contrast, making A the correct answer."
+      ],
+      "whyWrong": [
+        {
+          "choice": "B",
+          "reason": "'Therefore,' indicates cause and effect, but remaining unknown during her lifetime did not cause Dickinson's posthumous acclaim."
+        },
+        {
+          "choice": "C",
+          "reason": "'For instance,' introduces an example of the preceding idea, whereas the final sentence shifts to an opposing outcome."
+        },
+        {
+          "choice": "D",
+          "reason": "'Similarly,' signals a comparison between parallel ideas rather than a contrast between obscurity and acclaim."
+        }
+      ],
+      "commonMistake": "Students sometimes choose 'Therefore,' because one event happens after another in time, confusing chronological sequence with cause and effect.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "srw-6",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "While researching a topic, a student has taken the following notes:\n• Qanats are gently sloping underground tunnels originally developed in ancient Persia roughly 3,000 years ago.\n• They carry groundwater from mountain aquifers to dry lowland farms using gravity alone, without pumps.\n• Because the water flows underground, qanats minimize water loss from evaporation in hot, arid climates.\n• Vertical shafts spaced along each tunnel allow workers to enter for maintenance and remove sediment.\n• Many qanats in Iran remain in use today, supplying water to orchards and villages.\n\nThe student wants to explain how qanats deliver water efficiently in arid environments. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        "Originally developed in ancient Persia roughly 3,000 years ago, qanats are underground tunnels that continue to supply water to orchards and villages in Iran today.",
+        "Qanats include vertical shafts spaced along each tunnel so that workers can enter the underground channels to remove sediment and perform maintenance.",
+        "By using gravity alone to move groundwater from mountain aquifers through underground tunnels, qanats deliver water to dry lowlands without pumps while minimizing evaporation in hot, arid climates.",
+        "In hot, arid regions of Iran, ancient Persian qanats remain in use today because workers can maintain the gently sloping tunnels through vertical shafts."
+      ],
+      "answer": "C",
+      "accept": [],
+      "steps": [
+        "Focus first on the exact goal in the prompt: explain how qanats deliver water efficiently in arid environments.",
+        "Identify the bullet points that directly address this goal: the second bullet explains how they move water using gravity alone without pumps, and the third explains why they are efficient in arid climates (underground flow minimizes evaporation).",
+        "Evaluate the choices against that goal. Only choice C combines both the gravity-fed delivery mechanism and the reduced evaporation in arid climates.",
+        "Therefore, the correct answer is C."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "This accurately reflects the notes, but it highlights the age and continued use of qanats rather than explaining how they deliver water efficiently."
+        },
+        {
+          "choice": "B",
+          "reason": "This focuses solely on how workers maintain the tunnels and remove sediment, leaving out water delivery and efficiency."
+        },
+        {
+          "choice": "D",
+          "reason": "Although it mentions hot, arid regions, this choice explains tunnel maintenance and modern use rather than how qanats efficiently transport water."
+        }
+      ],
+      "commonMistake": "Students often pick a choice simply because every fact in it matches the bullet points, overlooking whether it accomplishes the specific goal stated in the question.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "srw-7",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "Constructed from a large calabash gourd and a long hardwood neck, the kora is a twenty-one-string West African instrument traditionally played by hereditary storytellers known as ______ use its bright, cascading notes to accompany spoken histories and praise songs.\n\nWhich choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        "jeliw; these musicians",
+        "jeliw, these musicians",
+        "jeliw these musicians",
+        "jeliw; who"
+      ],
+      "answer": "A",
+      "accept": [],
+      "steps": [
+        "Identify the clause structure before and after the blank. Before the blank is a complete independent clause: 'Constructed from a large calabash gourd and a long hardwood neck, the kora is a twenty-one-string West African instrument traditionally played by hereditary storytellers known as jeliw.'",
+        "Look at what follows the blank: 'use its bright, cascading notes to accompany spoken histories and praise songs' needs a subject to form a second clause.",
+        "If we supply the subject 'these musicians,' we have two complete independent clauses that must be separated by a period, a semicolon, or a comma plus a coordinating conjunction—not just a comma or no punctuation.",
+        "Choice A correctly uses a semicolon to join the two closely related independent clauses, so the correct answer is A."
+      ],
+      "whyWrong": [
+        {
+          "choice": "B",
+          "reason": "Using only a comma between two independent clauses creates a comma splice."
+        },
+        {
+          "choice": "C",
+          "reason": "Placing no punctuation between two independent clauses creates a run-on (fused) sentence."
+        },
+        {
+          "choice": "D",
+          "reason": "A semicolon cannot be followed by a dependent relative clause beginning with 'who.'"
+        }
+      ],
+      "commonMistake": "Students often pick choice B because a pause sounds natural when reading aloud, forgetting that a comma alone cannot join two complete sentences.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "srw-8",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "Hard",
+      "type": "multiple_choice",
+      "stem": "Beneath the fractured icy crust of Saturn's moon Enceladus lies a global saltwater ocean warmed by tidal forces. By sampling plumes of vapor and ice grains erupting from geysers near the moon's south pole, spacecraft instruments have identified molecular hydrogen alongside complex carbon-based compounds. Among astrobiologists studying icy worlds, the discovery of these chemical ingredients—paired with strong evidence of hydrothermal vents along the seafloor—______ Enceladus into a leading target in the search for extraterrestrial life.\n\nWhich choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        "have turned",
+        "turning",
+        "turn",
+        "has turned"
+      ],
+      "answer": "D",
+      "accept": [],
+      "steps": [
+        "Find the grammatical subject of the main clause by stripping away introductory phrases, prepositional phrases, and parenthetical information.",
+        "Cross out 'Among astrobiologists studying icy worlds,' 'of these chemical ingredients,' and the parenthetical em-dash phrase '—paired with strong evidence of hydrothermal vents along the seafloor—.' That leaves the singular subject 'the discovery.'",
+        "Determine what kind of verb is needed: the main clause has no other finite verb, so we need a singular finite verb (not a participle like 'turning').",
+        "Match the singular subject 'the discovery' with the singular finite verb 'has turned,' which also aligns smoothly with 'have identified' in the previous sentence. Therefore, the correct answer is D."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "'Have turned' is a plural verb, which disagrees with the singular subject 'the discovery.'"
+        },
+        {
+          "choice": "B",
+          "reason": "'Turning' is a present participle rather than a finite main verb, leaving the sentence as an incomplete fragment."
+        },
+        {
+          "choice": "C",
+          "reason": "'Turn' is a plural present-tense verb and does not agree with the singular subject 'the discovery.'"
+        }
+      ],
+      "commonMistake": "Students often match the verb to nearby plural nouns like 'ingredients' or 'vents' instead of tracing back to the true singular subject, 'the discovery.'",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

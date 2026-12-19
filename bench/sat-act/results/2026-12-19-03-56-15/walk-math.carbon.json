@@ -1,0 +1,406 @@
+{
+  "questions": [
+    {
+      "id": "6d99b141",
+      "exam": "SAT",
+      "section": "Math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "Hard",
+      "type": "grid_in",
+      "stem": "In the figure, \\(AC = CD\\). The measure of angle \\(EBC\\) is \\(45^\\circ\\), and the measure of angle \\(ACD\\) is \\(104^\\circ\\). What is the value of \\(x\\)?",
+      "choices": [],
+      "answer": "83",
+      "accept": [
+        "83"
+      ],
+      "steps": [
+        "Because \\(AC = CD\\), triangle \\(ACD\\) is isosceles, which means its base angles \\(\\angle CDA\\) and \\(\\angle CAD\\) are equal.",
+        "Since the angles in \\(\\triangle ACD\\) add up to \\(180^\\circ\\) and \\(\\angle ACD = 104^\\circ\\), we have \\(2(\\angle CDA) + 104^\\circ = 180^\\circ\\), so \\(\\angle CDA = 38^\\circ\\).",
+        "Now look at \\(\\triangle BDE\\), where \\(\\angle BDE = \\angle CDA = 38^\\circ\\) and \\(\\angle EBD = \\angle EBC = 45^\\circ\\).",
+        "Because \\(\\angle BEA\\) (labeled \\(x^\\circ\\)) is an exterior angle of \\(\\triangle BDE\\), it equals the sum of the two remote interior angles: \\(x = 38 + 45 = 83\\)."
+      ],
+      "whyWrong": [],
+      "commonMistake": "Students often solve for the interior angle \\(\\angle BED = 97^\\circ\\) and forget to subtract from \\(180^\\circ\\) (or use the Exterior Angle Theorem) to find its supplement \\(x^\\circ\\).",
+      "figure": {
+        "needed": true,
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 295'><line x1='60' y1='225' x2='380' y2='225' stroke='#000' stroke-width='1.8' stroke-linecap='round'/><line x1='60' y1='225' x2='375' y2='25' stroke='#000' stroke-width='1.8' stroke-linecap='round'/><line x1='217.5' y1='125' x2='380' y2='225' stroke='#000' stroke-width='1.8' stroke-linecap='round'/><line x1='375' y1='25' x2='282' y2='225' stroke='#000' stroke-width='1.8' stroke-linecap='round'/><text x='46' y='244' font-family='Times New Roman, serif' font-size='18' font-style='italic' fill='#000'>D</text><text x='275' y='244' font-family='Times New Roman, serif' font-size='18' font-style='italic' fill='#000'>E</text><text x='382' y='244' font-family='Times New Roman, serif' font-size='18' font-style='italic' fill='#000'>A</text><text x='383' y='29' font-family='Times New Roman, serif' font-size='18' font-style='italic' fill='#000'>B</text><text x='200' y='121' font-family='Times New Roman, serif' font-size='18' font-style='italic' fill='#000'>C</text><text x='294' y='219' font-family='Times New Roman, serif' font-size='17' fill='#000'><tspan font-style='italic'>x</tspan>°</text><text x='220' y='278' text-anchor='middle' font-family='Times New Roman, serif' font-size='16' fill='#000'>Note: Figure not drawn to scale.</text></svg>",
+        "page": 1,
+        "box": [
+          0.28,
+          0.17,
+          0.72,
+          0.44
+        ]
+      }
+    },
+    {
+      "id": "2c3aefc9",
+      "exam": "SAT",
+      "section": "Math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "Hard",
+      "type": "grid_in",
+      "stem": "In rectangle \\(PQRS\\), the length of line segment \\(QS\\) is \\(\\sqrt{2,344}\\) and the length of side \\(PS\\) is \\(8\\) more than the length of side \\(RS\\). What is the length of side \\(QR\\)?",
+      "choices": [],
+      "answer": "38",
+      "accept": [
+        "38"
+      ],
+      "steps": [
+        "In rectangle \\(PQRS\\), opposite sides have equal length, so \\(QR = PS\\). Let \\(x\\) represent the length of side \\(RS\\), which means \\(PS = QR = x + 8\\).",
+        "Apply the Pythagorean theorem to right triangle \\(QRS\\) with legs \\(RS = x\\) and \\(QR = x + 8\\) and hypotenuse \\(QS = \\sqrt{2,344}\\): \\(x^2 + (x + 8)^2 = (\\sqrt{2,344})^2\\).",
+        "Expand and simplify the equation: \\(x^2 + x^2 + 16x + 64 = 2,344\\), which becomes \\(2x^2 + 16x - 2,280 = 0\\), or \\(x^2 + 8x - 1,140 = 0\\).",
+        "Factor the quadratic as \\((x + 38)(x - 30) = 0\\); because side length must be positive, \\(x = 30\\).",
+        "Substitute \\(x = 30\\) into \\(QR = x + 8\\) to find the length of side \\(QR\\): \\(30 + 8 = 38\\)."
+      ],
+      "whyWrong": [],
+      "commonMistake": "The most common mistake is stopping after solving \\(x = 30\\), which is the length of shorter side \\(RS\\), instead of adding \\(8\\) to get \\(QR = 38\\).",
+      "figure": {
+        "needed": true,
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 215'><rect x='75' y='35' width='230' height='110' fill='none' stroke='#000' stroke-width='1.8'/><line x1='75' y1='35' x2='305' y2='145' stroke='#000' stroke-width='1.8'/><text x='57' y='30' font-family='Times New Roman, serif' font-size='18' font-style='italic' fill='#000'>Q</text><text x='312' y='30' font-family='Times New Roman, serif' font-size='18' font-style='italic' fill='#000'>R</text><text x='58' y='163' font-family='Times New Roman, serif' font-size='18' font-style='italic' fill='#000'>P</text><text x='312' y='163' font-family='Times New Roman, serif' font-size='18' font-style='italic' fill='#000'>S</text><text x='190' y='196' text-anchor='middle' font-family='Times New Roman, serif' font-size='16' fill='#000'>Note: Figure not drawn to scale.</text></svg>",
+        "page": 2,
+        "box": [
+          0.34,
+          0.17,
+          0.66,
+          0.35
+        ]
+      }
+    },
+    {
+      "id": "9912e19f",
+      "exam": "SAT",
+      "section": "Math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "Triangles \\(EFG\\) and \\(JKL\\) are congruent, where \\(E\\), \\(F\\), and \\(G\\) correspond to \\(J\\), \\(K\\), and \\(L\\), respectively. The measure of angle \\(E\\) is \\(45^\\circ\\) and the measure of angle \\(F\\) is \\(20^\\circ\\). What is the measure of angle \\(J\\)?",
+      "choices": [
+        "\\(20^\\circ\\) ",
+        "\\(45^\\circ\\) ",
+        "\\(135^\\circ\\) ",
+        "\\(160^\\circ\\) "
+      ],
+      "answer": "B",
+      "accept": [],
+      "steps": [
+        "Because triangles \\(EFG\\) and \\(JKL\\) are congruent, their corresponding angles have equal measures.",
+        "The problem states that vertex \\(E\\) corresponds to vertex \\(J\\), so \\(\\angle J = \\angle E\\).",
+        "Since \\(\\angle E = 45^\\circ\\), the measure of \\(\\angle J\\) is \\(45^\\circ\\), which is choice B."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "This matches \\(\\angle J\\) with \\(\\angle F = 20^\\circ\\), which actually corresponds to \\(\\angle K\\), not \\(\\angle J\\)."
+        },
+        {
+          "choice": "C",
+          "reason": "This subtracts \\(45^\\circ\\) from \\(180^\\circ\\), treating corresponding angles as supplementary rather than equal."
+        },
+        {
+          "choice": "D",
+          "reason": "This subtracts \\(20^\\circ\\) from \\(180^\\circ\\), finding the supplement of \\(\\angle F\\) instead of the measure of \\(\\angle J\\)."
+        }
+      ],
+      "commonMistake": "Students often mix up the vertex order in a congruence statement instead of matching the first listed vertex \\(E\\) directly to the first listed vertex \\(J\\).",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "4b7bb316",
+      "exam": "SAT",
+      "section": "Math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "Medium",
+      "type": "grid_in",
+      "stem": "The length of each edge of a box is \\(29\\) inches. Each side of the box is in the shape of a square. The box does not have a lid. What is the exterior surface area, in square inches, of this box without a lid?",
+      "choices": [],
+      "answer": "4205",
+      "accept": [
+        "4205"
+      ],
+      "steps": [
+        "Each face of the box is a square with side length \\(29\\) inches, so the area of one square face is \\(29^2 = 841\\) square inches.",
+        "A closed cube-shaped box has \\(6\\) square faces, so removing the lid leaves \\(6 - 1 = 5\\) exterior faces (the bottom and four sides).",
+        "Multiply the area of one face by \\(5\\): \\(5 \\times 841 = 4,205\\).",
+        "The exterior surface area of the box without a lid is \\(4205\\) square inches."
+      ],
+      "whyWrong": [],
+      "commonMistake": "The most common mistake is using the closed-cube surface area formula \\(6s^2\\) (getting \\(5,046\\)) and forgetting to exclude the missing lid.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "e89f63bf",
+      "exam": "SAT",
+      "section": "Math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "The sum of the measures of two angles in a triangle is \\(64^\\circ\\). What is the measure of the third angle?",
+      "choices": [
+        "\\(26^\\circ\\) ",
+        "\\(52^\\circ\\) ",
+        "\\(116^\\circ\\) ",
+        "\\(128^\\circ\\) "
+      ],
+      "answer": "C",
+      "accept": [],
+      "steps": [
+        "The sum of the measures of all three interior angles in any triangle is \\(180^\\circ\\).",
+        "Since two of the angles already add up to \\(64^\\circ\\), subtract \\(64^\\circ\\) from \\(180^\\circ\\) to find the third angle: \\(180^\\circ - 64^\\circ = 116^\\circ\\).",
+        "The measure of the third angle is \\(116^\\circ\\), which is choice C."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "This subtracts \\(64^\\circ\\) from \\(90^\\circ\\) instead of \\(180^\\circ\\), confusing the triangle angle sum with complementary angles."
+        },
+        {
+          "choice": "B",
+          "reason": "This computes \\(180^\\circ - 2(64^\\circ) = 52^\\circ\\), misreading the sum of the two angles as each of the two angles measuring \\(64^\\circ\\)."
+        },
+        {
+          "choice": "D",
+          "reason": "This doubles \\(64^\\circ\\) to get \\(128^\\circ\\) instead of subtracting \\(64^\\circ\\) from \\(180^\\circ\\)."
+        }
+      ],
+      "commonMistake": "Students frequently misread \"the sum of the measures of two angles is \\(64^\\circ\\)\" as \"each of the two angles measures \\(64^\\circ\\)\" and subtract \\(64^\\circ\\) twice from \\(180^\\circ\\).",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "f88f27e5",
+      "exam": "SAT",
+      "section": "Math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "Hard",
+      "type": "grid_in",
+      "stem": "Intersecting lines \\(r\\), \\(s\\), and \\(t\\) are shown below. What is the value of \\(x\\)?",
+      "choices": [],
+      "answer": "97",
+      "accept": [
+        "97"
+      ],
+      "steps": [
+        "At the top-left intersection of lines \\(s\\) and \\(t\\), the \\(106^\\circ\\) angle and the adjacent interior angle of the triangle form a straight line along \\(s\\), so that interior angle measures \\(180^\\circ - 106^\\circ = 74^\\circ\\).",
+        "The triangle formed by lines \\(r\\), \\(s\\), and \\(t\\) has two known interior angles measuring \\(74^\\circ\\) and \\(23^\\circ\\).",
+        "At the bottom-left intersection of lines \\(s\\) and \\(r\\), the angle labeled \\(x^\\circ\\) is an exterior angle to this triangle along line \\(r\\).",
+        "By the Exterior Angle Theorem, \\(x\\) equals the sum of the two remote interior angles: \\(x = 74 + 23 = 97\\)."
+      ],
+      "whyWrong": [],
+      "commonMistake": "Students often treat the \\(106^\\circ\\) angle as vertical to the triangle's top-left interior angle rather than supplementary, or they stop at the third interior angle \\(83^\\circ\\) instead of finding its supplement \\(97^\\circ\\).",
+      "figure": {
+        "needed": true,
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 185'><line x1='71.4' y1='30' x2='64.6' y2='166' stroke='#000' stroke-width='1.6'/><line x1='20' y1='141.3' x2='320' y2='119.6' stroke='#000' stroke-width='1.6'/><line x1='20' y1='40.9' x2='320' y2='143.4' stroke='#000' stroke-width='1.6'/><text x='72' y='22' text-anchor='middle' font-family='Times New Roman, serif' font-size='15' font-style='italic' fill='#000'>s</text><text x='325' y='123' font-family='Times New Roman, serif' font-size='15' font-style='italic' fill='#000'>r</text><text x='325' y='148' font-family='Times New Roman, serif' font-size='15' font-style='italic' fill='#000'>t</text><text x='76' y='53' font-family='Times New Roman, serif' font-size='14' fill='#000'>106°</text><text x='43' y='133' font-family='Times New Roman, serif' font-size='14' fill='#000'><tspan font-style='italic'>x</tspan>°</text><text x='202' y='122' text-anchor='middle' font-family='Times New Roman, serif' font-size='14' fill='#000'>23°</text></svg>",
+        "page": 6,
+        "box": [
+          0.025,
+          0.195,
+          0.23,
+          0.28
+        ]
+      }
+    },
+    {
+      "id": "3e4e2ab0",
+      "exam": "SAT",
+      "section": "Math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "In the figure, \\(\\overline{AE}\\) intersects \\(\\overline{DB}\\) at point \\(C\\) and \\(\\overline{AB}\\) is parallel to \\(\\overline{DE}\\), creating triangles \\(ABC\\) and \\(CDE\\). If \\(x = 63\\) and \\(y = 2x - 47\\), what is the value of \\(z\\)?",
+      "choices": [
+        "\\(38\\) ",
+        "\\(47\\) ",
+        "\\(63\\) ",
+        "\\(79\\) "
+      ],
+      "answer": "A",
+      "accept": [],
+      "steps": [
+        "Substitute \\(x = 63\\) into \\(y = 2x - 47\\) to find \\(y\\): \\(y = 2(63) - 47 = 126 - 47 = 79\\).",
+        "Because \\(\\overline{AB}\\) is parallel to \\(\\overline{DE}\\) and cut by transversal \\(\\overline{AE}\\), alternate interior angles \\(\\angle BAC\\) and \\(\\angle CED\\) are equal, so \\(\\angle CED = y^\\circ = 79^\\circ\\).",
+        "In \\(\\triangle CDE\\), the three interior angles sum to \\(180^\\circ\\): \\(x + z + 79 = 180\\).",
+        "Substitute \\(x = 63\\) to get \\(63 + z + 79 = 180\\), so \\(z = 180 - 142 = 38\\), which is choice A."
+      ],
+      "whyWrong": [
+        {
+          "choice": "B",
+          "reason": "This computes \\(2x - y = 47\\) (or picks the constant \\(47\\) from \\(y = 2x - 47\\)) instead of subtracting \\(x\\) and \\(y\\) from \\(180\\)."
+        },
+        {
+          "choice": "C",
+          "reason": "This sets \\(z = x = 63\\), mistakenly assuming \\(\\angle CDE\\) and \\(\\angle DCE\\) have equal measures."
+        },
+        {
+          "choice": "D",
+          "reason": "This stops after finding \\(y = 79\\), or mistakenly pairs \\(\\angle BAC\\) with \\(\\angle CDE\\) as alternate interior angles instead of with \\(\\angle CED\\)."
+        }
+      ],
+      "commonMistake": "Students often assume \\(\\angle A\\) and \\(\\angle D\\) are alternate interior angles because both are at the top of the diagram, rather than tracing the transversal \\(\\overline{AE}\\) from \\(A\\) to \\(E\\).",
+      "figure": {
+        "needed": true,
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 265'><polygon points='135,42 70,182 210,115' fill='none' stroke='#000' stroke-width='1.8' stroke-linejoin='round'/><polygon points='350,48 285,188 210,115' fill='none' stroke='#000' stroke-width='1.8' stroke-linejoin='round'/><text x='132' y='32' text-anchor='middle' font-family='Times New Roman, serif' font-size='18' font-style='italic' fill='#000'>A</text><text x='53' y='196' font-family='Times New Roman, serif' font-size='18' font-style='italic' fill='#000'>B</text><text x='210' y='103' text-anchor='middle' font-family='Times New Roman, serif' font-size='18' font-style='italic' fill='#000'>C</text><text x='356' y='45' font-family='Times New Roman, serif' font-size='18' font-style='italic' fill='#000'>D</text><text x='285' y='208' text-anchor='middle' font-family='Times New Roman, serif' font-size='18' font-style='italic' fill='#000'>E</text><text x='143' y='73' text-anchor='middle' font-family='Times New Roman, serif' font-size='16' fill='#000'><tspan font-style='italic'>y</tspan>°</text><text x='237' y='125' text-anchor='middle' font-family='Times New Roman, serif' font-size='16' fill='#000'><tspan font-style='italic'>x</tspan>°</text><text x='318' y='78' text-anchor='middle' font-family='Times New Roman, serif' font-size='16' fill='#000'><tspan font-style='italic'>z</tspan>°</text><text x='210' y='245' text-anchor='middle' font-family='Times New Roman, serif' font-size='16' fill='#000'>Note: Figure not drawn to scale.</text></svg>",
+        "page": 7,
+        "box": [
+          0.32,
+          0.17,
+          0.68,
+          0.38
+        ]
+      }
+    },
+    {
+      "id": "bcb66188",
+      "exam": "SAT",
+      "section": "Math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "Triangle \\(FGH\\) is similar to triangle \\(JKL\\), where angle \\(F\\) corresponds to angle \\(J\\) and angles \\(G\\) and \\(K\\) are right angles. If \\(\\sin(F) = \\frac{308}{317}\\), what is the value of \\(\\sin(J)\\)?",
+      "choices": [
+        "\\(\\frac{75}{317}\\) ",
+        "\\(\\frac{308}{317}\\) ",
+        "\\(\\frac{317}{308}\\) ",
+        "\\(\\frac{317}{75}\\) "
+      ],
+      "answer": "B",
+      "accept": [],
+      "steps": [
+        "Corresponding angles in similar triangles have equal measures, and the problem states that \\(\\angle F\\) corresponds to \\(\\angle J\\), so \\(\\angle J = \\angle F\\).",
+        "Because trigonometric ratios depend only on the angle's measure, \\(\\sin(J) = \\sin(F)\\).",
+        "Since \\(\\sin(F) = \\frac{308}{317}\\), \\(\\sin(J) = \\frac{308}{317}\\), which is choice B."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "This finds \\(\\cos(J)\\) (or \\(\\sin(L)\\)) using the third side \\(\\sqrt{317^2 - 308^2} = 75\\) instead of recognizing that \\(\\angle J\\) equals \\(\\angle F\\)."
+        },
+        {
+          "choice": "C",
+          "reason": "This takes the reciprocal of \\(\\sin(F)\\), giving \\(\\csc(J) = \\frac{\\text{hypotenuse}}{\\text{opposite}}\\) rather than \\(\\sin(J)\\)."
+        },
+        {
+          "choice": "D",
+          "reason": "This computes \\(\\sec(J) = \\frac{\\text{hypotenuse}}{\\text{adjacent}}\\) instead of \\(\\sin(J)\\)."
+        }
+      ],
+      "commonMistake": "Students often assume they must use the Pythagorean theorem to compute a different ratio for the second triangle, forgetting that corresponding angles of similar triangles are equal and have identical sine values.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "e10d8313",
+      "exam": "SAT",
+      "section": "Math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "Hard",
+      "type": "grid_in",
+      "stem": "In the figure shown, points \\(Q\\), \\(R\\), \\(S\\), and \\(T\\) lie on line segment \\(PV\\), and line segment \\(RU\\) intersects line segment \\(SX\\) at point \\(W\\). The measure of \\(\\angle SQX\\) is \\(48^\\circ\\), the measure of \\(\\angle SXQ\\) is \\(86^\\circ\\), the measure of \\(\\angle SWU\\) is \\(85^\\circ\\), and the measure of \\(\\angle VTU\\) is \\(162^\\circ\\). What is the measure, in degrees, of \\(\\angle TUR\\)?",
+      "choices": [],
+      "answer": "123",
+      "accept": [
+        "123"
+      ],
+      "steps": [
+        "In \\(\\triangle QSX\\), the interior angles sum to \\(180^\\circ\\), so \\(\\angle QSX = 180^\\circ - 48^\\circ - 86^\\circ = 46^\\circ\\).",
+        "Because \\(R\\) lies between \\(Q\\) and \\(S\\) on \\(PV\\) and \\(W\\) lies on \\(SX\\), \\(\\angle RSW = \\angle QSX = 46^\\circ\\).",
+        "In \\(\\triangle RSW\\), \\(\\angle SWU = 85^\\circ\\) is an exterior angle at \\(W\\), so \\(\\angle SWU = \\angle RSW + \\angle SRW\\), giving \\(\\angle SRW = 85^\\circ - 46^\\circ = 39^\\circ\\) (which is also \\(\\angle TRU\\)).",
+        "On line segment \\(PV\\), \\(\\angle RTU\\) and \\(\\angle VTU = 162^\\circ\\) form a linear pair, so \\(\\angle RTU = 180^\\circ - 162^\\circ = 18^\\circ\\).",
+        "Finally, in \\(\\triangle RTU\\), \\(\\angle TUR = 180^\\circ - \\angle TRU - \\angle RTU = 180^\\circ - 39^\\circ - 18^\\circ = 123^\\circ\\), so the answer is \\(123\\)."
+      ],
+      "whyWrong": [],
+      "commonMistake": "Students often treat \\(\\angle SWU = 85^\\circ\\) as the interior angle \\(\\angle RWS\\) of \\(\\triangle RSW\\) rather than its exterior supplement, which throws off \\(\\angle TRU\\) and the final answer.",
+      "figure": {
+        "needed": true,
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 275'><line x1='35' y1='40' x2='445' y2='40' stroke='#000' stroke-width='1.8' stroke-linecap='round'/><line x1='78' y1='40' x2='129' y2='127' stroke='#000' stroke-width='1.8' stroke-linecap='round'/><line x1='294' y1='40' x2='129' y2='127' stroke='#000' stroke-width='1.8' stroke-linecap='round'/><line x1='122' y1='40' x2='291' y2='195' stroke='#000' stroke-width='1.8' stroke-linecap='round'/><line x1='399' y1='40' x2='291' y2='195' stroke='#000' stroke-width='1.8' stroke-linecap='round'/><text x='38' y='30' text-anchor='middle' font-family='Times New Roman, serif' font-size='18' font-style='italic' fill='#000'>P</text><text x='78' y='30' text-anchor='middle' font-family='Times New Roman, serif' font-size='18' font-style='italic' fill='#000'>Q</text><text x='122' y='30' text-anchor='middle' font-family='Times New Roman, serif' font-size='18' font-style='italic' fill='#000'>R</text><text x='294' y='30' text-anchor='middle' font-family='Times New Roman, serif' font-size='18' font-style='italic' fill='#000'>S</text><text x='399' y='30' text-anchor='middle' font-family='Times New Roman, serif' font-size='18' font-style='italic' fill='#000'>T</text><text x='442' y='30' text-anchor='middle' font-family='Times New Roman, serif' font-size='18' font-style='italic' fill='#000'>V</text><text x='128' y='147' text-anchor='middle' font-family='Times New Roman, serif' font-size='18' font-style='italic' fill='#000'>X</text><text x='183' y='118' text-anchor='middle' font-family='Times New Roman, serif' font-size='18' font-style='italic' fill='#000'>W</text><text x='291' y='215' text-anchor='middle' font-family='Times New Roman, serif' font-size='18' font-style='italic' fill='#000'>U</text><text x='240' y='256' text-anchor='middle' font-family='Times New Roman, serif' font-size='16' fill='#000'>Note: Figure not drawn to scale.</text></svg>",
+        "page": 9,
+        "box": [
+          0.24,
+          0.17,
+          0.76,
+          0.4
+        ]
+      }
+    },
+    {
+      "id": "1c0bc3fc",
+      "exam": "SAT",
+      "section": "Math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "Easy",
+      "type": "grid_in",
+      "stem": "A rectangle has a length of \\(20\\) inches and a width of \\(1\\) inch. What is the area, in square inches, of the rectangle?",
+      "choices": [],
+      "answer": "20",
+      "accept": [
+        "20"
+      ],
+      "steps": [
+        "The area \\(A\\) of a rectangle is given by \\(A = \\text{length} \\times \\text{width}\\).",
+        "Substitute \\(\\text{length} = 20\\) and \\(\\text{width} = 1\\): \\(A = 20 \\times 1 = 20\\).",
+        "The area of the rectangle is \\(20\\) square inches."
+      ],
+      "whyWrong": [],
+      "commonMistake": "Students occasionally confuse area with perimeter and compute \\(2(20) + 2(1) = 42\\) instead of multiplying length by width.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

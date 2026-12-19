@@ -1,0 +1,40 @@
+{
+  "answers": [
+    {
+      "id": "act-1",
+      "answer": "B",
+      "confidence": "high",
+      "problem": ""
+    },
+    {
+      "id": "act-2",
+      "answer": "C",
+      "confidence": "high",
+      "problem": ""
+    },
+    {
+      "id": "act-3",
+      "answer": "A",
+      "confidence": "high",
+      "problem": ""
+    },
+    {
+      "id": "act-4",
+      "answer": "C",
+      "confidence": "high",
+      "problem": ""
+    },
+    {
+      "id": "act-5",
+      "answer": "C",
+      "confidence": "high",
+      "problem": ""
+    },
+    {
+      "id": "act-6",
+      "answer": "B",
+      "confidence": "high",
+      "problem": ""
+    }
+  ]
+}

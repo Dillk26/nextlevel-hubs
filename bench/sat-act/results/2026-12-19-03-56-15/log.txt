@@ -1,0 +1,45 @@
+[03:56:15] packet math: SAT Math: Geometry and Trigonometry (10 questions)
+[03:56:15] packet rw: SAT Reading and Writing: Craft and Structure (10 questions)
+[03:56:15] run 2026-12-19-03-56-15 | cap $9.5 | carbon: walk-math,walk-rw,gen-math,gen-rw | gemini: show-sat-math,show-sat-rw,show-act | opus: show-sat-math,show-sat-rw,show-act | checker claude-haiku-5-5
+[03:56:15] START walk-math.carbon (gemini-4-carbon)
+[03:56:15] START show-sat-math.gemini (gemini-4-neon)
+[03:56:15] START show-sat-math.opus (claude-opus-5-5)
+[03:58:37] DONE  show-sat-math.opus: ok | items 8 | in 2320 out 11585 | $0.241 | 141.3s | spent $0.24
+[03:58:37] START show-sat-rw.opus (claude-opus-5-5)
+[03:59:22] DONE  show-sat-math.gemini: ok | items 8 | in 1739 out 30873 | $0.468 | 186.2s | spent $0.71
+[03:59:22] START show-sat-rw.gemini (gemini-4-neon)
+[04:00:06] DONE  walk-math.carbon: ok | items 10 | in 7828 out 32249 | $0.676 | 231.1s | spent $1.39
+[04:00:06] START walk-rw.carbon (gemini-4-carbon)
+[04:01:34] DONE  show-sat-rw.opus: ok | items 8 | in 2316 out 14575 | $0.301 | 176.9s | spent $1.69
+[04:01:34] START show-act.opus (claude-opus-5-5)
+[04:01:37] DONE  show-sat-rw.gemini: ok | items 8 | in 1759 out 19206 | $0.293 | 135.2s | spent $1.98
+[04:01:37] START show-act.gemini (gemini-4-neon)
+[04:02:55] DONE  walk-rw.carbon: ok | items 10 | in 8700 out 16379 | $0.362 | 168.8s | spent $2.34
+[04:02:55] START gen-math.carbon (gemini-4-carbon)
+[04:03:47] DONE  show-act.opus: ok | items 6 | in 2190 out 10192 | $0.213 | 133.8s | spent $2.55
+[04:03:54] DONE  show-act.gemini: ok | items 6 | in 1683 out 23089 | $0.351 | 136.9s | spent $2.91
+[04:09:33] DONE  gen-math.carbon: ok | items 10 | in 7910 out 41868 | $0.869 | 397.4s | spent $3.78
+[04:09:33] START gen-rw.carbon (gemini-4-carbon)
+[04:14:49] DONE  gen-rw.carbon: ok | items 10 | in 8774 out 29677 | $0.629 | 316.6s | spent $4.40
+[04:14:49] START check.show-sat-math.opus (claude-haiku-5-5)
+[04:14:57] DONE  check.show-sat-math.opus: ok | items 8 | in 2973 out 1577 | $0.001 | 7.7s | spent $4.40
+[04:14:57] START check.show-sat-math.gemini (claude-haiku-5-5)
+[04:15:06] DONE  check.show-sat-math.gemini: ok | items 8 | in 3525 out 2117 | $0.001 | 9.4s | spent $4.41
+[04:15:06] START check.walk-math.carbon (claude-haiku-5-5)
+[04:15:50] DONE  check.walk-math.carbon: ok | items 10 | in 22092 out 9409 | $0.007 | 43.5s | spent $4.41
+[04:15:50] START check.show-sat-rw.opus (claude-haiku-5-5)
+[04:15:57] DONE  check.show-sat-rw.opus: ok | items 8 | in 4206 out 1506 | $0.001 | 6.9s | spent $4.41
+[04:15:57] START check.show-sat-rw.gemini (claude-haiku-5-5)
+[04:16:05] DONE  check.show-sat-rw.gemini: ok | items 8 | in 5568 out 1742 | $0.001 | 7.7s | spent $4.42
+[04:16:05] START check.walk-rw.carbon (claude-haiku-5-5)
+[04:16:09] DONE  check.walk-rw.carbon: ok | items 10 | in 21433 out 786 | $0.003 | 4.2s | spent $4.42
+[04:16:09] START check.show-act.opus (claude-haiku-5-5)
+[04:16:15] DONE  check.show-act.opus: ok | items 6 | in 4065 out 1458 | $0.001 | 6.7s | spent $4.42
+[04:16:15] START check.show-act.gemini (claude-haiku-5-5)
+[04:16:24] DONE  check.show-act.gemini: ok | items 6 | in 5353 out 1881 | $0.001 | 9s | spent $4.42
+[04:16:24] START check.gen-math.carbon (claude-haiku-5-5)
+[04:16:44] DONE  check.gen-math.carbon: ok | items 10 | in 5969 out 4146 | $0.003 | 19.9s | spent $4.42
+[04:16:44] START check.gen-rw.carbon (claude-haiku-5-5)
+[04:16:48] DONE  check.gen-rw.carbon: ok | items 10 | in 3330 out 814 | $0.001 | 4.1s | spent $4.42
+[04:16:49] page images: 10 saved
+[04:16:49] finished | spent $4.42 of the $9.5 cap

@@ -1,0 +1,404 @@
+{
+  "questions": [
+    {
+      "id": "srw-1",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "Many people picture the saguaro cactus of the Sonoran Desert as little more than a living water tank, and it is true that its pleated stem can swell to hold hundreds of liters of water after a rainstorm. But storage is only one part of the saguaro's survival strategy. Its shallow roots spread out in a wide circle just beneath the soil surface, allowing the plant to capture water quickly from even brief showers. And unlike many plants, the saguaro opens the tiny pores on its surface mainly at night, when cooler air reduces the amount of water lost to evaporation.\n\nWhich choice best states the main idea of the text?",
+      "choices": [
+        "The saguaro survives in the desert through several adaptations, not only its ability to store water.",
+        "The saguaro's stem can hold more water than the stem of any other desert plant.",
+        "The saguaro's roots are more important to its survival than its ability to store water.",
+        "Saguaros grow mainly at night, when the desert air is cooler."
+      ],
+      "answer": "A",
+      "accept": [],
+      "steps": [
+        "Find the turning point: the text admits the saguaro stores water, then says, \"But storage is only one part of the saguaro's survival strategy.\"",
+        "The rest of the text gives two more parts of that strategy: wide, shallow roots that catch rain quickly and pores that open mainly at night to limit water loss.",
+        "So the main idea is that the saguaro relies on several adaptations, not just water storage.",
+        "The answer is A."
+      ],
+      "whyWrong": [
+        {
+          "choice": "B",
+          "reason": "The text never compares the saguaro's stem to other desert plants, so this adds a claim that isn't there."
+        },
+        {
+          "choice": "C",
+          "reason": "The text presents roots as one strategy among several and never ranks them above water storage."
+        },
+        {
+          "choice": "D",
+          "reason": "This twists a detail: the saguaro opens its pores at night, but the text says nothing about when it grows."
+        }
+      ],
+      "commonMistake": "Students often pick a choice that builds on a single detail instead of the idea that ties all the details together.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "srw-2",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "Hard",
+      "type": "multiple_choice",
+      "stem": "An ornithologist compared the average clutch size (the number of eggs laid per nest) of four songbird species at a southern site and a northern site. She found that clutch size was generally larger at the northern site, consistent with a well-documented pattern in which birds at higher latitudes lay more eggs. However, she noted that this pattern did not hold for every species in her study: ______\n\nWhich choice most effectively uses data from the table to complete the statement?",
+      "choices": [
+        "the black-capped chickadee had the largest average clutch size of the four species at both sites.",
+        "the tree swallow's average clutch size increased from 4.8 eggs at the southern site to 5.6 eggs at the northern site.",
+        "the house wren's average clutch size was 5.9 eggs at the southern site and 5.7 eggs at the northern site.",
+        "the eastern bluebird's average clutch size was 5.0 eggs at the southern site and 4.1 eggs at the northern site."
+      ],
+      "answer": "C",
+      "accept": [],
+      "steps": [
+        "The blank must give an exception: a species whose clutch size was NOT larger at the northern site.",
+        "Check each species in the table: eastern bluebird \\(4.1 \\to 5.0\\), tree swallow \\(4.8 \\to 5.6\\), and black-capped chickadee \\(6.2 \\to 7.1\\) all increase from south to north.",
+        "The house wren goes from \\(5.9\\) at the southern site to \\(5.7\\) at the northern site, and since \\(5.7 < 5.9\\), it is the one species that breaks the pattern.",
+        "Choice C reports these house wren values accurately, so it completes the statement. The answer is C."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "This is true according to the table, but comparing species to one another says nothing about whether any species failed to follow the south-to-north pattern."
+        },
+        {
+          "choice": "B",
+          "reason": "This is accurate, but the tree swallow follows the pattern, so it supports the general trend rather than showing an exception."
+        },
+        {
+          "choice": "D",
+          "reason": "This reverses the table's values (the bluebird had 4.1 eggs in the south and 5.0 in the north), so it invents an exception that the data don't show."
+        }
+      ],
+      "commonMistake": "Students often choose a statement that accurately describes the table without checking whether it does the specific job the blank requires, which here is showing an exception to the pattern.",
+      "figure": {
+        "needed": true,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 230\" font-family=\"Arial, sans-serif\" font-size=\"14\"><text x=\"240\" y=\"22\" text-anchor=\"middle\" font-weight=\"bold\" font-size=\"15\">Average Clutch Size (eggs per nest) at Two Sites</text><rect x=\"20\" y=\"35\" width=\"440\" height=\"36\" fill=\"#e6e6e6\" stroke=\"#000\"/><rect x=\"20\" y=\"35\" width=\"440\" height=\"180\" fill=\"none\" stroke=\"#000\"/><line x1=\"220\" y1=\"35\" x2=\"220\" y2=\"215\" stroke=\"#000\"/><line x1=\"340\" y1=\"35\" x2=\"340\" y2=\"215\" stroke=\"#000\"/><line x1=\"20\" y1=\"107\" x2=\"460\" y2=\"107\" stroke=\"#000\"/><line x1=\"20\" y1=\"143\" x2=\"460\" y2=\"143\" stroke=\"#000\"/><line x1=\"20\" y1=\"179\" x2=\"460\" y2=\"179\" stroke=\"#000\"/><text x=\"120\" y=\"58\" text-anchor=\"middle\" font-weight=\"bold\">Species</text><text x=\"280\" y=\"58\" text-anchor=\"middle\" font-weight=\"bold\">Southern site</text><text x=\"400\" y=\"58\" text-anchor=\"middle\" font-weight=\"bold\">Northern site</text><text x=\"120\" y=\"94\" text-anchor=\"middle\">Eastern bluebird</text><text x=\"280\" y=\"94\" text-anchor=\"middle\">4.1</text><text x=\"400\" y=\"94\" text-anchor=\"middle\">5.0</text><text x=\"120\" y=\"130\" text-anchor=\"middle\">Tree swallow</text><text x=\"280\" y=\"130\" text-anchor=\"middle\">4.8</text><text x=\"400\" y=\"130\" text-anchor=\"middle\">5.6</text><text x=\"120\" y=\"166\" text-anchor=\"middle\">House wren</text><text x=\"280\" y=\"166\" text-anchor=\"middle\">5.9</text><text x=\"400\" y=\"166\" text-anchor=\"middle\">5.7</text><text x=\"120\" y=\"202\" text-anchor=\"middle\">Black-capped chickadee</text><text x=\"280\" y=\"202\" text-anchor=\"middle\">6.2</text><text x=\"400\" y=\"202\" text-anchor=\"middle\">7.1</text></svg>",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "srw-3",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "Although Elizabeth Bishop is now regarded as one of the most important American poets of the twentieth century, she published relatively few poems during her lifetime. Her small output reflected not a lack of ideas but a ______ approach to her craft: she often revised a single poem for years, and she worked on \"The Moose\" for roughly two decades before she considered it finished.\n\nWhich choice completes the text with the most logical and precise word or phrase?",
+      "choices": [
+        "meticulous",
+        "prolific",
+        "indifferent",
+        "impulsive"
+      ],
+      "answer": "A",
+      "accept": [],
+      "steps": [
+        "The colon tells you that the second half of the sentence explains the word in the blank.",
+        "That explanation describes years of revision and two decades spent on one poem, which shows extreme care and attention to detail.",
+        "\"Meticulous\" means showing great care and precision, which matches this evidence exactly.",
+        "The answer is A."
+      ],
+      "whyWrong": [
+        {
+          "choice": "B",
+          "reason": "\"Prolific\" means producing a lot of work, which contradicts the statement that Bishop published relatively few poems."
+        },
+        {
+          "choice": "C",
+          "reason": "\"Indifferent\" might seem to explain her small output, but spending decades revising a poem shows deep commitment, not a lack of interest."
+        },
+        {
+          "choice": "D",
+          "reason": "\"Impulsive\" means acting without careful thought, the opposite of revising one poem for years."
+        }
+      ],
+      "commonMistake": "Students sometimes pick a word that fits only the first sentence (few poems) instead of the word supported by the explanation after the colon.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "srw-4",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "Hard",
+      "type": "multiple_choice",
+      "stem": "Text 1\nIn recent trials of a four-day workweek, dozens of companies reduced employees' hours by twenty percent without reducing pay. Most of the companies reported that output held steady or even rose, and the vast majority chose to keep the shorter schedule once the trial ended. To many economists who study labor, these results suggest that a four-day week could raise productivity across the economy as a whole.\n\nText 2\nThe companies in four-day-week trials were not chosen at random; they volunteered. A firm that signs up for such an experiment is likely to be one whose leaders already believe the schedule will work and whose operations, such as software design or marketing, can be reorganized easily. Firms like hospitals or factories, where output depends closely on hours staffed, are underrepresented. Strong results from volunteers, then, tell us little about how a typical firm would fare.\n\nBased on the texts, how would the author of Text 2 most likely respond to the conclusion drawn by the economists in Text 1?",
+      "choices": [
+        "By arguing that the trial results, even if accurate for the participating companies, do not justify a conclusion about the economy as a whole",
+        "By asserting that the participating companies probably exaggerated how well their output held up under the shorter schedule",
+        "By suggesting that the economists should have measured employee satisfaction in addition to output",
+        "By claiming that a four-day workweek would most likely reduce productivity at most companies"
+      ],
+      "answer": "A",
+      "accept": [],
+      "steps": [
+        "Identify the conclusion in Text 1: because trial companies kept output steady, a four-day week could raise productivity \"across the economy as a whole.\"",
+        "Identify Text 2's main point: the trial companies volunteered and were unusually well suited to the schedule, so their results \"tell us little about how a typical firm would fare.\"",
+        "Notice what Text 2 does not do: it never says the trial results were false, only that they can't be generalized to all firms.",
+        "So the author of Text 2 would accept the results for those companies but reject the leap to the whole economy. The answer is A."
+      ],
+      "whyWrong": [
+        {
+          "choice": "B",
+          "reason": "Text 2 questions which companies were studied, not whether their reported results were honest or accurate."
+        },
+        {
+          "choice": "C",
+          "reason": "Text 2 never mentions employee satisfaction, so this response isn't supported by anything the author says."
+        },
+        {
+          "choice": "D",
+          "reason": "This goes too far: Text 2 says the trials tell us little about typical firms, not that the schedule would actually lower productivity."
+        }
+      ],
+      "commonMistake": "Students often pick an answer that makes the second author more extreme than the text supports, confusing \"this evidence doesn't prove the claim\" with \"the claim is false.\"",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "srw-5",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "Octopuses are masters of camouflage. Using specialized skin cells called chromatophores, they can change the color of their skin in a fraction of a second. ______ they can alter the texture of their skin, raising small bumps called papillae to mimic the rough surface of rocks or coral.\n\nWhich choice completes the text with the most logical transition?",
+      "choices": [
+        "Instead,",
+        "In other words,",
+        "Moreover,",
+        "As a result,"
+      ],
+      "answer": "C",
+      "accept": [],
+      "steps": [
+        "Look at how the two sentences relate: the first describes one camouflage ability (changing color), and the second describes another (changing texture).",
+        "The second sentence adds a new ability on top of the first, so you need a transition that signals addition.",
+        "\"Moreover\" means \"in addition,\" so it correctly links the two abilities.",
+        "The answer is C."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "\"Instead\" suggests octopuses change texture rather than color, but the text says they can do both."
+        },
+        {
+          "choice": "B",
+          "reason": "\"In other words\" signals a restatement, but changing texture is a different ability from changing color, not the same idea reworded."
+        },
+        {
+          "choice": "D",
+          "reason": "\"As a result\" signals cause and effect, but changing color does not cause an octopus to be able to change texture."
+        }
+      ],
+      "commonMistake": "Students sometimes choose a cause-and-effect transition just because two related facts appear in a row, even when the second fact simply adds to the first.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "srw-6",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "While researching a topic, a student has taken the following notes:\n• Wangari Maathai (1940–2011) was a Kenyan environmental activist.\n• In the 1970s, rural Kenyan women told her that streams were drying up and that they had to walk farther and farther to find firewood.\n• Maathai linked these problems to widespread deforestation.\n• In 1977, she founded the Green Belt Movement, which encouraged women to plant trees and offered a small payment for each seedling that survived.\n• The movement has planted more than 51 million trees.\n• In 2004, Maathai became the first African woman to win the Nobel Peace Prize.\n\nThe student wants to explain what prompted Maathai to found the Green Belt Movement. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        "After rural Kenyan women described drying streams and scarce firewood, problems Maathai traced to deforestation, she founded the Green Belt Movement in 1977 to encourage tree planting.",
+        "The Green Belt Movement, founded by Wangari Maathai in 1977, has planted more than 51 million trees.",
+        "In 2004, Kenyan environmental activist Wangari Maathai, founder of the Green Belt Movement, became the first African woman to win the Nobel Peace Prize.",
+        "Wangari Maathai's Green Belt Movement offered women a small payment for each tree seedling they planted that survived."
+      ],
+      "answer": "A",
+      "accept": [],
+      "steps": [
+        "Focus on the goal: the sentence must explain what prompted, or caused, Maathai to start the movement.",
+        "The notes that answer \"why\" are the second and third bullets: women reported drying streams and scarce firewood, and Maathai blamed deforestation.",
+        "Only choice A includes these causes and connects them to the founding of the movement.",
+        "The answer is A."
+      ],
+      "whyWrong": [
+        {
+          "choice": "B",
+          "reason": "This describes the movement's impact (51 million trees) rather than the problems that led Maathai to start it."
+        },
+        {
+          "choice": "C",
+          "reason": "This focuses on Maathai's later recognition, the Nobel Prize, which happened decades after the founding and doesn't explain its cause."
+        },
+        {
+          "choice": "D",
+          "reason": "This explains how the movement worked, not why Maathai founded it in the first place."
+        }
+      ],
+      "commonMistake": "Students often pick the choice with the most impressive fact instead of the one that matches the specific goal stated in the question.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "srw-7",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "Bioluminescent dinoflagellates are single-celled organisms that emit a brief flash of blue light when the water around them is ______ some bays in Puerto Rico, these organisms are so densely concentrated that a single swimmer's stroke can leave a glowing trail.\n\nWhich choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        "disturbed, in",
+        "disturbed in",
+        "disturbed; in",
+        "disturbed, which, in"
+      ],
+      "answer": "C",
+      "accept": [],
+      "steps": [
+        "Find the two main clauses: \"Bioluminescent dinoflagellates are single-celled organisms that emit... when the water around them is disturbed\" and \"in some bays in Puerto Rico, these organisms are so densely concentrated...\"",
+        "Each part has its own subject and verb and could stand alone as a sentence, so they need a strong boundary between them.",
+        "A semicolon can correctly join two independent clauses without a conjunction.",
+        "The answer is C."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "A comma alone between two independent clauses creates a comma splice."
+        },
+        {
+          "choice": "B",
+          "reason": "With no punctuation, the two independent clauses run together, and \"disturbed in some bays\" wrongly reads as one phrase."
+        },
+        {
+          "choice": "D",
+          "reason": "\"Which\" starts a relative clause, but the words that follow already have their own subject (\"these organisms\"), so the sentence becomes ungrammatical."
+        }
+      ],
+      "commonMistake": "Students often choose a comma because the sentence feels long, without checking that both sides are complete sentences that need a semicolon or period.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "srw-8",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "Hard",
+      "type": "multiple_choice",
+      "stem": "The archive of letters, diaries, and unpublished photographs that historian Ana Ruiz assembled over two decades of research in small-town libraries across New Mexico ______ how ordinary residents experienced the arrival of the railroad in the 1880s.\n\nWhich choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        "reveal",
+        "reveals",
+        "have revealed",
+        "are revealing"
+      ],
+      "answer": "B",
+      "accept": [],
+      "steps": [
+        "Find the subject of the main verb by stripping away the modifiers: \"of letters, diaries, and unpublished photographs\" and \"that historian Ana Ruiz assembled... across New Mexico\" both describe the subject.",
+        "What remains is \"The archive ______ how ordinary residents experienced...,\" so the subject is the singular noun \"archive.\"",
+        "A singular subject needs a singular verb, and \"reveals\" is the only singular option.",
+        "The answer is B."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "\"Reveal\" is plural, which matches the nearby plural nouns \"letters, diaries, and unpublished photographs\" rather than the true subject, \"archive.\""
+        },
+        {
+          "choice": "C",
+          "reason": "\"Have revealed\" is a plural verb, so it doesn't agree with the singular subject \"archive.\""
+        },
+        {
+          "choice": "D",
+          "reason": "\"Are revealing\" is plural and also disagrees with the singular subject \"archive.\""
+        }
+      ],
+      "commonMistake": "Students often match the verb to the closest or most memorable plural nouns (\"letters, diaries, and photographs\" or \"libraries\") instead of the actual subject, \"archive.\"",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,504 @@
+{
+  "questions": [
+    {
+      "id": "new-1",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "For decades, ornithologists assumed that female songbirds rarely sing, viewing complex vocalizations as an exclusively male trait in temperate regions. Recent field recordings across dozens of species, however, have ______ that assumption: female birds in many temperate habitats sing regularly to defend territory and coordinate care with mates. Which choice completes the text with the most logical and precise word or phrase?",
+      "choices": [
+        "preserved",
+        "challenged",
+        "imitated",
+        "predicted"
+      ],
+      "answer": "B",
+      "accept": [],
+      "steps": [
+        "Look at the transition word “however,” which signals a contrast between what ornithologists used to assume and what recent field recordings show.",
+        "Ornithologists previously assumed female songbirds in temperate regions “rarely sing,” whereas the recordings show that they “sing regularly.”",
+        "Therefore, the blank needs a verb meaning disproved, contradicted, or called into question.",
+        "“Challenged” fits this contrast precisely, making choice B the correct answer."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "A student might pick “preserved” by overlooking the contrast word “however” and assuming the new recordings supported the original belief."
+        },
+        {
+          "choice": "C",
+          "reason": "A student might pick “imitated” by associating birdsong with vocal mimicry rather than focusing on how the recordings relate to the assumption."
+        },
+        {
+          "choice": "D",
+          "reason": "A student might pick “predicted” because scientific studies often make predictions, ignoring that recent recordings cannot predict a decades-old assumption."
+        }
+      ],
+      "commonMistake": "Students most often miss the contrast signaled by “however” and fail to see that the evidence after the colon contradicts the earlier assumption.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "new-2",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "Before the invention of collapsible metal paint tubes in 1841, oil painters had to mix pigments in their studios and store them in fragile pouches that dried out quickly. Once portable, airtight tubes became available, however, artists could easily carry their supplies outdoors, making open-air landscape painting far more ______. Which choice completes the text with the most logical and precise word or phrase?",
+      "choices": [
+        "practical",
+        "expensive",
+        "secretive",
+        "temporary"
+      ],
+      "answer": "A",
+      "accept": [],
+      "steps": [
+        "Compare painting conditions before and after 1841, linked by the contrast word “however.”",
+        "Previously, oil painters had to mix pigments indoors and store them in fragile pouches that dried out quickly, whereas metal tubes were “portable” and “airtight” so artists could “easily carry their supplies outdoors.”",
+        "Because the new tubes solved the logistical difficulty of bringing paint outside, the blank needs an adjective meaning convenient, workable, or feasible.",
+        "“Practical” matches this meaning directly, so choice A is correct."
+      ],
+      "whyWrong": [
+        {
+          "choice": "B",
+          "reason": "A student might pick “expensive” by assuming new manufactured metal tubes cost more, even though the text discusses portability rather than price."
+        },
+        {
+          "choice": "C",
+          "reason": "A student might pick “secretive” by misinterpreting “airtight” sealed tubes as hidden, which makes no sense for painting outdoors in the open air."
+        },
+        {
+          "choice": "D",
+          "reason": "A student might pick “temporary” by latching onto the earlier mention of paints drying out quickly and forgetting that airtight tubes solved that problem."
+        }
+      ],
+      "commonMistake": "Students often latch onto a detail from the first sentence, such as fragile pouches drying out quickly, instead of tracking how the invention in the second sentence changed outdoor painting.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "new-3",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "In ancient Mesopotamia, scribes sometimes enclosed legal contracts written on small clay tablets inside a thin, sealed outer layer of clay. Because no one could reach and alter the inner tablet without shattering that outer shell, the clay envelope ensured that any tampering during delivery would be immediately ______ to the recipient. Which choice completes the text with the most logical and precise word or phrase?",
+      "choices": [
+        "acceptable",
+        "useful",
+        "obvious",
+        "invisible"
+      ],
+      "answer": "C",
+      "accept": [],
+      "steps": [
+        "Trace the cause-and-effect relationship introduced by “Because” in the second sentence.",
+        "To reach and alter the inner contract tablet, someone had to shatter the sealed outer clay shell first.",
+        "A shattered outer shell would let the recipient see right away that someone had interfered with the document, so the blank must mean noticeable or easy to detect.",
+        "“Obvious” captures this idea clearly, making choice C the correct answer."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "A student might pick “acceptable” by confusing a valid sealed contract with tampering, which the clay envelope was specifically designed to expose."
+        },
+        {
+          "choice": "B",
+          "reason": "A student might pick “useful” by confusing the usefulness of the protective clay envelope with the tampering itself."
+        },
+        {
+          "choice": "D",
+          "reason": "A student might pick “invisible” by focusing on the tablet being enclosed inside an outer layer and overlooking that tampering required shattering that layer."
+        }
+      ],
+      "commonMistake": "The most common mistake is focusing on the words “enclosed” and “inside” and picking “invisible,” forgetting that any tampering broke the outer shell open.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "new-4",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "Urban planners have found that converting small, vacant city lots into “pocket parks” planted with shade trees and benches can ______ neighborhood social ties. Residents who previously passed through the blocks without stopping often linger in the new green spaces and strike up conversations with neighbors. Which choice completes the text with the most logical and precise word or phrase?",
+      "choices": [
+        "measure",
+        "replace",
+        "weaken",
+        "strengthen"
+      ],
+      "answer": "D",
+      "accept": [],
+      "steps": [
+        "Use the second sentence to see what happens after vacant city lots are converted into pocket parks.",
+        "Residents who once walked past without stopping now linger in the parks and start conversations with their neighbors.",
+        "More frequent interaction among neighbors builds closer community connections, so the blank needs a verb meaning boost or reinforce.",
+        "“Strengthen” accurately describes this positive effect on neighborhood social ties, so choice D is correct."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "A student might pick “measure” by confusing what urban planners study with what the pocket parks themselves do to neighborhood relationships."
+        },
+        {
+          "choice": "B",
+          "reason": "A student might pick “replace” because the parks replace vacant lots, mistakenly applying that idea to neighborhood social ties."
+        },
+        {
+          "choice": "C",
+          "reason": "A student might pick “weaken” by focusing on residents previously passing through without stopping and missing that the new parks reversed that behavior."
+        }
+      ],
+      "commonMistake": "Students sometimes confuse the researchers’ role in observing neighborhoods with the parks’ actual effect on residents, or misread the before-and-after contrast in the second sentence.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "new-5",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "The following text is adapted from Herman Melville’s 1853 story “Bartleby, the Scrivener,” in which a lawyer has recently hired Bartleby to copy legal documents in his office: “At first Bartleby did an extraordinary quantity of writing. As if long famishing for something to copy, he seemed to gorge himself on my documents, copying by sunlight and by candlelight without pause. I should have been quite delighted with his <u>application</u>, had he been cheerfully industrious. But he wrote on silently, palely, mechanically.” As used in the text, what does the word “application” most nearly mean?",
+      "choices": [
+        "Formal request",
+        "Diligent effort",
+        "Practical relevance",
+        "Cheerful manner"
+      ],
+      "answer": "B",
+      "accept": [],
+      "steps": [
+        "Set aside the most common modern meaning of “application” and examine what Bartleby is actually doing in the surrounding sentences.",
+        "The narrator notes that Bartleby produced “an extraordinary quantity of writing” and worked “by sunlight and by candlelight without pause.”",
+        "The narrator adds that he would have been delighted with this intense work ethic “had he been cheerfully industrious,” showing that “application” refers to Bartleby’s tireless focus and hard work.",
+        "“Diligent effort” matches this contextual meaning best, making choice B the correct answer."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "A student might pick “Formal request” by thinking of a job application after reading that the lawyer recently hired Bartleby."
+        },
+        {
+          "choice": "C",
+          "reason": "A student might pick “Practical relevance” by substituting another common definition of “application” that does not describe a person’s work habits."
+        },
+        {
+          "choice": "D",
+          "reason": "A student might pick “Cheerful manner” by spotting the nearby word “cheerfully” without noticing that the sentence says Bartleby was not cheerful."
+        }
+      ],
+      "commonMistake": "The most common mistake on “most nearly mean” questions is choosing a familiar everyday definition—like a job application—without checking whether it fits the specific behavior described in the passage.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "new-6",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "Unlike polar ice cores, which preserve climate data only from high-latitude or high-altitude regions, mineral deposits called stalagmites form in limestone caves across tropical and temperate zones alike. Consequently, paleoclimatologists rely on stalagmites to avoid an overly ______ view of Earth’s past climate, using cave records to reconstruct ancient rainfall patterns across much of the globe. Which choice completes the text with the most logical and precise word or phrase?",
+      "choices": [
+        "comprehensive",
+        "controversial",
+        "localized",
+        "chronological"
+      ],
+      "answer": "C",
+      "accept": [],
+      "steps": [
+        "Identify the geographic contrast the first sentence draws between polar ice cores and cave stalagmites.",
+        "Polar ice cores preserve climate data “only from high-latitude or high-altitude regions,” whereas stalagmites form across tropical and temperate zones and allow reconstructions “across much of the globe.”",
+        "Notice the word “avoid”: using stalagmites helps scientists avoid a view of past climate that is restricted to just a few regions.",
+        "“Localized” means confined to a particular area, so choice C completes the text logically and precisely."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "A student might pick “comprehensive” by overlooking the word “avoid,” since combining cave and ice records actually creates a comprehensive view rather than avoiding one."
+        },
+        {
+          "choice": "B",
+          "reason": "A student might pick “controversial” because scientists generally prefer strong evidence, even though the passage never mentions any dispute or debate."
+        },
+        {
+          "choice": "D",
+          "reason": "A student might pick “chronological” by associating “past climate” and “ancient rainfall” with time, ignoring that paleoclimatologists want a timeline rather than trying to avoid one."
+        }
+      ],
+      "commonMistake": "Students frequently miss negative or preventative words like “avoid” and end up picking the exact opposite of what the blank requires.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "new-7",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "Despite the genre’s name, early twentieth-century “silent” films were rarely screened in quiet auditoriums; theaters routinely employed live pianists or organists to accompany the projections. Far from playing a fixed score mechanically, skilled accompanists remained ______ the unfolding action on screen, shifting tempo and mood in real time to match each scene. Which choice completes the text with the most logical and precise word or phrase?",
+      "choices": [
+        "detached from",
+        "skeptical of",
+        "overshadowed by",
+        "responsive to"
+      ],
+      "answer": "D",
+      "accept": [],
+      "steps": [
+        "Look at the two clues framing the blank in the second sentence: “Far from playing a fixed score mechanically” before it, and “shifting tempo and mood in real time to match each scene” after it.",
+        "Both clues emphasize that skilled accompanists actively adjusted their playing moment by moment based on what was happening in the film.",
+        "Therefore, the blank needs a phrase meaning attentive and quick to react to the action on screen.",
+        "“Responsive to” captures this dynamic adaptation accurately, making choice D the correct answer."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "A student might pick “detached from” by missing the phrase “Far from,” which rejects the idea of musicians playing mechanically without regard to the screen."
+        },
+        {
+          "choice": "B",
+          "reason": "A student might pick “skeptical of” by misreading the quotation marks around “silent” in the first sentence as indicating doubt on the musicians’ part."
+        },
+        {
+          "choice": "C",
+          "reason": "A student might pick “overshadowed by” based on an outside assumption that audiences paid more attention to the screen than to the musicians, which the passage never suggests."
+        }
+      ],
+      "commonMistake": "Students often bring in outside assumptions about silent films overshadowing live musicians instead of relying on the descriptive phrase right after the comma.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "new-8",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "Hard",
+      "type": "multiple_choice",
+      "stem": "Early twentieth-century historians often treated medieval craft-guild statutes as accurate descriptions of everyday workshop life, assuming that formal rules faithfully reflected actual practice. Contemporary scholars, however, note that guilds frequently enacted strict prohibitions precisely when members were routinely flouting existing rules—an insight suggesting that those earlier historians were overly ______. Which choice completes the text with the most logical and precise word or phrase?",
+      "choices": [
+        "credulous",
+        "fastidious",
+        "cynical",
+        "ambivalent"
+      ],
+      "answer": "A",
+      "accept": [],
+      "steps": [
+        "Contrast the assumption made by early twentieth-century historians with the findings of contemporary scholars.",
+        "Earlier historians assumed written guild rules “faithfully reflected actual practice,” whereas contemporary scholars show that strict prohibitions were enacted precisely when members were routinely breaking the rules.",
+        "Because those earlier historians accepted the written statutes at face value without enough skepticism, the blank needs an adjective meaning overly trusting or too ready to believe.",
+        "“Credulous” means overly willing to believe claims uncritically, making choice A the correct answer."
+      ],
+      "whyWrong": [
+        {
+          "choice": "B",
+          "reason": "A student might pick “fastidious” by associating formal rules with strictness, overlooking that “fastidious” means meticulously attentive to accuracy rather than uncritically trusting."
+        },
+        {
+          "choice": "C",
+          "reason": "A student might pick “cynical” by confusing the trusting earlier historians with the more skeptical contemporary scholars who pointed out widespread rule-breaking."
+        },
+        {
+          "choice": "D",
+          "reason": "A student might pick “ambivalent” by confusing the disagreement between the two generations of scholars with mixed feelings on the part of the earlier historians."
+        }
+      ],
+      "commonMistake": "Students either lose track of which group of historians the final clause describes or confuse “fastidious” and “ambivalent” with being mistaken.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "new-9",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "Hard",
+      "type": "multiple_choice",
+      "stem": "Many nocturnal moth species possess specialized ears that detect the ultrasonic calls of hunting bats, enabling the moths to execute sudden dives before a bat can strike. Moths in the family Saturniidae lack ears entirely, yet they still evade bat predation at surprisingly high rates. Investigating this puzzle, biophysicist Thomas Neil and his colleagues discovered that the microscopically porous scales covering Saturniidae wings absorb a substantial fraction of incoming ultrasonic energy, muting the echoes that bats rely on to locate prey. Which choice best describes the main purpose of the text?",
+      "choices": [
+        "It compares the hunting success of bats pursuing moths that possess ears with their success pursuing moths in the family Saturniidae.",
+        "It outlines the experimental procedures researchers used to measure how much ultrasonic energy moth wings can absorb.",
+        "It explains how certain moths are able to counter a predator’s detection strategy despite lacking a sensory adaptation found in many other moths.",
+        "It argues that passive defense mechanisms are more effective than active flight maneuvers for nocturnal insects evading bats."
+      ],
+      "answer": "C",
+      "accept": [],
+      "steps": [
+        "Track the progression of all three sentences from beginning to end to identify the passage’s overarching purpose.",
+        "The text first notes that many nocturnal moths use ears to detect hunting bats and dive away, then poses a puzzle: Saturniidae moths lack ears yet still evade bats frequently.",
+        "Finally, the text resolves this puzzle by summarizing Neil and colleagues’ discovery that porous scales on Saturniidae wings absorb ultrasound and mute the echoes bats need to find prey.",
+        "Taken together, the text explains how earless Saturniidae moths thwart bat echolocation without the hearing adaptation other moths possess, making choice C correct."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "A student might pick this choice because both eared moths and Saturniidae moths are mentioned, even though the text never compares bats’ relative hunting success rates across the two groups."
+        },
+        {
+          "choice": "B",
+          "reason": "A student might pick this choice because the text reports a finding about ultrasonic absorption, overlooking that it never describes the experimental steps used to measure that absorption."
+        },
+        {
+          "choice": "D",
+          "reason": "A student might pick this choice by overinterpreting the contrast between dives and wing scales as an argument that passive defenses outperform active maneuvers, a ranking the text never makes."
+        }
+      ],
+      "commonMistake": "On Hard main-purpose questions, students frequently choose an answer that adds an unsupported ranking or experimental method to topics genuinely mentioned in the passage.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "new-10",
+      "exam": "SAT",
+      "section": "Reading and Writing",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "Hard",
+      "type": "multiple_choice",
+      "stem": "Linguists often expect regional dialects to fade when isolated communities experience sustained contact with outsiders speaking a dominant dialect. Yet in his landmark 1963 study of Martha’s Vineyard, an island off Massachusetts that hosted tens of thousands of mainland summer tourists each year, William Labov found that many year-round residents were actually exaggerating traditional island vowel sounds rather than adopting mainland speech. <u>This shift could not be attributed to unfamiliarity with mainland pronunciation, as islanders conversed with mainland visitors daily and regularly consumed mainland media.</u> Instead, Labov concluded, residents who felt strongest pride in island life were intensifying local pronunciations—often unconsciously—to assert a distinct community identity. Which choice best describes the function of the underlined sentence in the text as a whole?",
+      "choices": [
+        "It explains why the linguistic expectation described in the first sentence applies to most mainland communities but not to island communities.",
+        "It identifies a methodological flaw in earlier dialect studies that prompted Labov to conduct his research on Martha’s Vineyard.",
+        "It illustrates how daily interactions with tourists gradually altered the traditional vowel sounds spoken by year-round residents.",
+        "It rules out a potential explanation for Labov’s finding before the text introduces the explanation Labov advanced."
+      ],
+      "answer": "D",
+      "accept": [],
+      "steps": [
+        "Examine how the underlined third sentence bridges Sentence 2 (Labov’s surprising finding) and Sentence 4 (Labov’s conclusion, introduced by “Instead”).",
+        "After Sentence 2 notes that islanders exaggerated local vowel sounds rather than adopting mainland speech, a reader might wonder whether year-round residents simply lacked exposure to mainland pronunciation.",
+        "The underlined sentence rejects that possibility by pointing out that islanders spoke with mainland visitors every day and followed mainland media, setting up “Instead, Labov concluded...” in the final sentence.",
+        "Thus, the underlined sentence eliminates an alternative explanation before the text presents Labov’s social-identity explanation, making choice D correct."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "A student might pick this choice by generalizing about island versus mainland communities, missing that Martha’s Vineyard actually experienced heavy mainland contact just like the communities in Sentence 1."
+        },
+        {
+          "choice": "B",
+          "reason": "A student might pick this choice by misreading “could not be attributed to” as a critique of how earlier linguists designed their studies rather than an eliminated explanation for islanders’ speech."
+        },
+        {
+          "choice": "C",
+          "reason": "A student might pick this choice by linking “This shift” with “conversed with mainland visitors daily” and missing that islanders moved away from mainland pronunciation rather than adopting it from tourists."
+        }
+      ],
+      "commonMistake": "Students often read the underlined sentence in isolation instead of checking how phrases like “could not be attributed to” and “Instead” connect it to the surrounding argument.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

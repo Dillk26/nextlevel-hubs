@@ -1,0 +1,52 @@
+{
+  "answers": [
+    {
+      "id": "sm-1",
+      "answer": "C",
+      "confidence": "high",
+      "problem": ""
+    },
+    {
+      "id": "sm-2",
+      "answer": "5",
+      "confidence": "high",
+      "problem": ""
+    },
+    {
+      "id": "sm-3",
+      "answer": "D",
+      "confidence": "high",
+      "problem": ""
+    },
+    {
+      "id": "sm-4",
+      "answer": "7",
+      "confidence": "high",
+      "problem": ""
+    },
+    {
+      "id": "sm-5",
+      "answer": "C",
+      "confidence": "high",
+      "problem": ""
+    },
+    {
+      "id": "sm-6",
+      "answer": "A",
+      "confidence": "high",
+      "problem": ""
+    },
+    {
+      "id": "sm-7",
+      "answer": "A",
+      "confidence": "high",
+      "problem": ""
+    },
+    {
+      "id": "sm-8",
+      "answer": "8",
+      "confidence": "high",
+      "problem": ""
+    }
+  ]
+}
