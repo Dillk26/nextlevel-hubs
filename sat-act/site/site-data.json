@@ -1,0 +1,677 @@
+{
+ "forms": {
+  "studyHub": "https://docs.google.com/forms/d/1bz9GpSSZ3qkNryqO85SkzJkyrDYh6r5j14ZcxSWKxKY/viewform",
+  "largeUploads": "https://docs.google.com/forms/d/16YvdtGkqE_UOA7u0zNK1gJeUdF5H1NACAJ_SWWofL4Q/viewform",
+  "satAct": "https://docs.google.com/forms/d/1t6A3b1J4wyGlQ-oOa6w__TqIqsdAOYt0Zxr4wkkl8x8/viewform"
+ },
+ "samples": [
+  {
+   "slug": "sam-64f044a",
+   "title": "SAT Math · College Board question bank",
+   "exam": "SAT",
+   "sections": [
+    "Math"
+   ],
+   "type": "walkthrough",
+   "source": "College Board question bank PDF",
+   "questions": 10,
+   "note": "Real SAT Math questions from an uploaded PDF, each with a step-by-step explanation and why every wrong choice is a trap."
+  },
+  {
+   "slug": "sam-0489886",
+   "title": "SAT Reading & Writing · College Board question bank",
+   "exam": "SAT",
+   "sections": [
+    "Reading & Writing"
+   ],
+   "type": "walkthrough",
+   "source": "College Board question bank PDF",
+   "questions": 10,
+   "note": "Real SAT Reading and Writing questions, with each passage shown next to its question."
+  },
+  {
+   "slug": "sam-dce3271",
+   "title": "SAT Practice Test 5 · Math Module 1, questions 1–10",
+   "exam": "SAT",
+   "sections": [
+    "Math"
+   ],
+   "type": "walkthrough",
+   "source": "Full SAT practice test PDF",
+   "questions": 10,
+   "note": "The whole practice test was uploaded with instructions to use Math Module 1, questions 1–10. Graphs are redrawn for each question."
+  },
+  {
+   "slug": "sam-bcb004c",
+   "title": "SAT Practice Test 5 · Reading & Writing Module 1, questions 1–10",
+   "exam": "SAT",
+   "sections": [
+    "Reading & Writing"
+   ],
+   "type": "walkthrough",
+   "source": "Full SAT practice test PDF",
+   "questions": 10,
+   "note": "Part of a full practice test: Reading and Writing Module 1, questions 1–10."
+  },
+  {
+   "slug": "sam-0ff158c",
+   "title": "ACT Practice Test 2 · English, Passage I",
+   "exam": "ACT",
+   "sections": [
+    "English"
+   ],
+   "type": "walkthrough",
+   "source": "Full ACT practice test PDF",
+   "questions": 10,
+   "note": "An ACT English passage, with the underlined part shown in the passage next to each question."
+  },
+  {
+   "slug": "sam-cda752a",
+   "title": "ACT Practice Test 2 · Math, questions 1–10",
+   "exam": "ACT",
+   "sections": [
+    "Math"
+   ],
+   "type": "walkthrough",
+   "source": "Full ACT practice test PDF",
+   "questions": 10,
+   "note": "The first 10 ACT Math questions from a full practice test, with figures redrawn."
+  },
+  {
+   "slug": "sam-245d206",
+   "title": "ACT Practice Test 2 · Reading, Passage I",
+   "exam": "ACT",
+   "sections": [
+    "Reading"
+   ],
+   "type": "walkthrough",
+   "source": "Full ACT practice test PDF",
+   "questions": 9,
+   "note": "An ACT Reading passage and its 9 questions."
+  },
+  {
+   "slug": "sam-7715230",
+   "title": "ACT Practice Test 2 · Science, Passage I",
+   "exam": "ACT",
+   "sections": [
+    "Science"
+   ],
+   "type": "walkthrough",
+   "source": "Full ACT practice test PDF",
+   "questions": 5,
+   "note": "An ACT Science passage, with its tables redrawn for each question."
+  },
+  {
+   "slug": "sam-99b7ea6",
+   "title": "ACT English + Math · new AI questions",
+   "exam": "ACT",
+   "sections": [
+    "English",
+    "Math"
+   ],
+   "type": "new",
+   "source": "Written by AI",
+   "questions": 10,
+   "note": "Two sections in one homework: 5 new English and 5 new Math questions, from easy to hard."
+  },
+  {
+   "slug": "sam-8990da8",
+   "title": "SAT Math · practice test questions 11–15, plus 5 new",
+   "exam": "SAT",
+   "sections": [
+    "Math"
+   ],
+   "type": "mix",
+   "source": "Practice test PDF + AI",
+   "questions": 10,
+   "note": "Walkthrough plus practice: 5 questions from the practice test, then 5 new AI questions on the same skills."
+  },
+  {
+   "slug": "sam-dfbadbc",
+   "title": "SAT Math + Reading & Writing · question bank + new",
+   "exam": "SAT",
+   "sections": [
+    "Math",
+    "Reading & Writing"
+   ],
+   "type": "mix",
+   "source": "Question bank + AI",
+   "questions": 10,
+   "note": "Approved questions from the question bank mixed with new AI questions, across two sections."
+  }
+ ],
+ "comparison": {
+  "url": "ai-comparison/",
+  "questions": 44,
+  "topics": 22,
+  "confirmed": 43
+ },
+ "hubs": [
+  {
+   "id": "intake-ethan-science",
+   "title": "Ethan Torkian — Science Test Retake Hub",
+   "student": "Ethan Torkian",
+   "subject": "Science",
+   "platform": "github",
+   "tier": "intake",
+   "badge": "3 Uploaded Photos • Auto-Deployed",
+   "inputSummary": "3 worksheet photos (.jpeg) + Tutor Note: \"Use visuals!\"",
+   "description": "End-to-end automated hub built from raw study guide photos with visual topic lessons, step-by-step walkthroughs, flashcards, and a full practice exam.",
+   "url": "https://dillk26.github.io/nextlevel-hubs/ethan-torkian-ethan-science-test-retake-1214/"
+  },
+  {
+   "id": "intake-abby-transformations",
+   "title": "Abby Torkian — Transformations Guide & Final",
+   "student": "Abby Torkian",
+   "subject": "Math",
+   "platform": "github",
+   "tier": "intake",
+   "badge": "5 Review Scans • Auto-Deployed",
+   "inputSummary": "5 review packet scans + Note: \"Make sure explanations are descriptive.\"",
+   "description": "Auto-generated geometry transformations review hub featuring descriptive step-by-step explanations, unit drills, and a full final exam.",
+   "url": "https://dillk26.github.io/nextlevel-hubs/abby-torkian-abby-transformations-guide-and-final-1214/"
+  },
+  {
+   "id": "intake-eli-states",
+   "title": "Eli Zarabi — Western States & Capitals Game",
+   "student": "Eli Zarabi",
+   "subject": "Geography & Games",
+   "platform": "github",
+   "tier": "intake",
+   "badge": "Prompt-Only Game • Auto-Deployed",
+   "inputSummary": "Zero files uploaded — built from 1 tutor prompt requesting a visual game.",
+   "description": "Proves tutors don't even need files: a single short prompt generated a gamified Western states & capitals trainer with interactive drills and visuals.",
+   "url": "https://dillk26.github.io/nextlevel-hubs/eli-zarabi-states-test-1214/"
+  },
+  {
+   "id": "intake-jeff-algebra",
+   "title": "Jeff Zarabi — Algebra Test Prep Hub",
+   "student": "Jeff Zarabi",
+   "subject": "Math",
+   "platform": "github",
+   "tier": "intake",
+   "badge": "4 iPhone HEIC Scans • Auto-Deployed",
+   "inputSummary": "4 raw iPhone .HEIC photos directly converted to an interactive hub.",
+   "description": "Demonstrates seamless mobile workflow: iPhone HEIC worksheet photos automatically transformed into step-by-step Algebra practice tests.",
+   "url": "https://dillk26.github.io/nextlevel-hubs/jeff-zarabi-algebra-test-prep-1214/"
+  },
+  {
+   "id": "flagship-chefs-guess",
+   "title": "Chef's Guess Study Hub",
+   "student": "Custom Gamified",
+   "subject": "Geography & Games",
+   "platform": "github",
+   "tier": "flagship",
+   "badge": "Top Pick • Creative Game",
+   "description": "Standout themed interactive game experience that turns review material into an engaging challenge students actually want to replay.",
+   "url": "https://dillk26.github.io/chefs-guess/"
+  },
+  {
+   "id": "flagship-abby-bio",
+   "title": "Abby's Biology Final Study Hub",
+   "student": "Abby",
+   "subject": "Science",
+   "platform": "github",
+   "tier": "flagship",
+   "badge": "Top Pick • Comprehensive Final",
+   "description": "Polished, multi-section Biology final exam hub combining clear visual concept breakdowns with interactive self-checks.",
+   "url": "https://dillk26.github.io/abby-science-final/"
+  },
+  {
+   "id": "flagship-eli-math",
+   "title": "Eli's 5-Test Topic 3 Math Suite",
+   "student": "Eli",
+   "subject": "Math",
+   "platform": "github",
+   "tier": "flagship",
+   "badge": "Top Pick • 5-Test Suite",
+   "description": "Structured five-test mastery progression allowing younger learners to build confidence through repeatable, scaffolded math checkpoints.",
+   "url": "https://dillk26.github.io/Eli-Math/"
+  },
+  {
+   "id": "flagship-aaron-finance",
+   "title": "Aaron's Finance Study Hub",
+   "student": "Aaron",
+   "subject": "History & Finance",
+   "platform": "github",
+   "tier": "flagship",
+   "badge": "Top Pick • Real-World Elective",
+   "description": "Personal finance & economics hub showing how Next Level Hubs scale beyond core math and science into high school electives.",
+   "url": "https://dillk26.github.io/aaron-finance/"
+  },
+  {
+   "id": "flagship-aaron-colony",
+   "title": "Aaron's Colonial History Hub",
+   "student": "Aaron",
+   "subject": "History & Finance",
+   "platform": "github",
+   "tier": "flagship",
+   "badge": "Top Pick • Social Studies",
+   "description": "Interactive American colonial history hub proving strong narrative, timeline, and humanities support alongside STEM.",
+   "url": "https://dillk26.github.io/Aaron-Colony/"
+  },
+  {
+   "id": "flagship-eli-word",
+   "title": "Eli's Word Quiz Master",
+   "student": "Eli",
+   "subject": "ELA & Literature",
+   "platform": "github",
+   "tier": "flagship",
+   "badge": "Top Pick • Vocabulary Engine",
+   "description": "Crisp, high-energy vocabulary and word mastery trainer hosted cleanly on GitHub Pages with instant feedback.",
+   "url": "https://dillk26.github.io/Eli-Word-Test/"
+  },
+  {
+   "id": "flagship-braden-science",
+   "title": "Braden's Science Test Prep Lab",
+   "student": "Braden",
+   "subject": "Science",
+   "platform": "gsites",
+   "tier": "flagship",
+   "badge": "Top Pick • Live Parent Share",
+   "description": "Full-page embedded Google Site lab actively shared with families for upcoming test prep—great proof of parent-facing polish.",
+   "url": "https://sites.google.com/view/bradens-science-test-prep-lab/full-page-embed"
+  },
+  {
+   "id": "flagship-jeff-hebrew",
+   "title": "Jeff's Hebrew Final Study Hub",
+   "student": "Jeff",
+   "subject": "World Languages",
+   "platform": "gsites",
+   "tier": "flagship",
+   "badge": "Top Pick • World Languages",
+   "description": "Custom Hebrew final exam prep hub proving the platform handles specialized scripts and world languages effortlessly.",
+   "url": "https://sites.google.com/view/jeffshebrewfinalstudyhub/full-page-embed"
+  },
+  {
+   "id": "gh-jeff-math-1",
+   "title": "Jeff's Algebra Lab: Functions",
+   "student": "Jeff",
+   "subject": "Math",
+   "platform": "github",
+   "tier": "library",
+   "description": "Focused interactive Algebra 1 lab breaking down functions, inputs/outputs, and problem sets.",
+   "url": "https://dillk26.github.io/jeff-math-1/"
+  },
+  {
+   "id": "gh-jeff-bio-vocab",
+   "title": "Jeffery's Unit 4 Science Hub",
+   "student": "Jeff",
+   "subject": "Science",
+   "platform": "github",
+   "tier": "library",
+   "description": "Unit 4 Biology vocabulary and concept mastery station with interactive practice.",
+   "url": "https://dillk26.github.io/jeff-bio-vocab/"
+  },
+  {
+   "id": "gh-abby-math-review",
+   "title": "Geometry: Congruent Triangles",
+   "student": "Abby",
+   "subject": "Math",
+   "platform": "github",
+   "tier": "library",
+   "description": "Visual geometry review covering SSS, SAS, ASA, AAS, and HL triangle congruence proofs.",
+   "url": "https://dillk26.github.io/abby-math-review/"
+  },
+  {
+   "id": "gh-cyrus-practice",
+   "title": "Cyrus's Algebra 1 Unit 1 Hub",
+   "student": "Cyrus",
+   "subject": "Math",
+   "platform": "github",
+   "tier": "library",
+   "description": "Foundational Algebra 1 Unit 1 practice portal with guided exercises and review checks.",
+   "url": "https://dillk26.github.io/Cyrus-Practice/"
+  },
+  {
+   "id": "gh-jeff-math",
+   "title": "Jeff's Algebra 1A–F Station",
+   "student": "Jeff",
+   "subject": "Math",
+   "platform": "github",
+   "tier": "library",
+   "description": "Targeted Algebra practice station organized across learning targets 1A through 1F.",
+   "url": "https://dillk26.github.io/jeff-math/"
+  },
+  {
+   "id": "gh-jeff-quiz",
+   "title": "Jeff's Algebra Prep Quiz (Targets 1A & 1B)",
+   "student": "Jeff",
+   "subject": "Math",
+   "platform": "github",
+   "tier": "library",
+   "description": "Focused diagnostic and prep quiz zeroing in on Algebra learning targets 1A and 1B.",
+   "url": "https://dillk26.github.io/Jeff-Quiz/"
+  },
+  {
+   "id": "gh-jeff-bio-guide",
+   "title": "Jeff's Biology Study Guide",
+   "student": "Jeff",
+   "subject": "Science",
+   "platform": "github",
+   "tier": "library",
+   "description": "Structured Biology concept review guide paired with interactive comprehension checks.",
+   "url": "https://dillk26.github.io/jeff-bio-study-guide/"
+  },
+  {
+   "id": "gh-jeff-bio-exam",
+   "title": "Jeff's Biology Practice Exam",
+   "student": "Jeff",
+   "subject": "Science",
+   "platform": "github",
+   "tier": "library",
+   "description": "Simulated Biology exam environment for building test-day stamina and accuracy.",
+   "url": "https://dillk26.github.io/jeff-bio-exam/"
+  },
+  {
+   "id": "gh-jeff-functions",
+   "title": "Jeff's Functions Practice Hub",
+   "student": "Jeff",
+   "subject": "Math",
+   "platform": "github",
+   "tier": "library",
+   "description": "Dedicated functions practice station with instant feedback on algebra expressions.",
+   "url": "https://dillk26.github.io/jeff-functions/"
+  },
+  {
+   "id": "gh-ethan-test",
+   "title": "Ethan's Interactive Test Prep",
+   "student": "Ethan",
+   "subject": "Science",
+   "platform": "github",
+   "tier": "library",
+   "description": "Custom interactive assessment built for Ethan's upcoming test review.",
+   "url": "https://dillk26.github.io/ethan-test/"
+  },
+  {
+   "id": "gh-aiden-math-final",
+   "title": "Aiden's Math Final Exam Prep",
+   "student": "Aiden",
+   "subject": "Math",
+   "platform": "github",
+   "tier": "library",
+   "description": "End-of-semester math final practice test and review portal built for Aiden.",
+   "url": "https://dillk26.github.io/aiden-math-test-final-1/"
+  },
+  {
+   "id": "gs-12-angry-men",
+   "title": "12 Angry Men Act 2 Study Guide",
+   "student": "Literature",
+   "subject": "ELA & Literature",
+   "platform": "gsites",
+   "tier": "library",
+   "description": "Interactive literature analysis hub covering character motives, themes, and Act 2 evidence.",
+   "url": "https://sites.google.com/view/12-angry-men-act-2-study-guide/full-page-embed"
+  },
+  {
+   "id": "gs-braden-outsiders",
+   "title": "Braden's The Outsiders Study Hub",
+   "student": "Braden",
+   "subject": "ELA & Literature",
+   "platform": "gsites",
+   "tier": "library",
+   "description": "Novel study companion for S.E. Hinton's The Outsiders with comprehension and plot review.",
+   "url": "https://sites.google.com/view/bradens-outsiders-study-hub/full-page-embed"
+  },
+  {
+   "id": "gs-aiden-spanish",
+   "title": "Aiden's Spanish 1 Final Prep Hub",
+   "student": "Aiden",
+   "subject": "World Languages",
+   "platform": "gsites",
+   "tier": "library",
+   "description": "Spanish 1 final exam station covering grammar, conjugations, and vocabulary recall.",
+   "url": "https://sites.google.com/view/aidensspanish1studyhubfinalpre/full-page-embed"
+  },
+  {
+   "id": "gs-abby-spanish",
+   "title": "Abby's Spanish 1 Final Prep Hub",
+   "student": "Abby",
+   "subject": "World Languages",
+   "platform": "gsites",
+   "tier": "library",
+   "description": "Personalized Spanish 1 cumulative final review with interactive practice drills.",
+   "url": "https://sites.google.com/view/abbysspanish1studyhubfinalprep/full-page-embed"
+  },
+  {
+   "id": "gs-jeff-grammar",
+   "title": "Jeff's Grade 9 Grammar Study Hub",
+   "student": "Jeff",
+   "subject": "ELA & Literature",
+   "platform": "gsites",
+   "tier": "library",
+   "description": "9th-grade grammar, mechanics, and sentence structure interactive study hub.",
+   "url": "https://sites.google.com/view/jeffs-g9-grammar-study-hub/full-page-embed"
+  },
+  {
+   "id": "gs-eli-southeast",
+   "title": "Eli's Southeast States Trainer",
+   "student": "Eli",
+   "subject": "Geography & Games",
+   "platform": "gsites",
+   "tier": "library",
+   "description": "Regional geography trainer focused on U.S. Southeast states and capitals.",
+   "url": "https://sites.google.com/view/elis-southeast-trainer/full-page-embed"
+  },
+  {
+   "id": "gs-eli-westsouthwest",
+   "title": "Eli's West & Southwest States Trainer",
+   "student": "Eli",
+   "subject": "Geography & Games",
+   "platform": "gsites",
+   "tier": "library",
+   "description": "Interactive state-and-capital practice trainer for the West and Southwest regions.",
+   "url": "https://sites.google.com/view/eliswestsouthwesttrainer/full-page-embed"
+  },
+  {
+   "id": "gs-eli-midwest-1",
+   "title": "Eli's Midwest States Trainer (Edition A)",
+   "student": "Eli",
+   "subject": "Geography & Games",
+   "platform": "gsites",
+   "tier": "library",
+   "description": "Interactive Midwest states and capitals drill station built for Eli.",
+   "url": "https://sites.google.com/view/elismidwesttrainer/full-page-embed"
+  },
+  {
+   "id": "gs-eli-midwest-2",
+   "title": "Eli's Midwest States Trainer (Edition B)",
+   "student": "Eli",
+   "subject": "Geography & Games",
+   "platform": "gsites",
+   "tier": "library",
+   "description": "Updated Midwest geography trainer iteration with streamlined drills.",
+   "url": "https://sites.google.com/view/elis-midwest-trainer/full-page-embed"
+  },
+  {
+   "id": "gs-ethan-grade7-sci",
+   "title": "Ethan's Grade 7 Science Unit 1 Lab",
+   "student": "Ethan",
+   "subject": "Science",
+   "platform": "gsites",
+   "tier": "library",
+   "description": "7th-grade Science Unit 1 interactive lab and test preparation hub.",
+   "url": "https://sites.google.com/view/ethansgrade7scienceunit1studyl/full-page-embed"
+  },
+  {
+   "id": "gs-jeff-cells-energy",
+   "title": "Jeff's Unit 4: Cells & Energy Study Hub",
+   "student": "Jeff",
+   "subject": "Science",
+   "platform": "gsites",
+   "tier": "library",
+   "description": "Biology Unit 4 deep dive into cellular respiration, photosynthesis, and energy transfer.",
+   "url": "https://sites.google.com/view/jeffs-unit-4-cells-energy-stud/full-page-embed"
+  },
+  {
+   "id": "gs-jeff-bio-interactive",
+   "title": "Jeff's Unit 4 Biology Interactive Hub",
+   "student": "Jeff",
+   "subject": "Science",
+   "platform": "gsites",
+   "tier": "library",
+   "description": "Interactive Google Site edition of Jeff's Unit 4 Biology review.",
+   "url": "https://sites.google.com/view/jeffs-unit-4-biology-interacti/full-page-embed"
+  },
+  {
+   "id": "gs-abby-angles",
+   "title": "Abby's Angle Relationships Study Guide",
+   "student": "Abby",
+   "subject": "Math",
+   "platform": "gsites",
+   "tier": "library",
+   "description": "Geometry hub covering vertical, supplementary, complementary, and parallel-line angles.",
+   "url": "https://sites.google.com/view/abbysanglerelationshipsstudygu/full-page-embed"
+  },
+  {
+   "id": "gs-jeff-alg1-final",
+   "title": "Jeff's Algebra 1 Final Exam Prep Hub",
+   "student": "Jeff",
+   "subject": "Math",
+   "platform": "gsites",
+   "tier": "library",
+   "description": "Comprehensive Algebra 1 cumulative final exam review portal.",
+   "url": "https://sites.google.com/view/jeffsalgebra1finalexamprephub/full-page-embed"
+  },
+  {
+   "id": "gs-jeff-systems",
+   "title": "Jeff's Algebra 1: Systems of Equations",
+   "student": "Jeff",
+   "subject": "Math",
+   "platform": "gsites",
+   "tier": "library",
+   "description": "Step-by-step Algebra 1 hub covering graphing, substitution, and elimination methods.",
+   "url": "https://sites.google.com/view/jeffsalgebra1systemsofequation/full-page-embed"
+  },
+  {
+   "id": "gs-unit3-alg1",
+   "title": "Algebra 1 Unit 3 Study Guide & Practice",
+   "student": "Algebra 1",
+   "subject": "Math",
+   "platform": "gsites",
+   "tier": "library",
+   "description": "Unit 3 Algebra 1 study guide paired with interactive practice problems.",
+   "url": "https://sites.google.com/view/unit3algebra1studyguidepractic/full-page-embed"
+  },
+  {
+   "id": "gs-jeff-alg-b",
+   "title": "Jeff's Algebra B Test Prep",
+   "student": "Jeff",
+   "subject": "Math",
+   "platform": "gsites",
+   "tier": "library",
+   "description": "Targeted Algebra B exam prep station with worked examples and review checks.",
+   "url": "https://sites.google.com/view/jeffs-algebra-b-test-prep/full-page-embed"
+  },
+  {
+   "id": "gs-jeff-alg-1-prep",
+   "title": "Jeff's Algebra 1 Test Prep",
+   "student": "Jeff",
+   "subject": "Math",
+   "platform": "gsites",
+   "tier": "library",
+   "description": "Core Algebra 1 test preparation portal with guided practice problems.",
+   "url": "https://sites.google.com/view/jeffs-algebra-1-test-prep/full-page-embed"
+  },
+  {
+   "id": "gs-eli-word-wisdom",
+   "title": "Eli's Word Wisdom Practice",
+   "student": "Eli",
+   "subject": "ELA & Literature",
+   "platform": "gsites",
+   "tier": "library",
+   "description": "Word Wisdom vocabulary curriculum practice station built for Eli.",
+   "url": "https://sites.google.com/view/eli-word-wisdom-practice/full-page-embed"
+  },
+  {
+   "id": "gs-eli-word-hub-share",
+   "title": "Eli's Word Quiz Learning Hub (Share View)",
+   "student": "Eli",
+   "subject": "ELA & Literature",
+   "platform": "gsites",
+   "tier": "library",
+   "description": "Shareable Google Site version of Eli's interactive vocabulary quiz hub.",
+   "url": "https://sites.google.com/view/elis-word-quiz-learning-hub?usp=sharing"
+  },
+  {
+   "id": "gs-eli-word-hub-embed",
+   "title": "Eli's Word Quiz Learning Hub (Full Embed)",
+   "student": "Eli",
+   "subject": "ELA & Literature",
+   "platform": "gsites",
+   "tier": "library",
+   "description": "Full-page embedded Google Site edition of Eli's Word Quiz Learning Hub.",
+   "url": "https://sites.google.com/view/eliswordquizlearninghub/full-page-embed"
+  },
+  {
+   "id": "gs-eli-words",
+   "title": "Eli's Vocabulary Words Practice",
+   "student": "Eli",
+   "subject": "ELA & Literature",
+   "platform": "gsites",
+   "tier": "library",
+   "description": "Quick-drill vocabulary review page designed for fast daily study sessions.",
+   "url": "https://sites.google.com/view/eli-words/full-page-embed"
+  },
+  {
+   "id": "gem-1",
+   "title": "Interactive Study Prototype #1",
+   "student": "Gemini Canvas",
+   "subject": "Gemini Prototypes",
+   "platform": "gemini",
+   "tier": "library",
+   "description": "Direct Gemini Canvas share link showcasing rapid interactive study app prototyping.",
+   "url": "https://share.gemini.google/JqmOc4WWZkHG"
+  },
+  {
+   "id": "gem-2",
+   "title": "Interactive Study Prototype #2",
+   "student": "Gemini Canvas",
+   "subject": "Gemini Prototypes",
+   "platform": "gemini",
+   "tier": "library",
+   "description": "Direct Gemini Canvas interactive learning experience prototype.",
+   "url": "https://share.gemini.google/UC36A50IdB2L"
+  },
+  {
+   "id": "gem-3",
+   "title": "Interactive Study Prototype #3",
+   "student": "Gemini Canvas",
+   "subject": "Gemini Prototypes",
+   "platform": "gemini",
+   "tier": "library",
+   "description": "Direct Gemini Canvas study tool prototype created during tutoring workflow testing.",
+   "url": "https://share.gemini.google/gmFYsAVEshTy"
+  },
+  {
+   "id": "gem-4",
+   "title": "Interactive Study Prototype #4",
+   "student": "Gemini Canvas",
+   "subject": "Gemini Prototypes",
+   "platform": "gemini",
+   "tier": "library",
+   "description": "Direct Gemini Canvas interactive review prototype.",
+   "url": "https://share.gemini.google/Sv711Z5NsVMG"
+  },
+  {
+   "id": "gem-5",
+   "title": "Interactive Study Prototype #5",
+   "student": "Gemini Canvas",
+   "subject": "Gemini Prototypes",
+   "platform": "gemini",
+   "tier": "library",
+   "description": "Direct Gemini Canvas interactive learning module prototype.",
+   "url": "https://share.gemini.google/nyWU6BIAaV12"
+  },
+  {
+   "id": "gem-6",
+   "title": "Interactive Study Prototype #6",
+   "student": "Gemini Canvas",
+   "subject": "Gemini Prototypes",
+   "platform": "gemini",
+   "tier": "library",
+   "description": "Direct Gemini Canvas interactive study guide prototype.",
+   "url": "https://share.gemini.google/UDFG8IYq5Pwo"
+  }
+ ]
+}

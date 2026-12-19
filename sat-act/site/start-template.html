@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#1D3445" />
+<title>Start a Request · Next Level Education</title>
+<link rel="icon" href="../sat-act/brand/next-level-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<!-- One page, three buttons: one for each request form. Built by sat-act/site/build-site.mjs. -->
+<style>
+  :root {
+    --navy: #1D3445; --slate: #43596B; --accent: #C5B391; --accent-soft: #F5F1E8; --accent-line: #E3DAC6;
+    --navy-soft: #EBF0F4; --bg: #F4F6F8; --border: #E2E8F0; --text: #0F172A; --muted: #526270; --green: #0D7A52;
+    --shadow: 0 2px 10px rgba(29, 52, 69, 0.06); --shadow-lg: 0 14px 34px rgba(29, 52, 69, 0.16);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+  a:focus-visible { outline: 3px solid #7FA7D6; outline-offset: 3px; }
+  .topbar { background: #fff; border-bottom: 3px solid var(--accent); box-shadow: 0 1px 6px rgba(15, 23, 42, 0.05); }
+  .topbar-inner { max-width: 1100px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand img { height: 38px; width: auto; display: block; }
+  .brand-divider { width: 1px; height: 30px; background: var(--border); }
+  .brand-meta { display: flex; flex-direction: column; line-height: 1.25; }
+  .brand-kicker { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--slate); }
+  .brand-subtitle { font-size: 13px; font-weight: 600; color: var(--navy); }
+  .top-link { font-size: 14px; font-weight: 700; color: var(--slate); text-decoration: none; padding: 8px 12px; border-radius: 10px; }
+  .top-link:hover { background: var(--navy-soft); color: var(--navy); }
+  main { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 28px 20px 48px; }
+  .banner { background: var(--navy); color: #fff; border-radius: 20px; padding: 30px 32px; box-shadow: var(--shadow); margin-bottom: 22px; }
+  .badge { display: inline-flex; background: rgba(197, 179, 145, 0.2); border: 1px solid rgba(197, 179, 145, 0.5); color: #F3EAD7; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 11px; border-radius: 999px; }
+  .banner h1 { margin: 10px 0 6px; font-size: 32px; font-weight: 800; letter-spacing: -0.02em; }
+  .banner p { margin: 0; color: #D2DCE4; font-size: 15px; line-height: 1.6; max-width: 640px; }
+  .choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .choice { display: flex; flex-direction: column; gap: 12px; background: #fff; border: 1.5px solid var(--border); border-radius: 20px; padding: 24px 22px 22px; text-decoration: none; color: var(--text); box-shadow: var(--shadow); transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s; }
+  .choice:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--slate); }
+  .icon { width: 52px; height: 52px; border-radius: 15px; display: flex; align-items: center; justify-content: center; color: #fff; background: var(--navy); }
+  .choice.featured .icon { background: linear-gradient(135deg, var(--navy), var(--slate)); }
+  .choice h2 { margin: 4px 0 0; font-size: 21px; font-weight: 800; color: var(--navy); letter-spacing: -0.01em; }
+  .choice p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
+  .best { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; color: var(--slate); }
+  .best li { display: flex; gap: 8px; }
+  .best li::before { content: "✓"; color: var(--green); font-weight: 800; }
+  .go { margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 16px; border-radius: 12px; background: var(--navy); color: #fff; font-size: 15px; font-weight: 700; }
+  .choice:hover .go { background: #14232E; }
+  .tag { align-self: flex-start; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: #6B5D3D; border: 1px solid var(--accent-line); text-transform: uppercase; letter-spacing: 0.06em; }
+  .note { margin-top: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 16px 20px; font-size: 14px; color: var(--muted); }
+  .note a { color: var(--navy); font-weight: 700; text-decoration: none; }
+  .note a:hover { text-decoration: underline; }
+  footer { border-top: 1px solid var(--border); background: #fff; }
+  .footer-inner { max-width: 1100px; margin: 0 auto; padding: 18px 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--muted); }
+  .footer-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--navy); }
+  .footer-brand img { width: 26px; height: 26px; border-radius: 6px; }
+  footer a { color: var(--slate); font-weight: 600; text-decoration: none; }
+  @media (max-width: 900px) { .choices { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) {
+    .brand-divider, .brand-meta { display: none; }
+    .brand img { height: 32px; }
+    main { padding: 18px 14px 36px; }
+    .banner { padding: 22px 20px; }
+    .banner h1 { font-size: 25px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <img src="../sat-act/brand/next-level-wordmark.png" alt="Next Level Education" />
+        <span class="brand-divider"></span>
+        <span class="brand-meta"><span class="brand-kicker">Tutor Tools</span><span class="brand-subtitle">Start a request</span></span>
+      </a>
+      <a class="top-link" href="../demos/">See live demos &rarr;</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="banner">
+      <span class="badge">For Next Level tutors</span>
+      <h1>What would you like to make?</h1>
+      <p>Pick a form. Each one builds the page automatically and emails a review link before anything is sent to a student.</p>
+    </section>
+
+    <div class="choices">
+      <a class="choice" id="study-hub" target="_blank" rel="noopener">
+        <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+        <h2>Study Hub</h2>
+        <p>A custom interactive study site for any subject, from uploaded notes and worksheets or a short description.</p>
+        <ul class="best"><li>Lessons with visuals and walkthroughs</li><li>Flashcards, games and practice tests</li><li>Any subject, any language</li></ul>
+        <span class="go">Open the Study Hub form &rarr;</span>
+      </a>
+      <a class="choice" id="large-uploads" target="_blank" rel="noopener">
+        <span class="tag">Large uploads</span>
+        <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
+        <h2>Study Hub · Large Guides</h2>
+        <p>The same study sites, for big requests: many photos or long PDFs. It builds on GitHub, so there's no time limit.</p>
+        <ul class="best"><li>8–10+ photos or long PDFs</li><li>Full review guides and finals</li><li>Same review email and link</li></ul>
+        <span class="go">Open the Large Guides form &rarr;</span>
+      </a>
+      <a class="choice featured" id="sat-act" target="_blank" rel="noopener">
+        <span class="tag">New</span>
+        <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <h2>SAT / ACT Homework</h2>
+        <p>Interactive SAT and ACT homework: students answer first, then see a step-by-step explanation. Results come back to you.</p>
+        <ul class="best"><li>Walk through the student's own homework</li><li>New AI questions or approved bank questions</li><li>Every answer checked by a second AI</li></ul>
+        <span class="go">Open the SAT/ACT form &rarr;</span>
+      </a>
+    </div>
+
+    <div class="note">
+      <span>Not sure which to pick? See finished examples of each.</span>
+      <span><a href="../demos/">Live demos</a> &bull; <a href="../demos/ai-comparison/">Gemini vs Claude question test</a></span>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-brand"><img src="../sat-act/brand/next-level-icon.png" alt="" />Next Level Education</span>
+      <a href="https://nextleveleducate.com" target="_blank" rel="noopener">nextleveleducate.com</a>
+    </div>
+  </footer>
+
+<script type="application/json" id="start-data">__START_JSON__</script>
+<script>
+(function () {
+  var forms = JSON.parse(document.getElementById('start-data').textContent);
+  [['study-hub', forms.studyHub], ['large-uploads', forms.largeUploads], ['sat-act', forms.satAct]].forEach(function (f) {
+    var a = document.getElementById(f[0]);
+    if (f[1]) a.href = f[1]; else { a.removeAttribute('target'); a.href = '#'; a.querySelector('.go').textContent = 'Form link coming soon'; }
+  });
+})();
+</script>
+</body>
+</html>
