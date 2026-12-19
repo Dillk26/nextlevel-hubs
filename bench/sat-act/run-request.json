@@ -1,4 +1,5 @@
 {
   "note": "Changing this file on the claude/friendly-lamport-qg7vpg branch starts a new test run on GitHub Actions.",
-  "run": 1
+  "run": 2,
+  "requested": "Gemini 4 Neon vs Claude Opus 5.5 on the two Drive packets, $14 cap"
 }
