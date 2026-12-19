@@ -23,8 +23,11 @@ const MAX_CONTINUATIONS = 2;
 
 async function main() {
   const startTime = Date.now();
-  const payloadRaw = process.env.CLIENT_PAYLOAD || '{}';
-  const parsedPayload = JSON.parse(payloadRaw);
+  // The request comes from the event file GitHub writes on the runner, so its private codes stay out of the
+  // public build log. CLIENT_PAYLOAD (an environment variable) still works for local runs.
+  let parsedPayload = {};
+  if (process.env.CLIENT_PAYLOAD) parsedPayload = JSON.parse(process.env.CLIENT_PAYLOAD);
+  else if (process.env.GITHUB_EVENT_PATH && fs.existsSync(process.env.GITHUB_EVENT_PATH)) parsedPayload = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8')).client_payload || {};
   const payload = parsedPayload.job || parsedPayload;
   const geminiKey = (process.env.GEMINI_API_KEY || '').trim();
   const repoFull = (process.env.GITHUB_REPOSITORY || 'dillk26/nextlevel-hubs').trim();

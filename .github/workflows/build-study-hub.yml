@@ -16,6 +16,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # The request's private codes stay out of the public log: build_hub.js reads the request from the event
+      # file on the runner, and these values are masked in case anything ever prints them.
+      - name: Hide the request's private codes in this log
+        run: |
+          node -e '
+            const e = JSON.parse(require("fs").readFileSync(process.env.GITHUB_EVENT_PATH, "utf8"));
+            const p = e.client_payload || {};
+            const j = p.job || p;
+            for (const v of [j.token, j.webAppUrl]) if (v) console.log("::add-mask::" + v);
+          '
+
       - name: Setup Node.js 20
         uses: actions/setup-node@v4
         with:
@@ -24,7 +35,6 @@ jobs:
       - name: Generate Branded Study Hub via Gemini 4 Neon
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          CLIENT_PAYLOAD: ${{ toJson(github.event.client_payload) }}
         run: node scripts/build_hub.js
 
       - name: Commit and Push Study Hub to GitHub Pages
