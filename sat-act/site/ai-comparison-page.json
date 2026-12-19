@@ -1,0 +1,16 @@
+{
+  "view": "pairs",
+  "kicker": "Question quality test",
+  "subtitle": "Gemini vs Claude",
+  "badge": "Question quality test",
+  "title": "Gemini vs Claude: SAT & ACT practice questions",
+  "intro": "Two AI models each wrote a question for the same 22 topics at the same difficulty, across SAT Math, SAT Reading & Writing and the ACT. Compare them side by side, then reveal each answer and explanation.",
+  "howTitle": "How this test worked",
+  "how": [
+    "Gemini 4 Neon (Google) and Claude Opus 5.5 (Anthropic) got the same topic, difficulty and rules for every question.",
+    "Claude Haiku 5.5 solved all 44 questions without the answer key and agreed with 43. The one disagreement was its own mistake.",
+    "Every answer was also checked by hand. Gemini 4 Neon writes the homework now: just as accurate, and it never skipped a question in the full test."
+  ],
+  "backUrl": "../",
+  "backLabel": "All demos"
+}

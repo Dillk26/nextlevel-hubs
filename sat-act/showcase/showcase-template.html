@@ -83,7 +83,22 @@
   .blank { display: inline-block; min-width: 64px; border-bottom: 2px solid var(--text); margin: 0 3px; height: 1em; }
   .katex { font-size: 1.04em; }
   .tex-fallback { font-family: ui-monospace, Menlo, monospace; font-size: 0.92em; }
+  [hidden] { display: none !important; }
   .empty { text-align: center; color: var(--muted); padding: 40px 0; }
+  .topbar-controls { display: flex; align-items: center; gap: 8px; }
+  .back-link { font-size: 13px; font-weight: 700; color: var(--brand-secondary); text-decoration: none; padding: 8px 10px; border-radius: 8px; }
+  .back-link:hover { background: #F1F5F9; color: var(--brand-primary); }
+  body.pairs .container, body.pairs .topbar-inner, body.pairs .site-footer { max-width: 1200px; }
+  .pair { margin-bottom: 30px; }
+  .pair-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 2px 10px; }
+  .pair-grid { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+  @media (min-width: 900px) { .pair-grid { grid-template-columns: 1fr 1fr; } }
+  .pair-grid .card { margin-bottom: 0; }
+  .pair-grid .q-body, .pair-grid .q-body.has-stimulus { grid-template-columns: 1fr; padding: 18px; gap: 16px; }
+  .pair-grid .q-header { padding: 12px 18px; }
+  .writer-name { font-size: 13px; font-weight: 800; color: var(--brand-primary); display: inline-flex; align-items: center; gap: 8px; }
+  .writer-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .writer-dot.gemini { background: #2563EB; } .writer-dot.opus { background: #D97757; }
   .site-footer { max-width: 1020px; margin: 0 auto; padding: 18px 20px 36px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); }
   .site-footer a { color: var(--brand-secondary); font-weight: 600; text-decoration: none; }
   .footer-brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--brand-primary); }
@@ -97,22 +112,22 @@
       <a class="brand-link" id="brand-link" target="_blank" rel="noopener">
         <img id="brand-wordmark" class="brand-wordmark" alt="" />
         <span class="brand-divider"></span>
-        <span class="brand-meta"><span class="brand-kicker">SAT &amp; ACT Homework</span><span class="brand-subtitle">Sample practice questions</span></span>
+        <span class="brand-meta"><span class="brand-kicker" id="brand-kicker">SAT &amp; ACT Homework</span><span class="brand-subtitle" id="brand-subtitle">Sample practice questions</span></span>
       </a>
-      <button id="all-btn" class="btn-tab" type="button">Show all answers</button>
+      <div class="topbar-controls"><a id="back-link" class="back-link" hidden>&larr; All demos</a><button id="all-btn" class="btn-tab" type="button">Show all answers</button></div>
     </div>
   </header>
 
   <main class="container">
     <section class="banner">
       <div class="banner-left">
-        <div class="exam-badge">Prepared for Next Level Education</div>
-        <h1>Sample SAT &amp; ACT practice questions</h1>
+        <div class="exam-badge" id="page-badge">Prepared for Next Level Education</div>
+        <h1 id="page-title">Sample SAT &amp; ACT practice questions</h1>
         <p id="banner-text">Original questions across the SAT and ACT, from easy to hard, the same kind each student's homework page is built from.</p>
       </div>
       <div class="how-box">
-        <b>How these were made</b>
-        <ol>
+        <b id="how-title">How these were made</b>
+        <ol id="how-list">
           <li>An AI writer gets a topic and a difficulty level and writes the question, the answer, a step-by-step explanation, and why each wrong choice is a trap.</li>
           <li>A second AI (Claude Haiku 5.5) solves every question on its own, without the answer key, to confirm it.</li>
           <li>On a homework page, students answer first, then see the explanation.</li>
@@ -121,6 +136,7 @@
     </section>
 
     <nav class="filters" aria-label="Filter questions">
+      <div class="filter-group" data-filter="view"><span class="filter-label">View</span></div>
       <div class="filter-group" data-filter="group"><span class="filter-label">Section</span></div>
       <div class="filter-group" data-filter="difficulty"><span class="filter-label">Level</span></div>
       <div class="filter-group" data-filter="writer"><span class="filter-label">Written by</span></div>
@@ -140,7 +156,8 @@
 (function () {
   'use strict';
   var DATA = JSON.parse(document.getElementById('showcase-data').textContent);
-  var state = { group: 'All', difficulty: 'All', writer: 'All', open: {}, all: false };
+  var PAGE = DATA.page || {};
+  var state = { view: PAGE.view || 'list', group: 'All', difficulty: 'All', writer: 'All', open: {}, all: false };
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var MATH_RE = /(\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|\$\$[\s\S]+?\$\$)/g;
@@ -204,19 +221,44 @@
       '<ol class="exp-steps">' + q.steps.map(function (st) { return '<li>' + rich(st) + '</li>'; }).join('') + '</ol>' +
       (q.whyWrong && q.whyWrong.length ? '<div class="why-title">Why the other choices are wrong</div><ul class="why">' + q.whyWrong.map(function (w) { return '<li><span class="l">' + esc(letterOf(w.choice)) + '</span><span>' + rich(w.reason) + '</span></li>'; }).join('') + '</ul>' : '') +
       (q.commonMistake ? '<div class="trap-note"><strong>Watch the trap:</strong> ' + rich(q.commonMistake) + '</div>' : '') + '</div>' : '';
-    return '<article class="card"><div class="q-header"><div class="q-tags"><span class="tag tag-num">' + n + '</span><span class="tag tag-section">' + esc(q.group) + ' &bull; ' + esc(q.skill) + '</span>' +
-      '<span class="tag tag-diff-' + esc(diff) + '">' + esc(q.difficulty) + '</span><span class="tag tag-writer">' + esc(q.writerLabel) + '</span></div>' +
+    var head = n === null
+      ? '<span class="writer-name"><span class="writer-dot ' + esc(q.writer) + '"></span>' + esc(q.writerLabel) + '</span>'
+      : '<div class="q-tags"><span class="tag tag-num">' + n + '</span><span class="tag tag-section">' + esc(q.group) + ' &bull; ' + esc(q.skill) + '</span>' +
+        '<span class="tag tag-diff-' + esc(diff) + '">' + esc(q.difficulty) + '</span><span class="tag tag-writer">' + esc(q.writerLabel) + '</span></div>';
+    return '<article class="card"><div class="q-header">' + head +
       (q.checked ? '<span class="verified">✓ Answer confirmed by a second AI</span>' : '') + '</div>' +
       '<div class="q-body' + (hasStim ? ' has-stimulus' : '') + '">' + stim + '<div><p class="q-stem">' + rich(s.prompt) + '</p>' + answers +
       (open ? exp : '<button class="reveal" type="button" data-key="' + esc(q.key) + '">Show answer &amp; explanation</button>') + '</div></div></article>';
   }
 
+  // Side by side: both models' questions for the same topic and level, next to each other.
+  function pairsHtml(items) {
+    var keys = [], map = {};
+    items.forEach(function (q) { var k = q.group + '|' + q.id; if (!map[k]) { map[k] = {}; keys.push(k); } map[k][q.writer] = q; });
+    return { count: keys.length, html: keys.map(function (k, i) {
+      var p = map[k], any = p[DATA.writers[0].id] || p[DATA.writers[1].id];
+      return '<section class="pair" aria-label="Topic ' + (i + 1) + '"><div class="pair-head"><span class="tag tag-num">' + (i + 1) + '</span>' +
+        '<span class="tag tag-section">' + esc(any.group) + ' &bull; ' + esc(any.skill) + '</span>' +
+        '<span class="tag tag-diff-' + esc(String(any.difficulty).toLowerCase()) + '">' + esc(any.difficulty) + '</span></div>' +
+        '<div class="pair-grid">' + DATA.writers.map(function (w) {
+          return p[w.id] ? card(p[w.id], null) : '<div class="card empty">No ' + esc(w.label) + ' question for this topic.</div>';
+        }).join('') + '</div></section>';
+    }).join('') };
+  }
   function render() {
+    var pairs = state.view === 'pairs';
+    document.body.classList.toggle('pairs', pairs);
+    document.querySelector('[data-filter="writer"]').hidden = pairs;
     var items = DATA.items.filter(function (q) {
-      return (state.group === 'All' || q.group === state.group) && (state.difficulty === 'All' || q.difficulty === state.difficulty) && (state.writer === 'All' || q.writer === state.writer);
+      return (state.group === 'All' || q.group === state.group) && (state.difficulty === 'All' || q.difficulty === state.difficulty) && (pairs || state.writer === 'All' || q.writer === state.writer);
     });
-    document.getElementById('list').innerHTML = items.length ? items.map(function (q, i) { return card(q, i + 1); }).join('') : '<div class="empty">No questions match these filters.</div>';
-    document.getElementById('count').textContent = 'Showing ' + items.length + ' of ' + DATA.items.length;
+    var list = document.getElementById('list');
+    if (!items.length) list.innerHTML = '<div class="empty">No questions match these filters.</div>';
+    else if (pairs) { var pr = pairsHtml(items); list.innerHTML = pr.html; }
+    else list.innerHTML = items.map(function (q, i) { return card(q, i + 1); }).join('');
+    document.getElementById('count').textContent = pairs
+      ? 'Showing ' + (items.length ? pairsHtml(items).count : 0) + ' topics, ' + items.length + ' questions'
+      : 'Showing ' + items.length + ' of ' + DATA.items.length;
     document.querySelectorAll('.chip').forEach(function (c) { c.classList.toggle('on', state[c.getAttribute('data-f')] === c.getAttribute('data-v')); });
     var all = document.getElementById('all-btn'); all.classList.toggle('on', state.all); all.textContent = state.all ? 'Hide all answers' : 'Show all answers';
   }
@@ -239,7 +281,15 @@
     document.getElementById('footer-icon').src = b.icon || ''; document.getElementById('footer-org').textContent = b.name || '';
     var site = document.getElementById('footer-website'); site.href = b.website || '#'; site.textContent = String(b.website || '').replace(/^https?:\/\//, '');
     var groups = DATA.groups.filter(function (g) { return DATA.items.some(function (q) { return q.group === g; }); });
-    document.getElementById('banner-text').textContent = DATA.items.length + ' original questions across ' + groups.join(', ') + ', from easy to hard: the same kind each student\u2019s homework page is built from.';
+    document.getElementById('banner-text').textContent = PAGE.intro || (DATA.items.length + ' original questions across ' + groups.join(', ') + ', from easy to hard: the same kind each student\u2019s homework page is built from.');
+    if (PAGE.badge) document.getElementById('page-badge').textContent = PAGE.badge;
+    if (PAGE.kicker) document.getElementById('brand-kicker').textContent = PAGE.kicker;
+    if (PAGE.subtitle) document.getElementById('brand-subtitle').textContent = PAGE.subtitle;
+    if (PAGE.title) { document.getElementById('page-title').textContent = PAGE.title; document.title = PAGE.title + ' \u00b7 ' + (b.name || ''); }
+    if (PAGE.howTitle) document.getElementById('how-title').textContent = PAGE.howTitle;
+    if (PAGE.how) document.getElementById('how-list').innerHTML = PAGE.how.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    if (PAGE.backUrl) { var back = document.getElementById('back-link'); back.href = PAGE.backUrl; back.textContent = '\u2190 ' + (PAGE.backLabel || 'Back'); back.hidden = false; }
+    chips('view', [{ label: 'Side by side', value: 'pairs' }, { label: 'One list', value: 'list' }]);
     chips('group', [{ label: 'All', value: 'All' }].concat(groups.map(function (g) { return { label: g, value: g }; })));
     chips('difficulty', ['All', 'Easy', 'Medium', 'Hard'].map(function (d) { return { label: d, value: d }; }));
     chips('writer', [{ label: 'All', value: 'All' }].concat(DATA.writers.filter(function (w) { return DATA.items.some(function (q) { return q.writer === w.id; }); }).map(function (w) { return { label: w.label, value: w.id }; })));

@@ -1,5 +1,6 @@
 // Builds the shareable sample-questions page from a model-test run.
-//   node sat-act/showcase/build-showcase.mjs <bench results dir> [--exclude exclusions.json] [--out file.html]
+//   node sat-act/showcase/build-showcase.mjs <bench results dir> [--exclude exclusions.json] [--page page.json] [--out file.html]
+// page.json (optional): { view: "pairs"|"list", badge, title, intro, howTitle, how: [..], backUrl, backLabel }
 // exclusions.json: [{ "file": "show-sat-math.gemini", "id": "sm-3", "reason": "..." }] - questions left off the page.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,6 +14,7 @@ const runDir = argv[0];
 if (!runDir) { console.error('usage: node build-showcase.mjs <results dir> [--exclude file] [--out file]'); process.exit(1); }
 const out = opt('out') || path.join(here, 'index.html');
 const exclusions = opt('exclude') ? JSON.parse(fs.readFileSync(opt('exclude'), 'utf8')) : [];
+const page = opt('page') ? JSON.parse(fs.readFileSync(opt('page'), 'utf8')) : null;
 
 const SETS = [
   { file: 'show-sat-math', group: 'SAT Math' },
@@ -60,6 +62,7 @@ const data = {
   writers: WRITERS,
   groups: SETS.map((s) => s.group),
   items,
+  ...(page ? { page } : {}),
 };
 const json = JSON.stringify(data).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
 const template = fs.readFileSync(path.join(here, 'showcase-template.html'), 'utf8');
