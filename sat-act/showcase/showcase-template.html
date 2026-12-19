@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Sample SAT &amp; ACT Practice Questions · Next Level Education</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous" />
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<style>
+  :root {
+    --brand-primary: #1D3445; --brand-secondary: #43596B; --brand-accent: #C5B391; --brand-accent-soft: #F5F1E8; --brand-primary-soft: #EBF0F4;
+    --bg: #F4F6F8; --surface: #FFFFFF; --border: #E2E8F0; --text: #0F172A; --muted: #526270;
+    --success: #0D7A52; --success-bg: #ECFDF5; --success-border: #A7F3D0; --danger: #B91C1C; --danger-bg: #FEF2F2;
+    --warn: #A16207; --warn-bg: #FEFCE8; --radius: 14px; --shadow: 0 2px 10px rgba(29, 49, 64, 0.06);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+  button { font-family: inherit; }
+  .topbar { background: var(--surface); border-bottom: 3px solid var(--brand-accent); position: sticky; top: 0; z-index: 30; box-shadow: 0 1px 6px rgba(15, 23, 42, 0.05); }
+  .topbar-inner { max-width: 1020px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand-link { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--brand-primary); }
+  .brand-wordmark { height: 36px; width: auto; max-width: 190px; object-fit: contain; display: block; }
+  .brand-divider { width: 1px; height: 28px; background: var(--border); }
+  .brand-meta { display: flex; flex-direction: column; line-height: 1.25; }
+  .brand-kicker { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--brand-secondary); }
+  .brand-subtitle { font-size: 13px; font-weight: 600; color: var(--brand-primary); }
+  .btn-tab { background: var(--brand-accent-soft); color: var(--brand-primary); border: 1px solid #E3DAC6; border-radius: 9px; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .btn-tab:hover { background: #ECE4D4; }
+  .btn-tab.on { background: var(--brand-primary); color: #fff; border-color: var(--brand-primary); }
+  .container { max-width: 1020px; margin: 0 auto; padding: 20px 20px 56px; }
+  .banner { background: var(--brand-primary); color: #fff; border-radius: var(--radius); padding: 24px 26px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; box-shadow: var(--shadow); margin-bottom: 18px; }
+  .banner-left { flex: 1; min-width: 260px; }
+  .exam-badge { display: inline-flex; background: rgba(197, 179, 145, 0.2); border: 1px solid rgba(197, 179, 145, 0.5); color: #F3EAD7; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+  .banner h1 { margin: 0 0 8px; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+  .banner p { margin: 0; font-size: 14px; color: #D2DCE4; line-height: 1.55; max-width: 560px; }
+  .how-box { min-width: 260px; max-width: 360px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; padding: 14px 16px; font-size: 13px; color: #E2E8F0; }
+  .how-box b { color: #fff; }
+  .how-box ol { margin: 6px 0 0; padding-left: 18px; line-height: 1.55; }
+  .filters { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 16px; margin-bottom: 18px; box-shadow: var(--shadow); display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+  .filter-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .filter-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-right: 2px; }
+  .chip { border: 1.5px solid var(--border); background: #fff; color: var(--brand-secondary); border-radius: 999px; padding: 5px 11px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .chip.on { background: var(--brand-primary); border-color: var(--brand-primary); color: #fff; }
+  .count { margin-left: auto; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; margin-bottom: 18px; }
+  .q-header { padding: 14px 22px; border-bottom: 1px solid var(--border); background: #FAFBFC; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .q-tags { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tag { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; letter-spacing: 0.02em; }
+  .tag-num { background: var(--brand-primary); color: #fff; }
+  .tag-section { background: var(--brand-primary-soft); color: var(--brand-primary); }
+  .tag-diff-easy { background: #ECFDF5; color: #047857; } .tag-diff-medium { background: #FEFCE8; color: #A16207; } .tag-diff-hard { background: #FEF2F2; color: #B91C1C; }
+  .tag-writer { background: var(--brand-accent-soft); color: #6B5D3D; border: 1px solid #E3DAC6; }
+  .verified { font-size: 12px; font-weight: 700; color: var(--success); }
+  .q-body { padding: 22px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+  @media (min-width: 780px) { .q-body.has-stimulus { grid-template-columns: 1fr 1.05fr; align-items: start; } }
+  .stimulus-box { background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px; padding: 18px; font-size: 14.5px; line-height: 1.65; color: #1E293B; }
+  .stimulus-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--brand-secondary); margin-bottom: 10px; }
+  .stimulus-box svg { width: 100%; max-width: 460px; height: auto; max-height: 400px; display: block; margin: 0 auto; background: #fff; }
+  .stimulus-box p { margin: 0 0 10px; } .stimulus-box p:last-child { margin-bottom: 0; }
+  .q-stem { font-size: 16px; line-height: 1.6; font-weight: 600; color: var(--text); margin: 0 0 16px; }
+  .choices { display: flex; flex-direction: column; gap: 9px; }
+  .choice { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; background: #fff; border: 1.5px solid var(--border); border-radius: 11px; font-size: 15px; line-height: 1.45; }
+  .choice.is-correct { border-color: var(--success); background: var(--success-bg); }
+  .choice-letter { flex-shrink: 0; width: 26px; height: 26px; border-radius: 7px; background: #F1F5F9; color: var(--brand-primary); display: flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 800; }
+  .choice.is-correct .choice-letter { background: var(--success); color: #fff; }
+  .gridin { display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1.5px dashed #CBD5E1; border-radius: 10px; color: var(--muted); font-size: 13px; font-weight: 600; }
+  .gridin b { color: var(--success); font-size: 16px; }
+  .reveal { margin-top: 18px; background: var(--brand-primary); color: #fff; border: 0; border-radius: 10px; padding: 10px 18px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .reveal:hover { background: #14232E; }
+  .explanation-box { margin-top: 18px; border-radius: 12px; padding: 18px 20px; border: 1px solid var(--success-border); background: var(--success-bg); }
+  .exp-title { font-size: 14px; font-weight: 800; margin: 0 0 10px; color: var(--success); }
+  .exp-steps { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; color: #1E293B; }
+  .exp-steps li { margin-bottom: 6px; }
+  .why { margin: 12px 0 0; padding: 0; list-style: none; font-size: 13.5px; line-height: 1.55; color: #1E293B; }
+  .why li { display: flex; gap: 10px; padding: 5px 0; }
+  .why .l { flex: 0 0 22px; height: 22px; border-radius: 6px; background: var(--danger-bg); color: var(--danger); font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+  .why-title { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--brand-secondary); margin-top: 14px; }
+  .trap-note { margin-top: 12px; padding: 10px 12px; background: rgba(255, 255, 255, 0.78); border-left: 3px solid var(--brand-accent); border-radius: 6px; font-size: 13px; color: var(--brand-primary); }
+  .blank { display: inline-block; min-width: 64px; border-bottom: 2px solid var(--text); margin: 0 3px; height: 1em; }
+  .katex { font-size: 1.04em; }
+  .tex-fallback { font-family: ui-monospace, Menlo, monospace; font-size: 0.92em; }
+  .empty { text-align: center; color: var(--muted); padding: 40px 0; }
+  .site-footer { max-width: 1020px; margin: 0 auto; padding: 18px 20px 36px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); }
+  .site-footer a { color: var(--brand-secondary); font-weight: 600; text-decoration: none; }
+  .footer-brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--brand-primary); }
+  .footer-icon { width: 22px; height: 22px; border-radius: 5px; }
+  @media (max-width: 600px) { .brand-divider, .brand-meta { display: none; } .banner { padding: 18px; } .banner h1 { font-size: 20px; } .q-body { padding: 16px; } .q-header { padding: 12px 16px; } .count { margin-left: 0; } }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" id="brand-link" target="_blank" rel="noopener">
+        <img id="brand-wordmark" class="brand-wordmark" alt="" />
+        <span class="brand-divider"></span>
+        <span class="brand-meta"><span class="brand-kicker">SAT &amp; ACT Homework</span><span class="brand-subtitle">Sample practice questions</span></span>
+      </a>
+      <button id="all-btn" class="btn-tab" type="button">Show all answers</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="banner">
+      <div class="banner-left">
+        <div class="exam-badge">Prepared for Next Level Education</div>
+        <h1>Sample SAT &amp; ACT practice questions</h1>
+        <p id="banner-text">Original questions across the SAT and ACT, from easy to hard, the same kind each student's homework page is built from.</p>
+      </div>
+      <div class="how-box">
+        <b>How these were made</b>
+        <ol>
+          <li>An AI writer gets a topic and a difficulty level and writes the question, the answer, a step-by-step explanation, and why each wrong choice is a trap.</li>
+          <li>A second AI (Claude Haiku 5.5) solves every question on its own, without the answer key, to confirm it.</li>
+          <li>On a homework page, students answer first, then see the explanation.</li>
+        </ol>
+      </div>
+    </section>
+
+    <nav class="filters" aria-label="Filter questions">
+      <div class="filter-group" data-filter="group"><span class="filter-label">Section</span></div>
+      <div class="filter-group" data-filter="difficulty"><span class="filter-label">Level</span></div>
+      <div class="filter-group" data-filter="writer"><span class="filter-label">Written by</span></div>
+      <span class="count" id="count"></span>
+    </nav>
+
+    <section id="list" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand"><img id="footer-icon" class="footer-icon" alt="" /><span id="footer-org"></span></div>
+    <div><a id="footer-website" target="_blank" rel="noopener"></a></div>
+  </footer>
+
+<script type="application/json" id="showcase-data">__SHOWCASE_JSON__</script>
+<script>
+(function () {
+  'use strict';
+  var DATA = JSON.parse(document.getElementById('showcase-data').textContent);
+  var state = { group: 'All', difficulty: 'All', writer: 'All', open: {}, all: false };
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var MATH_RE = /(\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|\$\$[\s\S]+?\$\$)/g;
+  function mathHtml(tok) {
+    var display = tok.indexOf('\\[') === 0 || tok.indexOf('$$') === 0, tex = tok.slice(2, -2);
+    if (window.katex) { try { return window.katex.renderToString(tex, { displayMode: display, throwOnError: false, strict: 'ignore' }); } catch (e) {} }
+    return '<span class="tex-fallback">' + esc(tex) + '</span>';
+  }
+  function textHtml(s) {
+    var h = esc(s).replace(/&lt;u&gt;/gi, '<u>').replace(/&lt;\/u&gt;/gi, '</u>');
+    var o = (h.match(/<u>/g) || []).length, c = (h.match(/<\/u>/g) || []).length;
+    while (c < o) { h += '</u>'; c++; }
+    return h.replace(/_{3,}/g, '<span class="blank"></span>').replace(/\n/g, '<br>');
+  }
+  function rich(s) { return String(s == null ? '' : s).split(MATH_RE).map(function (p, i) { return i % 2 ? mathHtml(p) : textHtml(p); }).join(''); }
+  function paragraphs(s) {
+    var store = [], safe = String(s || '').replace(MATH_RE, function (m) { store.push(m); return '\u0000' + (store.length - 1) + '\u0000'; });
+    return safe.split(/\n\s*\n/).map(function (p) { return p.replace(/\u0000(\d+)\u0000/g, function (_, n) { return store[+n]; }).trim(); }).filter(Boolean);
+  }
+  var SVG_TAGS = ['svg','g','path','line','polyline','polygon','rect','circle','ellipse','text','tspan','defs','marker','title','desc','clippath','lineargradient','radialgradient','stop','pattern','use','symbol','mask'];
+  function cleanSvg(str) {
+    try {
+      var doc = new DOMParser().parseFromString(String(str), 'image/svg+xml'), root = doc.documentElement;
+      if (!root || root.localName.toLowerCase() !== 'svg' || doc.getElementsByTagName('parsererror').length) return '';
+      (function walk(el) {
+        Array.prototype.slice.call(el.children).forEach(function (ch) { if (SVG_TAGS.indexOf(ch.localName.toLowerCase()) === -1) ch.remove(); else walk(ch); });
+        Array.prototype.slice.call(el.attributes).forEach(function (a) {
+          var n = a.name.toLowerCase(), v = String(a.value).trim();
+          if (n.indexOf('on') === 0 || /javascript:/i.test(v) || ((n === 'href' || n === 'xlink:href') && v.charAt(0) !== '#') || /url\(\s*['"]?(?!#)/i.test(v)) el.removeAttribute(a.name);
+        });
+      })(root);
+      if (!root.getAttribute('viewBox')) { var w = parseFloat(root.getAttribute('width')), h = parseFloat(root.getAttribute('height')); if (w > 0 && h > 0) root.setAttribute('viewBox', '0 0 ' + w + ' ' + h); }
+      root.removeAttribute('width'); root.removeAttribute('height'); root.setAttribute('role', 'img');
+      return new XMLSerializer().serializeToString(root);
+    } catch (e) { return ''; }
+  }
+  function split(q) {
+    var ps = paragraphs(q.stem), isRW = /read|writ|english|science/i.test(q.section || '');
+    if (ps.length === 1 && isRW) {
+      var m = ps[0].match(/^([\s\S]*?[.!?"\u201d\u2019)\]])\s+((?:Which|What|As used|Based on|According to|How|Why)\b[^?]*\?)\s*$/);
+      if (m) ps = [m[1], m[2]];
+    }
+    if (ps.length < 2) return { passage: [], prompt: ps[0] || '' };
+    return { passage: ps.slice(0, -1), prompt: ps[ps.length - 1] };
+  }
+  var L = function (i) { return String.fromCharCode(65 + i); };
+  var letterOf = function (v) { var m = String(v || '').toUpperCase().match(/[A-E]/); return m ? m[0] : ''; };
+
+  function card(q, n) {
+    var s = split(q), fig = q.figure && q.figure.needed ? cleanSvg(q.figure.svg) : '';
+    var hasStim = !!(fig || s.passage.length);
+    var open = state.all || state.open[q.key];
+    var diff = String(q.difficulty || '').toLowerCase();
+    var stim = hasStim ? '<div class="stimulus-box"><div class="stimulus-label">' + (fig && !s.passage.length ? 'Figure' : s.passage.length && !fig ? (/english/i.test(q.section) ? 'Passage' : 'Text') : 'Figure and text') + '</div>' +
+      (fig ? '<div style="margin-bottom:' + (s.passage.length ? '12px' : '0') + '">' + fig + '</div>' : '') + s.passage.map(function (p) { return '<p>' + rich(p) + '</p>'; }).join('') + '</div>' : '';
+    var right = letterOf(q.answer);
+    var answers = q.type === 'grid_in'
+      ? '<div class="gridin">Student types the answer' + (open ? ': <b>' + rich(q.answer) + '</b>' + (q.accept && q.accept.length > 1 ? ' <span>(also accepts ' + q.accept.filter(function (a) { return a !== q.answer; }).map(esc).join(', ') + ')</span>' : '') : '') + '</div>'
+      : '<div class="choices">' + q.choices.map(function (c, i) { return '<div class="choice' + (open && L(i) === right ? ' is-correct' : '') + '"><span class="choice-letter">' + L(i) + '</span><span>' + rich(c) + '</span></div>'; }).join('') + '</div>';
+    var exp = open ? '<div class="explanation-box"><div class="exp-title">✓ Correct answer: ' + (q.type === 'grid_in' ? rich(q.answer) : right) + '</div>' +
+      '<ol class="exp-steps">' + q.steps.map(function (st) { return '<li>' + rich(st) + '</li>'; }).join('') + '</ol>' +
+      (q.whyWrong && q.whyWrong.length ? '<div class="why-title">Why the other choices are wrong</div><ul class="why">' + q.whyWrong.map(function (w) { return '<li><span class="l">' + esc(letterOf(w.choice)) + '</span><span>' + rich(w.reason) + '</span></li>'; }).join('') + '</ul>' : '') +
+      (q.commonMistake ? '<div class="trap-note"><strong>Watch the trap:</strong> ' + rich(q.commonMistake) + '</div>' : '') + '</div>' : '';
+    return '<article class="card"><div class="q-header"><div class="q-tags"><span class="tag tag-num">' + n + '</span><span class="tag tag-section">' + esc(q.group) + ' &bull; ' + esc(q.skill) + '</span>' +
+      '<span class="tag tag-diff-' + esc(diff) + '">' + esc(q.difficulty) + '</span><span class="tag tag-writer">' + esc(q.writerLabel) + '</span></div>' +
+      (q.checked ? '<span class="verified">✓ Answer confirmed by a second AI</span>' : '') + '</div>' +
+      '<div class="q-body' + (hasStim ? ' has-stimulus' : '') + '">' + stim + '<div><p class="q-stem">' + rich(s.prompt) + '</p>' + answers +
+      (open ? exp : '<button class="reveal" type="button" data-key="' + esc(q.key) + '">Show answer &amp; explanation</button>') + '</div></div></article>';
+  }
+
+  function render() {
+    var items = DATA.items.filter(function (q) {
+      return (state.group === 'All' || q.group === state.group) && (state.difficulty === 'All' || q.difficulty === state.difficulty) && (state.writer === 'All' || q.writer === state.writer);
+    });
+    document.getElementById('list').innerHTML = items.length ? items.map(function (q, i) { return card(q, i + 1); }).join('') : '<div class="empty">No questions match these filters.</div>';
+    document.getElementById('count').textContent = 'Showing ' + items.length + ' of ' + DATA.items.length;
+    document.querySelectorAll('.chip').forEach(function (c) { c.classList.toggle('on', state[c.getAttribute('data-f')] === c.getAttribute('data-v')); });
+    var all = document.getElementById('all-btn'); all.classList.toggle('on', state.all); all.textContent = state.all ? 'Hide all answers' : 'Show all answers';
+  }
+
+  function chips(filter, values) {
+    var box = document.querySelector('[data-filter="' + filter + '"]');
+    values.forEach(function (v) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('data-f', filter); b.setAttribute('data-v', v.value); b.textContent = v.label;
+      b.addEventListener('click', function () { state[filter] = v.value; render(); }); box.appendChild(b);
+    });
+  }
+
+  function init() {
+    DATA.items.forEach(function (q, i) { q.key = 'q' + i; });
+    var b = DATA.brand || {}, c = b.colors || {}, r = document.documentElement.style;
+    if (c.primary) r.setProperty('--brand-primary', c.primary);
+    if (c.secondary) r.setProperty('--brand-secondary', c.secondary);
+    document.getElementById('brand-wordmark').src = b.logo || ''; document.getElementById('brand-wordmark').alt = b.name || '';
+    document.getElementById('brand-link').href = b.website || '#';
+    document.getElementById('footer-icon').src = b.icon || ''; document.getElementById('footer-org').textContent = b.name || '';
+    var site = document.getElementById('footer-website'); site.href = b.website || '#'; site.textContent = String(b.website || '').replace(/^https?:\/\//, '');
+    var groups = DATA.groups.filter(function (g) { return DATA.items.some(function (q) { return q.group === g; }); });
+    document.getElementById('banner-text').textContent = DATA.items.length + ' original questions across ' + groups.join(', ') + ', from easy to hard: the same kind each student\u2019s homework page is built from.';
+    chips('group', [{ label: 'All', value: 'All' }].concat(groups.map(function (g) { return { label: g, value: g }; })));
+    chips('difficulty', ['All', 'Easy', 'Medium', 'Hard'].map(function (d) { return { label: d, value: d }; }));
+    chips('writer', [{ label: 'All', value: 'All' }].concat(DATA.writers.filter(function (w) { return DATA.items.some(function (q) { return q.writer === w.id; }); }).map(function (w) { return { label: w.label, value: w.id }; })));
+    document.getElementById('list').addEventListener('click', function (e) { var t = e.target.closest('.reveal'); if (!t) return; state.open[t.getAttribute('data-key')] = true; render(); });
+    document.getElementById('all-btn').addEventListener('click', function () { state.all = !state.all; render(); });
+    render();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+</body>
+</html>
