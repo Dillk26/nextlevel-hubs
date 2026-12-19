@@ -1,7 +1,30 @@
 {
   "note": "Changing this file on the claude/friendly-lamport-qg7vpg branch starts a new test run on GitHub Actions.",
-  "run": 3,
-  "requested": "Consistency check: repeat the Math walkthrough twice per model (run 1: Opus skipped 3 of 10 questions)",
-  "tasks": ["walk-math"],
-  "repeats": 2
+  "run": 4,
+  "requested": "Carbon on the same 4 test tasks; Gemini Neon and Claude Opus write sample questions for the Next Level showcase",
+  "budgetUsd": 9.5,
+  "jobs": [
+    {
+      "writers": [
+        "carbon"
+      ],
+      "tasks": [
+        "walk-math",
+        "walk-rw",
+        "gen-math",
+        "gen-rw"
+      ]
+    },
+    {
+      "writers": [
+        "gemini",
+        "opus"
+      ],
+      "tasks": [
+        "show-sat-math",
+        "show-sat-rw",
+        "show-act"
+      ]
+    }
+  ]
 }

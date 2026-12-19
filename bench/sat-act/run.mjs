@@ -27,15 +27,39 @@ const TASKS = [
   { id: 'walk-rw', kind: 'walkthrough', packet: 'rw', prompt: P.WALKTHROUGH },
   { id: 'gen-math', kind: 'generate', packet: 'math', prompt: P.GEN_MATH },
   { id: 'gen-rw', kind: 'generate', packet: 'rw', prompt: P.GEN_RW },
+  // Sample sets written from a description only (no packet attached), for the showcase page.
+  { id: 'show-sat-math', kind: 'generate', packet: null, prompt: P.SHOW_SAT_MATH },
+  { id: 'show-sat-rw', kind: 'generate', packet: null, prompt: P.SHOW_SAT_RW },
+  { id: 'show-act', kind: 'generate', packet: null, prompt: P.SHOW_ACT },
 ];
 
-// Optional per-run overrides from run-request.json: { "tasks": ["walk-math"], "repeats": 2 }
+// Per-run plan from run-request.json:
+//   { "budgetUsd": 9, "jobs": [ { "writers": ["carbon"], "tasks": ["walk-math"], "repeats": 1 }, ... ] }
+// Older form still works: { "tasks": [...], "repeats": 2 } runs those tasks for every writer.
 const request = (() => {
   try { return JSON.parse(fs.readFileSync(path.join(here, 'run-request.json'), 'utf8')); } catch { return {}; }
 })();
-const SELECTED = TASKS.filter((t) => !Array.isArray(request.tasks) || request.tasks.includes(t.id));
-const REPEATS = Math.max(1, Math.min(5, Number(request.repeats) || 1));
-const suffix = (r) => (REPEATS > 1 ? `.r${r}` : '');
+const BUDGET = Number(request.budgetUsd) > 0 ? Math.min(Number(request.budgetUsd), config.budgetUsd) : config.budgetUsd;
+const DEFAULT_TASKS = ['walk-math', 'walk-rw', 'gen-math', 'gen-rw'];
+const JOBS = Array.isArray(request.jobs) && request.jobs.length
+  ? request.jobs
+  : [{ writers: config.writers.map((w) => w.id), tasks: Array.isArray(request.tasks) ? request.tasks : DEFAULT_TASKS, repeats: request.repeats }];
+// lanes: one per writer, each a list of { task, r, repeats } run in order
+const LANES = new Map();
+for (const job of JOBS) {
+  const repeats = Math.max(1, Math.min(5, Number(job.repeats) || 1));
+  for (const wid of job.writers || []) {
+    const writer = config.writers.find((w) => w.id === wid);
+    if (!writer) throw new Error(`Unknown writer "${wid}" in run-request.json`);
+    if (!LANES.has(wid)) LANES.set(wid, { writer, items: [] });
+    for (const tid of job.tasks || []) {
+      const task = TASKS.find((t) => t.id === tid);
+      if (!task) throw new Error(`Unknown task "${tid}" in run-request.json`);
+      for (let r = 1; r <= repeats; r++) LANES.get(wid).items.push({ task, r, repeats });
+    }
+  }
+}
+const suffix = (r, repeats) => (repeats > 1 ? `.r${r}` : '');
 
 // ---------- logging, budget, summary ----------
 const logLines = [];
@@ -60,9 +84,9 @@ function writeSummary(finished = false) {
     runId,
     dryRun: DRY,
     finished,
-    budgetUsd: config.budgetUsd,
+    budgetUsd: BUDGET,
     spentUsd: +spent.toFixed(4),
-    writers: config.writers.map((w) => w.model),
+    writers: [...LANES.values()].map((l) => l.writer.model),
     checker: config.checker.model,
     calls,
   };
@@ -230,12 +254,15 @@ async function geminiStream(model, body) {
 
 async function callGemini({ name, model, thinkingLevel, system, parts, schema }) {
   let lastErr;
-  for (const mode of ['responseJsonSchema', 'responseSchema', 'promptOnly']) {
+  let useThinking = true;
+  const modes = ['responseJsonSchema', 'responseSchema', 'promptOnly'];
+  for (let i = 0; i < modes.length; i++) {
+    const mode = modes[i];
     const generationConfig = {
       maxOutputTokens: 65536,
-      thinkingConfig: { thinkingLevel },
       responseMimeType: 'application/json',
     };
+    if (useThinking && thinkingLevel) generationConfig.thinkingConfig = { thinkingLevel };
     if (mode === 'responseJsonSchema') generationConfig.responseJsonSchema = schema;
     if (mode === 'responseSchema') generationConfig.responseSchema = toOpenApiSchema(schema);
     const systemText = mode === 'promptOnly' ? `${system}\n\nReturn only JSON that matches this JSON Schema:\n${JSON.stringify(schema)}` : system;
@@ -251,6 +278,12 @@ async function callGemini({ name, model, thinkingLevel, system, parts, schema })
       return res;
     } catch (err) {
       lastErr = err;
+      if (err.status === 400 && useThinking && /thinking/i.test(err.message)) {
+        log(`  gemini rejected thinkingLevel: ${err.message.slice(0, 200)}; retrying without it`);
+        useThinking = false;
+        i--;
+        continue;
+      }
       if (err.status === 400 && /schema/i.test(err.message)) {
         log(`  gemini rejected ${mode}: ${err.message.slice(0, 200)}; trying the next structured-output mode`);
         continue;
@@ -266,9 +299,9 @@ async function guardedCall(meta, fn) {
   const estIn = meta.provider === 'gemini' ? config.estInputTokens.gemini : config.estInputTokens.anthropic;
   const worst = costOf(meta.model, estIn, config.maxOutputTokens);
   const rec = { ...meta };
-  if (spent + reserved + worst > config.budgetUsd) {
+  if (spent + reserved + worst > BUDGET) {
     rec.ok = false;
-    rec.error = `skipped: could exceed the $${config.budgetUsd} cap`;
+    rec.error = `skipped: could exceed the $${BUDGET} cap`;
     calls.push(rec);
     writeSummary();
     log(`SKIP  ${meta.file}: ${rec.error}`);
@@ -322,17 +355,17 @@ async function guardedCall(meta, fn) {
 }
 
 // ---------- writers ----------
-function writerCall(writer, task, r = 1) {
-  const name = `${task.id}.${writer.id}${suffix(r)}`;
+function writerCall(writer, task, r = 1, repeats = 1) {
+  const name = `${task.id}.${writer.id}${suffix(r, repeats)}`;
   const meta = { phase: 'writer', task: task.id, kind: task.kind, packet: task.packet, writer: writer.id, provider: writer.provider, model: writer.model, file: name };
-  const data = pdfBase64(task.packet);
+  const data = task.packet ? pdfBase64(task.packet) : null;
   if (writer.provider === 'gemini') {
     return guardedCall(meta, () => callGemini({
       name,
       model: writer.model,
       thinkingLevel: writer.thinkingLevel,
       system: P.SYSTEM_WRITER,
-      parts: [{ inlineData: { mimeType: 'application/pdf', data } }, { text: task.prompt }],
+      parts: data ? [{ inlineData: { mimeType: 'application/pdf', data } }, { text: task.prompt }] : [{ text: task.prompt }],
       schema: P.WRITER_SCHEMA,
     }));
   }
@@ -341,17 +374,16 @@ function writerCall(writer, task, r = 1) {
     model: writer.model,
     effort: writer.effort,
     system: P.SYSTEM_WRITER,
-    content: [
-      { type: 'document', source: { type: 'base64', media_type: 'application/pdf', data } },
-      { type: 'text', text: task.prompt },
-    ],
+    content: data
+      ? [{ type: 'document', source: { type: 'base64', media_type: 'application/pdf', data } }, { type: 'text', text: task.prompt }]
+      : [{ type: 'text', text: task.prompt }],
     schema: P.WRITER_SCHEMA,
   }));
 }
 
 // ---------- checker (Haiku solves without the key) ----------
-function checkerCall(writer, task, parsed, r = 1) {
-  const name = `check.${task.id}.${writer.id}${suffix(r)}`;
+function checkerCall(writer, task, parsed, r = 1, repeats = 1) {
+  const name = `check.${task.id}.${writer.id}${suffix(r, repeats)}`;
   const meta = { phase: 'checker', task: task.id, kind: task.kind, packet: task.packet, writer: writer.id, provider: config.checker.provider, model: config.checker.model, file: name };
   const blind = parsed.questions.map((q) => ({
     id: q.id,
@@ -386,29 +418,28 @@ function renderPages() {
 // ---------- main ----------
 async function main() {
   preflight();
-  log(`run ${runId}${DRY ? ' (dry run)' : ''} | tasks ${SELECTED.map((t) => t.id).join(',')} x${REPEATS} | cap $${config.budgetUsd} | writers ${config.writers.map((w) => w.model).join(' vs ')} | checker ${config.checker.model}`);
+  const plan = [...LANES.values()].map((l) => `${l.writer.id}: ${l.items.map((it) => it.task.id + (it.repeats > 1 ? `.r${it.r}` : '')).join(',')}`).join(' | ');
+  log(`run ${runId}${DRY ? ' (dry run)' : ''} | cap $${BUDGET} | ${plan} | checker ${config.checker.model}`);
   writeSummary();
 
-  // Each writer works through the four tasks in order; the two writers run side by side.
+  // Each writer works through its own list in order; writers run side by side.
   const outputs = [];
-  await Promise.all(config.writers.map(async (writer) => {
-    for (const task of SELECTED) {
-      for (let r = 1; r <= REPEATS; r++) {
-        const parsed = await writerCall(writer, task, r);
-        outputs.push({ writer, task, parsed, r });
-      }
+  await Promise.all([...LANES.values()].map(async ({ writer, items }) => {
+    for (const { task, r, repeats } of items) {
+      const parsed = await writerCall(writer, task, r, repeats);
+      outputs.push({ writer, task, parsed, r, repeats });
     }
   }));
 
   // Blind answer checks, one at a time.
-  for (const { writer, task, parsed, r } of outputs) {
+  for (const { writer, task, parsed, r, repeats } of outputs) {
     if (DRY || (parsed && Array.isArray(parsed.questions) && parsed.questions.length)) {
-      await checkerCall(writer, task, DRY ? { questions: [{ id: 'x', type: 'grid_in', stem: 's', choices: [], figure: { needed: false, svg: '' } }] } : parsed, r);
+      await checkerCall(writer, task, DRY ? { questions: [{ id: 'x', type: 'grid_in', stem: 's', choices: [], figure: { needed: false, svg: '' } }] } : parsed, r, repeats);
     }
   }
 
   renderPages();
-  log(`finished | spent $${spent.toFixed(2)} of the $${config.budgetUsd} cap`);
+  log(`finished | spent $${spent.toFixed(2)} of the $${BUDGET} cap`);
   writeSummary(true);
 }
 

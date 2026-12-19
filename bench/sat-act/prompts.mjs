@@ -115,3 +115,46 @@ export const CHECK_SCHEMA = {
     },
   },
 };
+
+// ---------- sample sets for the showcase page (no packet attached) ----------
+export const SHOW_SAT_MATH = `Write 8 new, original Digital SAT Math practice questions that together show the range of the test, from easy to hard. Write them in exactly this order, one per slot:
+1. Algebra · "Linear equations in one variable" · Easy · multiple_choice
+2. Algebra · "Systems of two linear equations in two variables" · Medium · grid_in
+3. Advanced Math · "Equivalent expressions" · Medium · multiple_choice
+4. Advanced Math · "Nonlinear functions" · Hard · grid_in
+5. Problem-Solving and Data Analysis · "Percentages" · Easy · multiple_choice
+6. Problem-Solving and Data Analysis · "Two-variable data: Models and scatterplots" · Hard · multiple_choice, with the scatterplot drawn as the figure
+7. Geometry and Trigonometry · "Right triangles and trigonometry" · Medium · multiple_choice, with a figure
+8. Geometry and Trigonometry · "Circles" · Hard · grid_in
+Rules:
+- Set domain and skill to the names above, section "Math", exam "SAT", and ids "sm-1" to "sm-8".
+- Match the real Digital SAT in style, wording, and difficulty. Hard means most strong students find it challenging, not that it needs a long computation.
+- Every question must have exactly one correct answer, and everything needed to solve it must be in the text or the figure. Double-check every answer.
+- For multiple_choice, build each wrong choice from a specific, realistic student mistake.
+- Every figure must match its text exactly: labels, values, and plotted points.`;
+
+export const SHOW_SAT_RW = `Write 8 new, original Digital SAT Reading and Writing practice questions that together show the range of the test, from easy to hard. Write them in exactly this order, one per slot:
+1. Information and Ideas · "Central Ideas and Details" · Easy
+2. Information and Ideas · "Command of Evidence" · Hard: the text makes a claim about a small data table, drawn as the figure, and the question asks which choice uses data from the table to complete or support the claim
+3. Craft and Structure · "Words in Context" · Medium
+4. Craft and Structure · "Cross-Text Connections" · Hard: two short texts labeled Text 1 and Text 2, 40 to 90 words each
+5. Expression of Ideas · "Transitions" · Easy
+6. Expression of Ideas · "Rhetorical Synthesis" · Medium: a student's notes as bullet points (one per line, each starting with "• ") and a question asking which choice most effectively uses the notes to accomplish a stated goal
+7. Standard English Conventions · "Boundaries" · Medium
+8. Standard English Conventions · "Form, Structure, and Sense" · Hard
+Rules:
+- All multiple_choice with four choices and exactly one defensible answer. Each wrong choice should be tempting for a specific reason.
+- Passages are 25 to 150 words, like the real SAT, on varied topics (science, history, literature, the arts, social science). Put a blank line between the passage and the question.
+- Set domain and skill to the names above, section "Reading and Writing", exam "SAT", and ids "srw-1" to "srw-8".`;
+
+export const SHOW_ACT = `Write 6 new, original ACT practice questions that show the range of the test, from easy to hard. Write them in exactly this order, one per slot:
+1. English · "Conventions of Standard English" · Easy: a sentence from a short passage with the tested portion underlined (<u>...</u>); choice A is "NO CHANGE"
+2. English · "Production of Writing" · Medium: a 3 to 5 sentence passage and a question about adding, deleting, or placing a sentence
+3. Math · "Algebra" · Medium
+4. Math · "Geometry" · Hard, with a figure
+5. Science · "Interpretation of Data" · Medium: describe a short experiment and show its results as a data table or graph in the figure
+6. Science · "Scientific Investigation" · Hard: describe an experiment's design and ask about its method, its controls, or what a change would show
+Rules:
+- All multiple_choice with four choices, exactly one correct answer, and wrong choices built from realistic mistakes.
+- Match the real ACT in style and wording. Set exam "ACT", section to "English", "Math", or "Science", domain to the section name, skill to the names above, and ids "act-1" to "act-6".
+- Every figure must match its text exactly.`;
