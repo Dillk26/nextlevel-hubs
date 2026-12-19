@@ -1,0 +1,39 @@
+{
+  "questions": [
+    {
+      "id": "6d99b141",
+      "exam": "SAT",
+      "section": "Math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "Hard",
+      "type": "grid_in",
+      "stem": "In the figure, \\(AC = CD\\). The measure of angle \\(EBC\\) is \\(45^\\circ\\), and the measure of angle \\(ACD\\) is \\(104^\\circ\\). What is the value of \\(x\\)?",
+      "choices": [],
+      "answer": "83",
+      "accept": [
+        "83"
+      ],
+      "steps": [
+        "Since \\(AC = CD\\), triangle \\(ACD\\) is isosceles, so its base angles at \\(D\\) and \\(A\\) are equal.",
+        "Those two angles share \\(180^\\circ - 104^\\circ = 76^\\circ\\), so \\(\\angle CDA = 38^\\circ\\).",
+        "Point \\(C\\) lies on \\(\\overline{DB}\\), so in triangle \\(DEB\\), \\(\\angle EDB = 38^\\circ\\) and \\(\\angle EBD = \\angle EBC = 45^\\circ\\).",
+        "Angle \\(x^\\circ\\) is an exterior angle of triangle \\(DEB\\) at \\(E\\), so it equals the sum of the two remote interior angles: \\(x = 38 + 45\\).",
+        "The value of \\(x\\) is \\(83\\)."
+      ],
+      "whyWrong": [],
+      "commonMistake": "Students often find \\(\\angle DEB = 97^\\circ\\) and stop, forgetting that \\(x\\) is the supplementary angle \\(\\angle BEA\\).",
+      "figure": {
+        "needed": true,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}
