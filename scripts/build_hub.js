@@ -402,10 +402,36 @@ async function postCallback(webAppUrl, data) {
   console.log('Callback response:', res.status, (await res.text()).slice(0, 200));
 }
 
+/**
+ * The workflow's callback step (`--callback`) runs even when an earlier step failed (`if: always()`).
+ * - No .build_result.json: the build failed, and main() already posted its own ok: false callback.
+ * - .build_result.json but no .publish_ok: the page was built, but the push to GitHub Pages never landed.
+ */
+async function sendCallback() {
+  const resultFile = path.join(process.cwd(), '.build_result.json');
+  if (!fs.existsSync(resultFile)) {
+    console.log('No .build_result.json: the build step failed and already reported it. Nothing to send.');
+    return;
+  }
+  const meta = JSON.parse(fs.readFileSync(resultFile, 'utf8'));
+  if (!fs.existsSync(path.join(process.cwd(), '.publish_ok'))) {
+    console.error('Publishing to GitHub Pages failed. Reporting ok: false to the Sheet.');
+    const { sheetName, row, token } = meta;
+    await postCallback(meta.webAppUrl, {
+      ok: false,
+      sheetName,
+      row,
+      token,
+      error: 'Built, but publishing to GitHub Pages failed'
+    });
+    return;
+  }
+  await postCallback(meta.webAppUrl, meta);
+}
+
 if (require.main === module) {
   if (process.argv.includes('--callback')) {
-    const meta = JSON.parse(fs.readFileSync(path.join(process.cwd(), '.build_result.json'), 'utf8'));
-    postCallback(meta.webAppUrl, meta).catch((err) => {
+    sendCallback().catch((err) => {
       console.error('Callback failed:', err);
       process.exit(1);
     });

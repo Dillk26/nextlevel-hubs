@@ -34,7 +34,14 @@ jobs:
           git add drafts/
           COMMIT_MSG=$(node -e "console.log(JSON.parse(require('fs').readFileSync('.build_result.json','utf8')).commitMessage)")
           git commit -m "$COMMIT_MSG" || echo "No changes to commit"
-          git push
+          # Other builds push to main while this one runs, so rebase onto main and retry.
+          # .publish_ok tells the callback step that the push landed.
+          for i in 1 2 3 4; do
+            git pull --rebase origin "${GITHUB_REF_NAME:-main}" && git push origin "HEAD:${GITHUB_REF_NAME:-main}" && touch .publish_ok && break
+            sleep $((i * 5))
+          done
 
+      # always(): runs even when the push failed, so the Sheet hears about it (build_hub.js --callback checks .publish_ok).
       - name: Log Pricing to Google Sheet & Send Review Email
+        if: always()
         run: node scripts/build_hub.js --callback
