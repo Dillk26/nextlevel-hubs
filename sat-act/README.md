@@ -15,7 +15,7 @@ Interactive SAT/ACT homework pages. The AI writes only the questions; every page
    - **Claude Haiku 5.5 checks every answer** without seeing the key. Disagreements are flagged.
    - **The page is published** at `hw/<first-name>-<random code>/`.
 4. **You get a review email** with a preview, the cost, and any flagged answers. **Approve & Send** emails the student the link, with the tutor CC'd.
-5. **The student finishes and presses Send.** Results go to the **Submissions** tab and are emailed to the tutor, with the student CC'd. The email shows the score, missed questions, time per question, and the "guessed" and "confused" flags.
+5. **The student works through the page.** They answer each question, then press **Check Answer** to see the steps; the first answer is the one that counts. At the end, **Review & Submit** sends the results to the **Submissions** tab and emails them to the tutor, with the student CC'd. The email shows the score, missed questions, time per question, the "guessed" and "confused" flags, and any note from the student.
 6. **New questions from approved homework are saved** in the **Question Bank** tab, but only if the checker agreed with them. Later homework can reuse them at no AI cost.
 
 Typical cost is about 20–50¢ for a 10-question homework, and bank sets cost $0. On a personal Gmail account, Apps Script can email 100 recipients a day, shared with your other scripts, which is roughly 20 homeworks a day.
@@ -24,7 +24,7 @@ Typical cost is about 20–50¢ for a 10-question homework, and bank sets cost $
 
 | Path | What it is |
 |---|---|
-| `template/homework.html` | The student page. It is replaced by the final Gemini-designed template, and the build fills its `homework-data` block. |
+| `template/homework.html` | The student page, in Gemini's design. The build fills only its `homework-data` block. |
 | `brand/` | Logo files and brand settings (`next-level.json`). Swap these to white-label the pages. |
 | `build-page.mjs` | Puts one set of questions into the template. It refuses questions that can't be shown or graded. |
 | `worker.mjs` | The GitHub Actions builder: writer → completeness and validity checks → answer check → page → report back. |

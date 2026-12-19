@@ -8,6 +8,8 @@
   "colors": {
     "primary": "#1D3445",
     "secondary": "#43596B",
-    "accent": "#DAD0BB"
+    "accent": "#C5B391",
+    "accentSoft": "#F5F1E8",
+    "primarySoft": "#EBF0F4"
   }
 }
