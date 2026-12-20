@@ -1,29 +1,19 @@
 {
   "note": "Changing this file on the claude/friendly-lamport-qg7vpg branch starts a new test run on GitHub Actions.",
-  "run": 4,
-  "requested": "Carbon on the same 4 test tasks; Gemini Neon and Claude Opus write sample questions for the Next Level showcase",
-  "budgetUsd": 9.5,
+  "run": 5,
+  "requested": "ACT Science: Gemini Neon and Claude Opus turn the official ACT Practice Test 2 science questions into homework (34 scored questions, scored against the official key afterwards) and each write 6 new ACT Science questions for the comparison page",
+  "budgetUsd": 9,
   "jobs": [
-    {
-      "writers": [
-        "carbon"
-      ],
-      "tasks": [
-        "walk-math",
-        "walk-rw",
-        "gen-math",
-        "gen-rw"
-      ]
-    },
     {
       "writers": [
         "gemini",
         "opus"
       ],
       "tasks": [
-        "show-sat-math",
-        "show-sat-rw",
-        "show-act"
+        "walk-sci-a",
+        "walk-sci-b",
+        "walk-sci-c",
+        "show-act-science"
       ]
     }
   ]

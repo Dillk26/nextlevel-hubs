@@ -31,6 +31,11 @@ const TASKS = [
   { id: 'show-sat-math', kind: 'generate', packet: null, prompt: P.SHOW_SAT_MATH },
   { id: 'show-sat-rw', kind: 'generate', packet: null, prompt: P.SHOW_SAT_RW },
   { id: 'show-act', kind: 'generate', packet: null, prompt: P.SHOW_ACT },
+  // ACT Science (run 5): official questions from ACT Practice Test 2, and a new-question set for the showcase page.
+  { id: 'walk-sci-a', kind: 'walkthrough', packet: 'sci', prompt: P.WALK_SCIENCE_A },
+  { id: 'walk-sci-b', kind: 'walkthrough', packet: 'sci', prompt: P.WALK_SCIENCE_B },
+  { id: 'walk-sci-c', kind: 'walkthrough', packet: 'sci', prompt: P.WALK_SCIENCE_C },
+  { id: 'show-act-science', kind: 'generate', packet: null, prompt: P.SHOW_ACT_SCIENCE },
 ];
 
 // Per-run plan from run-request.json:

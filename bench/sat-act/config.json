@@ -58,6 +58,15 @@
       "driveId": "1xSHya35liKFiBHbkXt-7B1aGrWRiJljB",
       "file": "pdfs/rw-student.pdf",
       "label": "SAT Reading and Writing: Craft and Structure (10 questions)"
+    },
+    "sci": {
+      "driveId": "1wtQENy4Xou71qqMu1pmNQ424sMVyOaNX",
+      "file": "pdfs/act-science.pdf",
+      "pages": [
+        36,
+        49
+      ],
+      "label": "ACT Science: ACT Practice Test 2, pages 36-49 (7 passages, 40 questions; answer key left out)"
     }
   },
   "renderPages": [

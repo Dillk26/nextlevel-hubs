@@ -16,6 +16,10 @@ Inputs are two College Board question-bank exports (student copies, 10 questions
 |---|---|
 | `walk-math`, `walk-rw` | Turns every question in the packet into homework data: question text, choices, answer, steps, why each wrong choice is wrong, figure |
 | `gen-math`, `gen-rw` | Writes 10 new, original questions in the same skills and difficulty mix |
+| `show-sat-math`, `show-sat-rw`, `show-act`, `show-act-science` | Writes one new question per listed topic (no packet), for the Gemini vs Claude comparison page |
+| `walk-sci-a`, `walk-sci-b`, `walk-sci-c` | Turns the official ACT Science questions (ACT Practice Test 2, pages 36–49) into homework data: Passages I+III, IV+V and VI+VII. Passage II is ACT's unscored field-test set, so it is left out |
+
+The `sci` packet keeps only the Science pages of the downloaded practice test (`pages` in `config.json`), so the answer key at the back is never sent to a model.
 
 Every writer output is then solved blind by the checker. Both writers get the same prompts and JSON schema (`prompts.mjs`).
 

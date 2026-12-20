@@ -40,11 +40,11 @@ export const GEN_RW = `Write 10 new, original SAT Reading and Writing homework q
 - All multiple_choice with four choices and exactly one defensible answer. Each wrong choice should be tempting for a specific reason.
 - ids: "new-1" to "new-10". exam is "SAT".`;
 
-export const SYSTEM_CHECKER = `You check SAT homework before a tutor sends it to a student. You get questions without their answer key. Solve each one independently and carefully. Report any problem you notice: a question that is ambiguous, has no correct answer or more than one, is missing information, or whose figure does not match the text.`;
+export const SYSTEM_CHECKER = `You check SAT and ACT homework before a tutor sends it to a student. You get questions without their answer key. Solve each one independently and carefully. Report any problem you notice: a question that is ambiguous, has no correct answer or more than one, is missing information, or whose figure does not match the text.`;
 
-export const CHECK_WALK = `Solve every question below. The original packet is attached; use it for figures and to read each question exactly. For multiple_choice, answer with the letter; for grid_in, give the exact value. Set problem to "" when the question is fine.`;
+export const CHECK_WALK = `Solve every question below. The original packet is attached; use it for figures and to read each question exactly. For multiple_choice, answer with the letter of the choice by position: A for the first choice, B for the second, C for the third, D for the fourth (on the ACT, F to J count as A to D); for grid_in, give the exact value. Set problem to "" when the question is fine.`;
 
-export const CHECK_GEN = `Solve every question below. Figures are given as SVG markup in figureSvg. For multiple_choice, answer with the letter; for grid_in, give the exact value. Set problem to "" when the question is fine.`;
+export const CHECK_GEN = `Solve every question below. Figures are given as SVG markup in figureSvg. For multiple_choice, answer with the letter of the choice by position: A for the first choice, B for the second, C for the third, D for the fourth (on the ACT, F to J count as A to D); for grid_in, give the exact value. Set problem to "" when the question is fine.`;
 
 const QUESTION = {
   type: 'object',
@@ -158,3 +158,27 @@ Rules:
 - All multiple_choice with four choices, exactly one correct answer, and wrong choices built from realistic mistakes.
 - Match the real ACT in style and wording. Set exam "ACT", section to "English", "Math", or "Science", domain to the section name, skill to the names above, and ids "act-1" to "act-6".
 - Every figure must match its text exactly.`;
+
+// ---------- ACT Science (run 5) ----------
+// Official questions: the Science section of ACT Practice Test 2 (pages 36-49 only; the answer key is never sent).
+// Passage II (questions 6-11) is left out: ACT marks those questions "Not Scored" (field test).
+const WALK_SCIENCE = (passages) => `A tutor uploaded the Science section of an official ACT practice test for a student. Turn every question that belongs to ${passages} into a homework item, in the order they appear, and do not skip any. Leave out the questions for every other passage.
+- Copy each question's text and answer choices faithfully. Each item must stand on its own: start the question text with the parts of the passage it needs (the setup, and the study, experiment, or student explanation it asks about), and draw any table or graph it relies on as the figure, with the same labels, units, and values.
+- id: the question number as printed (for example "14"). exam "ACT", section "Science", domain: the ACT Science reporting category that fits best ("Interpretation of Data", "Scientific Investigation", or "Evaluation of Models, Inferences, and Experimental Results"), skill: a few words on what the question asks, difficulty: your estimate.
+- ACT answer choices are lettered A to D or F to J. Give answer as the letter of the choice by position: A for the first choice, B for the second, C for the third, D for the fourth (so F = A, G = B, H = C, J = D). Use the same position letters in whyWrong.
+- Then solve the question yourself and fill in answer, accept, steps, whyWrong, commonMistake, and figure.`;
+export const WALK_SCIENCE_A = WALK_SCIENCE('Passage I and Passage III');
+export const WALK_SCIENCE_B = WALK_SCIENCE('Passage IV and Passage V');
+export const WALK_SCIENCE_C = WALK_SCIENCE('Passage VI and Passage VII');
+
+export const SHOW_ACT_SCIENCE = `Write 6 new, original ACT Science practice questions that show the range of the Science test, from easy to hard. Each question comes with its own short passage, like a one-question version of an ACT Science passage. Write them in exactly this order, one per slot:
+1. Interpretation of Data · "Reading a data table" · Easy: a short experiment summary and a data table, drawn as the figure; the question asks for a value or a trend read from the table
+2. Interpretation of Data · "Interpolating from a graph" · Medium: a line graph of results, drawn as the figure; the question asks for a value between or just beyond the plotted points
+3. Scientific Investigation · "Experimental design" · Medium: a research summary of one experiment; the question asks which variable was held constant, which was changed on purpose, or why a step was included
+4. Scientific Investigation · "Comparing experiments" · Hard: two related experiments with their results in a table or graph, drawn as the figure; the question asks what a new trial would show or which change would test a stated hypothesis
+5. Evaluation of Models, Inferences, and Experimental Results · "Conflicting viewpoints" · Medium: two students (Student 1 and Student 2) explain the same observation differently; the question asks which new finding would support one of them
+6. Evaluation of Models, Inferences, and Experimental Results · "Do the results support a hypothesis?" · Hard: results in a table or graph, drawn as the figure, and four choices in the form "Yes, because ...", "Yes, because ...", "No, because ...", "No, because ..."
+Rules:
+- All multiple_choice with four choices, exactly one correct answer, and wrong choices built from realistic mistakes. Write the choices in order and give answer as the letter by position (A to D).
+- Write every passage, table, and data set yourself, on varied topics (biology, chemistry, physics, earth and space science). Passages are 80 to 200 words. Every number the question needs must be in the passage or the figure, and the figure must match the passage exactly: labels, units, and values.
+- Match the real ACT Science test in style and wording. Set exam "ACT", section "Science", domain and skill to the names above, and ids "sci-1" to "sci-6".`;
