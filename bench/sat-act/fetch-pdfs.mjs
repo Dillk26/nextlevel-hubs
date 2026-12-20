@@ -23,18 +23,18 @@ for (const [key, packet] of Object.entries(config.packets)) {
         fs.mkdirSync(path.dirname(dest), { recursive: true });
         if (packet.pages) {
           // Keep only the listed pages (for example a test's Science section without its answer key).
+          // pdftocairo writes each font and picture once; splitting and re-joining pages can copy the
+          // whole document's resources into every page (14 pages came out at 24.7 MB that way).
           const [first, last] = packet.pages;
           const full = `${dest}.full.pdf`;
-          const tmp = fs.mkdtempSync(path.join(path.dirname(dest), `${key}-`));
           fs.writeFileSync(full, buf);
-          execFileSync('pdfseparate', ['-f', String(first), '-l', String(last), full, path.join(tmp, 'p-%d.pdf')]);
-          const parts = fs.readdirSync(tmp).sort((a, b) => parseInt(a.slice(2), 10) - parseInt(b.slice(2), 10)).map((f) => path.join(tmp, f));
-          execFileSync('pdfunite', [...parts, dest]);
-          fs.rmSync(tmp, { recursive: true, force: true });
+          execFileSync('pdftocairo', ['-pdf', '-f', String(first), '-l', String(last), full, dest]);
           fs.rmSync(full, { force: true });
           const pages = /Pages:\s+(\d+)/.exec(execFileSync('pdfinfo', [dest], { encoding: 'utf8' }));
           if (!pages || Number(pages[1]) !== last - first + 1) throw new Error(`expected ${last - first + 1} pages, got ${pages ? pages[1] : 'none'}`);
-          console.log(`${key}: saved pages ${first}-${last} of ${(buf.length / 1024).toFixed(0)} KB (${packet.label})`);
+          const size = fs.statSync(dest).size;
+          if (size > 8 * 1024 * 1024) throw new Error(`pages ${first}-${last} came out at ${(size / 1048576).toFixed(1)} MB, too large to send`);
+          console.log(`${key}: saved pages ${first}-${last} (${(size / 1024).toFixed(0)} KB, from a ${(buf.length / 1024).toFixed(0)} KB file) (${packet.label})`);
         } else {
           fs.writeFileSync(dest, buf);
           console.log(`${key}: saved ${(buf.length / 1024).toFixed(0)} KB (${packet.label})`);

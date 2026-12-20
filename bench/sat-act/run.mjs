@@ -40,6 +40,7 @@ const TASKS = [
 
 // Per-run plan from run-request.json:
 //   { "budgetUsd": 9, "jobs": [ { "writers": ["carbon"], "tasks": ["walk-math"], "repeats": 1 }, ... ] }
+// A job can add "reuse": "<earlier run id>" to check that run's writer output instead of writing it again.
 // Older form still works: { "tasks": [...], "repeats": 2 } runs those tasks for every writer.
 const request = (() => {
   try { return JSON.parse(fs.readFileSync(path.join(here, 'run-request.json'), 'utf8')); } catch { return {}; }
@@ -60,7 +61,7 @@ for (const job of JOBS) {
     for (const tid of job.tasks || []) {
       const task = TASKS.find((t) => t.id === tid);
       if (!task) throw new Error(`Unknown task "${tid}" in run-request.json`);
-      for (let r = 1; r <= repeats; r++) LANES.get(wid).items.push({ task, r, repeats });
+      for (let r = 1; r <= repeats; r++) LANES.get(wid).items.push({ task, r, repeats, reuse: job.reuse || null });
     }
   }
 }
@@ -278,7 +279,19 @@ async function callGemini({ name, model, thinkingLevel, system, parts, schema })
     };
     if (DRY) return dryResult(name, body);
     try {
-      const res = await geminiStream(model, body);
+      let res = await geminiStream(model, body);
+      // Gemini's recitation filter sometimes stops a long answer part-way. Try again (3 tries in all),
+      // adding every try's tokens and time to the result so the cost guard and summary stay right.
+      for (let tries = 1; res.stopReason === 'RECITATION' && tries < 3; tries++) {
+        log(`  ${name}: stopped by Gemini's recitation filter; trying again (${tries + 1} of 3)`);
+        const again = await geminiStream(model, body);
+        again.inputTokens += res.inputTokens;
+        again.outputTokens += res.outputTokens;
+        again.thinkingTokens = (again.thinkingTokens || 0) + (res.thinkingTokens || 0);
+        again.seconds += res.seconds;
+        again.tries = tries + 1;
+        res = again;
+      }
       res.schemaMode = mode;
       return res;
     } catch (err) {
@@ -386,6 +399,28 @@ function writerCall(writer, task, r = 1, repeats = 1) {
   }));
 }
 
+// A job with "reuse": "<earlier run id>" takes that run's writer output instead of calling the writer
+// again (no cost), so it can be checked in this run.
+function reuseOutput(writer, task, r, repeats, reuse) {
+  const name = `${task.id}.${writer.id}${suffix(r, repeats)}`;
+  const rec = { phase: 'writer', task: task.id, kind: task.kind, packet: task.packet, writer: writer.id, provider: writer.provider, model: writer.model, file: name, reusedFrom: reuse };
+  const src = path.join(here, 'results', reuse, `${name}.json`);
+  let parsed = null;
+  if (DRY) parsed = { questions: [] };
+  else if (fs.existsSync(src)) parsed = JSON.parse(fs.readFileSync(src, 'utf8'));
+  if (!parsed) {
+    Object.assign(rec, { ok: false, error: `no ${name}.json in results/${reuse}` });
+    log(`FAIL  ${name}: ${rec.error}`);
+  } else {
+    if (!DRY) fs.writeFileSync(path.join(outDir, `${name}.json`), JSON.stringify(parsed, null, 2));
+    Object.assign(rec, { ok: true, costUsd: 0, seconds: 0, stopReason: 'reused' });
+    log(`REUSE ${name} from results/${reuse} | items ${(parsed.questions || []).length}`);
+  }
+  calls.push(rec);
+  writeSummary();
+  return parsed;
+}
+
 // ---------- checker (Haiku solves without the key) ----------
 function checkerCall(writer, task, parsed, r = 1, repeats = 1) {
   const name = `check.${task.id}.${writer.id}${suffix(r, repeats)}`;
@@ -430,8 +465,8 @@ async function main() {
   // Each writer works through its own list in order; writers run side by side.
   const outputs = [];
   await Promise.all([...LANES.values()].map(async ({ writer, items }) => {
-    for (const { task, r, repeats } of items) {
-      const parsed = await writerCall(writer, task, r, repeats);
+    for (const { task, r, repeats, reuse } of items) {
+      const parsed = reuse ? reuseOutput(writer, task, r, repeats, reuse) : await writerCall(writer, task, r, repeats);
       outputs.push({ writer, task, parsed, r, repeats });
     }
   }));

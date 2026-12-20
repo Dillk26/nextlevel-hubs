@@ -1,20 +1,11 @@
 {
   "note": "Changing this file on the claude/friendly-lamport-qg7vpg branch starts a new test run on GitHub Actions.",
-  "run": 5,
-  "requested": "ACT Science: Gemini Neon and Claude Opus turn the official ACT Practice Test 2 science questions into homework (34 scored questions, scored against the official key afterwards) and each write 6 new ACT Science questions for the comparison page",
-  "budgetUsd": 9,
+  "run": 6,
+  "requested": "ACT Science, second pass: Claude Opus on the official science questions (refused in run 5 because the page cut-out was 24.7 MB; now about 340 KB), Gemini's new science set again (run 5 stopped on Gemini's recitation filter; now retried), and the answer check on Gemini's run 5 official-question output",
+  "budgetUsd": 6,
   "jobs": [
-    {
-      "writers": [
-        "gemini",
-        "opus"
-      ],
-      "tasks": [
-        "walk-sci-a",
-        "walk-sci-b",
-        "walk-sci-c",
-        "show-act-science"
-      ]
-    }
+    { "writers": ["opus"], "tasks": ["walk-sci-a", "walk-sci-b", "walk-sci-c"] },
+    { "writers": ["gemini"], "tasks": ["walk-sci-a", "walk-sci-b", "walk-sci-c"], "reuse": "2026-12-20-02-11-08" },
+    { "writers": ["gemini"], "tasks": ["show-act-science"] }
   ]
 }
