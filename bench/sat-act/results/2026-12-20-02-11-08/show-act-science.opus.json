@@ -1,0 +1,305 @@
+{
+  "questions": [
+    {
+      "id": "sci-1",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Interpretation of Data",
+      "skill": "Reading a data table",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "A student investigated how temperature affects the germination of bean seeds. She placed 50 bean seeds on moist paper towels in each of 6 identical dishes. Each dish was kept in a dark incubator set to a different temperature, from \\(10^\\circ\\text{C}\\) to \\(35^\\circ\\text{C}\\) in \\(5^\\circ\\text{C}\\) steps. All dishes received the same volume of water each day. After 7 days, she counted the seeds in each dish that had germinated (produced a visible root) and calculated the percent of seeds that germinated. The results are shown in Table 1.\n\nAccording to Table 1, as temperature increased from \\(10^\\circ\\text{C}\\) to \\(35^\\circ\\text{C}\\), the percent of seeds that germinated:",
+      "choices": [
+        "increased only.",
+        "decreased only.",
+        "increased and then decreased.",
+        "decreased and then increased."
+      ],
+      "answer": "C",
+      "accept": [],
+      "steps": [
+        "Read the Seeds germinated column from the lowest temperature to the highest: \\(12\\%, 34\\%, 62\\%, 84\\%, 70\\%, 42\\%\\).",
+        "From \\(10^\\circ\\text{C}\\) to \\(25^\\circ\\text{C}\\), the percent rises from \\(12\\%\\) to \\(84\\%\\).",
+        "From \\(25^\\circ\\text{C}\\) to \\(35^\\circ\\text{C}\\), the percent falls from \\(84\\%\\) to \\(42\\%\\).",
+        "The percent rose to a peak and then dropped, so it increased and then decreased. The answer is C."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "This comes from looking only at the first few rows (\\(10^\\circ\\text{C}\\) to \\(25^\\circ\\text{C}\\)) and missing the drop at \\(30^\\circ\\text{C}\\) and \\(35^\\circ\\text{C}\\)."
+        },
+        {
+          "choice": "B",
+          "reason": "This comes from reading the table upside down or focusing only on the last rows, where the percent falls."
+        },
+        {
+          "choice": "D",
+          "reason": "This reverses the pattern: the values rise to a maximum in the middle rather than dipping to a minimum."
+        }
+      ],
+      "commonMistake": "Students often check only the first and last rows (\\(12\\%\\) and \\(42\\%\\)) and conclude the percent simply increased, missing the peak at \\(25^\\circ\\text{C}\\).",
+      "figure": {
+        "needed": true,
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 270' font-family='Arial, sans-serif' font-size='14'><text x='160' y='20' text-anchor='middle' font-weight='bold'>Table 1</text><rect x='40' y='32' width='240' height='224' fill='none' stroke='#000'/><path d='M160 32V256M40 76H280M40 106H280M40 136H280M40 166H280M40 196H280M40 226H280' stroke='#000' fill='none'/><text x='100' y='50' text-anchor='middle'>Temperature</text><text x='100' y='68' text-anchor='middle'>(°C)</text><text x='220' y='50' text-anchor='middle'>Seeds germinated</text><text x='220' y='68' text-anchor='middle'>(%)</text><text x='100' y='96' text-anchor='middle'>10</text><text x='220' y='96' text-anchor='middle'>12</text><text x='100' y='126' text-anchor='middle'>15</text><text x='220' y='126' text-anchor='middle'>34</text><text x='100' y='156' text-anchor='middle'>20</text><text x='220' y='156' text-anchor='middle'>62</text><text x='100' y='186' text-anchor='middle'>25</text><text x='220' y='186' text-anchor='middle'>84</text><text x='100' y='216' text-anchor='middle'>30</text><text x='220' y='216' text-anchor='middle'>70</text><text x='100' y='246' text-anchor='middle'>35</text><text x='220' y='246' text-anchor='middle'>42</text></svg>",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "sci-2",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Interpretation of Data",
+      "skill": "Interpolating from a graph",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "Solubility is the maximum mass of a substance that can dissolve in a given mass of solvent at a given temperature. A chemistry class measured the solubility of an ionic compound, Salt X, in water. For each trial, students brought 100 g of distilled water to a set temperature and added Salt X in 1 g portions, stirring after each addition, until no more would dissolve. They recorded the total mass of Salt X that dissolved. Trials were performed at \\(0^\\circ\\text{C}\\), \\(20^\\circ\\text{C}\\), \\(40^\\circ\\text{C}\\), \\(60^\\circ\\text{C}\\), and \\(80^\\circ\\text{C}\\). The results are shown in Figure 1.\n\nBased on Figure 1, if a trial had been performed at \\(50^\\circ\\text{C}\\), the solubility of Salt X would most likely have been closest to:",
+      "choices": [
+        "45 g per 100 g water",
+        "60 g per 100 g water",
+        "85 g per 100 g water",
+        "110 g per 100 g water"
+      ],
+      "answer": "C",
+      "accept": [],
+      "steps": [
+        "\\(50^\\circ\\text{C}\\) lies between the plotted points at \\(40^\\circ\\text{C}\\) and \\(60^\\circ\\text{C}\\), so focus on that segment of the line.",
+        "Read those two points: at \\(40^\\circ\\text{C}\\) the solubility is 60 g, and at \\(60^\\circ\\text{C}\\) it is 110 g.",
+        "\\(50^\\circ\\text{C}\\) is halfway between them, so the solubility is about halfway between 60 g and 110 g: \\(\\frac{60 + 110}{2} = 85\\) g.",
+        "Check on the graph: the line crosses the \\(50^\\circ\\text{C}\\) gridline at about 85 g. The answer is C."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "This averages the \\(20^\\circ\\text{C}\\) and \\(40^\\circ\\text{C}\\) values (30 g and 60 g), which estimates the solubility at \\(30^\\circ\\text{C}\\), not \\(50^\\circ\\text{C}\\)."
+        },
+        {
+          "choice": "B",
+          "reason": "This is the value read at \\(40^\\circ\\text{C}\\), not \\(50^\\circ\\text{C}\\)."
+        },
+        {
+          "choice": "D",
+          "reason": "This is the value read at \\(60^\\circ\\text{C}\\), not \\(50^\\circ\\text{C}\\)."
+        }
+      ],
+      "commonMistake": "Students often pick the value at the nearest plotted point instead of reading the line between the two points that surround \\(50^\\circ\\text{C}\\).",
+      "figure": {
+        "needed": true,
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 400' font-family='Arial, sans-serif' font-size='13'><text x='260' y='22' text-anchor='middle' font-weight='bold' font-size='14'>Figure 1</text><path d='M60 325H460M60 310H460M60 295H460M60 280H460M60 265H460M60 250H460M60 235H460M60 220H460M60 205H460M60 190H460M60 175H460M60 160H460M60 145H460M60 130H460M60 115H460M60 100H460M60 85H460M60 70H460M60 55H460M60 40H460M110 40V340M160 40V340M210 40V340M260 40V340M310 40V340M360 40V340M410 40V340M460 40V340' stroke='#ccc' stroke-width='1' fill='none'/><path d='M60 40V340H460' stroke='#000' stroke-width='1.5' fill='none'/><polyline points='60,325 160,295 260,250 360,175 460,85' fill='none' stroke='#1f4e9c' stroke-width='2'/><circle cx='60' cy='325' r='4' fill='#1f4e9c'/><circle cx='160' cy='295' r='4' fill='#1f4e9c'/><circle cx='260' cy='250' r='4' fill='#1f4e9c'/><circle cx='360' cy='175' r='4' fill='#1f4e9c'/><circle cx='460' cy='85' r='4' fill='#1f4e9c'/><g text-anchor='end'><text x='52' y='344'>0</text><text x='52' y='314'>20</text><text x='52' y='284'>40</text><text x='52' y='254'>60</text><text x='52' y='224'>80</text><text x='52' y='194'>100</text><text x='52' y='164'>120</text><text x='52' y='134'>140</text><text x='52' y='104'>160</text><text x='52' y='74'>180</text><text x='52' y='44'>200</text></g><g text-anchor='middle'><text x='60' y='358'>0</text><text x='160' y='358'>20</text><text x='260' y='358'>40</text><text x='360' y='358'>60</text><text x='460' y='358'>80</text><text x='260' y='385'>Temperature (°C)</text><text transform='translate(16,190) rotate(-90)'>Solubility (g per 100 g water)</text></g></svg>",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "sci-3",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Scientific Investigation",
+      "skill": "Experimental design",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "An earth science class studied how the slope of a hillside affects soil erosion. Four identical plastic trays were each filled with 3.0 kg of the same sandy soil, packed to the same depth. Each tray was propped up at a different angle: \\(10^\\circ\\), \\(20^\\circ\\), \\(30^\\circ\\), or \\(40^\\circ\\). A sprinkler held 50 cm above each tray delivered 2.0 L of water over 5 minutes. Water and soil that washed off the lower end of each tray were collected in a bucket. The contents of each bucket were poured through a filter, and the sediment caught by the filter was dried in an oven at \\(105^\\circ\\text{C}\\) for 24 hours. The dried sediment was then weighed.\n\nThe students most likely dried the sediment before weighing it in order to:",
+      "choices": [
+        "increase the mass of sediment so that differences among the trays would be easier to detect.",
+        "ensure that the measured mass came only from soil and not from water trapped in the sediment.",
+        "keep the volume of water applied to each tray the same.",
+        "change the slope angle of each tray."
+      ],
+      "answer": "B",
+      "accept": [],
+      "steps": [
+        "The goal is to measure how much soil eroded from each tray, so the measured mass should be soil only.",
+        "Sediment fresh out of the filter is wet, and the amount of water it holds can differ from bucket to bucket.",
+        "Heating at \\(105^\\circ\\text{C}\\) for 24 hours evaporates that water, leaving only the soil.",
+        "So drying makes sure the mass reflects eroded soil, not trapped water. The answer is B."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "Drying removes water, so it decreases the mass of the sediment rather than increasing it."
+        },
+        {
+          "choice": "C",
+          "reason": "The volume of water applied was controlled by the sprinkler (2.0 L over 5 minutes), which happened before the sediment was collected and dried."
+        },
+        {
+          "choice": "D",
+          "reason": "The slope angle was the variable the students changed on purpose by propping up the trays, not something done by drying the sediment."
+        }
+      ],
+      "commonMistake": "Students often confuse a measurement step (drying the sediment) with how the variables were set up, and pick an answer about the water applied or the slope angle.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "sci-4",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Scientific Investigation",
+      "skill": "Comparing experiments",
+      "difficulty": "Hard",
+      "type": "multiple_choice",
+      "stem": "Students studied factors that affect the rate of the reaction between magnesium (Mg) metal and hydrochloric acid (HCl), which produces hydrogen gas (\\(\\text{H}_2\\)). In each trial, a 0.10 g strip of Mg ribbon was dropped into 50 mL of HCl in a flask connected to a gas syringe, and the time needed to collect 50.0 mL of \\(\\text{H}_2\\) was recorded. A shorter time indicates a faster reaction.\n\nExperiment 1: The HCl was kept at \\(25^\\circ\\text{C}\\), and the HCl concentration was varied (see Table 1).\n\nExperiment 2: The HCl concentration was kept at 1.0 M, and the HCl temperature was varied (see Table 2).\n\nSuppose a trial had been performed using 1.5 M HCl at \\(35^\\circ\\text{C}\\). Based on Experiments 1 and 2, the time needed to collect 50.0 mL of \\(\\text{H}_2\\) would most likely have been:",
+      "choices": [
+        "longer than 60 s.",
+        "between 40 s and 60 s.",
+        "between 30 s and 40 s.",
+        "shorter than 30 s."
+      ],
+      "answer": "D",
+      "accept": [],
+      "steps": [
+        "Table 1 shows that at \\(25^\\circ\\text{C}\\), a higher HCl concentration gives a shorter time (for example, 1.0 M takes 60 s and 1.5 M takes 40 s).",
+        "Table 2 shows that at 1.0 M, a higher temperature gives a shorter time (for example, \\(25^\\circ\\text{C}\\) takes 60 s and \\(35^\\circ\\text{C}\\) takes 30 s).",
+        "Start from 1.5 M at \\(25^\\circ\\text{C}\\) (40 s). Raising the temperature to \\(35^\\circ\\text{C}\\) should shorten the time, so the new time is less than 40 s.",
+        "Start from 1.0 M at \\(35^\\circ\\text{C}\\) (30 s). Raising the concentration to 1.5 M should also shorten the time, so the new time is less than 30 s.",
+        "Both conditions must hold, so the time should be shorter than 30 s. The answer is D."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "This would require the changes to slow the reaction, but both tables show that higher concentration and higher temperature each shorten the time."
+        },
+        {
+          "choice": "B",
+          "reason": "This starts from the 40 s value for 1.5 M at \\(25^\\circ\\text{C}\\) but wrongly assumes that raising the temperature would make the reaction slower."
+        },
+        {
+          "choice": "C",
+          "reason": "This treats the 40 s (1.5 M, \\(25^\\circ\\text{C}\\)) and 30 s (1.0 M, \\(35^\\circ\\text{C}\\)) values as the limits, ignoring that combining both changes should make the time shorter than either value."
+        }
+      ],
+      "commonMistake": "Students often find a value from only one table and stop there, instead of realizing that increasing both concentration and temperature together should speed the reaction more than either change alone.",
+      "figure": {
+        "needed": true,
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 210' font-family='Arial, sans-serif' font-size='13'><g text-anchor='middle'><text x='140' y='20' font-weight='bold'>Table 1 (Experiment 1: 25 °C)</text><text x='420' y='20' font-weight='bold'>Table 2 (Experiment 2: 1.0 M HCl)</text></g><rect x='10' y='32' width='260' height='164' fill='none' stroke='#000'/><path d='M150 32V196M10 76H270M10 106H270M10 136H270M10 166H270' stroke='#000' fill='none'/><rect x='290' y='32' width='260' height='164' fill='none' stroke='#000'/><path d='M430 32V196M290 76H550M290 106H550M290 136H550M290 166H550' stroke='#000' fill='none'/><g text-anchor='middle'><text x='80' y='50'>HCl</text><text x='80' y='68'>concentration (M)</text><text x='210' y='50'>Time</text><text x='210' y='68'>(s)</text><text x='80' y='96'>0.5</text><text x='210' y='96'>120</text><text x='80' y='126'>1.0</text><text x='210' y='126'>60</text><text x='80' y='156'>1.5</text><text x='210' y='156'>40</text><text x='80' y='186'>2.0</text><text x='210' y='186'>30</text><text x='360' y='50'>Temperature</text><text x='360' y='68'>(°C)</text><text x='490' y='50'>Time</text><text x='490' y='68'>(s)</text><text x='360' y='96'>15</text><text x='490' y='96'>120</text><text x='360' y='126'>25</text><text x='490' y='126'>60</text><text x='360' y='156'>35</text><text x='490' y='156'>30</text><text x='360' y='186'>45</text><text x='490' y='186'>15</text></g></svg>",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "sci-5",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Evaluation of Models, Inferences, and Experimental Results",
+      "skill": "Conflicting viewpoints",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "On a hill in the Northern Hemisphere, a botanist observed that plants of a single grass species growing on the north-facing slope averaged 18 cm in height, while plants of the same species on the south-facing slope averaged 42 cm. Two students offered explanations.\n\nStudent 1: The south-facing slope receives more direct sunlight each day than the north-facing slope does. With less light, grass on the north-facing slope carries out less photosynthesis, so it produces less sugar for growth and stays shorter.\n\nStudent 2: Both slopes receive enough light for the grass to grow well. However, the soil on the north-facing slope contains less nitrogen, a nutrient plants need to build proteins. The shortage of nitrogen, not light, limits the growth of grass on the north-facing slope.\n\nWhich of the following findings, if true, would most strongly support Student 2's explanation?",
+      "choices": [
+        "The north-facing slope receives 40% less direct sunlight per day than the south-facing slope.",
+        "Seedlings of the grass grown in a greenhouse under identical lighting grew shorter in soil from the north-facing slope than in soil from the south-facing slope.",
+        "Grass on the north-facing slope that was given extra artificial light each day grew as tall as grass on the south-facing slope.",
+        "The average height of the grass on both slopes increases during the summer."
+      ],
+      "answer": "B",
+      "accept": [],
+      "steps": [
+        "Student 1 blames the difference on light; Student 2 blames it on soil nitrogen and says light is not the cause.",
+        "A finding supports Student 2 if it shows that the soil itself makes the grass shorter even when light is the same.",
+        "In choice B, lighting was identical, so light cannot explain the difference; only the soil differed, and the north-slope soil still produced shorter grass.",
+        "That result matches Student 2's explanation and weakens Student 1's. The answer is B."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "Showing that the north slope gets less sunlight supports Student 1's light explanation, not Student 2's."
+        },
+        {
+          "choice": "C",
+          "reason": "If extra light alone makes the north-slope grass grow as tall, then light was the limiting factor, which supports Student 1."
+        },
+        {
+          "choice": "D",
+          "reason": "Seasonal growth on both slopes says nothing about why one slope's grass is shorter, so it supports neither student."
+        }
+      ],
+      "commonMistake": "Students often pick a true-sounding fact about the slopes without checking which student's specific cause (light or nitrogen) that fact actually points to.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "sci-6",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Evaluation of Models, Inferences, and Experimental Results",
+      "skill": "Do the results support a hypothesis?",
+      "difficulty": "Hard",
+      "type": "multiple_choice",
+      "stem": "A student studied the motion of a simple pendulum: a small metal bob hanging from a light string. The period of a pendulum is the time the bob takes to complete one full back-and-forth swing. In each trial, the student pulled the bob \\(10^\\circ\\) to one side, released it, and used a stopwatch to measure the time for 10 complete swings. That time was divided by 10 to find the period. The string length and the bob mass were changed between trials, as shown in Table 1.\n\nBefore the study, the student hypothesized that if the length of a pendulum is doubled, its period will also double.\n\nDo the results in Table 1 support the student's hypothesis?",
+      "choices": [
+        "Yes, because the period increased every time the length increased.",
+        "Yes, because the period was 1.00 s for a length of 0.25 m and 2.00 s for a length of 1.00 m.",
+        "No, because when the length doubled from 0.50 m to 1.00 m, the period increased only from 1.42 s to 2.00 s.",
+        "No, because changing the bob mass from 50 g to 200 g did not change the period."
+      ],
+      "answer": "C",
+      "accept": [],
+      "steps": [
+        "To test the hypothesis, compare trials with the same bob mass in which the length exactly doubles, such as Trials 2 and 3 (both 100 g).",
+        "In Trial 2 the length is 0.50 m and the period is 1.42 s; in Trial 3 the length is 1.00 m and the period is 2.00 s.",
+        "If the hypothesis were true, the period would be \\(2 \\times 1.42 = 2.84\\) s, but it is only 2.00 s, about \\(1.4\\) times larger.",
+        "The other doublings agree: 0.25 m to 0.50 m gives 1.00 s to 1.42 s, and 1.00 m to 2.00 m gives 2.00 s to 2.84 s. Doubling the length does not double the period, so the answer is C."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "The period does increase with length, but the hypothesis predicts a specific amount (doubling), and the period never doubles when the length doubles."
+        },
+        {
+          "choice": "B",
+          "reason": "From 0.25 m to 1.00 m the length was multiplied by 4, not 2, so a doubled period here actually contradicts the hypothesis."
+        },
+        {
+          "choice": "D",
+          "reason": "This statement is true, but it is about bob mass, which the hypothesis does not address."
+        }
+      ],
+      "commonMistake": "Students often see the period go from 1.00 s to 2.00 s and say it doubled without noticing that the length went from 0.25 m to 1.00 m, which is four times longer, not twice as long.",
+      "figure": {
+        "needed": true,
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 270' font-family='Arial, sans-serif' font-size='14'><text x='210' y='20' text-anchor='middle' font-weight='bold'>Table 1</text><rect x='20' y='32' width='380' height='224' fill='none' stroke='#000'/><path d='M90 32V256M190 32V256M300 32V256M20 76H400M20 106H400M20 136H400M20 166H400M20 196H400M20 226H400' stroke='#000' fill='none'/><g text-anchor='middle'><text x='55' y='58'>Trial</text><text x='140' y='50'>Length</text><text x='140' y='68'>(m)</text><text x='245' y='50'>Bob mass</text><text x='245' y='68'>(g)</text><text x='350' y='50'>Period</text><text x='350' y='68'>(s)</text><text x='55' y='96'>1</text><text x='140' y='96'>0.25</text><text x='245' y='96'>100</text><text x='350' y='96'>1.00</text><text x='55' y='126'>2</text><text x='140' y='126'>0.50</text><text x='245' y='126'>100</text><text x='350' y='126'>1.42</text><text x='55' y='156'>3</text><text x='140' y='156'>1.00</text><text x='245' y='156'>100</text><text x='350' y='156'>2.00</text><text x='55' y='186'>4</text><text x='140' y='186'>1.00</text><text x='245' y='186'>50</text><text x='350' y='186'>2.01</text><text x='55' y='216'>5</text><text x='140' y='216'>1.00</text><text x='245' y='216'>200</text><text x='350' y='216'>2.00</text><text x='55' y='246'>6</text><text x='140' y='246'>2.00</text><text x='245' y='246'>100</text><text x='350' y='246'>2.84</text></g></svg>",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

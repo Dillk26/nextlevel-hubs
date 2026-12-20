@@ -1,0 +1,554 @@
+{
+  "questions": [
+    {
+      "id": "30",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Interpretation of Data",
+      "skill": "Identify trend in a data table",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "Antioxidants are substances that can protect against cellular damage. Over time, antioxidants break down. Antioxidants break down faster when exposed to light or added heat. Blackberries are a good source of antioxidants such as total monomeric anthocyanins (TMA). Scientists conducted an experiment to study how different types and concentrations of pectin (a substance used in jam production) affect the breakdown of TMA in blackberry jam during 6 months of storage. The scientists made 9 batches of blackberry jam using 1 of 3 types of pectin (Pectin X, Y, or Z) at 1 of 3 concentrations (0.3%, 0.7%, or 1.0% by mass), placed the jars in dark storage at \\(20^\\circ\\text{C}\\), and analyzed jars for TMA concentration after 1 day, 1 month, 3 months, and 6 months. The results are shown in Table 1. For the batch of jam prepared with 1.0% Pectin Z by mass, as storage time increased, the TMA concentration:",
+      "choices": [
+        "increased only.",
+        "decreased only.",
+        "increased and then decreased.",
+        "decreased and then increased."
+      ],
+      "answer": "B",
+      "accept": [],
+      "steps": [
+        "Locate Pectin type Z in the left column of Table 1, and find the row for a pectin concentration of 1.0% by mass (the bottom row of the table).",
+        "Read the TMA concentration values across that row as storage time increases from 1 day to 6 months: 28 mg/100 g at 1 day, 25 mg/100 g at 1 month, 20 mg/100 g at 3 months, and 15 mg/100 g at 6 months.",
+        "Observe that each value is smaller than the one before it (\\(28 > 25 > 20 > 15\\)), showing a steady decline with no increases.",
+        "Therefore, as storage time increased, the TMA concentration decreased only, which is choice B."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "This reverses the trend, as you might do if you read the row from right to left (from 6 months to 1 day) instead of from left to right."
+        },
+        {
+          "choice": "C",
+          "reason": "The TMA concentration never rises in this row; it drops at every single storage time interval."
+        },
+        {
+          "choice": "D",
+          "reason": "Although TMA concentration decreases initially, it continues to decrease from 20 mg/100 g to 15 mg/100 g rather than increasing at 6 months."
+        }
+      ],
+      "commonMistake": "Reading down a column (increasing pectin concentration, which causes TMA concentration to increase) instead of reading across a row (increasing storage time, which causes TMA concentration to decrease).",
+      "figure": {
+        "needed": true,
+        "svg": "<svg viewBox='0 0 540 350' xmlns='http://www.w3.org/2000/svg' font-family='serif' font-size='13' fill='#000000'><rect width='540' height='350' fill='#ffffff'/><rect x='10' y='10' width='520' height='330' fill='none' stroke='#000000' stroke-width='1.2'/><line x1='10' y1='40' x2='530' y2='40' stroke='#000000' stroke-width='1'/><line x1='185' y1='84' x2='530' y2='84' stroke='#000000' stroke-width='1'/><line x1='10' y1='115' x2='530' y2='115' stroke='#000000' stroke-width='1'/><line x1='70' y1='140' x2='530' y2='140' stroke='#000000' stroke-width='0.8'/><line x1='70' y1='165' x2='530' y2='165' stroke='#000000' stroke-width='0.8'/><line x1='10' y1='190' x2='530' y2='190' stroke='#000000' stroke-width='1'/><line x1='70' y1='215' x2='530' y2='215' stroke='#000000' stroke-width='0.8'/><line x1='70' y1='240' x2='530' y2='240' stroke='#000000' stroke-width='0.8'/><line x1='10' y1='265' x2='530' y2='265' stroke='#000000' stroke-width='1'/><line x1='70' y1='290' x2='530' y2='290' stroke='#000000' stroke-width='0.8'/><line x1='70' y1='315' x2='530' y2='315' stroke='#000000' stroke-width='0.8'/><line x1='70' y1='40' x2='70' y2='340' stroke='#000000' stroke-width='1'/><line x1='185' y1='40' x2='185' y2='340' stroke='#000000' stroke-width='1'/><line x1='265' y1='84' x2='265' y2='340' stroke='#000000' stroke-width='1'/><line x1='355' y1='84' x2='355' y2='340' stroke='#000000' stroke-width='1'/><line x1='445' y1='84' x2='445' y2='340' stroke='#000000' stroke-width='1'/><text x='270' y='30' text-anchor='middle' font-size='14'>Table 1</text><text x='40' y='74' text-anchor='middle'>Pectin</text><text x='40' y='90' text-anchor='middle'>type</text><text x='127.5' y='66' text-anchor='middle'>Pectin</text><text x='127.5' y='82' text-anchor='middle'>concentration</text><text x='127.5' y='98' text-anchor='middle'>(% by mass)</text><text x='357.5' y='58' text-anchor='middle'>TMA concentration (mg/100 g of jam)</text><text x='357.5' y='74' text-anchor='middle'>at a storage time of:</text><text x='225' y='104' text-anchor='middle'>1 day</text><text x='310' y='104' text-anchor='middle'>1 month</text><text x='400' y='104' text-anchor='middle'>3 months</text><text x='487.5' y='104' text-anchor='middle'>6 months</text><text x='24' y='157'>X</text><text x='82' y='132'>0.3</text><text x='200' y='132'>32</text><text x='280' y='132'>27</text><text x='370' y='132'>24</text><text x='460' y='132'>17</text><text x='82' y='157'>0.7</text><text x='200' y='157'>34</text><text x='280' y='157'>31</text><text x='370' y='157'>27</text><text x='460' y='157'>20</text><text x='82' y='182'>1.0</text><text x='200' y='182'>37</text><text x='280' y='182'>34</text><text x='370' y='182'>30</text><text x='460' y='182'>22</text><text x='24' y='232'>Y</text><text x='82' y='207'>0.3</text><text x='200' y='207'>36</text><text x='280' y='207'>31</text><text x='370' y='207'>28</text><text x='460' y='207'>21</text><text x='82' y='232'>0.7</text><text x='200' y='232'>39</text><text x='280' y='232'>37</text><text x='370' y='232'>32</text><text x='460' y='232'>26</text><text x='82' y='257'>1.0</text><text x='200' y='257'>41</text><text x='280' y='257'>39</text><text x='370' y='257'>34</text><text x='460' y='257'>28</text><text x='24' y='307'>Z</text><text x='82' y='282'>0.3</text><text x='200' y='282'>23</text><text x='280' y='282'>19</text><text x='370' y='282'>15</text><text x='460' y='282'>10</text><text x='82' y='307'>0.7</text><text x='200' y='307'>26</text><text x='280' y='307'>22</text><text x='370' y='307'>20</text><text x='460' y='307'>13</text><text x='82' y='332'>1.0</text><text x='200' y='332'>28</text><text x='280' y='332'>25</text><text x='370' y='332'>20</text><text x='460' y='332'>15</text></svg>",
+        "page": 11,
+        "box": [
+          0.068,
+          0.502,
+          0.548,
+          0.797
+        ]
+      }
+    },
+    {
+      "id": "31",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Interpretation of Data",
+      "skill": "Interpolate values from a table",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "Scientists conducted an experiment to study how different types and concentrations of pectin affect the breakdown of total monomeric anthocyanins (TMA) in blackberry jam during 6 months of storage. They prepared 9 batches of jam using Pectin X, Y, or Z at concentrations of 0.3%, 0.7%, or 1.0% by mass, stored the jars in the dark at \\(20^\\circ\\text{C}\\), and measured TMA concentration after 1 day, 1 month, 3 months, and 6 months. The results are shown in Table 1. Suppose the scientists had also prepared a batch of jam using 0.5% Pectin Y. Based on the results of the experiment, at a storage time of 3 months, the TMA concentration would most likely have been between:",
+      "choices": [
+        "21 mg/100 g and 26 mg/100 g.",
+        "26 mg/100 g and 28 mg/100 g.",
+        "28 mg/100 g and 32 mg/100 g.",
+        "32 mg/100 g and 34 mg/100 g."
+      ],
+      "answer": "C",
+      "accept": [],
+      "steps": [
+        "Find the section for Pectin Y in Table 1 and locate the column for a storage time of 3 months.",
+        "Notice that a concentration of 0.5% lies between the tested concentrations of 0.3% and 0.7%.",
+        "Read the TMA concentrations for Pectin Y at 3 months for those two rows: 28 mg/100 g at 0.3% and 32 mg/100 g at 0.7%.",
+        "Since TMA concentration increases as pectin concentration increases, the value for 0.5% Pectin Y at 3 months would fall between 28 mg/100 g and 32 mg/100 g, which is choice C."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "These are the TMA concentrations for 0.3% and 0.7% Pectin Y at 6 months rather than 3 months."
+        },
+        {
+          "choice": "B",
+          "reason": "These are the TMA concentrations for 0.7% and 1.0% Pectin Y at 6 months, using both the wrong concentrations and the wrong storage time."
+        },
+        {
+          "choice": "D",
+          "reason": "These are the 3-month TMA concentrations for 0.7% and 1.0% Pectin Y, which would correspond to a pectin concentration between 0.7% and 1.0% rather than 0.5%."
+        }
+      ],
+      "commonMistake": "Looking at the 6-month column instead of the 3-month column when reading the bounding values for 0.3% and 0.7% Pectin Y.",
+      "figure": {
+        "needed": true,
+        "svg": "<svg viewBox='0 0 540 350' xmlns='http://www.w3.org/2000/svg' font-family='serif' font-size='13' fill='#000000'><rect width='540' height='350' fill='#ffffff'/><rect x='10' y='10' width='520' height='330' fill='none' stroke='#000000' stroke-width='1.2'/><line x1='10' y1='40' x2='530' y2='40' stroke='#000000' stroke-width='1'/><line x1='185' y1='84' x2='530' y2='84' stroke='#000000' stroke-width='1'/><line x1='10' y1='115' x2='530' y2='115' stroke='#000000' stroke-width='1'/><line x1='70' y1='140' x2='530' y2='140' stroke='#000000' stroke-width='0.8'/><line x1='70' y1='165' x2='530' y2='165' stroke='#000000' stroke-width='0.8'/><line x1='10' y1='190' x2='530' y2='190' stroke='#000000' stroke-width='1'/><line x1='70' y1='215' x2='530' y2='215' stroke='#000000' stroke-width='0.8'/><line x1='70' y1='240' x2='530' y2='240' stroke='#000000' stroke-width='0.8'/><line x1='10' y1='265' x2='530' y2='265' stroke='#000000' stroke-width='1'/><line x1='70' y1='290' x2='530' y2='290' stroke='#000000' stroke-width='0.8'/><line x1='70' y1='315' x2='530' y2='315' stroke='#000000' stroke-width='0.8'/><line x1='70' y1='40' x2='70' y2='340' stroke='#000000' stroke-width='1'/><line x1='185' y1='40' x2='185' y2='340' stroke='#000000' stroke-width='1'/><line x1='265' y1='84' x2='265' y2='340' stroke='#000000' stroke-width='1'/><line x1='355' y1='84' x2='355' y2='340' stroke='#000000' stroke-width='1'/><line x1='445' y1='84' x2='445' y2='340' stroke='#000000' stroke-width='1'/><text x='270' y='30' text-anchor='middle' font-size='14'>Table 1</text><text x='40' y='74' text-anchor='middle'>Pectin</text><text x='40' y='90' text-anchor='middle'>type</text><text x='127.5' y='66' text-anchor='middle'>Pectin</text><text x='127.5' y='82' text-anchor='middle'>concentration</text><text x='127.5' y='98' text-anchor='middle'>(% by mass)</text><text x='357.5' y='58' text-anchor='middle'>TMA concentration (mg/100 g of jam)</text><text x='357.5' y='74' text-anchor='middle'>at a storage time of:</text><text x='225' y='104' text-anchor='middle'>1 day</text><text x='310' y='104' text-anchor='middle'>1 month</text><text x='400' y='104' text-anchor='middle'>3 months</text><text x='487.5' y='104' text-anchor='middle'>6 months</text><text x='24' y='157'>X</text><text x='82' y='132'>0.3</text><text x='200' y='132'>32</text><text x='280' y='132'>27</text><text x='370' y='132'>24</text><text x='460' y='132'>17</text><text x='82' y='157'>0.7</text><text x='200' y='157'>34</text><text x='280' y='157'>31</text><text x='370' y='157'>27</text><text x='460' y='157'>20</text><text x='82' y='182'>1.0</text><text x='200' y='182'>37</text><text x='280' y='182'>34</text><text x='370' y='182'>30</text><text x='460' y='182'>22</text><text x='24' y='232'>Y</text><text x='82' y='207'>0.3</text><text x='200' y='207'>36</text><text x='280' y='207'>31</text><text x='370' y='207'>28</text><text x='460' y='207'>21</text><text x='82' y='232'>0.7</text><text x='200' y='232'>39</text><text x='280' y='232'>37</text><text x='370' y='232'>32</text><text x='460' y='232'>26</text><text x='82' y='257'>1.0</text><text x='200' y='257'>41</text><text x='280' y='257'>39</text><text x='370' y='257'>34</text><text x='460' y='257'>28</text><text x='24' y='307'>Z</text><text x='82' y='282'>0.3</text><text x='200' y='282'>23</text><text x='280' y='282'>19</text><text x='370' y='282'>15</text><text x='460' y='282'>10</text><text x='82' y='307'>0.7</text><text x='200' y='307'>26</text><text x='280' y='307'>22</text><text x='370' y='307'>20</text><text x='460' y='307'>13</text><text x='82' y='332'>1.0</text><text x='200' y='332'>28</text><text x='280' y='332'>25</text><text x='370' y='332'>20</text><text x='460' y='332'>15</text></svg>",
+        "page": 11,
+        "box": [
+          0.068,
+          0.502,
+          0.548,
+          0.797
+        ]
+      }
+    },
+    {
+      "id": "32",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Scientific Investigation",
+      "skill": "Distinguish independent and dependent variables",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "Scientists conducted an experiment to study how different types and concentrations of pectin affect the breakdown of total monomeric anthocyanins (TMA) in blackberry jam during 6 months of storage. The scientists made 9 batches of blackberry jam, each using 1 of 3 types of pectin (Pectin X, Y, or Z) at 1 of 3 concentrations (0.3%, 0.7%, or 1.0% by mass). All jars were placed in a dark storage area maintained at \\(20^\\circ\\text{C}\\). Jars from each batch were selected after storage times of 1 day, 1 month, 3 months, and 6 months, and their contents were analyzed for TMA concentration. The results are shown in Table 1. Which of the following variables was not an independent variable in the experiment?",
+      "choices": [
+        "Pectin concentration",
+        "Storage time",
+        "TMA concentration",
+        "Type of pectin"
+      ],
+      "answer": "C",
+      "accept": [],
+      "steps": [
+        "Recall that an independent variable is a factor deliberately varied by the scientists, whereas a dependent variable is the measured outcome.",
+        "Identify the variables the scientists intentionally changed across batches and measurements: type of pectin (X, Y, or Z), pectin concentration (0.3%, 0.7%, or 1.0%), and storage time (1 day, 1 month, 3 months, and 6 months).",
+        "Identify the outcome measured in response to those changes: TMA concentration.",
+        "Because TMA concentration was the dependent variable rather than an independent variable, the correct answer is C."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "Pectin concentration was deliberately varied at 0.3%, 0.7%, and 1.0% by mass, making it an independent variable."
+        },
+        {
+          "choice": "B",
+          "reason": "Storage time was intentionally set at 1 day, 1 month, 3 months, and 6 months, making it an independent variable."
+        },
+        {
+          "choice": "D",
+          "reason": "Type of pectin was deliberately varied among Pectin X, Y, and Z, making it an independent variable."
+        }
+      ],
+      "commonMistake": "Confusing independent variables (the conditions chosen and set by the experimenter) with the dependent variable (the measured result, TMA concentration), or overlooking the word 'not' in the question.",
+      "figure": {
+        "needed": true,
+        "svg": "<svg viewBox='0 0 540 350' xmlns='http://www.w3.org/2000/svg' font-family='serif' font-size='13' fill='#000000'><rect width='540' height='350' fill='#ffffff'/><rect x='10' y='10' width='520' height='330' fill='none' stroke='#000000' stroke-width='1.2'/><line x1='10' y1='40' x2='530' y2='40' stroke='#000000' stroke-width='1'/><line x1='185' y1='84' x2='530' y2='84' stroke='#000000' stroke-width='1'/><line x1='10' y1='115' x2='530' y2='115' stroke='#000000' stroke-width='1'/><line x1='70' y1='140' x2='530' y2='140' stroke='#000000' stroke-width='0.8'/><line x1='70' y1='165' x2='530' y2='165' stroke='#000000' stroke-width='0.8'/><line x1='10' y1='190' x2='530' y2='190' stroke='#000000' stroke-width='1'/><line x1='70' y1='215' x2='530' y2='215' stroke='#000000' stroke-width='0.8'/><line x1='70' y1='240' x2='530' y2='240' stroke='#000000' stroke-width='0.8'/><line x1='10' y1='265' x2='530' y2='265' stroke='#000000' stroke-width='1'/><line x1='70' y1='290' x2='530' y2='290' stroke='#000000' stroke-width='0.8'/><line x1='70' y1='315' x2='530' y2='315' stroke='#000000' stroke-width='0.8'/><line x1='70' y1='40' x2='70' y2='340' stroke='#000000' stroke-width='1'/><line x1='185' y1='40' x2='185' y2='340' stroke='#000000' stroke-width='1'/><line x1='265' y1='84' x2='265' y2='340' stroke='#000000' stroke-width='1'/><line x1='355' y1='84' x2='355' y2='340' stroke='#000000' stroke-width='1'/><line x1='445' y1='84' x2='445' y2='340' stroke='#000000' stroke-width='1'/><text x='270' y='30' text-anchor='middle' font-size='14'>Table 1</text><text x='40' y='74' text-anchor='middle'>Pectin</text><text x='40' y='90' text-anchor='middle'>type</text><text x='127.5' y='66' text-anchor='middle'>Pectin</text><text x='127.5' y='82' text-anchor='middle'>concentration</text><text x='127.5' y='98' text-anchor='middle'>(% by mass)</text><text x='357.5' y='58' text-anchor='middle'>TMA concentration (mg/100 g of jam)</text><text x='357.5' y='74' text-anchor='middle'>at a storage time of:</text><text x='225' y='104' text-anchor='middle'>1 day</text><text x='310' y='104' text-anchor='middle'>1 month</text><text x='400' y='104' text-anchor='middle'>3 months</text><text x='487.5' y='104' text-anchor='middle'>6 months</text><text x='24' y='157'>X</text><text x='82' y='132'>0.3</text><text x='200' y='132'>32</text><text x='280' y='132'>27</text><text x='370' y='132'>24</text><text x='460' y='132'>17</text><text x='82' y='157'>0.7</text><text x='200' y='157'>34</text><text x='280' y='157'>31</text><text x='370' y='157'>27</text><text x='460' y='157'>20</text><text x='82' y='182'>1.0</text><text x='200' y='182'>37</text><text x='280' y='182'>34</text><text x='370' y='182'>30</text><text x='460' y='182'>22</text><text x='24' y='232'>Y</text><text x='82' y='207'>0.3</text><text x='200' y='207'>36</text><text x='280' y='207'>31</text><text x='370' y='207'>28</text><text x='460' y='207'>21</text><text x='82' y='232'>0.7</text><text x='200' y='232'>39</text><text x='280' y='232'>37</text><text x='370' y='232'>32</text><text x='460' y='232'>26</text><text x='82' y='257'>1.0</text><text x='200' y='257'>41</text><text x='280' y='257'>39</text><text x='370' y='257'>34</text><text x='460' y='257'>28</text><text x='24' y='307'>Z</text><text x='82' y='282'>0.3</text><text x='200' y='282'>23</text><text x='280' y='282'>19</text><text x='370' y='282'>15</text><text x='460' y='282'>10</text><text x='82' y='307'>0.7</text><text x='200' y='307'>26</text><text x='280' y='307'>22</text><text x='370' y='307'>20</text><text x='460' y='307'>13</text><text x='82' y='332'>1.0</text><text x='200' y='332'>28</text><text x='280' y='332'>25</text><text x='370' y='332'>20</text><text x='460' y='332'>15</text></svg>",
+        "page": 11,
+        "box": [
+          0.068,
+          0.502,
+          0.548,
+          0.797
+        ]
+      }
+    },
+    {
+      "id": "33",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Evaluation of Models, Inferences, and Experimental Results",
+      "skill": "Predict outcome under modified conditions",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "Antioxidants are substances that can protect against cellular damage. Over time, antioxidants break down. Antioxidants break down faster when exposed to light or added heat. Blackberries are a good source of antioxidants such as total monomeric anthocyanins (TMA). In an experiment studying blackberry jam made with different types and concentrations of pectin, all jars were placed in a dark storage area maintained at \\(20^\\circ\\text{C}\\) and analyzed for TMA concentration after 1 day, 1 month, 3 months, and 6 months (Table 1). Suppose that the experiment had been repeated, except that the jars had been stored at \\(30^\\circ\\text{C}\\). Would the TMA concentrations in this new experiment more likely have been less than or greater than the corresponding TMA concentrations listed in Table 1? The TMA concentrations in the new experiment would most likely have been:",
+      "choices": [
+        "less, because more TMA would have broken down at the higher temperature.",
+        "less, because more TMA would have broken down at the lower temperature.",
+        "greater, because less TMA would have broken down at the higher temperature.",
+        "greater, because less TMA would have broken down at the lower temperature."
+      ],
+      "answer": "A",
+      "accept": [],
+      "steps": [
+        "Compare the new storage temperature to the original storage temperature: \\(30^\\circ\\text{C}\\) is higher than \\(20^\\circ\\text{C}\\).",
+        "Check the passage for how heat affects TMA: the introduction states that antioxidants (such as TMA) break down faster when exposed to added heat.",
+        "Apply this relationship to the new experiment: because \\(30^\\circ\\text{C}\\) is a higher temperature, more TMA would break down during storage.",
+        "Since more TMA breaks down, less TMA remains in the jam, so the TMA concentrations would be less than those in Table 1. The correct answer is A."
+      ],
+      "whyWrong": [
+        {
+          "choice": "B",
+          "reason": "This incorrectly describes \\(30^\\circ\\text{C}\\) as a lower temperature than the original \\(20^\\circ\\text{C}\\)."
+        },
+        {
+          "choice": "C",
+          "reason": "Added heat speeds up the breakdown of antioxidants, so a higher temperature causes more TMA to break down, not less."
+        },
+        {
+          "choice": "D",
+          "reason": "This gets both facts backward: \\(30^\\circ\\text{C}\\) is higher than \\(20^\\circ\\text{C}\\), and higher temperatures increase TMA breakdown."
+        }
+      ],
+      "commonMistake": "Forgetting to check the original storage temperature (\\(20^\\circ\\text{C}\\)) in the passage or overlooking the opening sentence stating that added heat causes antioxidants to break down faster.",
+      "figure": {
+        "needed": true,
+        "svg": "<svg viewBox='0 0 540 350' xmlns='http://www.w3.org/2000/svg' font-family='serif' font-size='13' fill='#000000'><rect width='540' height='350' fill='#ffffff'/><rect x='10' y='10' width='520' height='330' fill='none' stroke='#000000' stroke-width='1.2'/><line x1='10' y1='40' x2='530' y2='40' stroke='#000000' stroke-width='1'/><line x1='185' y1='84' x2='530' y2='84' stroke='#000000' stroke-width='1'/><line x1='10' y1='115' x2='530' y2='115' stroke='#000000' stroke-width='1'/><line x1='70' y1='140' x2='530' y2='140' stroke='#000000' stroke-width='0.8'/><line x1='70' y1='165' x2='530' y2='165' stroke='#000000' stroke-width='0.8'/><line x1='10' y1='190' x2='530' y2='190' stroke='#000000' stroke-width='1'/><line x1='70' y1='215' x2='530' y2='215' stroke='#000000' stroke-width='0.8'/><line x1='70' y1='240' x2='530' y2='240' stroke='#000000' stroke-width='0.8'/><line x1='10' y1='265' x2='530' y2='265' stroke='#000000' stroke-width='1'/><line x1='70' y1='290' x2='530' y2='290' stroke='#000000' stroke-width='0.8'/><line x1='70' y1='315' x2='530' y2='315' stroke='#000000' stroke-width='0.8'/><line x1='70' y1='40' x2='70' y2='340' stroke='#000000' stroke-width='1'/><line x1='185' y1='40' x2='185' y2='340' stroke='#000000' stroke-width='1'/><line x1='265' y1='84' x2='265' y2='340' stroke='#000000' stroke-width='1'/><line x1='355' y1='84' x2='355' y2='340' stroke='#000000' stroke-width='1'/><line x1='445' y1='84' x2='445' y2='340' stroke='#000000' stroke-width='1'/><text x='270' y='30' text-anchor='middle' font-size='14'>Table 1</text><text x='40' y='74' text-anchor='middle'>Pectin</text><text x='40' y='90' text-anchor='middle'>type</text><text x='127.5' y='66' text-anchor='middle'>Pectin</text><text x='127.5' y='82' text-anchor='middle'>concentration</text><text x='127.5' y='98' text-anchor='middle'>(% by mass)</text><text x='357.5' y='58' text-anchor='middle'>TMA concentration (mg/100 g of jam)</text><text x='357.5' y='74' text-anchor='middle'>at a storage time of:</text><text x='225' y='104' text-anchor='middle'>1 day</text><text x='310' y='104' text-anchor='middle'>1 month</text><text x='400' y='104' text-anchor='middle'>3 months</text><text x='487.5' y='104' text-anchor='middle'>6 months</text><text x='24' y='157'>X</text><text x='82' y='132'>0.3</text><text x='200' y='132'>32</text><text x='280' y='132'>27</text><text x='370' y='132'>24</text><text x='460' y='132'>17</text><text x='82' y='157'>0.7</text><text x='200' y='157'>34</text><text x='280' y='157'>31</text><text x='370' y='157'>27</text><text x='460' y='157'>20</text><text x='82' y='182'>1.0</text><text x='200' y='182'>37</text><text x='280' y='182'>34</text><text x='370' y='182'>30</text><text x='460' y='182'>22</text><text x='24' y='232'>Y</text><text x='82' y='207'>0.3</text><text x='200' y='207'>36</text><text x='280' y='207'>31</text><text x='370' y='207'>28</text><text x='460' y='207'>21</text><text x='82' y='232'>0.7</text><text x='200' y='232'>39</text><text x='280' y='232'>37</text><text x='370' y='232'>32</text><text x='460' y='232'>26</text><text x='82' y='257'>1.0</text><text x='200' y='257'>41</text><text x='280' y='257'>39</text><text x='370' y='257'>34</text><text x='460' y='257'>28</text><text x='24' y='307'>Z</text><text x='82' y='282'>0.3</text><text x='200' y='282'>23</text><text x='280' y='282'>19</text><text x='370' y='282'>15</text><text x='460' y='282'>10</text><text x='82' y='307'>0.7</text><text x='200' y='307'>26</text><text x='280' y='307'>22</text><text x='370' y='307'>20</text><text x='460' y='307'>13</text><text x='82' y='332'>1.0</text><text x='200' y='332'>28</text><text x='280' y='332'>25</text><text x='370' y='332'>20</text><text x='460' y='332'>15</text></svg>",
+        "page": 11,
+        "box": [
+          0.068,
+          0.502,
+          0.548,
+          0.797
+        ]
+      }
+    },
+    {
+      "id": "34",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Interpretation of Data",
+      "skill": "Calculate mass using a concentration ratio",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "In an experiment studying the breakdown of total monomeric anthocyanins (TMA) in blackberry jam, the scientists obtained fresh blackberries and determined that the concentration of TMA was 200 mg TMA per 100 g of blackberries. They made 9 batches of blackberry jam, portioned each batch into jars, and submerged the capped jars in boiling water for 10 min. Assume that, in the recipe the scientists used, 100 g of jam was produced for every 70 g of blackberries. If no TMA broke down as the jam was prepared, what mass of TMA would have been found in 100 g of jam before the jars were placed in boiling water?",
+      "choices": [
+        "70 mg",
+        "140 mg",
+        "200 mg",
+        "280 mg"
+      ],
+      "answer": "B",
+      "accept": [],
+      "steps": [
+        "Find the TMA concentration of the fresh blackberries from the passage: \\(200\\text{ mg TMA per }100\\text{ g of blackberries}\\), which equals \\(\\frac{200\\text{ mg}}{100\\text{ g}} = 2\\text{ mg TMA per g of blackberries}\\).",
+        "Note that 100 g of jam is made from 70 g of blackberries, and no TMA broke down during preparation.",
+        "Multiply the mass of blackberries by the TMA concentration: \\(70\\text{ g} \\times 2\\text{ mg/g} = 140\\text{ mg}\\).",
+        "Therefore, 100 g of jam would contain 140 mg of TMA, which is choice B."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "This uses the 70 g mass of blackberries directly as the mass of TMA in milligrams, forgetting that each gram of blackberries contains 2 mg of TMA, not 1 mg."
+        },
+        {
+          "choice": "C",
+          "reason": "This is the amount of TMA in 100 g of fresh blackberries rather than the 70 g of blackberries used to make 100 g of jam."
+        },
+        {
+          "choice": "D",
+          "reason": "This results from doubling 140 mg unnecessarily or setting up the ratio upside down (multiplying 200 by \\(\\frac{100}{70} \\approx 1.43\\))."
+        }
+      ],
+      "commonMistake": "Assuming 100 g of jam contains 100 g of blackberries and picking 200 mg without scaling by the 70 g of blackberries actually used in the recipe.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "35",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Scientific Investigation",
+      "skill": "Calculate total samples in experimental setup",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "Scientists conducted an experiment to study how different types and concentrations of pectin affect the breakdown of total monomeric anthocyanins (TMA) in blackberry jam during 6 months of storage. The scientists made 9 batches of blackberry jam. Each batch used 1 of 3 types of pectin (Pectin X, Y, or Z) at 1 of 3 concentrations (0.3%, 0.7%, or 1.0% by mass). For each batch, 6 identical transparent jars were obtained. Each batch was equally portioned into its 6 jars, which were then capped and submerged in boiling water for 10 min. All jars were then placed in a dark storage area maintained at \\(20^\\circ\\text{C}\\). Jars from each batch were selected after storage times of 1 day, 1 month, 3 months, and 6 months, analyzed for TMA concentration, and discarded. A total of how many jars were prepared in the experiment?",
+      "choices": [
+        "12",
+        "36",
+        "48",
+        "54"
+      ],
+      "answer": "D",
+      "accept": [],
+      "steps": [
+        "Identify the total number of batches prepared from the experiment description: the scientists made 9 batches of blackberry jam (3 pectin types \\(\\times\\) 3 concentrations).",
+        "Identify how many jars were prepared for each batch: the passage states that for each batch, 6 identical transparent jars were obtained and filled.",
+        "Multiply the number of batches by the number of jars per batch: \\(9 \\times 6 = 54\\).",
+        "Therefore, a total of 54 jars were prepared in the experiment, which is choice D."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "This comes from multiplying the 3 pectin types by the 4 listed storage times (\\(3 \\times 4 = 12\\)), ignoring both the 3 pectin concentrations and the 6 jars prepared per batch."
+        },
+        {
+          "choice": "B",
+          "reason": "This comes from multiplying the 9 batches by the 4 storage times listed (\\(9 \\times 4 = 36\\)), overlooking the explicit statement that 6 jars were prepared for each batch."
+        },
+        {
+          "choice": "C",
+          "reason": "This results from a multiplication error or miscounting the number of batches as 8 instead of 9 (\\(8 \\times 6 = 48\\))."
+        }
+      ],
+      "commonMistake": "Multiplying the 9 batches by the 4 listed storage times to get 36 instead of using the 6 jars per batch stated in the procedure.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "36",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Evaluation of Models, Inferences, and Experimental Results",
+      "skill": "Apply genetics terminology in context",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "A computer simulation was run to study genetic drift (random fluctuations in allele frequencies) over several generations of 8 populations (P1–P8) of amoebas that reproduce asexually. Each amoeba in the initial generation (G0) of each population was homozygous for 1 of the alleles, Allele A or Allele B, of a specific gene. Allele A and Allele B can best be described as:",
+      "choices": [
+        "different versions of the same gene.",
+        "different versions of different genes.",
+        "identical versions of the same gene.",
+        "identical versions of different genes."
+      ],
+      "answer": "A",
+      "accept": [],
+      "steps": [
+        "Read the sentence in the passage that introduces Allele A and Allele B: each amoeba was homozygous for 1 of the alleles, Allele A or Allele B, of 'a specific gene.'",
+        "Note that the phrase 'a specific gene' tells you both alleles belong to the same gene, not different genes.",
+        "Recall that distinct alleles (labeled A and B) represent alternative, different forms of that gene.",
+        "Therefore, Allele A and Allele B are different versions of the same gene, which is choice A."
+      ],
+      "whyWrong": [
+        {
+          "choice": "B",
+          "reason": "The passage explicitly states that Allele A and Allele B are alleles of 'a specific gene,' meaning they belong to the same gene rather than different genes."
+        },
+        {
+          "choice": "C",
+          "reason": "Allele A and Allele B are two distinct alleles, so they are different versions of the gene rather than identical versions."
+        },
+        {
+          "choice": "D",
+          "reason": "Alleles of a specific gene are different versions of the same gene, not identical versions of different genes."
+        }
+      ],
+      "commonMistake": "Confusing the concept of alleles (different versions of one gene) with separate genes altogether.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "37",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Interpretation of Data",
+      "skill": "Predict complementary frequency from a graph",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "A computer simulation was run to study genetic drift over several generations of 8 populations (P1–P8) of amoebas that reproduce asexually. Each amoeba in the initial generation (G0) of each population was homozygous for 1 of the alleles, Allele A or Allele B, of a specific gene. Each of 6 subsequent generations (G1–G6) was produced by randomly choosing half of the amoebas from the previous generation to reproduce. Figure 1 shows the frequency of Allele A in G0–G6 for each of P1–P4. There were 10,000 amoebas in G0 of each of P1–P4. Suppose that another population of amoebas with an initial Allele A frequency of 0.5 and an initial size of 10,000 had been included in the computer simulation. Based on Figure 1, the frequency of Allele B in G2 for that population would most likely have been closest to which of the following?",
+      "choices": [
+        "0.0",
+        "0.5",
+        "0.8",
+        "1.0"
+      ],
+      "answer": "B",
+      "accept": [],
+      "steps": [
+        "Notice that the new population has an initial size of 10,000 and an initial Allele A frequency of 0.5, matching the conditions of populations P1–P4 in Figure 1.",
+        "Look at Figure 1 at generation G2: for all four populations (P1–P4), the frequency of Allele A remains very close to 0.5 (between about 0.48 and 0.51).",
+        "Because Allele A and Allele B are the only two alleles for this gene, their frequencies must add up to 1.0: \\(\\text{frequency of Allele B} = 1.0 - \\text{frequency of Allele A}\\).",
+        "Substitute the G2 Allele A frequency of about 0.5: \\(1.0 - 0.5 = 0.5\\). Therefore, the frequency of Allele B in G2 would most likely be closest to 0.5, which is choice B."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "An Allele B frequency of 0.0 would require the Allele A frequency to reach 1.0, which does not happen in any of the large populations in Figure 1."
+        },
+        {
+          "choice": "C",
+          "reason": "An Allele B frequency of 0.8 would require the Allele A frequency to drop to 0.2, far outside the narrow range around 0.5 seen in Figure 1."
+        },
+        {
+          "choice": "D",
+          "reason": "An Allele B frequency of 1.0 would require Allele A to disappear completely (frequency 0.0), which does not occur in Figure 1."
+        }
+      ],
+      "commonMistake": "Assuming the frequency of Allele B cannot be found from a graph of Allele A, or forgetting that \\(\\text{frequency of Allele A} + \\text{frequency of Allele B} = 1.0\\).",
+      "figure": {
+        "needed": true,
+        "svg": "<svg viewBox='0 0 360 390' xmlns='http://www.w3.org/2000/svg' font-family='serif' font-size='12' fill='#000000'><rect width='360' height='390' fill='#ffffff'/><text x='18' y='22' font-size='13'>Figure 1</text><rect x='235' y='28' width='85' height='82' fill='#ffffff' stroke='#000000' stroke-width='1'/><text x='277.5' y='43' text-anchor='middle' font-style='italic'>Key</text><line x1='245' y1='56' x2='280' y2='56' stroke='#000000' stroke-width='1.3'/><circle cx='262.5' cy='56' r='3' fill='#000000'/><text x='287' y='60'>P1</text><line x1='245' y1='71' x2='280' y2='71' stroke='#000000' stroke-width='1.3' stroke-dasharray='5,3'/><rect x='259.5' y='68' width='6' height='6' fill='#ffffff' stroke='#000000' stroke-width='1'/><text x='287' y='75'>P2</text><line x1='245' y1='86' x2='280' y2='86' stroke='#000000' stroke-width='1.3'/><circle cx='262.5' cy='86' r='3' fill='#ffffff' stroke='#000000' stroke-width='1'/><text x='287' y='90'>P3</text><line x1='245' y1='101' x2='280' y2='101' stroke='#000000' stroke-width='1.3' stroke-dasharray='2.5,2'/><rect x='259.5' y='98' width='6' height='6' fill='#000000'/><text x='287' y='105'>P4</text><rect x='80' y='120' width='240' height='220' fill='none' stroke='#000000' stroke-width='1.1'/><line x1='80' y1='142' x2='320' y2='142' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='164' x2='320' y2='164' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='186' x2='320' y2='186' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='208' x2='320' y2='208' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='230' x2='320' y2='230' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='252' x2='320' y2='252' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='274' x2='320' y2='274' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='296' x2='320' y2='296' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='318' x2='320' y2='318' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='74' y1='120' x2='80' y2='120' stroke='#000000' stroke-width='1'/><line x1='74' y1='142' x2='80' y2='142' stroke='#000000' stroke-width='1'/><line x1='74' y1='164' x2='80' y2='164' stroke='#000000' stroke-width='1'/><line x1='74' y1='186' x2='80' y2='186' stroke='#000000' stroke-width='1'/><line x1='74' y1='208' x2='80' y2='208' stroke='#000000' stroke-width='1'/><line x1='74' y1='230' x2='80' y2='230' stroke='#000000' stroke-width='1'/><line x1='74' y1='252' x2='80' y2='252' stroke='#000000' stroke-width='1'/><line x1='74' y1='274' x2='80' y2='274' stroke='#000000' stroke-width='1'/><line x1='74' y1='296' x2='80' y2='296' stroke='#000000' stroke-width='1'/><line x1='74' y1='318' x2='80' y2='318' stroke='#000000' stroke-width='1'/><line x1='74' y1='340' x2='80' y2='340' stroke='#000000' stroke-width='1'/><text x='70' y='124' text-anchor='end'>1.0</text><text x='70' y='146' text-anchor='end'>0.9</text><text x='70' y='168' text-anchor='end'>0.8</text><text x='70' y='190' text-anchor='end'>0.7</text><text x='70' y='212' text-anchor='end'>0.6</text><text x='70' y='234' text-anchor='end'>0.5</text><text x='70' y='256' text-anchor='end'>0.4</text><text x='70' y='278' text-anchor='end'>0.3</text><text x='70' y='300' text-anchor='end'>0.2</text><text x='70' y='322' text-anchor='end'>0.1</text><text x='70' y='344' text-anchor='end'>0.0</text><line x1='80' y1='340' x2='80' y2='346' stroke='#000000' stroke-width='1'/><line x1='120' y1='340' x2='120' y2='346' stroke='#000000' stroke-width='1'/><line x1='160' y1='340' x2='160' y2='346' stroke='#000000' stroke-width='1'/><line x1='200' y1='340' x2='200' y2='346' stroke='#000000' stroke-width='1'/><line x1='240' y1='340' x2='240' y2='346' stroke='#000000' stroke-width='1'/><line x1='280' y1='340' x2='280' y2='346' stroke='#000000' stroke-width='1'/><line x1='320' y1='340' x2='320' y2='346' stroke='#000000' stroke-width='1'/><text x='80' y='359' text-anchor='middle'>0</text><text x='120' y='359' text-anchor='middle'>1</text><text x='160' y='359' text-anchor='middle'>2</text><text x='200' y='359' text-anchor='middle'>3</text><text x='240' y='359' text-anchor='middle'>4</text><text x='280' y='359' text-anchor='middle'>5</text><text x='320' y='359' text-anchor='middle'>6</text><text x='200' y='378' text-anchor='middle' font-size='13'>G</text><text x='28' y='230' text-anchor='middle' font-size='13' transform='rotate(-90 28 230)'>frequency of Allele A</text><polyline points='80,230 120,241 160,234.4 200,236.6 240,238.8 280,230 320,225.6' fill='none' stroke='#000000' stroke-width='1.3'/><polyline points='80,230 120,230 160,227.8 200,234.4 240,234.4 280,230 320,230' fill='none' stroke='#000000' stroke-width='1.3' stroke-dasharray='5,3'/><polyline points='80,230 120,234.4 160,227.8 200,230 240,232.2 280,232.2 320,234.4' fill='none' stroke='#000000' stroke-width='1.3'/><polyline points='80,230 120,236.6 160,227.8 200,223.4 240,223.4 280,221.2 320,219' fill='none' stroke='#000000' stroke-width='1.3' stroke-dasharray='2.5,2'/><circle cx='80' cy='230' r='3' fill='#000000'/><circle cx='120' cy='241' r='3' fill='#000000'/><circle cx='160' cy='234.4' r='3' fill='#000000'/><circle cx='200' cy='236.6' r='3' fill='#000000'/><circle cx='240' cy='238.8' r='3' fill='#000000'/><circle cx='280' cy='230' r='3' fill='#000000'/><circle cx='320' cy='225.6' r='3' fill='#000000'/><rect x='77' y='227' width='6' height='6' fill='#ffffff' stroke='#000000' stroke-width='1'/><rect x='117' y='227' width='6' height='6' fill='#ffffff' stroke='#000000' stroke-width='1'/><rect x='157' y='224.8' width='6' height='6' fill='#ffffff' stroke='#000000' stroke-width='1'/><rect x='197' y='231.4' width='6' height='6' fill='#ffffff' stroke='#000000' stroke-width='1'/><rect x='237' y='231.4' width='6' height='6' fill='#ffffff' stroke='#000000' stroke-width='1'/><rect x='277' y='227' width='6' height='6' fill='#ffffff' stroke='#000000' stroke-width='1'/><rect x='317' y='227' width='6' height='6' fill='#ffffff' stroke='#000000' stroke-width='1'/><circle cx='80' cy='230' r='3' fill='#ffffff' stroke='#000000' stroke-width='1'/><circle cx='120' cy='234.4' r='3' fill='#ffffff' stroke='#000000' stroke-width='1'/><circle cx='160' cy='227.8' r='3' fill='#ffffff' stroke='#000000' stroke-width='1'/><circle cx='200' cy='230' r='3' fill='#ffffff' stroke='#000000' stroke-width='1'/><circle cx='240' cy='232.2' r='3' fill='#ffffff' stroke='#000000' stroke-width='1'/><circle cx='280' cy='232.2' r='3' fill='#ffffff' stroke='#000000' stroke-width='1'/><circle cx='320' cy='234.4' r='3' fill='#ffffff' stroke='#000000' stroke-width='1'/><rect x='117' y='233.6' width='6' height='6' fill='#000000'/><rect x='157' y='224.8' width='6' height='6' fill='#000000'/><rect x='197' y='220.4' width='6' height='6' fill='#000000'/><rect x='237' y='220.4' width='6' height='6' fill='#000000'/><rect x='277' y='218.2' width='6' height='6' fill='#000000'/><rect x='317' y='216' width='6' height='6' fill='#000000'/></svg>",
+        "page": 13,
+        "box": [
+          0.065,
+          0.305,
+          0.425,
+          0.695
+        ]
+      }
+    },
+    {
+      "id": "38",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Interpretation of Data",
+      "skill": "Interpret complementary allele frequencies on a graph",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "A computer simulation was run to study genetic drift over several generations of 8 populations (P1–P8) of amoebas that reproduce asexually. Each amoeba in the initial generation (G0) of each population was homozygous for 1 of the alleles, Allele A or Allele B, of a specific gene. Figure 2 shows the frequency of Allele A in G0–G6 for each of P5–P8, where there were 12 amoebas in G0 of each population. According to Figure 2, Allele B was absent from which of P5–P8 in G2?",
+      "choices": [
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "answer": "A",
+      "accept": [],
+      "steps": [
+        "Translate 'Allele B was absent' into an Allele A frequency: since Allele A and Allele B are the only two alleles, an Allele B frequency of 0.0 means the frequency of Allele A must be \\(1.0 - 0.0 = 1.0\\).",
+        "Locate \\(\\text{G} = 2\\) along the horizontal axis of Figure 2 and read the vertical values for all four populations.",
+        "Find that P5 (solid line with filled triangles) has an Allele A frequency of 1.0 at G2, while P6 and P7 are near 0.67 and P8 is near 0.18.",
+        "Because only P5 has an Allele A frequency of 1.0 at G2, Allele B was absent from P5, which is choice A."
+      ],
+      "whyWrong": [
+        {
+          "choice": "B",
+          "reason": "In G2, P6 has an Allele A frequency of about 0.67, meaning Allele B is still present at a frequency of about 0.33."
+        },
+        {
+          "choice": "C",
+          "reason": "In G2, P7 also has an Allele A frequency of about 0.67, so Allele B is still present at a frequency of about 0.33."
+        },
+        {
+          "choice": "D",
+          "reason": "P8 has the lowest Allele A frequency in G2 (about 0.18), meaning Allele B is actually the most abundant allele there (about 0.82), not absent."
+        }
+      ],
+      "commonMistake": "Looking for a population with a plotted value of 0.0 (which means Allele A is absent) instead of 1.0 (which means Allele B is absent).",
+      "figure": {
+        "needed": true,
+        "svg": "<svg viewBox='0 0 360 390' xmlns='http://www.w3.org/2000/svg' font-family='serif' font-size='12' fill='#000000'><rect width='360' height='390' fill='#ffffff'/><text x='18' y='22' font-size='13'>Figure 2</text><rect x='235' y='28' width='85' height='82' fill='#ffffff' stroke='#000000' stroke-width='1'/><text x='277.5' y='43' text-anchor='middle' font-style='italic'>Key</text><line x1='245' y1='56' x2='280' y2='56' stroke='#000000' stroke-width='1.3'/><polygon transform='translate(262.5,56)' points='0,-3.8 3.6,3 -3.6,3' fill='#000000'/><text x='287' y='60'>P5</text><line x1='245' y1='71' x2='280' y2='71' stroke='#000000' stroke-width='1.3' stroke-dasharray='2,2'/><polygon transform='translate(262.5,71)' points='0,-4.5 1.1,-1.5 4.3,-1.4 1.8,0.6 2.6,3.6 0,1.9 -2.6,3.6 -1.8,0.6 -4.3,-1.4 -1.1,-1.5' fill='#ffffff' stroke='#000000' stroke-width='0.9'/><text x='287' y='75'>P6</text><line x1='245' y1='86' x2='280' y2='86' stroke='#000000' stroke-width='1.3'/><polygon transform='translate(262.5,86)' points='0,-3.8 3.6,3 -3.6,3' fill='#ffffff' stroke='#000000' stroke-width='1'/><text x='287' y='90'>P7</text><line x1='245' y1='101' x2='280' y2='101' stroke='#000000' stroke-width='1.3' stroke-dasharray='2,2'/><polygon transform='translate(262.5,101)' points='0,-4.5 1.1,-1.5 4.3,-1.4 1.8,0.6 2.6,3.6 0,1.9 -2.6,3.6 -1.8,0.6 -4.3,-1.4 -1.1,-1.5' fill='#000000'/><text x='287' y='105'>P8</text><rect x='80' y='120' width='240' height='220' fill='none' stroke='#000000' stroke-width='1.1'/><line x1='80' y1='142' x2='320' y2='142' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='164' x2='320' y2='164' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='186' x2='320' y2='186' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='208' x2='320' y2='208' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='230' x2='320' y2='230' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='252' x2='320' y2='252' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='274' x2='320' y2='274' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='296' x2='320' y2='296' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='318' x2='320' y2='318' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='74' y1='120' x2='80' y2='120' stroke='#000000' stroke-width='1'/><line x1='74' y1='142' x2='80' y2='142' stroke='#000000' stroke-width='1'/><line x1='74' y1='164' x2='80' y2='164' stroke='#000000' stroke-width='1'/><line x1='74' y1='186' x2='80' y2='186' stroke='#000000' stroke-width='1'/><line x1='74' y1='208' x2='80' y2='208' stroke='#000000' stroke-width='1'/><line x1='74' y1='230' x2='80' y2='230' stroke='#000000' stroke-width='1'/><line x1='74' y1='252' x2='80' y2='252' stroke='#000000' stroke-width='1'/><line x1='74' y1='274' x2='80' y2='274' stroke='#000000' stroke-width='1'/><line x1='74' y1='296' x2='80' y2='296' stroke='#000000' stroke-width='1'/><line x1='74' y1='318' x2='80' y2='318' stroke='#000000' stroke-width='1'/><line x1='74' y1='340' x2='80' y2='340' stroke='#000000' stroke-width='1'/><text x='70' y='124' text-anchor='end'>1.0</text><text x='70' y='146' text-anchor='end'>0.9</text><text x='70' y='168' text-anchor='end'>0.8</text><text x='70' y='190' text-anchor='end'>0.7</text><text x='70' y='212' text-anchor='end'>0.6</text><text x='70' y='234' text-anchor='end'>0.5</text><text x='70' y='256' text-anchor='end'>0.4</text><text x='70' y='278' text-anchor='end'>0.3</text><text x='70' y='300' text-anchor='end'>0.2</text><text x='70' y='322' text-anchor='end'>0.1</text><text x='70' y='344' text-anchor='end'>0.0</text><line x1='80' y1='340' x2='80' y2='346' stroke='#000000' stroke-width='1'/><line x1='120' y1='340' x2='120' y2='346' stroke='#000000' stroke-width='1'/><line x1='160' y1='340' x2='160' y2='346' stroke='#000000' stroke-width='1'/><line x1='200' y1='340' x2='200' y2='346' stroke='#000000' stroke-width='1'/><line x1='240' y1='340' x2='240' y2='346' stroke='#000000' stroke-width='1'/><line x1='280' y1='340' x2='280' y2='346' stroke='#000000' stroke-width='1'/><line x1='320' y1='340' x2='320' y2='346' stroke='#000000' stroke-width='1'/><text x='80' y='359' text-anchor='middle'>0</text><text x='120' y='359' text-anchor='middle'>1</text><text x='160' y='359' text-anchor='middle'>2</text><text x='200' y='359' text-anchor='middle'>3</text><text x='240' y='359' text-anchor='middle'>4</text><text x='280' y='359' text-anchor='middle'>5</text><text x='320' y='359' text-anchor='middle'>6</text><text x='200' y='378' text-anchor='middle' font-size='13'>G</text><text x='28' y='230' text-anchor='middle' font-size='13' transform='rotate(-90 28 230)'>frequency of Allele A</text><polyline points='80,230 120,192.6 160,120 200,120 240,120 280,120 320,120' fill='none' stroke='#000000' stroke-width='1.3'/><polyline points='80,230 120,230 160,192.6 200,192.6 240,267.4 280,230 320,230' fill='none' stroke='#000000' stroke-width='1.3' stroke-dasharray='2,2'/><polyline points='80,230 120,157.4 160,192.6 200,230 240,230 280,192.6 320,230' fill='none' stroke='#000000' stroke-width='1.3'/><polyline points='80,230 120,267.4 160,300.4 200,300.4 240,340 280,340 320,340' fill='none' stroke='#000000' stroke-width='1.3' stroke-dasharray='2,2'/><polygon transform='translate(120,192.6)' points='0,-3.8 3.6,3 -3.6,3' fill='#000000'/><polygon transform='translate(160,120)' points='0,-3.8 3.6,3 -3.6,3' fill='#000000'/><polygon transform='translate(200,120)' points='0,-3.8 3.6,3 -3.6,3' fill='#000000'/><polygon transform='translate(240,120)' points='0,-3.8 3.6,3 -3.6,3' fill='#000000'/><polygon transform='translate(280,120)' points='0,-3.8 3.6,3 -3.6,3' fill='#000000'/><polygon transform='translate(320,120)' points='0,-3.8 3.6,3 -3.6,3' fill='#000000'/><polygon transform='translate(80,230)' points='0,-4.5 1.1,-1.5 4.3,-1.4 1.8,0.6 2.6,3.6 0,1.9 -2.6,3.6 -1.8,0.6 -4.3,-1.4 -1.1,-1.5' fill='#ffffff' stroke='#000000' stroke-width='0.9'/><polygon transform='translate(120,230)' points='0,-4.5 1.1,-1.5 4.3,-1.4 1.8,0.6 2.6,3.6 0,1.9 -2.6,3.6 -1.8,0.6 -4.3,-1.4 -1.1,-1.5' fill='#ffffff' stroke='#000000' stroke-width='0.9'/><polygon transform='translate(160,192.6)' points='0,-4.5 1.1,-1.5 4.3,-1.4 1.8,0.6 2.6,3.6 0,1.9 -2.6,3.6 -1.8,0.6 -4.3,-1.4 -1.1,-1.5' fill='#ffffff' stroke='#000000' stroke-width='0.9'/><polygon transform='translate(200,192.6)' points='0,-4.5 1.1,-1.5 4.3,-1.4 1.8,0.6 2.6,3.6 0,1.9 -2.6,3.6 -1.8,0.6 -4.3,-1.4 -1.1,-1.5' fill='#ffffff' stroke='#000000' stroke-width='0.9'/><polygon transform='translate(240,267.4)' points='0,-4.5 1.1,-1.5 4.3,-1.4 1.8,0.6 2.6,3.6 0,1.9 -2.6,3.6 -1.8,0.6 -4.3,-1.4 -1.1,-1.5' fill='#ffffff' stroke='#000000' stroke-width='0.9'/><polygon transform='translate(280,230)' points='0,-4.5 1.1,-1.5 4.3,-1.4 1.8,0.6 2.6,3.6 0,1.9 -2.6,3.6 -1.8,0.6 -4.3,-1.4 -1.1,-1.5' fill='#ffffff' stroke='#000000' stroke-width='0.9'/><polygon transform='translate(320,230)' points='0,-4.5 1.1,-1.5 4.3,-1.4 1.8,0.6 2.6,3.6 0,1.9 -2.6,3.6 -1.8,0.6 -4.3,-1.4 -1.1,-1.5' fill='#ffffff' stroke='#000000' stroke-width='0.9'/><polygon transform='translate(120,157.4)' points='0,-3.8 3.6,3 -3.6,3' fill='#ffffff' stroke='#000000' stroke-width='1'/><polygon transform='translate(200,230)' points='0,-3.8 3.6,3 -3.6,3' fill='#ffffff' stroke='#000000' stroke-width='1'/><polygon transform='translate(240,230)' points='0,-3.8 3.6,3 -3.6,3' fill='#ffffff' stroke='#000000' stroke-width='1'/><polygon transform='translate(280,192.6)' points='0,-3.8 3.6,3 -3.6,3' fill='#ffffff' stroke='#000000' stroke-width='1'/><polygon transform='translate(120,267.4)' points='0,-4.5 1.1,-1.5 4.3,-1.4 1.8,0.6 2.6,3.6 0,1.9 -2.6,3.6 -1.8,0.6 -4.3,-1.4 -1.1,-1.5' fill='#000000'/><polygon transform='translate(160,300.4)' points='0,-4.5 1.1,-1.5 4.3,-1.4 1.8,0.6 2.6,3.6 0,1.9 -2.6,3.6 -1.8,0.6 -4.3,-1.4 -1.1,-1.5' fill='#000000'/><polygon transform='translate(200,300.4)' points='0,-4.5 1.1,-1.5 4.3,-1.4 1.8,0.6 2.6,3.6 0,1.9 -2.6,3.6 -1.8,0.6 -4.3,-1.4 -1.1,-1.5' fill='#000000'/><polygon transform='translate(240,340)' points='0,-4.5 1.1,-1.5 4.3,-1.4 1.8,0.6 2.6,3.6 0,1.9 -2.6,3.6 -1.8,0.6 -4.3,-1.4 -1.1,-1.5' fill='#000000'/><polygon transform='translate(280,340)' points='0,-4.5 1.1,-1.5 4.3,-1.4 1.8,0.6 2.6,3.6 0,1.9 -2.6,3.6 -1.8,0.6 -4.3,-1.4 -1.1,-1.5' fill='#000000'/><polygon transform='translate(320,340)' points='0,-4.5 1.1,-1.5 4.3,-1.4 1.8,0.6 2.6,3.6 0,1.9 -2.6,3.6 -1.8,0.6 -4.3,-1.4 -1.1,-1.5' fill='#000000'/></svg>",
+        "page": 13,
+        "box": [
+          0.515,
+          0.105,
+          0.875,
+          0.495
+        ]
+      }
+    },
+    {
+      "id": "39",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Evaluation of Models, Inferences, and Experimental Results",
+      "skill": "Compare trends across two graphs",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "A computer simulation was run to study genetic drift (random fluctuations in allele frequencies) over several generations of 8 populations (P1–P8) of amoebas that reproduce asexually. Figure 1 shows the frequency of Allele A in G0–G6 for each of P1–P4; Figure 2 shows the same for each of P5–P8. There were 10,000 amoebas in G0 of each of P1–P4; there were 12 amoebas in G0 of each of P5–P8. Based on Figures 1 and 2, is the effect of genetic drift on allele frequency greater in a relatively large population or in a relatively small population?",
+      "choices": [
+        "Relatively large; each of P1–P4 experienced greater fluctuations in the frequency of Allele A than did each of P5–P8.",
+        "Relatively large; each of P5–P8 experienced greater fluctuations in the frequency of Allele A than did each of P1–P4.",
+        "Relatively small; each of P1–P4 experienced greater fluctuations in the frequency of Allele A than did each of P5–P8.",
+        "Relatively small; each of P5–P8 experienced greater fluctuations in the frequency of Allele A than did each of P1–P4."
+      ],
+      "answer": "D",
+      "accept": [],
+      "steps": [
+        "Match each set of populations to its initial size: P1–P4 (Figure 1) are relatively large populations (10,000 amoebas), and P5–P8 (Figure 2) are relatively small populations (12 amoebas).",
+        "Compare the fluctuations in Allele A frequency between the two graphs: in Figure 1 (P1–P4), the frequency stays tightly clustered between about 0.45 and 0.55.",
+        "In Figure 2 (P5–P8), every population swings much more widely, ranging all the way from 0.0 to 1.0.",
+        "Because genetic drift means random fluctuations in allele frequencies and each of P5–P8 experienced greater fluctuations than each of P1–P4, the effect of genetic drift is greater in a relatively small population. The correct answer is D."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "This contradicts the graphs, which clearly show P1–P4 staying nearly flat around 0.5 while P5–P8 fluctuate dramatically."
+        },
+        {
+          "choice": "B",
+          "reason": "Although P5–P8 did experience greater fluctuations, P5–P8 are the relatively small populations (12 amoebas), not the relatively large ones."
+        },
+        {
+          "choice": "C",
+          "reason": "Although genetic drift is greater in a relatively small population, it was P5–P8—not P1–P4—that experienced the greater fluctuations."
+        }
+      ],
+      "commonMistake": "Mixing up which populations had 10,000 amoebas (P1–P4) and which had 12 amoebas (P5–P8).",
+      "figure": {
+        "needed": true,
+        "svg": "<svg viewBox='0 0 720 390' xmlns='http://www.w3.org/2000/svg' font-family='serif' font-size='12' fill='#000000'><rect width='720' height='390' fill='#ffffff'/><g transform='translate(0,0)'><text x='18' y='22' font-size='13'>Figure 1</text><rect x='235' y='28' width='85' height='82' fill='#ffffff' stroke='#000000' stroke-width='1'/><text x='277.5' y='43' text-anchor='middle' font-style='italic'>Key</text><line x1='245' y1='56' x2='280' y2='56' stroke='#000000' stroke-width='1.3'/><circle cx='262.5' cy='56' r='3' fill='#000000'/><text x='287' y='60'>P1</text><line x1='245' y1='71' x2='280' y2='71' stroke='#000000' stroke-width='1.3' stroke-dasharray='5,3'/><rect x='259.5' y='68' width='6' height='6' fill='#ffffff' stroke='#000000' stroke-width='1'/><text x='287' y='75'>P2</text><line x1='245' y1='86' x2='280' y2='86' stroke='#000000' stroke-width='1.3'/><circle cx='262.5' cy='86' r='3' fill='#ffffff' stroke='#000000' stroke-width='1'/><text x='287' y='90'>P3</text><line x1='245' y1='101' x2='280' y2='101' stroke='#000000' stroke-width='1.3' stroke-dasharray='2.5,2'/><rect x='259.5' y='98' width='6' height='6' fill='#000000'/><text x='287' y='105'>P4</text><rect x='80' y='120' width='240' height='220' fill='none' stroke='#000000' stroke-width='1.1'/><line x1='80' y1='142' x2='320' y2='142' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='164' x2='320' y2='164' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='186' x2='320' y2='186' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='208' x2='320' y2='208' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='230' x2='320' y2='230' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='252' x2='320' y2='252' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='274' x2='320' y2='274' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='296' x2='320' y2='296' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='318' x2='320' y2='318' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='74' y1='120' x2='80' y2='120' stroke='#000000' stroke-width='1'/><line x1='74' y1='142' x2='80' y2='142' stroke='#000000' stroke-width='1'/><line x1='74' y1='164' x2='80' y2='164' stroke='#000000' stroke-width='1'/><line x1='74' y1='186' x2='80' y2='186' stroke='#000000' stroke-width='1'/><line x1='74' y1='208' x2='80' y2='208' stroke='#000000' stroke-width='1'/><line x1='74' y1='230' x2='80' y2='230' stroke='#000000' stroke-width='1'/><line x1='74' y1='252' x2='80' y2='252' stroke='#000000' stroke-width='1'/><line x1='74' y1='274' x2='80' y2='274' stroke='#000000' stroke-width='1'/><line x1='74' y1='296' x2='80' y2='296' stroke='#000000' stroke-width='1'/><line x1='74' y1='318' x2='80' y2='318' stroke='#000000' stroke-width='1'/><line x1='74' y1='340' x2='80' y2='340' stroke='#000000' stroke-width='1'/><text x='70' y='124' text-anchor='end'>1.0</text><text x='70' y='146' text-anchor='end'>0.9</text><text x='70' y='168' text-anchor='end'>0.8</text><text x='70' y='190' text-anchor='end'>0.7</text><text x='70' y='212' text-anchor='end'>0.6</text><text x='70' y='234' text-anchor='end'>0.5</text><text x='70' y='256' text-anchor='end'>0.4</text><text x='70' y='278' text-anchor='end'>0.3</text><text x='70' y='300' text-anchor='end'>0.2</text><text x='70' y='322' text-anchor='end'>0.1</text><text x='70' y='344' text-anchor='end'>0.0</text><line x1='80' y1='340' x2='80' y2='346' stroke='#000000' stroke-width='1'/><line x1='120' y1='340' x2='120' y2='346' stroke='#000000' stroke-width='1'/><line x1='160' y1='340' x2='160' y2='346' stroke='#000000' stroke-width='1'/><line x1='200' y1='340' x2='200' y2='346' stroke='#000000' stroke-width='1'/><line x1='240' y1='340' x2='240' y2='346' stroke='#000000' stroke-width='1'/><line x1='280' y1='340' x2='280' y2='346' stroke='#000000' stroke-width='1'/><line x1='320' y1='340' x2='320' y2='346' stroke='#000000' stroke-width='1'/><text x='80' y='359' text-anchor='middle'>0</text><text x='120' y='359' text-anchor='middle'>1</text><text x='160' y='359' text-anchor='middle'>2</text><text x='200' y='359' text-anchor='middle'>3</text><text x='240' y='359' text-anchor='middle'>4</text><text x='280' y='359' text-anchor='middle'>5</text><text x='320' y='359' text-anchor='middle'>6</text><text x='200' y='378' text-anchor='middle' font-size='13'>G</text><text x='28' y='230' text-anchor='middle' font-size='13' transform='rotate(-90 28 230)'>frequency of Allele A</text><polyline points='80,230 120,241 160,234.4 200,236.6 240,238.8 280,230 320,225.6' fill='none' stroke='#000000' stroke-width='1.3'/><polyline points='80,230 120,230 160,227.8 200,234.4 240,234.4 280,230 320,230' fill='none' stroke='#000000' stroke-width='1.3' stroke-dasharray='5,3'/><polyline points='80,230 120,234.4 160,227.8 200,230 240,232.2 280,232.2 320,234.4' fill='none' stroke='#000000' stroke-width='1.3'/><polyline points='80,230 120,236.6 160,227.8 200,223.4 240,223.4 280,221.2 320,219' fill='none' stroke='#000000' stroke-width='1.3' stroke-dasharray='2.5,2'/><circle cx='80' cy='230' r='3' fill='#000000'/><circle cx='120' cy='241' r='3' fill='#000000'/><circle cx='160' cy='234.4' r='3' fill='#000000'/><circle cx='200' cy='236.6' r='3' fill='#000000'/><circle cx='240' cy='238.8' r='3' fill='#000000'/><circle cx='280' cy='230' r='3' fill='#000000'/><circle cx='320' cy='225.6' r='3' fill='#000000'/><rect x='77' y='227' width='6' height='6' fill='#ffffff' stroke='#000000' stroke-width='1'/><rect x='117' y='227' width='6' height='6' fill='#ffffff' stroke='#000000' stroke-width='1'/><rect x='157' y='224.8' width='6' height='6' fill='#ffffff' stroke='#000000' stroke-width='1'/><rect x='197' y='231.4' width='6' height='6' fill='#ffffff' stroke='#000000' stroke-width='1'/><rect x='237' y='231.4' width='6' height='6' fill='#ffffff' stroke='#000000' stroke-width='1'/><rect x='277' y='227' width='6' height='6' fill='#ffffff' stroke='#000000' stroke-width='1'/><rect x='317' y='227' width='6' height='6' fill='#ffffff' stroke='#000000' stroke-width='1'/><circle cx='80' cy='230' r='3' fill='#ffffff' stroke='#000000' stroke-width='1'/><circle cx='120' cy='234.4' r='3' fill='#ffffff' stroke='#000000' stroke-width='1'/><circle cx='160' cy='227.8' r='3' fill='#ffffff' stroke='#000000' stroke-width='1'/><circle cx='200' cy='230' r='3' fill='#ffffff' stroke='#000000' stroke-width='1'/><circle cx='240' cy='232.2' r='3' fill='#ffffff' stroke='#000000' stroke-width='1'/><circle cx='280' cy='232.2' r='3' fill='#ffffff' stroke='#000000' stroke-width='1'/><circle cx='320' cy='234.4' r='3' fill='#ffffff' stroke='#000000' stroke-width='1'/><rect x='117' y='233.6' width='6' height='6' fill='#000000'/><rect x='157' y='224.8' width='6' height='6' fill='#000000'/><rect x='197' y='220.4' width='6' height='6' fill='#000000'/><rect x='237' y='220.4' width='6' height='6' fill='#000000'/><rect x='277' y='218.2' width='6' height='6' fill='#000000'/><rect x='317' y='216' width='6' height='6' fill='#000000'/></g><g transform='translate(360,0)'><text x='18' y='22' font-size='13'>Figure 2</text><rect x='235' y='28' width='85' height='82' fill='#ffffff' stroke='#000000' stroke-width='1'/><text x='277.5' y='43' text-anchor='middle' font-style='italic'>Key</text><line x1='245' y1='56' x2='280' y2='56' stroke='#000000' stroke-width='1.3'/><polygon transform='translate(262.5,56)' points='0,-3.8 3.6,3 -3.6,3' fill='#000000'/><text x='287' y='60'>P5</text><line x1='245' y1='71' x2='280' y2='71' stroke='#000000' stroke-width='1.3' stroke-dasharray='2,2'/><polygon transform='translate(262.5,71)' points='0,-4.5 1.1,-1.5 4.3,-1.4 1.8,0.6 2.6,3.6 0,1.9 -2.6,3.6 -1.8,0.6 -4.3,-1.4 -1.1,-1.5' fill='#ffffff' stroke='#000000' stroke-width='0.9'/><text x='287' y='75'>P6</text><line x1='245' y1='86' x2='280' y2='86' stroke='#000000' stroke-width='1.3'/><polygon transform='translate(262.5,86)' points='0,-3.8 3.6,3 -3.6,3' fill='#ffffff' stroke='#000000' stroke-width='1'/><text x='287' y='90'>P7</text><line x1='245' y1='101' x2='280' y2='101' stroke='#000000' stroke-width='1.3' stroke-dasharray='2,2'/><polygon transform='translate(262.5,101)' points='0,-4.5 1.1,-1.5 4.3,-1.4 1.8,0.6 2.6,3.6 0,1.9 -2.6,3.6 -1.8,0.6 -4.3,-1.4 -1.1,-1.5' fill='#000000'/><text x='287' y='105'>P8</text><rect x='80' y='120' width='240' height='220' fill='none' stroke='#000000' stroke-width='1.1'/><line x1='80' y1='142' x2='320' y2='142' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='164' x2='320' y2='164' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='186' x2='320' y2='186' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='208' x2='320' y2='208' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='230' x2='320' y2='230' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='252' x2='320' y2='252' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='274' x2='320' y2='274' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='296' x2='320' y2='296' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='318' x2='320' y2='318' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='74' y1='120' x2='80' y2='120' stroke='#000000' stroke-width='1'/><line x1='74' y1='142' x2='80' y2='142' stroke='#000000' stroke-width='1'/><line x1='74' y1='164' x2='80' y2='164' stroke='#000000' stroke-width='1'/><line x1='74' y1='186' x2='80' y2='186' stroke='#000000' stroke-width='1'/><line x1='74' y1='208' x2='80' y2='208' stroke='#000000' stroke-width='1'/><line x1='74' y1='230' x2='80' y2='230' stroke='#000000' stroke-width='1'/><line x1='74' y1='252' x2='80' y2='252' stroke='#000000' stroke-width='1'/><line x1='74' y1='274' x2='80' y2='274' stroke='#000000' stroke-width='1'/><line x1='74' y1='296' x2='80' y2='296' stroke='#000000' stroke-width='1'/><line x1='74' y1='318' x2='80' y2='318' stroke='#000000' stroke-width='1'/><line x1='74' y1='340' x2='80' y2='340' stroke='#000000' stroke-width='1'/><text x='70' y='124' text-anchor='end'>1.0</text><text x='70' y='146' text-anchor='end'>0.9</text><text x='70' y='168' text-anchor='end'>0.8</text><text x='70' y='190' text-anchor='end'>0.7</text><text x='70' y='212' text-anchor='end'>0.6</text><text x='70' y='234' text-anchor='end'>0.5</text><text x='70' y='256' text-anchor='end'>0.4</text><text x='70' y='278' text-anchor='end'>0.3</text><text x='70' y='300' text-anchor='end'>0.2</text><text x='70' y='322' text-anchor='end'>0.1</text><text x='70' y='344' text-anchor='end'>0.0</text><line x1='80' y1='340' x2='80' y2='346' stroke='#000000' stroke-width='1'/><line x1='120' y1='340' x2='120' y2='346' stroke='#000000' stroke-width='1'/><line x1='160' y1='340' x2='160' y2='346' stroke='#000000' stroke-width='1'/><line x1='200' y1='340' x2='200' y2='346' stroke='#000000' stroke-width='1'/><line x1='240' y1='340' x2='240' y2='346' stroke='#000000' stroke-width='1'/><line x1='280' y1='340' x2='280' y2='346' stroke='#000000' stroke-width='1'/><line x1='320' y1='340' x2='320' y2='346' stroke='#000000' stroke-width='1'/><text x='80' y='359' text-anchor='middle'>0</text><text x='120' y='359' text-anchor='middle'>1</text><text x='160' y='359' text-anchor='middle'>2</text><text x='200' y='359' text-anchor='middle'>3</text><text x='240' y='359' text-anchor='middle'>4</text><text x='280' y='359' text-anchor='middle'>5</text><text x='320' y='359' text-anchor='middle'>6</text><text x='200' y='378' text-anchor='middle' font-size='13'>G</text><text x='28' y='230' text-anchor='middle' font-size='13' transform='rotate(-90 28 230)'>frequency of Allele A</text><polyline points='80,230 120,192.6 160,120 200,120 240,120 280,120 320,120' fill='none' stroke='#000000' stroke-width='1.3'/><polyline points='80,230 120,230 160,192.6 200,192.6 240,267.4 280,230 320,230' fill='none' stroke='#000000' stroke-width='1.3' stroke-dasharray='2,2'/><polyline points='80,230 120,157.4 160,192.6 200,230 240,230 280,192.6 320,230' fill='none' stroke='#000000' stroke-width='1.3'/><polyline points='80,230 120,267.4 160,300.4 200,300.4 240,340 280,340 320,340' fill='none' stroke='#000000' stroke-width='1.3' stroke-dasharray='2,2'/><polygon transform='translate(120,192.6)' points='0,-3.8 3.6,3 -3.6,3' fill='#000000'/><polygon transform='translate(160,120)' points='0,-3.8 3.6,3 -3.6,3' fill='#000000'/><polygon transform='translate(200,120)' points='0,-3.8 3.6,3 -3.6,3' fill='#000000'/><polygon transform='translate(240,120)' points='0,-3.8 3.6,3 -3.6,3' fill='#000000'/><polygon transform='translate(280,120)' points='0,-3.8 3.6,3 -3.6,3' fill='#000000'/><polygon transform='translate(320,120)' points='0,-3.8 3.6,3 -3.6,3' fill='#000000'/><polygon transform='translate(80,230)' points='0,-4.5 1.1,-1.5 4.3,-1.4 1.8,0.6 2.6,3.6 0,1.9 -2.6,3.6 -1.8,0.6 -4.3,-1.4 -1.1,-1.5' fill='#ffffff' stroke='#000000' stroke-width='0.9'/><polygon transform='translate(120,230)' points='0,-4.5 1.1,-1.5 4.3,-1.4 1.8,0.6 2.6,3.6 0,1.9 -2.6,3.6 -1.8,0.6 -4.3,-1.4 -1.1,-1.5' fill='#ffffff' stroke='#000000' stroke-width='0.9'/><polygon transform='translate(160,192.6)' points='0,-4.5 1.1,-1.5 4.3,-1.4 1.8,0.6 2.6,3.6 0,1.9 -2.6,3.6 -1.8,0.6 -4.3,-1.4 -1.1,-1.5' fill='#ffffff' stroke='#000000' stroke-width='0.9'/><polygon transform='translate(200,192.6)' points='0,-4.5 1.1,-1.5 4.3,-1.4 1.8,0.6 2.6,3.6 0,1.9 -2.6,3.6 -1.8,0.6 -4.3,-1.4 -1.1,-1.5' fill='#ffffff' stroke='#000000' stroke-width='0.9'/><polygon transform='translate(240,267.4)' points='0,-4.5 1.1,-1.5 4.3,-1.4 1.8,0.6 2.6,3.6 0,1.9 -2.6,3.6 -1.8,0.6 -4.3,-1.4 -1.1,-1.5' fill='#ffffff' stroke='#000000' stroke-width='0.9'/><polygon transform='translate(280,230)' points='0,-4.5 1.1,-1.5 4.3,-1.4 1.8,0.6 2.6,3.6 0,1.9 -2.6,3.6 -1.8,0.6 -4.3,-1.4 -1.1,-1.5' fill='#ffffff' stroke='#000000' stroke-width='0.9'/><polygon transform='translate(320,230)' points='0,-4.5 1.1,-1.5 4.3,-1.4 1.8,0.6 2.6,3.6 0,1.9 -2.6,3.6 -1.8,0.6 -4.3,-1.4 -1.1,-1.5' fill='#ffffff' stroke='#000000' stroke-width='0.9'/><polygon transform='translate(120,157.4)' points='0,-3.8 3.6,3 -3.6,3' fill='#ffffff' stroke='#000000' stroke-width='1'/><polygon transform='translate(200,230)' points='0,-3.8 3.6,3 -3.6,3' fill='#ffffff' stroke='#000000' stroke-width='1'/><polygon transform='translate(240,230)' points='0,-3.8 3.6,3 -3.6,3' fill='#ffffff' stroke='#000000' stroke-width='1'/><polygon transform='translate(280,192.6)' points='0,-3.8 3.6,3 -3.6,3' fill='#ffffff' stroke='#000000' stroke-width='1'/><polygon transform='translate(120,267.4)' points='0,-4.5 1.1,-1.5 4.3,-1.4 1.8,0.6 2.6,3.6 0,1.9 -2.6,3.6 -1.8,0.6 -4.3,-1.4 -1.1,-1.5' fill='#000000'/><polygon transform='translate(160,300.4)' points='0,-4.5 1.1,-1.5 4.3,-1.4 1.8,0.6 2.6,3.6 0,1.9 -2.6,3.6 -1.8,0.6 -4.3,-1.4 -1.1,-1.5' fill='#000000'/><polygon transform='translate(200,300.4)' points='0,-4.5 1.1,-1.5 4.3,-1.4 1.8,0.6 2.6,3.6 0,1.9 -2.6,3.6 -1.8,0.6 -4.3,-1.4 -1.1,-1.5' fill='#000000'/><polygon transform='translate(240,340)' points='0,-4.5 1.1,-1.5 4.3,-1.4 1.8,0.6 2.6,3.6 0,1.9 -2.6,3.6 -1.8,0.6 -4.3,-1.4 -1.1,-1.5' fill='#000000'/><polygon transform='translate(280,340)' points='0,-4.5 1.1,-1.5 4.3,-1.4 1.8,0.6 2.6,3.6 0,1.9 -2.6,3.6 -1.8,0.6 -4.3,-1.4 -1.1,-1.5' fill='#000000'/><polygon transform='translate(320,340)' points='0,-4.5 1.1,-1.5 4.3,-1.4 1.8,0.6 2.6,3.6 0,1.9 -2.6,3.6 -1.8,0.6 -4.3,-1.4 -1.1,-1.5' fill='#000000'/></g></svg>",
+        "page": 13,
+        "box": [
+          0.065,
+          0.105,
+          0.875,
+          0.695
+        ]
+      }
+    },
+    {
+      "id": "40",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Interpretation of Data",
+      "skill": "Calculate genotype counts from allele frequency",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "A computer simulation was run to study genetic drift over several generations of 8 populations (P1–P8) of amoebas that reproduce asexually. Each amoeba in the initial generation (G0) of each population was homozygous for 1 of the alleles, Allele A or Allele B, of a specific gene. Figure 1 shows the frequency of Allele A in G0–G6 for each of P1–P4. There were 10,000 amoebas in G0 of each of P1–P4. Based on Figure 1, in the initial generation of each of P1–P4, how many amoebas had the genotype AA, and how many amoebas had the genotype BB?",
+      "choices": [
+        "Amoebas with genotype AA: 5,000; Amoebas with genotype BB: 5,000",
+        "Amoebas with genotype AA: 5,000; Amoebas with genotype BB: 10,000",
+        "Amoebas with genotype AA: 10,000; Amoebas with genotype BB: 5,000",
+        "Amoebas with genotype AA: 10,000; Amoebas with genotype BB: 10,000"
+      ],
+      "answer": "A",
+      "accept": [],
+      "steps": [
+        "Check the initial population size and genotypes from the passage: each of P1–P4 had 10,000 amoebas in G0, and every amoeba was homozygous (meaning each amoeba had either genotype AA or genotype BB).",
+        "Read Figure 1 at \\(\\text{G} = 0\\): the frequency of Allele A in each of P1–P4 is 0.5.",
+        "Because every amoeba is either AA or BB, an Allele A frequency of 0.5 means half of the amoebas have genotype AA and the other half have genotype BB.",
+        "Calculate each count: \\(0.5 \\times 10,000 = 5,000\\) amoebas with genotype AA and \\(0.5 \\times 10,000 = 5,000\\) amoebas with genotype BB, which is choice A."
+      ],
+      "whyWrong": [
+        {
+          "choice": "B",
+          "reason": "This gives a total of \\(5,000 + 10,000 = 15,000\\) amoebas, exceeding the 10,000 total amoebas in G0."
+        },
+        {
+          "choice": "C",
+          "reason": "This gives a total of \\(10,000 + 5,000 = 15,000\\) amoebas, which does not match the initial population size of 10,000."
+        },
+        {
+          "choice": "D",
+          "reason": "This treats 10,000 as the count for each genotype separately rather than the combined total of all amoebas in G0."
+        }
+      ],
+      "commonMistake": "Forgetting that the counts of AA and BB amoebas must add up to the total initial population of 10,000.",
+      "figure": {
+        "needed": true,
+        "svg": "<svg viewBox='0 0 360 390' xmlns='http://www.w3.org/2000/svg' font-family='serif' font-size='12' fill='#000000'><rect width='360' height='390' fill='#ffffff'/><text x='18' y='22' font-size='13'>Figure 1</text><rect x='235' y='28' width='85' height='82' fill='#ffffff' stroke='#000000' stroke-width='1'/><text x='277.5' y='43' text-anchor='middle' font-style='italic'>Key</text><line x1='245' y1='56' x2='280' y2='56' stroke='#000000' stroke-width='1.3'/><circle cx='262.5' cy='56' r='3' fill='#000000'/><text x='287' y='60'>P1</text><line x1='245' y1='71' x2='280' y2='71' stroke='#000000' stroke-width='1.3' stroke-dasharray='5,3'/><rect x='259.5' y='68' width='6' height='6' fill='#ffffff' stroke='#000000' stroke-width='1'/><text x='287' y='75'>P2</text><line x1='245' y1='86' x2='280' y2='86' stroke='#000000' stroke-width='1.3'/><circle cx='262.5' cy='86' r='3' fill='#ffffff' stroke='#000000' stroke-width='1'/><text x='287' y='90'>P3</text><line x1='245' y1='101' x2='280' y2='101' stroke='#000000' stroke-width='1.3' stroke-dasharray='2.5,2'/><rect x='259.5' y='98' width='6' height='6' fill='#000000'/><text x='287' y='105'>P4</text><rect x='80' y='120' width='240' height='220' fill='none' stroke='#000000' stroke-width='1.1'/><line x1='80' y1='142' x2='320' y2='142' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='164' x2='320' y2='164' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='186' x2='320' y2='186' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='208' x2='320' y2='208' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='230' x2='320' y2='230' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='252' x2='320' y2='252' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='274' x2='320' y2='274' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='296' x2='320' y2='296' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='80' y1='318' x2='320' y2='318' stroke='#666666' stroke-width='0.7' stroke-dasharray='1.5,2.5'/><line x1='74' y1='120' x2='80' y2='120' stroke='#000000' stroke-width='1'/><line x1='74' y1='142' x2='80' y2='142' stroke='#000000' stroke-width='1'/><line x1='74' y1='164' x2='80' y2='164' stroke='#000000' stroke-width='1'/><line x1='74' y1='186' x2='80' y2='186' stroke='#000000' stroke-width='1'/><line x1='74' y1='208' x2='80' y2='208' stroke='#000000' stroke-width='1'/><line x1='74' y1='230' x2='80' y2='230' stroke='#000000' stroke-width='1'/><line x1='74' y1='252' x2='80' y2='252' stroke='#000000' stroke-width='1'/><line x1='74' y1='274' x2='80' y2='274' stroke='#000000' stroke-width='1'/><line x1='74' y1='296' x2='80' y2='296' stroke='#000000' stroke-width='1'/><line x1='74' y1='318' x2='80' y2='318' stroke='#000000' stroke-width='1'/><line x1='74' y1='340' x2='80' y2='340' stroke='#000000' stroke-width='1'/><text x='70' y='124' text-anchor='end'>1.0</text><text x='70' y='146' text-anchor='end'>0.9</text><text x='70' y='168' text-anchor='end'>0.8</text><text x='70' y='190' text-anchor='end'>0.7</text><text x='70' y='212' text-anchor='end'>0.6</text><text x='70' y='234' text-anchor='end'>0.5</text><text x='70' y='256' text-anchor='end'>0.4</text><text x='70' y='278' text-anchor='end'>0.3</text><text x='70' y='300' text-anchor='end'>0.2</text><text x='70' y='322' text-anchor='end'>0.1</text><text x='70' y='344' text-anchor='end'>0.0</text><line x1='80' y1='340' x2='80' y2='346' stroke='#000000' stroke-width='1'/><line x1='120' y1='340' x2='120' y2='346' stroke='#000000' stroke-width='1'/><line x1='160' y1='340' x2='160' y2='346' stroke='#000000' stroke-width='1'/><line x1='200' y1='340' x2='200' y2='346' stroke='#000000' stroke-width='1'/><line x1='240' y1='340' x2='240' y2='346' stroke='#000000' stroke-width='1'/><line x1='280' y1='340' x2='280' y2='346' stroke='#000000' stroke-width='1'/><line x1='320' y1='340' x2='320' y2='346' stroke='#000000' stroke-width='1'/><text x='80' y='359' text-anchor='middle'>0</text><text x='120' y='359' text-anchor='middle'>1</text><text x='160' y='359' text-anchor='middle'>2</text><text x='200' y='359' text-anchor='middle'>3</text><text x='240' y='359' text-anchor='middle'>4</text><text x='280' y='359' text-anchor='middle'>5</text><text x='320' y='359' text-anchor='middle'>6</text><text x='200' y='378' text-anchor='middle' font-size='13'>G</text><text x='28' y='230' text-anchor='middle' font-size='13' transform='rotate(-90 28 230)'>frequency of Allele A</text><polyline points='80,230 120,241 160,234.4 200,236.6 240,238.8 280,230 320,225.6' fill='none' stroke='#000000' stroke-width='1.3'/><polyline points='80,230 120,230 160,227.8 200,234.4 240,234.4 280,230 320,230' fill='none' stroke='#000000' stroke-width='1.3' stroke-dasharray='5,3'/><polyline points='80,230 120,234.4 160,227.8 200,230 240,232.2 280,232.2 320,234.4' fill='none' stroke='#000000' stroke-width='1.3'/><polyline points='80,230 120,236.6 160,227.8 200,223.4 240,223.4 280,221.2 320,219' fill='none' stroke='#000000' stroke-width='1.3' stroke-dasharray='2.5,2'/><circle cx='80' cy='230' r='3' fill='#000000'/><circle cx='120' cy='241' r='3' fill='#000000'/><circle cx='160' cy='234.4' r='3' fill='#000000'/><circle cx='200' cy='236.6' r='3' fill='#000000'/><circle cx='240' cy='238.8' r='3' fill='#000000'/><circle cx='280' cy='230' r='3' fill='#000000'/><circle cx='320' cy='225.6' r='3' fill='#000000'/><rect x='77' y='227' width='6' height='6' fill='#ffffff' stroke='#000000' stroke-width='1'/><rect x='117' y='227' width='6' height='6' fill='#ffffff' stroke='#000000' stroke-width='1'/><rect x='157' y='224.8' width='6' height='6' fill='#ffffff' stroke='#000000' stroke-width='1'/><rect x='197' y='231.4' width='6' height='6' fill='#ffffff' stroke='#000000' stroke-width='1'/><rect x='237' y='231.4' width='6' height='6' fill='#ffffff' stroke='#000000' stroke-width='1'/><rect x='277' y='227' width='6' height='6' fill='#ffffff' stroke='#000000' stroke-width='1'/><rect x='317' y='227' width='6' height='6' fill='#ffffff' stroke='#000000' stroke-width='1'/><circle cx='80' cy='230' r='3' fill='#ffffff' stroke='#000000' stroke-width='1'/><circle cx='120' cy='234.4' r='3' fill='#ffffff' stroke='#000000' stroke-width='1'/><circle cx='160' cy='227.8' r='3' fill='#ffffff' stroke='#000000' stroke-width='1'/><circle cx='200' cy='230' r='3' fill='#ffffff' stroke='#000000' stroke-width='1'/><circle cx='240' cy='232.2' r='3' fill='#ffffff' stroke='#000000' stroke-width='1'/><circle cx='280' cy='232.2' r='3' fill='#ffffff' stroke='#000000' stroke-width='1'/><circle cx='320' cy='234.4' r='3' fill='#ffffff' stroke='#000000' stroke-width='1'/><rect x='117' y='233.6' width='6' height='6' fill='#000000'/><rect x='157' y='224.8' width='6' height='6' fill='#000000'/><rect x='197' y='220.4' width='6' height='6' fill='#000000'/><rect x='237' y='220.4' width='6' height='6' fill='#000000'/><rect x='277' y='218.2' width='6' height='6' fill='#000000'/><rect x='317' y='216' width='6' height='6' fill='#000000'/></svg>",
+        "page": 13,
+        "box": [
+          0.065,
+          0.305,
+          0.425,
+          0.695
+        ]
+      }
+    }
+  ]
+}

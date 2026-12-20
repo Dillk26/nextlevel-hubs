@@ -1,0 +1,30 @@
+[02:11:08] packet math: SAT Math: Geometry and Trigonometry (10 questions)
+[02:11:08] packet rw: SAT Reading and Writing: Craft and Structure (10 questions)
+[02:11:08] packet sci: ACT Science: ACT Practice Test 2, pages 36-49 (7 passages, 40 questions; answer key left out)
+[02:11:08] run 2026-12-20-02-11-08 | cap $9 | gemini: walk-sci-a,walk-sci-b,walk-sci-c,show-act-science | opus: walk-sci-a,walk-sci-b,walk-sci-c,show-act-science | checker claude-haiku-5-5
+[02:11:08] START walk-sci-a.gemini (gemini-4-neon)
+[02:11:08] START walk-sci-a.opus (claude-opus-5-5)
+[02:11:09] FAIL  walk-sci-a.opus: 429 This request would exceed your rate limit of 500,000 input tokens per minute (org: fd1a28c4-8913-804c-8000-0477e2b035e2, model: claude-opus-5-5). For details, refer to: https://docs.claude.com/en/api/rate-limits. You can see the response headers for current usage. Reduce the prompt length or the maximum tokens requested, or try again later. View your current limits at https://platform.claude.com/spending/rate-limits. You may also contact sales at https://claude.com/contact-sales to discuss your options for a rate limit increase. (request_id: req_011CiCAbT9Ba9bb48bHbfWJv, path: /v1/messages
+[02:11:09] START walk-sci-b.opus (claude-opus-5-5)
+[02:11:10] FAIL  walk-sci-b.opus: 429 This request would exceed your rate limit of 500,000 input tokens per minute (org: fd1a28c4-8913-804c-8000-0477e2b035e2, model: claude-opus-5-5). For details, refer to: https://docs.claude.com/en/api/rate-limits. You can see the response headers for current usage. Reduce the prompt length or the maximum tokens requested, or try again later. View your current limits at https://platform.claude.com/spending/rate-limits. You may also contact sales at https://claude.com/contact-sales to discuss your options for a rate limit increase. (request_id: req_011CiCAbWqvuaUfhumsoiZU9, path: /v1/messages
+[02:11:10] START walk-sci-c.opus (claude-opus-5-5)
+[02:11:11] FAIL  walk-sci-c.opus: 429 This request would exceed your rate limit of 500,000 input tokens per minute (org: fd1a28c4-8913-804c-8000-0477e2b035e2, model: claude-opus-5-5). For details, refer to: https://docs.claude.com/en/api/rate-limits. You can see the response headers for current usage. Reduce the prompt length or the maximum tokens requested, or try again later. View your current limits at https://platform.claude.com/spending/rate-limits. You may also contact sales at https://claude.com/contact-sales to discuss your options for a rate limit increase. (request_id: req_011CiCAba6eH6ScFaYdQrV6F, path: /v1/messages
+[02:11:11] START show-act-science.opus (claude-opus-5-5)
+[02:14:01] DONE  show-act-science.opus: ok | items 6 | in 2510 out 20764 | $0.425 | 169.5s | spent $0.43
+[02:14:53] DONE  walk-sci-a.gemini: ok | items 11 | in 17956 out 40086 | $0.655 | 225.1s | spent $1.08
+[02:14:53] START walk-sci-b.gemini (gemini-4-neon)
+[02:18:32] DONE  walk-sci-b.gemini: ok | items 12 | in 17956 out 40421 | $0.660 | 218.6s | spent $1.74
+[02:18:32] START walk-sci-c.gemini (gemini-4-neon)
+[02:23:10] DONE  walk-sci-c.gemini: ok | items 11 | in 17956 out 51846 | $0.832 | 277.9s | spent $2.57
+[02:23:10] START show-act-science.gemini (gemini-4-neon)
+[02:25:13] DONE  show-act-science.gemini: stopped early: RECITATION; invalid JSON: Unterminated string in JSON at position 9315 (line 1 column 9316) | items - | in 1902 out 19305 | $0.295 | 122.5s | spent $2.87
+[02:25:13] START check.show-act-science.opus (claude-haiku-5-5)
+[02:25:24] DONE  check.show-act-science.opus: ok | items 6 | in 5990 out 2202 | $0.002 | 11.6s | spent $2.87
+[02:25:24] START check.walk-sci-a.gemini (claude-haiku-5-5)
+[02:25:25] FAIL  check.walk-sci-a.gemini: 429 This request would exceed your rate limit of 500,000 input tokens per minute (org: fd1a28c4-8913-804c-8000-0477e2b035e2, model: claude-haiku-5-5). For details, refer to: https://docs.claude.com/en/api/rate-limits. You can see the response headers for current usage. Reduce the prompt length or the maximum tokens requested, or try again later. View your current limits at https://platform.claude.com/spending/rate-limits. You may also contact sales at https://claude.com/contact-sales to discuss your options for a rate limit increase. (request_id: req_011CiCBgXnjtKsu1Hiidsi49, path: /v1/message
+[02:25:25] START check.walk-sci-b.gemini (claude-haiku-5-5)
+[02:25:26] FAIL  check.walk-sci-b.gemini: 429 This request would exceed your rate limit of 500,000 input tokens per minute (org: fd1a28c4-8913-804c-8000-0477e2b035e2, model: claude-haiku-5-5). For details, refer to: https://docs.claude.com/en/api/rate-limits. You can see the response headers for current usage. Reduce the prompt length or the maximum tokens requested, or try again later. View your current limits at https://platform.claude.com/spending/rate-limits. You may also contact sales at https://claude.com/contact-sales to discuss your options for a rate limit increase. (request_id: req_011CiCBgbCsgYcakB9RHTJG9, path: /v1/message
+[02:25:26] START check.walk-sci-c.gemini (claude-haiku-5-5)
+[02:25:27] FAIL  check.walk-sci-c.gemini: 429 This request would exceed your rate limit of 500,000 input tokens per minute (org: fd1a28c4-8913-804c-8000-0477e2b035e2, model: claude-haiku-5-5). For details, refer to: https://docs.claude.com/en/api/rate-limits. You can see the response headers for current usage. Reduce the prompt length or the maximum tokens requested, or try again later. View your current limits at https://platform.claude.com/spending/rate-limits. You may also contact sales at https://claude.com/contact-sales to discuss your options for a rate limit increase. (request_id: req_011CiCBgesdjeB1orzQBJUMx, path: /v1/message
+[02:25:27] page images: 10 saved
+[02:25:27] finished | spent $2.87 of the $9 cap

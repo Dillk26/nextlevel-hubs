@@ -1,0 +1,552 @@
+{
+  "questions": [
+    {
+      "id": "1",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Interpretation of Data",
+      "skill": "Locating a value in a table",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "Alkanes are chemical compounds consisting of only carbon and hydrogen atoms. Two types of alkanes are n-alkanes (molecules in which the carbon atoms are bonded together to form a chain) and cycloalkanes (molecules in which the carbon atoms are bonded together to form a ring). Table 2 shows, for each of 7 cycloalkanes, the name, chemical formula, melting point (MP) at 1 atmosphere (atm) of pressure, and boiling point (BP) at 1 atm. According to Table 2, at 1 atm, what is the BP of the alkane with the chemical formula \\(\\text{C}_5\\text{H}_{10}\\)?",
+      "choices": [
+        "\\(-130^\\circ\\text{C}\\)",
+        "\\(-93^\\circ\\text{C}\\)",
+        "\\(36^\\circ\\text{C}\\)",
+        "\\(49^\\circ\\text{C}\\)"
+      ],
+      "answer": "D",
+      "accept": [],
+      "steps": [
+        "Find the row in Table 2 with the chemical formula \\(\\text{C}_5\\text{H}_{10}\\), which corresponds to cyclopentane.",
+        "Move across the cyclopentane row to the rightmost column, labeled BP (\\(^\\circ\\text{C}\\)).",
+        "The boiling point listed for \\(\\text{C}_5\\text{H}_{10}\\) at 1 atm is \\(49^\\circ\\text{C}\\), so the correct answer is D."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "This value is the melting point of pentane (\\(\\text{C}_5\\text{H}_{12}\\)), a 5-carbon n-alkane, rather than the boiling point of \\(\\text{C}_5\\text{H}_{10}\\) in Table 2."
+        },
+        {
+          "choice": "B",
+          "reason": "This value is the melting point (MP), not the boiling point (BP), of cyclopentane (\\(\\text{C}_5\\text{H}_{10}\\))."
+        },
+        {
+          "choice": "C",
+          "reason": "This value is the boiling point of pentane (\\(\\text{C}_5\\text{H}_{12}\\)), the 5-carbon n-alkane, instead of cyclopentane (\\(\\text{C}_5\\text{H}_{10}\\))."
+        }
+      ],
+      "commonMistake": "Students often read the MP column instead of the BP column, or look up the 5-carbon n-alkane in Table 1 instead of the cycloalkane in Table 2.",
+      "figure": {
+        "needed": true,
+        "svg": "<svg viewBox='0 0 360 285' xmlns='http://www.w3.org/2000/svg' font-family='Arial, sans-serif' font-size='13' fill='#111'><rect x='0' y='0' width='360' height='285' fill='#fff'/><rect x='10' y='10' width='340' height='265' fill='none' stroke='#111' stroke-width='1.2'/><line x1='10' y1='42' x2='350' y2='42' stroke='#111' stroke-width='1'/><line x1='10' y1='84' x2='350' y2='84' stroke='#111' stroke-width='1'/><line x1='10' y1='111' x2='350' y2='111' stroke='#111' stroke-width='0.8'/><line x1='10' y1='138' x2='350' y2='138' stroke='#111' stroke-width='0.8'/><line x1='10' y1='165' x2='350' y2='165' stroke='#111' stroke-width='0.8'/><line x1='10' y1='192' x2='350' y2='192' stroke='#111' stroke-width='0.8'/><line x1='10' y1='219' x2='350' y2='219' stroke='#111' stroke-width='0.8'/><line x1='10' y1='246' x2='350' y2='246' stroke='#111' stroke-width='0.8'/><line x1='130' y1='42' x2='130' y2='275' stroke='#111' stroke-width='1'/><line x1='225' y1='42' x2='225' y2='275' stroke='#111' stroke-width='1'/><line x1='288' y1='42' x2='288' y2='275' stroke='#111' stroke-width='1'/><text x='180' y='31' text-anchor='middle' font-weight='bold' font-size='14'>Table 2</text><text x='70' y='73' text-anchor='middle'>Alkane</text><text x='177' y='60' text-anchor='middle'>Chemical</text><text x='177' y='76' text-anchor='middle'>formula</text><text x='256' y='60' text-anchor='middle'>MP</text><text x='256' y='76' text-anchor='middle'>(°C)</text><text x='319' y='60' text-anchor='middle'>BP</text><text x='319' y='76' text-anchor='middle'>(°C)</text><text x='18' y='102'>Cyclopropane</text><text x='145' y='102'>C<tspan dy='3' font-size='9'>3</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>6</tspan></text><text x='238' y='102'>−128</text><text x='301' y='102'>−31</text><text x='18' y='129'>Cyclobutane</text><text x='145' y='129'>C<tspan dy='3' font-size='9'>4</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>8</tspan></text><text x='238' y='129'>−91</text><text x='301' y='129'>13</text><text x='18' y='156'>Cyclopentane</text><text x='145' y='156'>C<tspan dy='3' font-size='9'>5</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>10</tspan></text><text x='238' y='156'>−93</text><text x='301' y='156'>49</text><text x='18' y='183'>Cyclohexane</text><text x='145' y='183'>C<tspan dy='3' font-size='9'>6</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>12</tspan></text><text x='238' y='183'>7</text><text x='301' y='183'>81</text><text x='18' y='210'>Cycloheptane</text><text x='145' y='210'>C<tspan dy='3' font-size='9'>7</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>14</tspan></text><text x='238' y='210'>−8</text><text x='301' y='210'>119</text><text x='18' y='237'>Cyclooctane</text><text x='145' y='237'>C<tspan dy='3' font-size='9'>8</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>16</tspan></text><text x='238' y='237'>15</text><text x='301' y='237'>151</text><text x='18' y='264'>Cyclononane</text><text x='145' y='264'>C<tspan dy='3' font-size='9'>9</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>18</tspan></text><text x='238' y='264'>11</text><text x='301' y='264'>173</text></svg>",
+        "page": 1,
+        "box": [
+          0.51,
+          0.34,
+          0.83,
+          0.57
+        ]
+      }
+    },
+    {
+      "id": "2",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Interpretation of Data",
+      "skill": "Identifying trends in a table",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "Alkanes are chemical compounds consisting of only carbon and hydrogen atoms. Two types of alkanes are n-alkanes (molecules in which the carbon atoms are bonded together to form a chain) and cycloalkanes (molecules in which the carbon atoms are bonded together to form a ring). Table 1 shows, for each of 7 n-alkanes, the name, chemical formula, melting point (MP) at 1 atmosphere (atm) of pressure, and boiling point (BP) at 1 atm. For the n-alkanes listed in Table 1, as the number of carbon atoms per molecule increases, the BP at 1 atm:",
+      "choices": [
+        "increases only.",
+        "decreases only.",
+        "increases and then decreases.",
+        "decreases and then increases."
+      ],
+      "answer": "A",
+      "accept": [],
+      "steps": [
+        "Look down the Chemical formula column of Table 1: the number of carbon atoms increases from 3 in propane (\\(\\text{C}_3\\text{H}_8\\)) to 9 in nonane (\\(\\text{C}_9\\text{H}_{20}\\)).",
+        "Read down the BP column in the same order: \\(-42^\\circ\\text{C}\\), \\(-1^\\circ\\text{C}\\), \\(36^\\circ\\text{C}\\), \\(69^\\circ\\text{C}\\), \\(98^\\circ\\text{C}\\), \\(126^\\circ\\text{C}\\), and \\(151^\\circ\\text{C}\\).",
+        "Because \\(-42 < -1 < 36 < 69 < 98 < 126 < 151\\), the boiling point increases steadily with every added carbon atom.",
+        "Therefore, the BP at 1 atm increases only, so the correct answer is A."
+      ],
+      "whyWrong": [
+        {
+          "choice": "B",
+          "reason": "This reverses the trend; the boiling points go up from \\(-42^\\circ\\text{C}\\) to \\(151^\\circ\\text{C}\\) as the carbon count grows."
+        },
+        {
+          "choice": "C",
+          "reason": "The boiling points never drop at the bottom of Table 1—they continue rising all the way to \\(151^\\circ\\text{C}\\)."
+        },
+        {
+          "choice": "D",
+          "reason": "Ignoring the negative signs makes moving from \\(-42^\\circ\\text{C}\\) to \\(-1^\\circ\\text{C}\\) look like a decrease, even though \\(-1\\) is greater than \\(-42\\)."
+        }
+      ],
+      "commonMistake": "Students sometimes forget how negative numbers work and misread a change from \\(-42^\\circ\\text{C}\\) to \\(-1^\\circ\\text{C}\\) as a decrease.",
+      "figure": {
+        "needed": true,
+        "svg": "<svg viewBox='0 0 340 285' xmlns='http://www.w3.org/2000/svg' font-family='Arial, sans-serif' font-size='13' fill='#111'><rect x='0' y='0' width='340' height='285' fill='#fff'/><rect x='10' y='10' width='320' height='265' fill='none' stroke='#111' stroke-width='1.2'/><line x1='10' y1='42' x2='330' y2='42' stroke='#111' stroke-width='1'/><line x1='10' y1='84' x2='330' y2='84' stroke='#111' stroke-width='1'/><line x1='10' y1='111' x2='330' y2='111' stroke='#111' stroke-width='0.8'/><line x1='10' y1='138' x2='330' y2='138' stroke='#111' stroke-width='0.8'/><line x1='10' y1='165' x2='330' y2='165' stroke='#111' stroke-width='0.8'/><line x1='10' y1='192' x2='330' y2='192' stroke='#111' stroke-width='0.8'/><line x1='10' y1='219' x2='330' y2='219' stroke='#111' stroke-width='0.8'/><line x1='10' y1='246' x2='330' y2='246' stroke='#111' stroke-width='0.8'/><line x1='105' y1='42' x2='105' y2='275' stroke='#111' stroke-width='1'/><line x1='200' y1='42' x2='200' y2='275' stroke='#111' stroke-width='1'/><line x1='265' y1='42' x2='265' y2='275' stroke='#111' stroke-width='1'/><text x='170' y='31' text-anchor='middle' font-weight='bold' font-size='14'>Table 1</text><text x='57' y='73' text-anchor='middle'>Alkane</text><text x='152' y='60' text-anchor='middle'>Chemical</text><text x='152' y='76' text-anchor='middle'>formula</text><text x='232' y='60' text-anchor='middle'>MP</text><text x='232' y='76' text-anchor='middle'>(°C)</text><text x='297' y='60' text-anchor='middle'>BP</text><text x='297' y='76' text-anchor='middle'>(°C)</text><text x='18' y='102'>Propane</text><text x='120' y='102'>C<tspan dy='3' font-size='9'>3</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>8</tspan></text><text x='214' y='102'>−187</text><text x='278' y='102'>−42</text><text x='18' y='129'>Butane</text><text x='120' y='129'>C<tspan dy='3' font-size='9'>4</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>10</tspan></text><text x='214' y='129'>−138</text><text x='278' y='129'>−1</text><text x='18' y='156'>Pentane</text><text x='120' y='156'>C<tspan dy='3' font-size='9'>5</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>12</tspan></text><text x='214' y='156'>−130</text><text x='278' y='156'>36</text><text x='18' y='183'>Hexane</text><text x='120' y='183'>C<tspan dy='3' font-size='9'>6</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>14</tspan></text><text x='214' y='183'>−95</text><text x='278' y='183'>69</text><text x='18' y='210'>Heptane</text><text x='120' y='210'>C<tspan dy='3' font-size='9'>7</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>16</tspan></text><text x='214' y='210'>−91</text><text x='278' y='210'>98</text><text x='18' y='237'>Octane</text><text x='120' y='237'>C<tspan dy='3' font-size='9'>8</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>18</tspan></text><text x='214' y='237'>−57</text><text x='278' y='237'>126</text><text x='18' y='264'>Nonane</text><text x='120' y='264'>C<tspan dy='3' font-size='9'>9</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>20</tspan></text><text x='214' y='264'>−53</text><text x='278' y='264'>151</text></svg>",
+        "page": 1,
+        "box": [
+          0.06,
+          0.62,
+          0.34,
+          0.85
+        ]
+      }
+    },
+    {
+      "id": "3",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Interpretation of Data",
+      "skill": "Comparing table values to a known constant",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "Alkanes are chemical compounds consisting of only carbon and hydrogen atoms. Cycloalkanes are alkanes in which the carbon atoms are bonded together to form a ring. Table 2 shows, for each of 7 cycloalkanes, the name, chemical formula, melting point (MP) at 1 atmosphere (atm) of pressure, and boiling point (BP) at 1 atm. At 1 atm, how many of the cycloalkanes listed in Table 2 have an MP above the MP of ice?",
+      "choices": [
+        "1",
+        "3",
+        "4",
+        "7"
+      ],
+      "answer": "B",
+      "accept": [],
+      "steps": [
+        "Recall that at 1 atm, the melting point of ice is \\(0^\\circ\\text{C}\\).",
+        "Check every value in the MP (\\(^\\circ\\text{C}\\)) column of Table 2 to see which ones are greater than \\(0^\\circ\\text{C}\\): \\(-128\\), \\(-91\\), \\(-93\\), \\(7\\), \\(-8\\), \\(15\\), and \\(11\\).",
+        "Only three cycloalkanes have an MP above \\(0^\\circ\\text{C}\\): cyclohexane (\\(7^\\circ\\text{C}\\)), cyclooctane (\\(15^\\circ\\text{C}\\)), and cyclononane (\\(11^\\circ\\text{C}\\)).",
+        "Therefore, 3 of the cycloalkanes have an MP above the MP of ice, so the correct answer is B."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "This undercounts the positive melting points, such as by identifying only the single highest MP (\\(15^\\circ\\text{C}\\)) instead of all values above \\(0^\\circ\\text{C}\\)."
+        },
+        {
+          "choice": "C",
+          "reason": "This counts either the 4 cycloalkanes with negative MPs (below \\(0^\\circ\\text{C}\\)) or accidentally overlooks the negative sign on cycloheptane's MP of \\(-8^\\circ\\text{C}\\)."
+        },
+        {
+          "choice": "D",
+          "reason": "This counts all 7 cycloalkanes in Table 2, such as by ignoring the negative signs on the MPs."
+        }
+      ],
+      "commonMistake": "Students often overlook the negative sign on \\(-8^\\circ\\text{C}\\) for cycloheptane or forget that ice melts at \\(0^\\circ\\text{C}\\) (not \\(32^\\circ\\text{C}\\)).",
+      "figure": {
+        "needed": true,
+        "svg": "<svg viewBox='0 0 360 285' xmlns='http://www.w3.org/2000/svg' font-family='Arial, sans-serif' font-size='13' fill='#111'><rect x='0' y='0' width='360' height='285' fill='#fff'/><rect x='10' y='10' width='340' height='265' fill='none' stroke='#111' stroke-width='1.2'/><line x1='10' y1='42' x2='350' y2='42' stroke='#111' stroke-width='1'/><line x1='10' y1='84' x2='350' y2='84' stroke='#111' stroke-width='1'/><line x1='10' y1='111' x2='350' y2='111' stroke='#111' stroke-width='0.8'/><line x1='10' y1='138' x2='350' y2='138' stroke='#111' stroke-width='0.8'/><line x1='10' y1='165' x2='350' y2='165' stroke='#111' stroke-width='0.8'/><line x1='10' y1='192' x2='350' y2='192' stroke='#111' stroke-width='0.8'/><line x1='10' y1='219' x2='350' y2='219' stroke='#111' stroke-width='0.8'/><line x1='10' y1='246' x2='350' y2='246' stroke='#111' stroke-width='0.8'/><line x1='130' y1='42' x2='130' y2='275' stroke='#111' stroke-width='1'/><line x1='225' y1='42' x2='225' y2='275' stroke='#111' stroke-width='1'/><line x1='288' y1='42' x2='288' y2='275' stroke='#111' stroke-width='1'/><text x='180' y='31' text-anchor='middle' font-weight='bold' font-size='14'>Table 2</text><text x='70' y='73' text-anchor='middle'>Alkane</text><text x='177' y='60' text-anchor='middle'>Chemical</text><text x='177' y='76' text-anchor='middle'>formula</text><text x='256' y='60' text-anchor='middle'>MP</text><text x='256' y='76' text-anchor='middle'>(°C)</text><text x='319' y='60' text-anchor='middle'>BP</text><text x='319' y='76' text-anchor='middle'>(°C)</text><text x='18' y='102'>Cyclopropane</text><text x='145' y='102'>C<tspan dy='3' font-size='9'>3</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>6</tspan></text><text x='238' y='102'>−128</text><text x='301' y='102'>−31</text><text x='18' y='129'>Cyclobutane</text><text x='145' y='129'>C<tspan dy='3' font-size='9'>4</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>8</tspan></text><text x='238' y='129'>−91</text><text x='301' y='129'>13</text><text x='18' y='156'>Cyclopentane</text><text x='145' y='156'>C<tspan dy='3' font-size='9'>5</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>10</tspan></text><text x='238' y='156'>−93</text><text x='301' y='156'>49</text><text x='18' y='183'>Cyclohexane</text><text x='145' y='183'>C<tspan dy='3' font-size='9'>6</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>12</tspan></text><text x='238' y='183'>7</text><text x='301' y='183'>81</text><text x='18' y='210'>Cycloheptane</text><text x='145' y='210'>C<tspan dy='3' font-size='9'>7</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>14</tspan></text><text x='238' y='210'>−8</text><text x='301' y='210'>119</text><text x='18' y='237'>Cyclooctane</text><text x='145' y='237'>C<tspan dy='3' font-size='9'>8</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>16</tspan></text><text x='238' y='237'>15</text><text x='301' y='237'>151</text><text x='18' y='264'>Cyclononane</text><text x='145' y='264'>C<tspan dy='3' font-size='9'>9</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>18</tspan></text><text x='238' y='264'>11</text><text x='301' y='264'>173</text></svg>",
+        "page": 1,
+        "box": [
+          0.51,
+          0.34,
+          0.83,
+          0.57
+        ]
+      }
+    },
+    {
+      "id": "4",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Interpretation of Data",
+      "skill": "Matching molecular diagrams to table entries",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "Alkanes are chemical compounds consisting of only carbon and hydrogen atoms. Two types of alkanes are n-alkanes (molecules in which the carbon atoms are bonded together to form a chain) and cycloalkanes (molecules in which the carbon atoms are bonded together to form a ring). Figure 1 shows an example of an n-alkane and an example of a cycloalkane. Table 1 shows, for each of 7 n-alkanes, the name, chemical formula, melting point (MP) at 1 atmosphere (atm) of pressure, and boiling point (BP) at 1 atm. Table 2 shows the same information for 7 cycloalkanes. Based on Tables 1 and 2, what is the name of the n-alkane shown in Figure 1, and what is the name of the cycloalkane shown in Figure 1?",
+      "choices": [
+        "n-alkane: propane; Cycloalkane: cyclopropane",
+        "n-alkane: propane; Cycloalkane: cyclobutane",
+        "n-alkane: butane; Cycloalkane: cyclopropane",
+        "n-alkane: butane; Cycloalkane: cyclobutane"
+      ],
+      "answer": "A",
+      "accept": [],
+      "steps": [
+        "Count the atoms in the n-alkane shown in Figure 1: there are 3 carbon (C) atoms and 8 hydrogen (H) atoms, giving the chemical formula \\(\\text{C}_3\\text{H}_8\\).",
+        "Look up \\(\\text{C}_3\\text{H}_8\\) in Table 1 to find that this n-alkane is propane.",
+        "Count the atoms in the cycloalkane shown in Figure 1: there are 3 carbon (C) atoms in the ring and 6 hydrogen (H) atoms, giving the chemical formula \\(\\text{C}_3\\text{H}_6\\).",
+        "Look up \\(\\text{C}_3\\text{H}_6\\) in Table 2 to find that this cycloalkane is cyclopropane, so the correct answer is A."
+      ],
+      "whyWrong": [
+        {
+          "choice": "B",
+          "reason": "Cyclobutane has 4 carbon atoms (\\(\\text{C}_4\\text{H}_8\\)), whereas the cycloalkane ring in Figure 1 has only 3 carbon atoms."
+        },
+        {
+          "choice": "C",
+          "reason": "Butane has 4 carbon atoms (\\(\\text{C}_4\\text{H}_{10}\\)), whereas the n-alkane chain in Figure 1 has only 3 carbon atoms."
+        },
+        {
+          "choice": "D",
+          "reason": "Both butane and cyclobutane have 4 carbon atoms, which comes from miscounting the 3-carbon structures in Figure 1."
+        }
+      ],
+      "commonMistake": "Students sometimes miscount the atoms in the diagrams or confuse the chemical prefixes for 3 carbons (prop-) and 4 carbons (but-) instead of checking the chemical formulas in Tables 1 and 2.",
+      "figure": {
+        "needed": true,
+        "svg": "<svg viewBox='0 0 720 445' xmlns='http://www.w3.org/2000/svg' font-family='Arial, sans-serif' font-size='13' fill='#111'><rect x='0' y='0' width='720' height='445' fill='#fff'/><text x='15' y='22' font-weight='bold' font-size='14'>Figure 1</text><line x1='130' y1='75' x2='147' y2='75' stroke='#111' stroke-width='1.5'/><line x1='163' y1='75' x2='182' y2='75' stroke='#111' stroke-width='1.5'/><line x1='198' y1='75' x2='217' y2='75' stroke='#111' stroke-width='1.5'/><line x1='233' y1='75' x2='250' y2='75' stroke='#111' stroke-width='1.5'/><line x1='155' y1='50' x2='155' y2='63' stroke='#111' stroke-width='1.5'/><line x1='190' y1='50' x2='190' y2='63' stroke='#111' stroke-width='1.5'/><line x1='225' y1='50' x2='225' y2='63' stroke='#111' stroke-width='1.5'/><line x1='155' y1='86' x2='155' y2='99' stroke='#111' stroke-width='1.5'/><line x1='190' y1='86' x2='190' y2='99' stroke='#111' stroke-width='1.5'/><line x1='225' y1='86' x2='225' y2='99' stroke='#111' stroke-width='1.5'/><text x='120' y='80' text-anchor='middle' font-size='15'>H</text><text x='155' y='80' text-anchor='middle' font-size='15'>C</text><text x='190' y='80' text-anchor='middle' font-size='15'>C</text><text x='225' y='80' text-anchor='middle' font-size='15'>C</text><text x='260' y='80' text-anchor='middle' font-size='15'>H</text><text x='155' y='45' text-anchor='middle' font-size='15'>H</text><text x='190' y='45' text-anchor='middle' font-size='15'>H</text><text x='225' y='45' text-anchor='middle' font-size='15'>H</text><text x='155' y='114' text-anchor='middle' font-size='15'>H</text><text x='190' y='114' text-anchor='middle' font-size='15'>H</text><text x='225' y='114' text-anchor='middle' font-size='15'>H</text><text x='190' y='138' text-anchor='middle' font-style='italic'>n-alkane</text><line x1='524' y1='64' x2='506' y2='86' stroke='#111' stroke-width='1.5'/><line x1='536' y1='64' x2='554' y2='86' stroke='#111' stroke-width='1.5'/><line x1='510' y1='96' x2='550' y2='96' stroke='#111' stroke-width='1.5'/><line x1='523' y1='46' x2='513' y2='34' stroke='#111' stroke-width='1.5'/><line x1='537' y1='46' x2='547' y2='34' stroke='#111' stroke-width='1.5'/><line x1='492' y1='88' x2='480' y2='76' stroke='#111' stroke-width='1.5'/><line x1='492' y1='103' x2='481' y2='114' stroke='#111' stroke-width='1.5'/><line x1='568' y1='88' x2='580' y2='76' stroke='#111' stroke-width='1.5'/><line x1='568' y1='103' x2='579' y2='114' stroke='#111' stroke-width='1.5'/><text x='530' y='60' text-anchor='middle' font-size='15'>C</text><text x='500' y='101' text-anchor='middle' font-size='15'>C</text><text x='560' y='101' text-anchor='middle' font-size='15'>C</text><text x='507' y='30' text-anchor='middle' font-size='15'>H</text><text x='553' y='30' text-anchor='middle' font-size='15'>H</text><text x='472' y='73' text-anchor='middle' font-size='15'>H</text><text x='473' y='127' text-anchor='middle' font-size='15'>H</text><text x='588' y='73' text-anchor='middle' font-size='15'>H</text><text x='587' y='127' text-anchor='middle' font-size='15'>H</text><text x='530' y='138' text-anchor='middle'>cycloalkane</text><g transform='translate(10, 160)'><rect x='0' y='0' width='325' height='270' fill='none' stroke='#111' stroke-width='1.2'/><line x1='0' y1='32' x2='325' y2='32' stroke='#111' stroke-width='1'/><line x1='0' y1='74' x2='325' y2='74' stroke='#111' stroke-width='1'/><line x1='0' y1='102' x2='325' y2='102' stroke='#111' stroke-width='0.8'/><line x1='0' y1='130' x2='325' y2='130' stroke='#111' stroke-width='0.8'/><line x1='0' y1='158' x2='325' y2='158' stroke='#111' stroke-width='0.8'/><line x1='0' y1='186' x2='325' y2='186' stroke='#111' stroke-width='0.8'/><line x1='0' y1='214' x2='325' y2='214' stroke='#111' stroke-width='0.8'/><line x1='0' y1='242' x2='325' y2='242' stroke='#111' stroke-width='0.8'/><line x1='95' y1='32' x2='95' y2='270' stroke='#111' stroke-width='1'/><line x1='190' y1='32' x2='190' y2='270' stroke='#111' stroke-width='1'/><line x1='258' y1='32' x2='258' y2='270' stroke='#111' stroke-width='1'/><text x='162' y='21' text-anchor='middle' font-weight='bold' font-size='14'>Table 1</text><text x='47' y='63' text-anchor='middle'>Alkane</text><text x='142' y='50' text-anchor='middle'>Chemical</text><text x='142' y='66' text-anchor='middle'>formula</text><text x='224' y='50' text-anchor='middle'>MP</text><text x='224' y='66' text-anchor='middle'>(°C)</text><text x='291' y='50' text-anchor='middle'>BP</text><text x='291' y='66' text-anchor='middle'>(°C)</text><text x='8' y='93'>Propane</text><text x='110' y='93'>C<tspan dy='3' font-size='9'>3</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>8</tspan></text><text x='204' y='93'>−187</text><text x='272' y='93'>−42</text><text x='8' y='121'>Butane</text><text x='110' y='121'>C<tspan dy='3' font-size='9'>4</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>10</tspan></text><text x='204' y='121'>−138</text><text x='272' y='121'>−1</text><text x='8' y='149'>Pentane</text><text x='110' y='149'>C<tspan dy='3' font-size='9'>5</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>12</tspan></text><text x='204' y='149'>−130</text><text x='272' y='149'>36</text><text x='8' y='177'>Hexane</text><text x='110' y='177'>C<tspan dy='3' font-size='9'>6</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>14</tspan></text><text x='204' y='177'>−95</text><text x='272' y='177'>69</text><text x='8' y='205'>Heptane</text><text x='110' y='205'>C<tspan dy='3' font-size='9'>7</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>16</tspan></text><text x='204' y='205'>−91</text><text x='272' y='205'>98</text><text x='8' y='233'>Octane</text><text x='110' y='233'>C<tspan dy='3' font-size='9'>8</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>18</tspan></text><text x='204' y='233'>−57</text><text x='272' y='233'>126</text><text x='8' y='261'>Nonane</text><text x='110' y='261'>C<tspan dy='3' font-size='9'>9</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>20</tspan></text><text x='204' y='261'>−53</text><text x='272' y='261'>151</text></g><g transform='translate(355, 160)'><rect x='0' y='0' width='355' height='270' fill='none' stroke='#111' stroke-width='1.2'/><line x1='0' y1='32' x2='355' y2='32' stroke='#111' stroke-width='1'/><line x1='0' y1='74' x2='355' y2='74' stroke='#111' stroke-width='1'/><line x1='0' y1='102' x2='355' y2='102' stroke='#111' stroke-width='0.8'/><line x1='0' y1='130' x2='355' y2='130' stroke='#111' stroke-width='0.8'/><line x1='0' y1='158' x2='355' y2='158' stroke='#111' stroke-width='0.8'/><line x1='0' y1='186' x2='355' y2='186' stroke='#111' stroke-width='0.8'/><line x1='0' y1='214' x2='355' y2='214' stroke='#111' stroke-width='0.8'/><line x1='0' y1='242' x2='355' y2='242' stroke='#111' stroke-width='0.8'/><line x1='125' y1='32' x2='125' y2='270' stroke='#111' stroke-width='1'/><line x1='220' y1='32' x2='220' y2='270' stroke='#111' stroke-width='1'/><line x1='288' y1='32' x2='288' y2='270' stroke='#111' stroke-width='1'/><text x='177' y='21' text-anchor='middle' font-weight='bold' font-size='14'>Table 2</text><text x='62' y='63' text-anchor='middle'>Alkane</text><text x='172' y='50' text-anchor='middle'>Chemical</text><text x='172' y='66' text-anchor='middle'>formula</text><text x='254' y='50' text-anchor='middle'>MP</text><text x='254' y='66' text-anchor='middle'>(°C)</text><text x='321' y='50' text-anchor='middle'>BP</text><text x='321' y='66' text-anchor='middle'>(°C)</text><text x='8' y='93'>Cyclopropane</text><text x='140' y='93'>C<tspan dy='3' font-size='9'>3</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>6</tspan></text><text x='234' y='93'>−128</text><text x='302' y='93'>−31</text><text x='8' y='121'>Cyclobutane</text><text x='140' y='121'>C<tspan dy='3' font-size='9'>4</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>8</tspan></text><text x='234' y='121'>−91</text><text x='302' y='121'>13</text><text x='8' y='149'>Cyclopentane</text><text x='140' y='149'>C<tspan dy='3' font-size='9'>5</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>10</tspan></text><text x='234' y='149'>−93</text><text x='302' y='149'>49</text><text x='8' y='177'>Cyclohexane</text><text x='140' y='177'>C<tspan dy='3' font-size='9'>6</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>12</tspan></text><text x='234' y='177'>7</text><text x='302' y='177'>81</text><text x='8' y='205'>Cycloheptane</text><text x='140' y='205'>C<tspan dy='3' font-size='9'>7</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>14</tspan></text><text x='234' y='205'>−8</text><text x='302' y='205'>119</text><text x='8' y='233'>Cyclooctane</text><text x='140' y='233'>C<tspan dy='3' font-size='9'>8</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>16</tspan></text><text x='234' y='233'>15</text><text x='302' y='233'>151</text><text x='8' y='261'>Cyclononane</text><text x='140' y='261'>C<tspan dy='3' font-size='9'>9</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>18</tspan></text><text x='234' y='261'>11</text><text x='302' y='261'>173</text></g></svg>",
+        "page": 1,
+        "box": [
+          0.06,
+          0.34,
+          0.83,
+          0.85
+        ]
+      }
+    },
+    {
+      "id": "5",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Interpretation of Data",
+      "skill": "Identifying a mathematical relationship from a table",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "Alkanes are chemical compounds consisting of only carbon and hydrogen atoms. Cycloalkanes are alkanes in which the carbon atoms are bonded together to form a ring. Table 2 shows, for each of 7 cycloalkanes, the name, chemical formula, melting point (MP) at 1 atmosphere (atm) of pressure, and boiling point (BP) at 1 atm. Based on Table 2, in a molecule of any given cycloalkane, the number of hydrogen atoms is always equal to:",
+      "choices": [
+        "half the number of carbon atoms.",
+        "the number of carbon atoms.",
+        "twice the number of carbon atoms.",
+        "four times the number of carbon atoms."
+      ],
+      "answer": "C",
+      "accept": [],
+      "steps": [
+        "Examine the chemical formulas in Table 2: \\(\\text{C}_3\\text{H}_6\\), \\(\\text{C}_4\\text{H}_8\\), \\(\\text{C}_5\\text{H}_{10}\\), \\(\\text{C}_6\\text{H}_{12}\\), \\(\\text{C}_7\\text{H}_{14}\\), \\(\\text{C}_8\\text{H}_{16}\\), and \\(\\text{C}_9\\text{H}_{18}\\).",
+        "Compare the number of hydrogen (H) atoms to the number of carbon (C) atoms in each formula: \\(6 = 2 \\times 3\\), \\(8 = 2 \\times 4\\), \\(10 = 2 \\times 5\\), and so on through \\(18 = 2 \\times 9\\).",
+        "In every cycloalkane listed, the number of hydrogen atoms is twice the number of carbon atoms, so the correct answer is C."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "This reverses the relationship; the number of carbon atoms is half the number of hydrogen atoms, not the other way around."
+        },
+        {
+          "choice": "B",
+          "reason": "None of the formulas in Table 2 have equal numbers of carbon and hydrogen atoms."
+        },
+        {
+          "choice": "D",
+          "reason": "Each carbon in a cycloalkane ring bonds to two neighboring carbon atoms, leaving room for only 2 hydrogen atoms per carbon rather than 4."
+        }
+      ],
+      "commonMistake": "Students sometimes reverse the ratio and pick 'half' because they compare carbon to hydrogen instead of hydrogen to carbon.",
+      "figure": {
+        "needed": true,
+        "svg": "<svg viewBox='0 0 360 285' xmlns='http://www.w3.org/2000/svg' font-family='Arial, sans-serif' font-size='13' fill='#111'><rect x='0' y='0' width='360' height='285' fill='#fff'/><rect x='10' y='10' width='340' height='265' fill='none' stroke='#111' stroke-width='1.2'/><line x1='10' y1='42' x2='350' y2='42' stroke='#111' stroke-width='1'/><line x1='10' y1='84' x2='350' y2='84' stroke='#111' stroke-width='1'/><line x1='10' y1='111' x2='350' y2='111' stroke='#111' stroke-width='0.8'/><line x1='10' y1='138' x2='350' y2='138' stroke='#111' stroke-width='0.8'/><line x1='10' y1='165' x2='350' y2='165' stroke='#111' stroke-width='0.8'/><line x1='10' y1='192' x2='350' y2='192' stroke='#111' stroke-width='0.8'/><line x1='10' y1='219' x2='350' y2='219' stroke='#111' stroke-width='0.8'/><line x1='10' y1='246' x2='350' y2='246' stroke='#111' stroke-width='0.8'/><line x1='130' y1='42' x2='130' y2='275' stroke='#111' stroke-width='1'/><line x1='225' y1='42' x2='225' y2='275' stroke='#111' stroke-width='1'/><line x1='288' y1='42' x2='288' y2='275' stroke='#111' stroke-width='1'/><text x='180' y='31' text-anchor='middle' font-weight='bold' font-size='14'>Table 2</text><text x='70' y='73' text-anchor='middle'>Alkane</text><text x='177' y='60' text-anchor='middle'>Chemical</text><text x='177' y='76' text-anchor='middle'>formula</text><text x='256' y='60' text-anchor='middle'>MP</text><text x='256' y='76' text-anchor='middle'>(°C)</text><text x='319' y='60' text-anchor='middle'>BP</text><text x='319' y='76' text-anchor='middle'>(°C)</text><text x='18' y='102'>Cyclopropane</text><text x='145' y='102'>C<tspan dy='3' font-size='9'>3</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>6</tspan></text><text x='238' y='102'>−128</text><text x='301' y='102'>−31</text><text x='18' y='129'>Cyclobutane</text><text x='145' y='129'>C<tspan dy='3' font-size='9'>4</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>8</tspan></text><text x='238' y='129'>−91</text><text x='301' y='129'>13</text><text x='18' y='156'>Cyclopentane</text><text x='145' y='156'>C<tspan dy='3' font-size='9'>5</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>10</tspan></text><text x='238' y='156'>−93</text><text x='301' y='156'>49</text><text x='18' y='183'>Cyclohexane</text><text x='145' y='183'>C<tspan dy='3' font-size='9'>6</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>12</tspan></text><text x='238' y='183'>7</text><text x='301' y='183'>81</text><text x='18' y='210'>Cycloheptane</text><text x='145' y='210'>C<tspan dy='3' font-size='9'>7</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>14</tspan></text><text x='238' y='210'>−8</text><text x='301' y='210'>119</text><text x='18' y='237'>Cyclooctane</text><text x='145' y='237'>C<tspan dy='3' font-size='9'>8</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>16</tspan></text><text x='238' y='237'>15</text><text x='301' y='237'>151</text><text x='18' y='264'>Cyclononane</text><text x='145' y='264'>C<tspan dy='3' font-size='9'>9</tspan><tspan dy='-3'>H</tspan><tspan dy='3' font-size='9'>18</tspan></text><text x='238' y='264'>11</text><text x='301' y='264'>173</text></svg>",
+        "page": 1,
+        "box": [
+          0.51,
+          0.34,
+          0.83,
+          0.57
+        ]
+      }
+    },
+    {
+      "id": "12",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Interpretation of Data",
+      "skill": "Translating table data into a pie chart",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "Scientists conducted a study to examine how sunlight intensity (the percent of maximum possible sunlight) affects seedling growth and survival. Four equal groups of potted seedlings (Groups 1–4) were grown for 10 weeks under different sunlight intensities. At 10 weeks, the surviving plants were harvested, and the average dry mass of the plants in each group was determined. The seedlings that did not survive were counted, and the seedling mortality (the percent of seedlings that did not survive to 10 weeks) was also determined for each group, as shown in Table 2. Which of the following pie charts best represents the seedling mortality results for Group 4?",
+      "choices": [
+        "Pie chart A",
+        "Pie chart B",
+        "Pie chart C",
+        "Pie chart D"
+      ],
+      "answer": "A",
+      "accept": [],
+      "steps": [
+        "Look up Group 4 in Table 2 to find that its seedling mortality was \\(6\\%\\).",
+        "Since every seedling either survived or did not survive, the percent seedling survival for Group 4 was \\(100\\% - 6\\% = 94\\%\\).",
+        "Check the pie chart legend: white represents percent seedling mortality and gray represents percent seedling survival.",
+        "We need a pie chart that is \\(6\\%\\) white and \\(94\\%\\) gray, which matches Pie chart A, so the correct answer is A."
+      ],
+      "whyWrong": [
+        {
+          "choice": "B",
+          "reason": "This chart shows about \\(57\\%\\) white and \\(43\\%\\) gray, which comes from mistakenly using Group 4's average dry mass (\\(0.57\\text{ g}\\)) as the mortality percentage."
+        },
+        {
+          "choice": "C",
+          "reason": "This chart reverses the shading in the legend, showing \\(94\\%\\) white (mortality) and \\(6\\%\\) gray (survival) instead of \\(6\\%\\) mortality and \\(94\\%\\) survival."
+        },
+        {
+          "choice": "D",
+          "reason": "This chart shows about \\(43\\%\\) white and \\(57\\%\\) gray, which comes from mistakenly using Group 4's average dry mass (\\(0.57\\text{ g}\\)) as the survival percentage."
+        }
+      ],
+      "commonMistake": "Students often swap the legend colors (picking the chart with a tiny gray slice instead of a tiny white slice) or confuse the \\(0.57\\text{ g}\\) dry mass with \\(57\\%\\).",
+      "figure": {
+        "needed": true,
+        "svg": "<svg viewBox='0 0 600 415' xmlns='http://www.w3.org/2000/svg' font-family='Arial, sans-serif' font-size='12' fill='#111'><rect x='0' y='0' width='600' height='415' fill='#fff'/><g transform='translate(150, 8)'><rect x='0' y='0' width='300' height='185' fill='none' stroke='#111' stroke-width='1.2'/><line x1='0' y1='30' x2='300' y2='30' stroke='#111' stroke-width='1'/><line x1='0' y1='85' x2='300' y2='85' stroke='#111' stroke-width='1'/><line x1='0' y1='110' x2='300' y2='110' stroke='#111' stroke-width='0.8'/><line x1='0' y1='135' x2='300' y2='135' stroke='#111' stroke-width='0.8'/><line x1='0' y1='160' x2='300' y2='160' stroke='#111' stroke-width='0.8'/><line x1='65' y1='30' x2='65' y2='185' stroke='#111' stroke-width='1'/><line x1='180' y1='30' x2='180' y2='185' stroke='#111' stroke-width='1'/><text x='150' y='20' text-anchor='middle' font-weight='bold' font-size='14'>Table 2</text><text x='32' y='73' text-anchor='middle'>Group</text><text x='122' y='48' text-anchor='middle'>Average</text><text x='122' y='63' text-anchor='middle'>dry mass</text><text x='122' y='78' text-anchor='middle'>(g)</text><text x='240' y='48' text-anchor='middle'>Seedling</text><text x='240' y='63' text-anchor='middle'>mortality</text><text x='240' y='78' text-anchor='middle'>(%)</text><text x='14' y='102'>1</text><text x='80' y='102'>0.18</text><text x='195' y='102'>8</text><text x='14' y='127'>2</text><text x='80' y='127'>0.58</text><text x='195' y='127'>3</text><text x='14' y='152'>3</text><text x='80' y='152'>0.80</text><text x='195' y='152'>2</text><text x='14' y='177'>4</text><text x='80' y='177'>0.57</text><text x='195' y='177'>6</text></g><g transform='translate(20, 210)'><text x='0' y='22' font-weight='bold' font-size='14'>A.</text><circle cx='65' cy='46' r='34' fill='#666' stroke='#111' stroke-width='1.5'/><path d='M 65 46 L 65 12 A 34 34 0 0 1 77.52 14.39 Z' fill='#fff' stroke='#111' stroke-width='1.2'/><circle cx='65' cy='46' r='34' fill='none' stroke='#111' stroke-width='1.5'/><rect x='115' y='30' width='11' height='11' fill='#fff' stroke='#111' stroke-width='1'/><text x='132' y='40'>percent seedling mortality</text><rect x='115' y='49' width='11' height='11' fill='#666' stroke='#111' stroke-width='1'/><text x='132' y='59'>percent seedling survival</text></g><g transform='translate(310, 210)'><text x='0' y='22' font-weight='bold' font-size='14'>B.</text><circle cx='65' cy='46' r='34' fill='#fff' stroke='#111' stroke-width='1.5'/><path d='M 65 46 L 65 12 A 34 34 0 0 1 79.48 76.76 Z' fill='#666' stroke='#111' stroke-width='1.2'/><circle cx='65' cy='46' r='34' fill='none' stroke='#111' stroke-width='1.5'/><rect x='115' y='30' width='11' height='11' fill='#fff' stroke='#111' stroke-width='1'/><text x='132' y='40'>percent seedling mortality</text><rect x='115' y='49' width='11' height='11' fill='#666' stroke='#111' stroke-width='1'/><text x='132' y='59'>percent seedling survival</text></g><g transform='translate(20, 310)'><text x='0' y='22' font-weight='bold' font-size='14'>C.</text><circle cx='65' cy='46' r='34' fill='#fff' stroke='#111' stroke-width='1.5'/><path d='M 65 46 L 65 12 A 34 34 0 0 1 77.52 14.39 Z' fill='#666' stroke='#111' stroke-width='1.2'/><circle cx='65' cy='46' r='34' fill='none' stroke='#111' stroke-width='1.5'/><rect x='115' y='30' width='11' height='11' fill='#fff' stroke='#111' stroke-width='1'/><text x='132' y='40'>percent seedling mortality</text><rect x='115' y='49' width='11' height='11' fill='#666' stroke='#111' stroke-width='1'/><text x='132' y='59'>percent seedling survival</text></g><g transform='translate(310, 310)'><text x='0' y='22' font-weight='bold' font-size='14'>D.</text><circle cx='65' cy='46' r='34' fill='#fff' stroke='#111' stroke-width='1.5'/><path d='M 65 46 L 65 12 A 34 34 0 1 1 50.52 76.76 Z' fill='#666' stroke='#111' stroke-width='1.2'/><circle cx='65' cy='46' r='34' fill='none' stroke='#111' stroke-width='1.5'/><rect x='115' y='30' width='11' height='11' fill='#fff' stroke='#111' stroke-width='1'/><text x='132' y='40'>percent seedling mortality</text><rect x='115' y='49' width='11' height='11' fill='#666' stroke='#111' stroke-width='1'/><text x='132' y='59'>percent seedling survival</text></g></svg>",
+        "page": 6,
+        "box": [
+          0.09,
+          0.14,
+          0.4,
+          0.38
+        ]
+      }
+    },
+    {
+      "id": "13",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Scientific Investigation",
+      "skill": "Understanding experimental design and controls",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "Scientists conducted a study to examine how sunlight intensity (the percent of maximum possible sunlight) affects seedling growth and survival. Eight hundred similar-sized seedlings were transplanted into identical pots and equally divided into 4 groups (Groups 1–4), placed next to each other in a temperate grassland. In 3 of the groups, all the pots in a group were covered by the same number of layers of a plastic mesh to reduce sunlight intensity. The number of layers was different for each of those 3 groups, producing the sunlight intensities shown in Table 1. The pots in which group were most likely covered by the greatest number of layers of the plastic mesh?",
+      "choices": [
+        "Group 1",
+        "Group 2",
+        "Group 3",
+        "Group 4"
+      ],
+      "answer": "A",
+      "accept": [],
+      "steps": [
+        "Note from the study description that layers of plastic mesh were placed over the pots to reduce sunlight intensity.",
+        "Therefore, more layers of plastic mesh block more light and result in a lower sunlight intensity.",
+        "In Table 1, Group 1 received the lowest sunlight intensity (\\(10\\%\\)), compared with \\(25\\%\\) for Group 2, \\(50\\%\\) for Group 3, and \\(100\\%\\) for Group 4.",
+        "Thus, Group 1 was most likely covered by the greatest number of mesh layers, so the correct answer is A."
+      ],
+      "whyWrong": [
+        {
+          "choice": "B",
+          "reason": "Group 2 received \\(25\\%\\) sunlight intensity, which is more sunlight than Group 1's \\(10\\%\\) and therefore required fewer layers of mesh."
+        },
+        {
+          "choice": "C",
+          "reason": "Group 3 received \\(50\\%\\) sunlight intensity, which is higher than both Groups 1 and 2 and required fewer mesh layers."
+        },
+        {
+          "choice": "D",
+          "reason": "Group 4 received \\(100\\%\\) of maximum sunlight, meaning it was the uncovered group with zero layers of mesh rather than the most layers."
+        }
+      ],
+      "commonMistake": "Students sometimes match 'greatest number of layers' to the 'greatest sunlight intensity' (Group 4, \\(100\\%\\)), forgetting that the mesh reduces sunlight.",
+      "figure": {
+        "needed": true,
+        "svg": "<svg viewBox='0 0 220 190' xmlns='http://www.w3.org/2000/svg' font-family='Arial, sans-serif' font-size='13' fill='#111'><rect x='0' y='0' width='220' height='190' fill='#fff'/><rect x='10' y='10' width='200' height='170' fill='none' stroke='#111' stroke-width='1.2'/><line x1='10' y1='40' x2='210' y2='40' stroke='#111' stroke-width='1'/><line x1='10' y1='80' x2='210' y2='80' stroke='#111' stroke-width='1'/><line x1='10' y1='105' x2='210' y2='105' stroke='#111' stroke-width='0.8'/><line x1='10' y1='130' x2='210' y2='130' stroke='#111' stroke-width='0.8'/><line x1='10' y1='155' x2='210' y2='155' stroke='#111' stroke-width='0.8'/><line x1='85' y1='40' x2='85' y2='180' stroke='#111' stroke-width='1'/><text x='110' y='30' text-anchor='middle' font-weight='bold' font-size='14'>Table 1</text><text x='47' y='69' text-anchor='middle'>Group</text><text x='147' y='56' text-anchor='middle'>Sunlight</text><text x='147' y='72' text-anchor='middle'>intensity</text><text x='22' y='97'>1</text><text x='100' y='97'>10%</text><text x='22' y='122'>2</text><text x='100' y='122'>25%</text><text x='22' y='147'>3</text><text x='100' y='147'>50%</text><text x='22' y='172'>4</text><text x='100' y='172'>100%</text></svg>",
+        "page": 5,
+        "box": [
+          0.06,
+          0.36,
+          0.22,
+          0.52
+        ]
+      }
+    },
+    {
+      "id": "14",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Interpretation of Data",
+      "skill": "Combining data across two tables",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "Scientists conducted a study to examine how sunlight intensity (the percent of maximum possible sunlight) affects seedling growth and survival. Four equal groups of potted seedlings (Groups 1–4) were grown for 10 weeks under the sunlight intensities shown in Table 1. At 10 weeks, the surviving plants were harvested, and the average dry mass of the plants in each group was determined. The seedlings that did not survive were counted, and the seedling mortality (the percent of seedlings that did not survive to 10 weeks) was also determined for each group, as shown in Table 2. Based on the results of the study, approximately what percent of the seedlings that received a sunlight intensity of \\(10\\%\\) survived to 10 weeks?",
+      "choices": [
+        "\\(8\\%\\)",
+        "\\(18\\%\\)",
+        "\\(92\\%\\)",
+        "Cannot be determined from the given information"
+      ],
+      "answer": "C",
+      "accept": [],
+      "steps": [
+        "Use Table 1 to identify which group received a sunlight intensity of \\(10\\%\\): that is Group 1.",
+        "Use Table 2 to find Group 1's seedling mortality, which is \\(8\\%\\). This means \\(8\\%\\) of the seedlings did not survive to 10 weeks.",
+        "Subtract the mortality percentage from \\(100\\%\\) to find the survival percentage: \\(100\\% - 8\\% = 92\\%\\).",
+        "Therefore, approximately \\(92\\%\\) of the seedlings survived to 10 weeks, so the correct answer is C."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "This is the seedling mortality (percent that did not survive) for Group 1, rather than the percent that survived."
+        },
+        {
+          "choice": "B",
+          "reason": "This confuses Group 1's average dry mass of \\(0.18\\text{ g}\\) with a survival percentage of \\(18\\%\\)."
+        },
+        {
+          "choice": "D",
+          "reason": "Percent survival can be calculated directly from the given mortality rate by subtracting from \\(100\\%\\)."
+        }
+      ],
+      "commonMistake": "Students frequently pick \\(8\\%\\) straight from Table 2 without noticing that the table reports mortality (percent that died) while the question asks for survival.",
+      "figure": {
+        "needed": true,
+        "svg": "<svg viewBox='0 0 540 205' xmlns='http://www.w3.org/2000/svg' font-family='Arial, sans-serif' font-size='13' fill='#111'><rect x='0' y='0' width='540' height='205' fill='#fff'/><g transform='translate(10, 10)'><rect x='0' y='0' width='200' height='185' fill='none' stroke='#111' stroke-width='1.2'/><line x1='0' y1='30' x2='200' y2='30' stroke='#111' stroke-width='1'/><line x1='0' y1='85' x2='200' y2='85' stroke='#111' stroke-width='1'/><line x1='0' y1='110' x2='200' y2='110' stroke='#111' stroke-width='0.8'/><line x1='0' y1='135' x2='200' y2='135' stroke='#111' stroke-width='0.8'/><line x1='0' y1='160' x2='200' y2='160' stroke='#111' stroke-width='0.8'/><line x1='75' y1='30' x2='75' y2='185' stroke='#111' stroke-width='1'/><text x='100' y='20' text-anchor='middle' font-weight='bold' font-size='14'>Table 1</text><text x='37' y='72' text-anchor='middle'>Group</text><text x='137' y='56' text-anchor='middle'>Sunlight</text><text x='137' y='72' text-anchor='middle'>intensity</text><text x='14' y='102'>1</text><text x='90' y='102'>10%</text><text x='14' y='127'>2</text><text x='90' y='127'>25%</text><text x='14' y='152'>3</text><text x='90' y='152'>50%</text><text x='14' y='177'>4</text><text x='90' y='177'>100%</text></g><g transform='translate(230, 10)'><rect x='0' y='0' width='300' height='185' fill='none' stroke='#111' stroke-width='1.2'/><line x1='0' y1='30' x2='300' y2='30' stroke='#111' stroke-width='1'/><line x1='0' y1='85' x2='300' y2='85' stroke='#111' stroke-width='1'/><line x1='0' y1='110' x2='300' y2='110' stroke='#111' stroke-width='0.8'/><line x1='0' y1='135' x2='300' y2='135' stroke='#111' stroke-width='0.8'/><line x1='0' y1='160' x2='300' y2='160' stroke='#111' stroke-width='0.8'/><line x1='65' y1='30' x2='65' y2='185' stroke='#111' stroke-width='1'/><line x1='180' y1='30' x2='180' y2='185' stroke='#111' stroke-width='1'/><text x='150' y='20' text-anchor='middle' font-weight='bold' font-size='14'>Table 2</text><text x='32' y='72' text-anchor='middle'>Group</text><text x='122' y='48' text-anchor='middle'>Average</text><text x='122' y='63' text-anchor='middle'>dry mass</text><text x='122' y='78' text-anchor='middle'>(g)</text><text x='240' y='48' text-anchor='middle'>Seedling</text><text x='240' y='63' text-anchor='middle'>mortality</text><text x='240' y='78' text-anchor='middle'>(%)</text><text x='14' y='102'>1</text><text x='80' y='102'>0.18</text><text x='195' y='102'>8</text><text x='14' y='127'>2</text><text x='80' y='127'>0.58</text><text x='195' y='127'>3</text><text x='14' y='152'>3</text><text x='80' y='152'>0.80</text><text x='195' y='152'>2</text><text x='14' y='177'>4</text><text x='80' y='177'>0.57</text><text x='195' y='177'>6</text></g></svg>",
+        "page": 5,
+        "box": [
+          0.06,
+          0.28,
+          0.75,
+          0.52
+        ]
+      }
+    },
+    {
+      "id": "15",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Evaluation of Models, Inferences, and Experimental Results",
+      "skill": "Applying an inverse relationship to experimental data",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "Scientists conducted a study to examine how sunlight intensity (the percent of maximum possible sunlight) affects seedling growth and survival. Four equal groups of potted seedlings (Groups 1–4) were grown for 10 weeks under different sunlight intensities. At 10 weeks, the surviving plants were harvested, and the average dry mass and seedling mortality of each group were determined, as shown in Table 2. Suppose that as the plant dry mass increases, the leaf area ratio (a measure of the leaf area per gram of plant mass) decreases. Based on the results of the study, the plants in which group most likely had the lowest leaf area ratio?",
+      "choices": [
+        "Group 1",
+        "Group 2",
+        "Group 3",
+        "Group 4"
+      ],
+      "answer": "C",
+      "accept": [],
+      "steps": [
+        "Note the inverse relationship stated in the question: as plant dry mass increases, leaf area ratio decreases.",
+        "Because of this inverse relationship, the group with the lowest leaf area ratio will be the group with the highest plant dry mass.",
+        "Compare the average dry masses in Table 2: Group 1 is \\(0.18\\text{ g}\\), Group 2 is \\(0.58\\text{ g}\\), Group 3 is \\(0.80\\text{ g}\\), and Group 4 is \\(0.57\\text{ g}\\).",
+        "Group 3 has the highest average dry mass (\\(0.80\\text{ g}\\)), so it most likely had the lowest leaf area ratio; the correct answer is C."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "Group 1 had the lowest average dry mass (\\(0.18\\text{ g}\\)), which corresponds to the highest leaf area ratio, not the lowest."
+        },
+        {
+          "choice": "B",
+          "reason": "Group 2 had an average dry mass of \\(0.58\\text{ g}\\), which is less than Group 3's \\(0.80\\text{ g}\\)."
+        },
+        {
+          "choice": "D",
+          "reason": "Group 4 had an average dry mass of \\(0.57\\text{ g}\\); assuming the highest sunlight group also had the highest dry mass overlooks Table 2."
+        }
+      ],
+      "commonMistake": "Students often reverse the inverse relationship and pick Group 1 because it has the lowest average dry mass.",
+      "figure": {
+        "needed": true,
+        "svg": "<svg viewBox='0 0 320 205' xmlns='http://www.w3.org/2000/svg' font-family='Arial, sans-serif' font-size='13' fill='#111'><rect x='0' y='0' width='320' height='205' fill='#fff'/><g transform='translate(10, 10)'><rect x='0' y='0' width='300' height='185' fill='none' stroke='#111' stroke-width='1.2'/><line x1='0' y1='30' x2='300' y2='30' stroke='#111' stroke-width='1'/><line x1='0' y1='85' x2='300' y2='85' stroke='#111' stroke-width='1'/><line x1='0' y1='110' x2='300' y2='110' stroke='#111' stroke-width='0.8'/><line x1='0' y1='135' x2='300' y2='135' stroke='#111' stroke-width='0.8'/><line x1='0' y1='160' x2='300' y2='160' stroke='#111' stroke-width='0.8'/><line x1='65' y1='30' x2='65' y2='185' stroke='#111' stroke-width='1'/><line x1='180' y1='30' x2='180' y2='185' stroke='#111' stroke-width='1'/><text x='150' y='20' text-anchor='middle' font-weight='bold' font-size='14'>Table 2</text><text x='32' y='72' text-anchor='middle'>Group</text><text x='122' y='48' text-anchor='middle'>Average</text><text x='122' y='63' text-anchor='middle'>dry mass</text><text x='122' y='78' text-anchor='middle'>(g)</text><text x='240' y='48' text-anchor='middle'>Seedling</text><text x='240' y='63' text-anchor='middle'>mortality</text><text x='240' y='78' text-anchor='middle'>(%)</text><text x='14' y='102'>1</text><text x='80' y='102'>0.18</text><text x='195' y='102'>8</text><text x='14' y='127'>2</text><text x='80' y='127'>0.58</text><text x='195' y='127'>3</text><text x='14' y='152'>3</text><text x='80' y='152'>0.80</text><text x='195' y='152'>2</text><text x='14' y='177'>4</text><text x='80' y='177'>0.57</text><text x='195' y='177'>6</text></g></svg>",
+        "page": 5,
+        "box": [
+          0.51,
+          0.28,
+          0.75,
+          0.46
+        ]
+      }
+    },
+    {
+      "id": "16",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Scientific Investigation",
+      "skill": "Identifying the abiotic variable tested",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "Scientists conducted a study to examine how sunlight intensity (the percent of maximum possible sunlight) affects seedling growth and survival. Eight hundred similar-sized seedlings were transplanted into identical pots with the same soil and divided equally into 4 groups placed next to each other in a temperate grassland. Three groups were covered by different numbers of layers of plastic mesh to reduce sunlight intensity, while all pots were watered daily with the same amount of water. After 10 weeks, the average dry mass and seedling mortality of each group were determined. The effect of what abiotic factor was examined in the study?",
+      "choices": [
+        "Average dry mass",
+        "Average precipitation",
+        "Seedling mortality",
+        "Sunlight intensity"
+      ],
+      "answer": "D",
+      "accept": [],
+      "steps": [
+        "Recall that an abiotic factor is a nonliving physical or chemical component of the environment (such as sunlight, water, or temperature).",
+        "Check the goal of the study: the scientists specifically tested 'how sunlight intensity affects seedling growth and survival' by varying sunlight intensity across the 4 groups.",
+        "Although precipitation is also abiotic, all groups were placed next to each other and watered identically, so precipitation was not tested.",
+        "Therefore, sunlight intensity was the abiotic factor examined, so the correct answer is D."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "Average dry mass is a dependent variable measuring the growth of living plants (a biotic measurement), not the abiotic factor being tested."
+        },
+        {
+          "choice": "B",
+          "reason": "Precipitation was not varied or tested; all pots were placed next to each other and watered daily with the same amount of water."
+        },
+        {
+          "choice": "C",
+          "reason": "Seedling mortality is a dependent variable measuring the survival of living plants (a biotic outcome), not an abiotic factor."
+        }
+      ],
+      "commonMistake": "Students sometimes confuse abiotic (nonliving) factors with biotic (living) dependent variables like dry mass or mortality, or pick another abiotic factor like precipitation without checking what the study actually varied.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "17",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Evaluation of Models, Inferences, and Experimental Results",
+      "skill": "Distinguishing averages from individual data points",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "Scientists conducted a study to examine how sunlight intensity (the percent of maximum possible sunlight) affects seedling growth and survival. Eight hundred similar-sized seedlings were transplanted into identical pots and equally divided into 4 groups (Groups 1–4). The seedlings were grown for 10 weeks under different sunlight intensities. At 10 weeks, the surviving plants were harvested, and the average dry mass of the plants in each group and the seedling mortality for each group were determined, as shown in Table 2. Based on the results of the study, what was the dry mass of an individual seedling in Group 2?",
+      "choices": [
+        "\\(0.18\\text{ g}\\)",
+        "\\(0.58\\text{ g}\\)",
+        "\\(2.7\\text{ g}\\)",
+        "Cannot be determined from the given information"
+      ],
+      "answer": "D",
+      "accept": [],
+      "steps": [
+        "Look closely at what Table 2 reports for Group 2: it lists the average dry mass of the surviving plants in Group 2 (\\(0.58\\text{ g}\\)), not the dry mass of each individual plant.",
+        "Group 2 started with 200 seedlings (800 divided equally into 4 groups), and individual plants naturally vary above and below the group average.",
+        "Knowing the mean of a group does not tell you the exact value of any single individual seedling in that group.",
+        "Therefore, the dry mass of an individual seedling in Group 2 cannot be determined from the given information, so the correct answer is D."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "This is the average dry mass of Group 1, not the dry mass of an individual seedling in Group 2."
+        },
+        {
+          "choice": "B",
+          "reason": "This is the average dry mass of all surviving plants in Group 2, which does not mean any particular individual seedling had a dry mass of exactly \\(0.58\\text{ g}\\)."
+        },
+        {
+          "choice": "C",
+          "reason": "No individual seedling masses are reported in the study, so no calculation from Table 2 can yield the dry mass of one seedling."
+        }
+      ],
+      "commonMistake": "Students frequently treat the group average (\\(0.58\\text{ g}\\)) as if every individual plant in Group 2 weighed exactly that amount.",
+      "figure": {
+        "needed": true,
+        "svg": "<svg viewBox='0 0 320 205' xmlns='http://www.w3.org/2000/svg' font-family='Arial, sans-serif' font-size='13' fill='#111'><rect x='0' y='0' width='320' height='205' fill='#fff'/><g transform='translate(10, 10)'><rect x='0' y='0' width='300' height='185' fill='none' stroke='#111' stroke-width='1.2'/><line x1='0' y1='30' x2='300' y2='30' stroke='#111' stroke-width='1'/><line x1='0' y1='85' x2='300' y2='85' stroke='#111' stroke-width='1'/><line x1='0' y1='110' x2='300' y2='110' stroke='#111' stroke-width='0.8'/><line x1='0' y1='135' x2='300' y2='135' stroke='#111' stroke-width='0.8'/><line x1='0' y1='160' x2='300' y2='160' stroke='#111' stroke-width='0.8'/><line x1='65' y1='30' x2='65' y2='185' stroke='#111' stroke-width='1'/><line x1='180' y1='30' x2='180' y2='185' stroke='#111' stroke-width='1'/><text x='150' y='20' text-anchor='middle' font-weight='bold' font-size='14'>Table 2</text><text x='32' y='72' text-anchor='middle'>Group</text><text x='122' y='48' text-anchor='middle'>Average</text><text x='122' y='63' text-anchor='middle'>dry mass</text><text x='122' y='78' text-anchor='middle'>(g)</text><text x='240' y='48' text-anchor='middle'>Seedling</text><text x='240' y='63' text-anchor='middle'>mortality</text><text x='240' y='78' text-anchor='middle'>(%)</text><text x='14' y='102'>1</text><text x='80' y='102'>0.18</text><text x='195' y='102'>8</text><text x='14' y='127'>2</text><text x='80' y='127'>0.58</text><text x='195' y='127'>3</text><text x='14' y='152'>3</text><text x='80' y='152'>0.80</text><text x='195' y='152'>2</text><text x='14' y='177'>4</text><text x='80' y='177'>0.57</text><text x='195' y='177'>6</text></g></svg>",
+        "page": 5,
+        "box": [
+          0.51,
+          0.28,
+          0.75,
+          0.46
+        ]
+      }
+    }
+  ]
+}

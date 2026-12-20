@@ -1,0 +1,40 @@
+{
+  "answers": [
+    {
+      "id": "sci-1",
+      "answer": "C",
+      "confidence": "high",
+      "problem": ""
+    },
+    {
+      "id": "sci-2",
+      "answer": "C",
+      "confidence": "high",
+      "problem": ""
+    },
+    {
+      "id": "sci-3",
+      "answer": "B",
+      "confidence": "high",
+      "problem": ""
+    },
+    {
+      "id": "sci-4",
+      "answer": "D",
+      "confidence": "medium",
+      "problem": ""
+    },
+    {
+      "id": "sci-5",
+      "answer": "B",
+      "confidence": "high",
+      "problem": ""
+    },
+    {
+      "id": "sci-6",
+      "answer": "C",
+      "confidence": "high",
+      "problem": ""
+    }
+  ]
+}
