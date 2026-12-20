@@ -1,0 +1,33 @@
+[02:29:57] packet math: SAT Math: Geometry and Trigonometry (10 questions)
+[02:29:57] packet rw: SAT Reading and Writing: Craft and Structure (10 questions)
+[02:29:57] packet sci: ACT Science: ACT Practice Test 2, pages 36-49 (7 passages, 40 questions; answer key left out)
+[02:29:57] run 2026-12-20-02-29-57 | cap $6 | opus: walk-sci-a,walk-sci-b,walk-sci-c | gemini: walk-sci-a,walk-sci-b,walk-sci-c,show-act-science | checker claude-haiku-5-5
+[02:29:57] START walk-sci-a.opus (claude-opus-5-5)
+[02:29:57] REUSE walk-sci-a.gemini from results/2026-12-20-02-11-08 | items 11
+[02:29:57] REUSE walk-sci-b.gemini from results/2026-12-20-02-11-08 | items 12
+[02:29:57] REUSE walk-sci-c.gemini from results/2026-12-20-02-11-08 | items 11
+[02:29:57] START show-act-science.gemini (gemini-4-neon)
+[02:32:06]   show-act-science.gemini: stopped by Gemini's recitation filter; trying again (2 of 3)
+[02:34:19] DONE  walk-sci-a.opus: ok | items 11 | in 34646 out 36062 | $0.860 | 262.5s | spent $0.86
+[02:34:19] START walk-sci-b.opus (claude-opus-5-5)
+[02:34:41]   show-act-science.gemini: stopped by Gemini's recitation filter; trying again (3 of 3)
+[02:37:49] DONE  show-act-science.gemini: ok | items 6 | in 5706 out 75482 | $1.149 | 472.2s | spent $2.01
+[02:38:06] DONE  walk-sci-b.opus: ok | items 12 | in 34647 out 31537 | $0.769 | 226.5s | spent $2.78
+[02:38:06] START walk-sci-c.opus (claude-opus-5-5)
+[02:42:32] DONE  walk-sci-c.opus: ok | items 11 | in 34648 out 37857 | $0.896 | 266.4s | spent $3.67
+[02:42:32] START check.walk-sci-a.gemini (claude-haiku-5-5)
+[02:42:51] DONE  check.walk-sci-a.gemini: ok | items 11 | in 53328 out 3642 | $0.007 | 18.2s | spent $3.68
+[02:42:51] START check.walk-sci-b.gemini (claude-haiku-5-5)
+[02:43:05] DONE  check.walk-sci-b.gemini: ok | items 12 | in 53212 out 3038 | $0.007 | 14.2s | spent $3.69
+[02:43:05] START check.walk-sci-c.gemini (claude-haiku-5-5)
+[02:43:15] DONE  check.walk-sci-c.gemini: ok | items 11 | in 65030 out 1883 | $0.007 | 9.7s | spent $3.70
+[02:43:15] START check.walk-sci-a.opus (claude-haiku-5-5)
+[02:43:29] DONE  check.walk-sci-a.opus: ok | items 11 | in 52982 out 2913 | $0.007 | 14.3s | spent $3.70
+[02:43:29] START check.show-act-science.gemini (claude-haiku-5-5)
+[02:43:46] DONE  check.show-act-science.gemini: ok | items 6 | in 16152 out 4129 | $0.004 | 17.5s | spent $3.71
+[02:43:46] START check.walk-sci-b.opus (claude-haiku-5-5)
+[02:44:03] DONE  check.walk-sci-b.opus: ok | items 12 | in 49419 out 3165 | $0.007 | 16.2s | spent $3.71
+[02:44:03] START check.walk-sci-c.opus (claude-haiku-5-5)
+[02:44:11] DONE  check.walk-sci-c.opus: ok | items 11 | in 54387 out 1689 | $0.006 | 8s | spent $3.72
+[02:44:11] page images: 10 saved
+[02:44:11] finished | spent $3.72 of the $6 cap

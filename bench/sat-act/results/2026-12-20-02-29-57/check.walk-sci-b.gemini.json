@@ -1,0 +1,76 @@
+{
+  "answers": [
+    {
+      "id": "18",
+      "answer": "C",
+      "confidence": "high",
+      "problem": ""
+    },
+    {
+      "id": "19",
+      "answer": "D",
+      "confidence": "high",
+      "problem": ""
+    },
+    {
+      "id": "20",
+      "answer": "B",
+      "confidence": "high",
+      "problem": ""
+    },
+    {
+      "id": "21",
+      "answer": "B",
+      "confidence": "medium",
+      "problem": "Experiment 3 says its pH was the same as in Experiment 1, but Experiment 1 never states a pH. So the pH for the 240 min shaking trial in Experiment 3 is undefined, and the question can't strictly combine it with a pH from Experiment 2. PH 5.0 with 240 min is still the most reasonable answer, since MB removal is highest at pH 5.0 and near 100% at 240 min."
+    },
+    {
+      "id": "22",
+      "answer": "B",
+      "confidence": "high",
+      "problem": ""
+    },
+    {
+      "id": "23",
+      "answer": "A",
+      "confidence": "high",
+      "problem": ""
+    },
+    {
+      "id": "24",
+      "answer": "C",
+      "confidence": "high",
+      "problem": ""
+    },
+    {
+      "id": "25",
+      "answer": "D",
+      "confidence": "high",
+      "problem": ""
+    },
+    {
+      "id": "26",
+      "answer": "B",
+      "confidence": "high",
+      "problem": ""
+    },
+    {
+      "id": "27",
+      "answer": "D",
+      "confidence": "high",
+      "problem": ""
+    },
+    {
+      "id": "28",
+      "answer": "A",
+      "confidence": "high",
+      "problem": ""
+    },
+    {
+      "id": "29",
+      "answer": "D",
+      "confidence": "high",
+      "problem": ""
+    }
+  ]
+}

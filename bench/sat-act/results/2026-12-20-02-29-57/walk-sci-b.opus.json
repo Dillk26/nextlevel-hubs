@@ -1,0 +1,608 @@
+{
+  "questions": [
+    {
+      "id": "18",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Scientific Investigation",
+      "skill": "Purpose of a procedural step",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "Dyes such as Congo red are often found in industrial wastewater and must be removed before the water can be discharged. Scientists performed 3 experiments to determine how much Congo red would be removed from a solution by binding to particles of bentonite (B), which is a type of clay, or to particles of a chemically modified bentonite (MB). In each trial of each experiment, Steps 1–5 were performed: (1) A 50 mL volume of an aqueous 300 mg/L Congo red solution having a particular pH was placed in each of 2 flasks. A specific mass of B was added to one flask, and the same mass of MB was added to the other flask. (2) The flasks were sealed and shaken at a speed of 200 revolutions per minute for a certain length of time at \\(25^\\circ\\text{C}\\). (3) The contents of each flask were filtered to remove all solid material. (4) The concentration of Congo red remaining in the solution from each flask was measured. (5) The percent of Congo red that had been removed (% CR removed) from the solution was calculated for each flask. In each trial, the flasks were most likely shaken to:",
+      "choices": [
+        "increase the concentration of B and of MB in the solution.",
+        "decrease the concentration of B and of MB in the solution.",
+        "maximize the contact between the Congo red and the particles of B and of MB.",
+        "minimize the contact between the Congo red and the particles of B and of MB."
+      ],
+      "answer": "C",
+      "accept": [],
+      "steps": [
+        "The passage says Congo red is removed by binding to particles of B or MB.",
+        "Binding can only happen where the dye touches the particles, so the dye and particles need to mix well.",
+        "Shaking keeps the solid particles spread through the solution instead of settling at the bottom, so more dye comes into contact with them.",
+        "Shaking does not change how much B or MB was added, so it does not change their concentration.",
+        "The answer is C: the flasks were shaken to maximize contact between the Congo red and the particles."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "The mass of B or MB was fixed in Step 1, and shaking only mixes the flask, so it cannot increase their concentration."
+        },
+        {
+          "choice": "B",
+          "reason": "Shaking does not remove any B or MB, so it cannot decrease their concentration."
+        },
+        {
+          "choice": "D",
+          "reason": "Minimizing contact would prevent binding and work against the goal of removing dye."
+        }
+      ],
+      "commonMistake": "Students confuse mixing with changing concentration, but shaking only spreads out what is already in the flask.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "19",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Interpretation of Data",
+      "skill": "Interpolating from a graph",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "Dyes such as Congo red are often found in industrial wastewater and must be removed before the water can be discharged. Scientists performed 3 experiments to determine how much Congo red would be removed from a solution by binding to particles of bentonite (B), which is a type of clay, or to particles of a chemically modified bentonite (MB). In each trial of each experiment, Steps 1–5 were performed: (1) A 50 mL volume of an aqueous 300 mg/L Congo red solution having a particular pH was placed in each of 2 flasks. A specific mass of B was added to one flask, and the same mass of MB was added to the other flask. (2) The flasks were sealed and shaken at a speed of 200 revolutions per minute for a certain length of time at \\(25^\\circ\\text{C}\\). (3) The contents of each flask were filtered to remove all solid material. (4) The concentration of Congo red remaining in the solution from each flask was measured. (5) The percent of Congo red that had been removed (% CR removed) from the solution was calculated for each flask. Experiment 3: In all trials, the pH of the Congo red solution was the same as it was in Experiment 1, and the mass of B and of MB was 0.100 g. From trial to trial, the shaking time was varied. The results are shown in Figure 3. Suppose that, in an additional trial of Experiment 3, a shaking time of 100 min had been tested. The % CR removed by MB in this trial would most likely have been between:",
+      "choices": [
+        "10% and 20%.",
+        "20% and 30%.",
+        "70% and 80%.",
+        "80% and 90%."
+      ],
+      "answer": "D",
+      "accept": [],
+      "steps": [
+        "Use the MB curve (dashed line with black squares) in Figure 3.",
+        "At 90 min, MB removed about 80% of the Congo red.",
+        "At 120 min, MB removed about 88% of the Congo red.",
+        "Since 100 min lies between 90 min and 120 min, the % CR removed should be between about 80% and 88%.",
+        "The answer is D: between 80% and 90%."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "This range matches the B curve (open circles), not the MB curve."
+        },
+        {
+          "choice": "B",
+          "reason": "This range is far below the MB curve and even slightly above the B curve's value near 100 min."
+        },
+        {
+          "choice": "C",
+          "reason": "This range matches MB at about 60–90 min, not at 100 min, which is past the 80% point at 90 min."
+        }
+      ],
+      "commonMistake": "Reading the wrong curve (B instead of MB) or reading the value at 60 min instead of between 90 and 120 min.",
+      "figure": {
+        "needed": true,
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 360' font-family='serif' font-size='12'><text x='5' y='18'>Figure 3</text><rect x='60' y='60' width='324' height='240' fill='white' stroke='black'/><g stroke='#999' stroke-dasharray='1,2'><line x1='60' y1='108' x2='384' y2='108'/><line x1='60' y1='156' x2='384' y2='156'/><line x1='60' y1='204' x2='384' y2='204'/><line x1='60' y1='252' x2='384' y2='252'/></g><g text-anchor='end'><text x='54' y='304'>0</text><text x='54' y='256'>20</text><text x='54' y='208'>40</text><text x='54' y='160'>60</text><text x='54' y='112'>80</text><text x='54' y='64'>100</text></g><g text-anchor='middle'><text x='60' y='318'>0</text><text x='96' y='318'>30</text><text x='132' y='318'>60</text><text x='168' y='318'>90</text><text x='204' y='318'>120</text><text x='240' y='318'>150</text><text x='276' y='318'>180</text><text x='312' y='318'>210</text><text x='348' y='318'>240</text><text x='384' y='318'>270</text><text x='222' y='345'>shaking time (min)</text><text transform='rotate(-90)' x='-180' y='20'>% CR removed</text></g><polyline fill='none' stroke='black' stroke-dasharray='5,4' points='66,208.8 72,192 84,182.4 96,177.6 108,168 120,148.8 132,129.6 168,108 204,88.8 240,76.8 276,67.2 312,64.8 348,62.4 384,61.2'/><polyline fill='none' stroke='black' points='66,285.6 72,280.8 84,276 96,268.8 108,264 120,261.6 132,259.2 168,258 204,255.6 240,252 276,252 312,252 348,252 384,252'/><g fill='black'><rect x='62.5' y='205.3' width='7' height='7'/><rect x='68.5' y='188.5' width='7' height='7'/><rect x='80.5' y='178.9' width='7' height='7'/><rect x='92.5' y='174.1' width='7' height='7'/><rect x='104.5' y='164.5' width='7' height='7'/><rect x='116.5' y='145.3' width='7' height='7'/><rect x='128.5' y='126.1' width='7' height='7'/><rect x='164.5' y='104.5' width='7' height='7'/><rect x='200.5' y='85.3' width='7' height='7'/><rect x='236.5' y='73.3' width='7' height='7'/><rect x='272.5' y='63.7' width='7' height='7'/><rect x='308.5' y='61.3' width='7' height='7'/><rect x='344.5' y='58.9' width='7' height='7'/><rect x='380.5' y='57.7' width='7' height='7'/></g><g fill='#ddd' stroke='black'><circle cx='66' cy='285.6' r='3.5'/><circle cx='72' cy='280.8' r='3.5'/><circle cx='84' cy='276' r='3.5'/><circle cx='96' cy='268.8' r='3.5'/><circle cx='108' cy='264' r='3.5'/><circle cx='120' cy='261.6' r='3.5'/><circle cx='132' cy='259.2' r='3.5'/><circle cx='168' cy='258' r='3.5'/><circle cx='204' cy='255.6' r='3.5'/><circle cx='240' cy='252' r='3.5'/><circle cx='276' cy='252' r='3.5'/><circle cx='312' cy='252' r='3.5'/><circle cx='348' cy='252' r='3.5'/><circle cx='384' cy='252' r='3.5'/></g><rect x='290' y='4' width='110' height='50' fill='white' stroke='black'/><text x='345' y='18' text-anchor='middle' font-style='italic'>Key</text><line x1='303' y1='29' x2='333' y2='29' stroke='black'/><circle cx='318' cy='29' r='4' fill='#ddd' stroke='black'/><text x='342' y='33'>B</text><line x1='303' y1='44' x2='333' y2='44' stroke='black' stroke-dasharray='5,4'/><rect x='314.5' y='40.5' width='7' height='7' fill='black'/><text x='342' y='48'>MB</text></svg>",
+        "page": 7,
+        "box": [
+          0.52,
+          0.56,
+          0.88,
+          0.84
+        ]
+      }
+    },
+    {
+      "id": "20",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Interpretation of Data",
+      "skill": "Reading a value from a graph",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "Dyes such as Congo red are often found in industrial wastewater and must be removed before the water can be discharged. Scientists performed 3 experiments to determine how much Congo red would be removed from a solution by binding to particles of bentonite (B), which is a type of clay, or to particles of a chemically modified bentonite (MB). In each trial of each experiment, Steps 1–5 were performed: (1) A 50 mL volume of an aqueous 300 mg/L Congo red solution having a particular pH was placed in each of 2 flasks. A specific mass of B was added to one flask, and the same mass of MB was added to the other flask. (2) The flasks were sealed and shaken at a speed of 200 revolutions per minute for a certain length of time at \\(25^\\circ\\text{C}\\). (3) The contents of each flask were filtered to remove all solid material. (4) The concentration of Congo red remaining in the solution from each flask was measured. (5) The percent of Congo red that had been removed (% CR removed) from the solution was calculated for each flask. Experiment 2: In all trials, the mass of B and of MB was 0.100 g, and the shaking time was 360 min. From trial to trial, the pH of the Congo red solution was varied. The results are shown in Figure 2. In Experiment 2, the % CR removed by B from the neutral Congo red solution was closest to which of the following?",
+      "choices": [
+        "10%",
+        "20%",
+        "90%",
+        "100%"
+      ],
+      "answer": "B",
+      "accept": [],
+      "steps": [
+        "A neutral solution has a pH of 7.",
+        "In Figure 2, find pH 7 on the horizontal axis and go up to the B curve (solid line with open circles).",
+        "The B point at pH 7 sits right on the 20% gridline.",
+        "The answer is B: about 20%."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "About 10% to 12% is the B value at pH 10, not at the neutral pH of 7."
+        },
+        {
+          "choice": "C",
+          "reason": "About 90% is near the MB curve, not the B curve."
+        },
+        {
+          "choice": "D",
+          "reason": "Nearly 100% is the MB value, not the B value."
+        }
+      ],
+      "commonMistake": "Not knowing that neutral means pH 7, or reading the MB curve instead of the B curve.",
+      "figure": {
+        "needed": true,
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 360' font-family='serif' font-size='12'><text x='5' y='18'>Figure 2</text><rect x='60' y='60' width='320' height='240' fill='white' stroke='black'/><g stroke='#999' stroke-dasharray='1,2'><line x1='60' y1='108' x2='380' y2='108'/><line x1='60' y1='156' x2='380' y2='156'/><line x1='60' y1='204' x2='380' y2='204'/><line x1='60' y1='252' x2='380' y2='252'/></g><g text-anchor='end'><text x='54' y='304'>0</text><text x='54' y='256'>20</text><text x='54' y='208'>40</text><text x='54' y='160'>60</text><text x='54' y='112'>80</text><text x='54' y='64'>100</text></g><g text-anchor='middle'><text x='60' y='318'>5</text><text x='124' y='318'>6</text><text x='188' y='318'>7</text><text x='252' y='318'>8</text><text x='316' y='318'>9</text><text x='380' y='318'>10</text><text x='220' y='345'>pH</text><text transform='rotate(-90)' x='-180' y='20'>% CR removed</text></g><polyline fill='none' stroke='black' stroke-dasharray='5,4' points='60,62.4 124,64.8 188,66 252,67.2 316,76.8 380,81.6'/><polyline fill='none' stroke='black' points='60,235.2 124,242.4 188,252 252,264 316,266.4 380,271.2'/><g fill='black'><rect x='56.5' y='58.9' width='7' height='7'/><rect x='120.5' y='61.3' width='7' height='7'/><rect x='184.5' y='62.5' width='7' height='7'/><rect x='248.5' y='63.7' width='7' height='7'/><rect x='312.5' y='73.3' width='7' height='7'/><rect x='376.5' y='78.1' width='7' height='7'/></g><g fill='#ddd' stroke='black'><circle cx='60' cy='235.2' r='4'/><circle cx='124' cy='242.4' r='4'/><circle cx='188' cy='252' r='4'/><circle cx='252' cy='264' r='4'/><circle cx='316' cy='266.4' r='4'/><circle cx='380' cy='271.2' r='4'/></g><rect x='290' y='4' width='110' height='50' fill='white' stroke='black'/><text x='345' y='18' text-anchor='middle' font-style='italic'>Key</text><line x1='303' y1='29' x2='333' y2='29' stroke='black'/><circle cx='318' cy='29' r='4' fill='#ddd' stroke='black'/><text x='342' y='33'>B</text><line x1='303' y1='44' x2='333' y2='44' stroke='black' stroke-dasharray='5,4'/><rect x='314.5' y='40.5' width='7' height='7' fill='black'/><text x='342' y='48'>MB</text></svg>",
+        "page": 7,
+        "box": [
+          0.52,
+          0.18,
+          0.88,
+          0.71
+        ]
+      }
+    },
+    {
+      "id": "21",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Interpretation of Data",
+      "skill": "Combining trends from two graphs",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "Dyes such as Congo red are often found in industrial wastewater and must be removed before the water can be discharged. Scientists performed 3 experiments to determine how much Congo red would be removed from a solution by binding to particles of bentonite (B), which is a type of clay, or to particles of a chemically modified bentonite (MB). In each trial of each experiment, Steps 1–5 were performed: (1) A 50 mL volume of an aqueous 300 mg/L Congo red solution having a particular pH was placed in each of 2 flasks. A specific mass of B was added to one flask, and the same mass of MB was added to the other flask. (2) The flasks were sealed and shaken at a speed of 200 revolutions per minute for a certain length of time at \\(25^\\circ\\text{C}\\). (3) The contents of each flask were filtered to remove all solid material. (4) The concentration of Congo red remaining in the solution from each flask was measured. (5) The percent of Congo red that had been removed (% CR removed) from the solution was calculated for each flask. Experiment 2: In all trials, the mass of B and of MB was 0.100 g, and the shaking time was 360 min. From trial to trial, the pH of the Congo red solution was varied. The results are shown in Figure 2. Experiment 3: In all trials, the pH of the Congo red solution was the same as it was in Experiment 1, and the mass of B and of MB was 0.100 g. From trial to trial, the shaking time was varied. The results are shown in Figure 3. Based on the results of Experiments 2 and 3, the % CR removed would likely be greatest for which of the following combinations of pH and shaking time?",
+      "choices": [
+        "pH: 5.0; Shaking time: 60 min",
+        "pH: 5.0; Shaking time: 240 min",
+        "pH: 10.0; Shaking time: 60 min",
+        "pH: 10.0; Shaking time: 240 min"
+      ],
+      "answer": "B",
+      "accept": [],
+      "steps": [
+        "Figure 2: for both B and MB, % CR removed decreases as pH increases, so pH 5.0 gives more removal than pH 10.0.",
+        "Figure 3: for both B and MB, % CR removed increases with shaking time (then levels off), so 240 min gives more removal than 60 min.",
+        "The best combination uses the lower pH and the longer shaking time.",
+        "The answer is B: pH 5.0 and 240 min."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "The pH is right, but Figure 3 shows 60 min removes less dye than 240 min."
+        },
+        {
+          "choice": "C",
+          "reason": "Both choices are the worse ones: pH 10.0 lowers removal and 60 min is a shorter shaking time."
+        },
+        {
+          "choice": "D",
+          "reason": "The shaking time is right, but Figure 2 shows pH 10.0 gives the lowest removal."
+        }
+      ],
+      "commonMistake": "Assuming a higher pH means more removal because bigger numbers seem better, when Figure 2 shows removal falls as pH rises.",
+      "figure": {
+        "needed": true,
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 880 360' font-family='serif' font-size='12'><g><text x='5' y='18'>Figure 2</text><rect x='60' y='60' width='320' height='240' fill='white' stroke='black'/><g stroke='#999' stroke-dasharray='1,2'><line x1='60' y1='108' x2='380' y2='108'/><line x1='60' y1='156' x2='380' y2='156'/><line x1='60' y1='204' x2='380' y2='204'/><line x1='60' y1='252' x2='380' y2='252'/></g><g text-anchor='end'><text x='54' y='304'>0</text><text x='54' y='256'>20</text><text x='54' y='208'>40</text><text x='54' y='160'>60</text><text x='54' y='112'>80</text><text x='54' y='64'>100</text></g><g text-anchor='middle'><text x='60' y='318'>5</text><text x='124' y='318'>6</text><text x='188' y='318'>7</text><text x='252' y='318'>8</text><text x='316' y='318'>9</text><text x='380' y='318'>10</text><text x='220' y='345'>pH</text><text transform='rotate(-90)' x='-180' y='20'>% CR removed</text></g><polyline fill='none' stroke='black' stroke-dasharray='5,4' points='60,62.4 124,64.8 188,66 252,67.2 316,76.8 380,81.6'/><polyline fill='none' stroke='black' points='60,235.2 124,242.4 188,252 252,264 316,266.4 380,271.2'/><g fill='black'><rect x='56.5' y='58.9' width='7' height='7'/><rect x='120.5' y='61.3' width='7' height='7'/><rect x='184.5' y='62.5' width='7' height='7'/><rect x='248.5' y='63.7' width='7' height='7'/><rect x='312.5' y='73.3' width='7' height='7'/><rect x='376.5' y='78.1' width='7' height='7'/></g><g fill='#ddd' stroke='black'><circle cx='60' cy='235.2' r='4'/><circle cx='124' cy='242.4' r='4'/><circle cx='188' cy='252' r='4'/><circle cx='252' cy='264' r='4'/><circle cx='316' cy='266.4' r='4'/><circle cx='380' cy='271.2' r='4'/></g><rect x='290' y='4' width='110' height='50' fill='white' stroke='black'/><text x='345' y='18' text-anchor='middle' font-style='italic'>Key</text><line x1='303' y1='29' x2='333' y2='29' stroke='black'/><circle cx='318' cy='29' r='4' fill='#ddd' stroke='black'/><text x='342' y='33'>B</text><line x1='303' y1='44' x2='333' y2='44' stroke='black' stroke-dasharray='5,4'/><rect x='314.5' y='40.5' width='7' height='7' fill='black'/><text x='342' y='48'>MB</text></g><g transform='translate(440,0)'><text x='5' y='18'>Figure 3</text><rect x='60' y='60' width='324' height='240' fill='white' stroke='black'/><g stroke='#999' stroke-dasharray='1,2'><line x1='60' y1='108' x2='384' y2='108'/><line x1='60' y1='156' x2='384' y2='156'/><line x1='60' y1='204' x2='384' y2='204'/><line x1='60' y1='252' x2='384' y2='252'/></g><g text-anchor='end'><text x='54' y='304'>0</text><text x='54' y='256'>20</text><text x='54' y='208'>40</text><text x='54' y='160'>60</text><text x='54' y='112'>80</text><text x='54' y='64'>100</text></g><g text-anchor='middle'><text x='60' y='318'>0</text><text x='96' y='318'>30</text><text x='132' y='318'>60</text><text x='168' y='318'>90</text><text x='204' y='318'>120</text><text x='240' y='318'>150</text><text x='276' y='318'>180</text><text x='312' y='318'>210</text><text x='348' y='318'>240</text><text x='384' y='318'>270</text><text x='222' y='345'>shaking time (min)</text><text transform='rotate(-90)' x='-180' y='20'>% CR removed</text></g><polyline fill='none' stroke='black' stroke-dasharray='5,4' points='66,208.8 72,192 84,182.4 96,177.6 108,168 120,148.8 132,129.6 168,108 204,88.8 240,76.8 276,67.2 312,64.8 348,62.4 384,61.2'/><polyline fill='none' stroke='black' points='66,285.6 72,280.8 84,276 96,268.8 108,264 120,261.6 132,259.2 168,258 204,255.6 240,252 276,252 312,252 348,252 384,252'/><g fill='black'><rect x='62.5' y='205.3' width='7' height='7'/><rect x='68.5' y='188.5' width='7' height='7'/><rect x='80.5' y='178.9' width='7' height='7'/><rect x='92.5' y='174.1' width='7' height='7'/><rect x='104.5' y='164.5' width='7' height='7'/><rect x='116.5' y='145.3' width='7' height='7'/><rect x='128.5' y='126.1' width='7' height='7'/><rect x='164.5' y='104.5' width='7' height='7'/><rect x='200.5' y='85.3' width='7' height='7'/><rect x='236.5' y='73.3' width='7' height='7'/><rect x='272.5' y='63.7' width='7' height='7'/><rect x='308.5' y='61.3' width='7' height='7'/><rect x='344.5' y='58.9' width='7' height='7'/><rect x='380.5' y='57.7' width='7' height='7'/></g><g fill='#ddd' stroke='black'><circle cx='66' cy='285.6' r='3.5'/><circle cx='72' cy='280.8' r='3.5'/><circle cx='84' cy='276' r='3.5'/><circle cx='96' cy='268.8' r='3.5'/><circle cx='108' cy='264' r='3.5'/><circle cx='120' cy='261.6' r='3.5'/><circle cx='132' cy='259.2' r='3.5'/><circle cx='168' cy='258' r='3.5'/><circle cx='204' cy='255.6' r='3.5'/><circle cx='240' cy='252' r='3.5'/><circle cx='276' cy='252' r='3.5'/><circle cx='312' cy='252' r='3.5'/><circle cx='348' cy='252' r='3.5'/><circle cx='384' cy='252' r='3.5'/></g><rect x='290' y='4' width='110' height='50' fill='white' stroke='black'/><text x='345' y='18' text-anchor='middle' font-style='italic'>Key</text><line x1='303' y1='29' x2='333' y2='29' stroke='black'/><circle cx='318' cy='29' r='4' fill='#ddd' stroke='black'/><text x='342' y='33'>B</text><line x1='303' y1='44' x2='333' y2='44' stroke='black' stroke-dasharray='5,4'/><rect x='314.5' y='40.5' width='7' height='7' fill='black'/><text x='342' y='48'>MB</text></g></svg>",
+        "page": 7,
+        "box": [
+          0.52,
+          0.18,
+          0.88,
+          0.84
+        ]
+      }
+    },
+    {
+      "id": "22",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Scientific Investigation",
+      "skill": "Counting trials in a design",
+      "difficulty": "Hard",
+      "type": "multiple_choice",
+      "stem": "Dyes such as Congo red are often found in industrial wastewater and must be removed before the water can be discharged. Scientists performed 3 experiments to determine how much Congo red would be removed from a solution by binding to particles of bentonite (B), which is a type of clay, or to particles of a chemically modified bentonite (MB). In each trial of each experiment, Steps 1–5 were performed: (1) A 50 mL volume of an aqueous 300 mg/L Congo red solution having a particular pH was placed in each of 2 flasks. A specific mass of B was added to one flask, and the same mass of MB was added to the other flask. (2) The flasks were sealed and shaken at a speed of 200 revolutions per minute for a certain length of time at \\(25^\\circ\\text{C}\\). (3) The contents of each flask were filtered to remove all solid material. (4) The concentration of Congo red remaining in the solution from each flask was measured. (5) The percent of Congo red that had been removed (% CR removed) from the solution was calculated for each flask. Experiment 2: In all trials, the mass of B and of MB was 0.100 g, and the shaking time was 360 min. From trial to trial, the pH of the Congo red solution was varied. The results are shown in Figure 2. Based on Figure 2 and additional information in the passage, how many trials were performed in Experiment 2?",
+      "choices": [
+        "Two; in each trial, the % CR removed was determined for either B or MB at each of 6 pH values.",
+        "Six; in each trial, the % CR removed was determined for both B and MB at 1 of 6 pH values.",
+        "Twelve; in each trial, the % CR removed was determined for either B or MB at 1 of 6 pH values.",
+        "Eighteen; in each trial, the % CR removed was determined for either B, MB, or Congo red at 1 of 6 pH values."
+      ],
+      "answer": "B",
+      "accept": [],
+      "steps": [
+        "Step 1 says that in each trial, 2 flasks were used: one with B and one with MB, both at the same pH.",
+        "So a single trial produces one B data point and one MB data point at one pH value.",
+        "Experiment 2 varied the pH from trial to trial, and Figure 2 shows 6 pH values (5, 6, 7, 8, 9, and 10).",
+        "One trial per pH value gives 6 trials, each measuring both B and MB.",
+        "The answer is B: six trials."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "This treats B and MB as separate trials covering all pH values, but the pH changed from trial to trial, not within one trial."
+        },
+        {
+          "choice": "C",
+          "reason": "This counts each flask as its own trial, but each trial included both the B flask and the MB flask."
+        },
+        {
+          "choice": "D",
+          "reason": "Congo red was the dye being removed in every flask, not a third material tested on its own."
+        }
+      ],
+      "commonMistake": "Counting the 12 data points in Figure 2 as 12 trials without noticing that each trial used both a B flask and an MB flask.",
+      "figure": {
+        "needed": true,
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 360' font-family='serif' font-size='12'><text x='5' y='18'>Figure 2</text><rect x='60' y='60' width='320' height='240' fill='white' stroke='black'/><g stroke='#999' stroke-dasharray='1,2'><line x1='60' y1='108' x2='380' y2='108'/><line x1='60' y1='156' x2='380' y2='156'/><line x1='60' y1='204' x2='380' y2='204'/><line x1='60' y1='252' x2='380' y2='252'/></g><g text-anchor='end'><text x='54' y='304'>0</text><text x='54' y='256'>20</text><text x='54' y='208'>40</text><text x='54' y='160'>60</text><text x='54' y='112'>80</text><text x='54' y='64'>100</text></g><g text-anchor='middle'><text x='60' y='318'>5</text><text x='124' y='318'>6</text><text x='188' y='318'>7</text><text x='252' y='318'>8</text><text x='316' y='318'>9</text><text x='380' y='318'>10</text><text x='220' y='345'>pH</text><text transform='rotate(-90)' x='-180' y='20'>% CR removed</text></g><polyline fill='none' stroke='black' stroke-dasharray='5,4' points='60,62.4 124,64.8 188,66 252,67.2 316,76.8 380,81.6'/><polyline fill='none' stroke='black' points='60,235.2 124,242.4 188,252 252,264 316,266.4 380,271.2'/><g fill='black'><rect x='56.5' y='58.9' width='7' height='7'/><rect x='120.5' y='61.3' width='7' height='7'/><rect x='184.5' y='62.5' width='7' height='7'/><rect x='248.5' y='63.7' width='7' height='7'/><rect x='312.5' y='73.3' width='7' height='7'/><rect x='376.5' y='78.1' width='7' height='7'/></g><g fill='#ddd' stroke='black'><circle cx='60' cy='235.2' r='4'/><circle cx='124' cy='242.4' r='4'/><circle cx='188' cy='252' r='4'/><circle cx='252' cy='264' r='4'/><circle cx='316' cy='266.4' r='4'/><circle cx='380' cy='271.2' r='4'/></g><rect x='290' y='4' width='110' height='50' fill='white' stroke='black'/><text x='345' y='18' text-anchor='middle' font-style='italic'>Key</text><line x1='303' y1='29' x2='333' y2='29' stroke='black'/><circle cx='318' cy='29' r='4' fill='#ddd' stroke='black'/><text x='342' y='33'>B</text><line x1='303' y1='44' x2='333' y2='44' stroke='black' stroke-dasharray='5,4'/><rect x='314.5' y='40.5' width='7' height='7' fill='black'/><text x='342' y='48'>MB</text></svg>",
+        "page": 7,
+        "box": [
+          0.52,
+          0.18,
+          0.88,
+          0.71
+        ]
+      }
+    },
+    {
+      "id": "23",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Interpretation of Data",
+      "skill": "Converting percent removed to concentration",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "Dyes such as Congo red are often found in industrial wastewater and must be removed before the water can be discharged. Scientists performed 3 experiments to determine how much Congo red would be removed from a solution by binding to particles of bentonite (B), which is a type of clay, or to particles of a chemically modified bentonite (MB). In each trial of each experiment, Steps 1–5 were performed: (1) A 50 mL volume of an aqueous 300 mg/L Congo red solution having a particular pH was placed in each of 2 flasks. A specific mass of B was added to one flask, and the same mass of MB was added to the other flask. (2) The flasks were sealed and shaken at a speed of 200 revolutions per minute for a certain length of time at \\(25^\\circ\\text{C}\\). (3) The contents of each flask were filtered to remove all solid material. (4) The concentration of Congo red remaining in the solution from each flask was measured. (5) The percent of Congo red that had been removed (% CR removed) from the solution was calculated for each flask. Experiment 1: In all trials, the pH of the Congo red solution was the same, and the shaking time was 360 min. From trial to trial, the mass of B and of MB was varied. The results are shown in Figure 1. Consider the description of Experiment 1 and the % CR removed by MB in the 0.200 g trial of Experiment 1. The concentration of Congo red that <u>remained</u> in the solution when the shaking ended was approximately:",
+      "choices": [
+        "0 mg/L.",
+        "100 mg/L.",
+        "200 mg/L.",
+        "300 mg/L."
+      ],
+      "answer": "A",
+      "accept": [],
+      "steps": [
+        "Each flask started with a Congo red concentration of 300 mg/L.",
+        "In Figure 1, the MB point at 0.200 g is at about 100% CR removed.",
+        "If about 100% of the dye was removed, almost none is left: about \\(300 \\times (1 - 1.00) \\approx 0\\) mg/L.",
+        "The answer is A: approximately 0 mg/L."
+      ],
+      "whyWrong": [
+        {
+          "choice": "B",
+          "reason": "100 mg/L remaining would mean only about 67% was removed, far below the MB value at 0.200 g."
+        },
+        {
+          "choice": "C",
+          "reason": "200 mg/L remaining would mean only about 33% was removed, which does not match MB at 0.200 g."
+        },
+        {
+          "choice": "D",
+          "reason": "300 mg/L is the starting concentration, so this would mean no dye was removed at all."
+        }
+      ],
+      "commonMistake": "Mixing up the amount removed with the amount remaining, or choosing the starting concentration of 300 mg/L.",
+      "figure": {
+        "needed": true,
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 360' font-family='serif' font-size='12'><text x='5' y='18'>Figure 1</text><rect x='60' y='60' width='320' height='240' fill='white' stroke='black'/><g stroke='#999' stroke-dasharray='1,2'><line x1='60' y1='108' x2='380' y2='108'/><line x1='60' y1='156' x2='380' y2='156'/><line x1='60' y1='204' x2='380' y2='204'/><line x1='60' y1='252' x2='380' y2='252'/></g><g text-anchor='end'><text x='54' y='304'>0</text><text x='54' y='256'>20</text><text x='54' y='208'>40</text><text x='54' y='160'>60</text><text x='54' y='112'>80</text><text x='54' y='64'>100</text></g><g text-anchor='middle'><text x='60' y='318'>0.000</text><text x='140' y='318'>0.050</text><text x='220' y='318'>0.100</text><text x='300' y='318'>0.150</text><text x='380' y='318'>0.200</text><text x='220' y='345'>mass of B or MB (g)</text><text transform='rotate(-90)' x='-180' y='20'>% CR removed</text></g><polyline fill='none' stroke='black' stroke-dasharray='5,4' points='100,278.4 140,201.6 180,115.2 220,62.4 260,64.8 300,62.4 340,61.2 380,61.2'/><polyline fill='none' stroke='black' points='100,278.4 140,271.2 180,259.2 220,253.2 260,252 300,250.8 340,248.4 380,247.2'/><g fill='black'><rect x='96.5' y='274.9' width='7' height='7'/><rect x='136.5' y='198.1' width='7' height='7'/><rect x='176.5' y='111.7' width='7' height='7'/><rect x='216.5' y='58.9' width='7' height='7'/><rect x='256.5' y='61.3' width='7' height='7'/><rect x='296.5' y='58.9' width='7' height='7'/><rect x='336.5' y='57.7' width='7' height='7'/><rect x='376.5' y='57.7' width='7' height='7'/></g><g fill='#ddd' stroke='black'><circle cx='100' cy='278.4' r='4'/><circle cx='140' cy='271.2' r='4'/><circle cx='180' cy='259.2' r='4'/><circle cx='220' cy='253.2' r='4'/><circle cx='260' cy='252' r='4'/><circle cx='300' cy='250.8' r='4'/><circle cx='340' cy='248.4' r='4'/><circle cx='380' cy='247.2' r='4'/></g><rect x='290' y='4' width='110' height='50' fill='white' stroke='black'/><text x='345' y='18' text-anchor='middle' font-style='italic'>Key</text><line x1='303' y1='29' x2='333' y2='29' stroke='black'/><circle cx='318' cy='29' r='4' fill='#ddd' stroke='black'/><text x='342' y='33'>B</text><line x1='303' y1='44' x2='333' y2='44' stroke='black' stroke-dasharray='5,4'/><rect x='314.5' y='40.5' width='7' height='7' fill='black'/><text x='342' y='48'>MB</text></svg>",
+        "page": 7,
+        "box": [
+          0.06,
+          0.61,
+          0.44,
+          0.89
+        ]
+      }
+    },
+    {
+      "id": "24",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Evaluation of Models, Inferences, and Experimental Results",
+      "skill": "Identifying a viewpoint's prediction",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "A teacher performed a demonstration on forces. She placed a beaker on a digital scale and added water until the combined weight (the force of gravity on an object) of the beaker and water was 10.00 newtons (N). She then covered the display panel and held a solid steel rod at rest, partially submerged in the water such that it was not in contact with the beaker. The teacher then asked her students, “The rod has a weight of 5.00 N. How much of that weight is supported by my hand, and how much force is exerted on the scale?” Four students responded. Student 1: The rod displaces some water, producing 2 simultaneous effects: (1) An upward buoyant force, \\(B\\), is exerted on the rod. Regardless of the rod’s density, \\(B\\) is equal in magnitude to the weight of the water that is displaced. (2) The depth of the water increases, which causes the water pressure at the bottom of the beaker to increase. As a result, a downward force—equal in magnitude to \\(B\\)—is exerted on the bottom of the beaker. Therefore, the teacher’s hand is supporting a weight equal to \\((5.00\\text{ N}) - B\\), and the force exerted on the scale is equal to \\((10.00\\text{ N}) + B\\). Student 2: Student 1 is correct that \\(B\\) is exerted on the rod and that water depth increases. However, depth has no effect on water pressure. Therefore, the teacher’s hand is supporting a weight equal to \\((5.00\\text{ N}) - B\\), and the force exerted on the scale is 10.00 N. Student 3: Student 1 is correct that \\(B\\) is exerted on the rod and that water depth increases. However, the rod is less dense than water, so \\(B\\) is equal in magnitude to the weight of the rod. Further, Student 2 is correct that depth has no effect on water pressure. Therefore, the teacher’s hand is supporting 0.00 N, and the force exerted on the scale is 15.00 N. Student 4: Student 1 is correct that water depth increases. However, the rod is denser than water, so \\(B\\) is zero. Further, Student 2 is correct that depth has no effect on water pressure. Therefore, the teacher’s hand is supporting 5.00 N, and the force exerted on the scale is 10.00 N. Which student would be most likely to agree that while the rod was partially submerged, the scale was supporting the entire weight of the rod?",
+      "choices": [
+        "Student 1",
+        "Student 2",
+        "Student 3",
+        "Student 4"
+      ],
+      "answer": "C",
+      "accept": [],
+      "steps": [
+        "If the scale supports the entire 5.00 N weight of the rod, the hand supports 0.00 N and the scale reads \\(10.00 + 5.00 = 15.00\\) N.",
+        "Student 3 says the hand supports 0.00 N and the force on the scale is 15.00 N, exactly matching this.",
+        "The other students all say the hand supports some or all of the rod's weight.",
+        "The answer is C: Student 3."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "Student 1 says the hand still supports \\((5.00\\text{ N}) - B\\), so the scale gets only part of the rod's weight, \\(B\\)."
+        },
+        {
+          "choice": "B",
+          "reason": "Student 2 says the scale reads only 10.00 N, so the scale supports none of the rod's weight."
+        },
+        {
+          "choice": "D",
+          "reason": "Student 4 says the hand supports the full 5.00 N, the opposite of the scale supporting it."
+        }
+      ],
+      "commonMistake": "Picking Student 1 because the scale reading goes up, without noticing that the increase is only \\(B\\), not the full 5.00 N.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "25",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Evaluation of Models, Inferences, and Experimental Results",
+      "skill": "Which viewpoints a fact weakens",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "A teacher performed a demonstration on forces. She placed a beaker on a digital scale and added water until the combined weight (the force of gravity on an object) of the beaker and water was 10.00 newtons (N). She then covered the display panel and held a solid steel rod at rest, partially submerged in the water such that it was not in contact with the beaker. The teacher then asked her students, “The rod has a weight of 5.00 N. How much of that weight is supported by my hand, and how much force is exerted on the scale?” Four students responded. Student 1: The rod displaces some water, producing 2 simultaneous effects: (1) An upward buoyant force, \\(B\\), is exerted on the rod. Regardless of the rod’s density, \\(B\\) is equal in magnitude to the weight of the water that is displaced. (2) The depth of the water increases, which causes the water pressure at the bottom of the beaker to increase. As a result, a downward force—equal in magnitude to \\(B\\)—is exerted on the bottom of the beaker. Therefore, the teacher’s hand is supporting a weight equal to \\((5.00\\text{ N}) - B\\), and the force exerted on the scale is equal to \\((10.00\\text{ N}) + B\\). Student 2: Student 1 is correct that \\(B\\) is exerted on the rod and that water depth increases. However, depth has no effect on water pressure. Therefore, the teacher’s hand is supporting a weight equal to \\((5.00\\text{ N}) - B\\), and the force exerted on the scale is 10.00 N. Student 3: Student 1 is correct that \\(B\\) is exerted on the rod and that water depth increases. However, the rod is less dense than water, so \\(B\\) is equal in magnitude to the weight of the rod. Further, Student 2 is correct that depth has no effect on water pressure. Therefore, the teacher’s hand is supporting 0.00 N, and the force exerted on the scale is 15.00 N. Student 4: Student 1 is correct that water depth increases. However, the rod is denser than water, so \\(B\\) is zero. Further, Student 2 is correct that depth has no effect on water pressure. Therefore, the teacher’s hand is supporting 5.00 N, and the force exerted on the scale is 10.00 N. Within a fluid, pressure increases as depth increases. This fact <u>weakens</u> the response(s) given by which student(s)?",
+      "choices": [
+        "Student 1 only",
+        "Students 1 and 2 only",
+        "Students 3 and 4 only",
+        "Students 2, 3, and 4 only"
+      ],
+      "answer": "D",
+      "accept": [],
+      "steps": [
+        "The fact says pressure increases with depth, so any student who claims depth has no effect on pressure is weakened.",
+        "Student 2 says directly that depth has no effect on water pressure.",
+        "Students 3 and 4 both say Student 2 is correct that depth has no effect on water pressure.",
+        "Student 1 says the deeper water increases the pressure at the bottom, which agrees with the fact.",
+        "The answer is D: Students 2, 3, and 4 only."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "Student 1 is actually supported by this fact, since Student 1 says greater depth increases water pressure."
+        },
+        {
+          "choice": "B",
+          "reason": "Student 2 is weakened, but Student 1 is supported, not weakened."
+        },
+        {
+          "choice": "C",
+          "reason": "This leaves out Student 2, who is the one who first claimed depth has no effect on pressure."
+        }
+      ],
+      "commonMistake": "Missing that Students 3 and 4 agree with Student 2's claim about pressure, so they are weakened too.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "26",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Evaluation of Models, Inferences, and Experimental Results",
+      "skill": "Applying a viewpoint's formula",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "A teacher performed a demonstration on forces. She placed a beaker on a digital scale and added water until the combined weight (the force of gravity on an object) of the beaker and water was 10.00 newtons (N). She then covered the display panel and held a solid steel rod at rest, partially submerged in the water such that it was not in contact with the beaker. The teacher then asked her students, “The rod has a weight of 5.00 N. How much of that weight is supported by my hand, and how much force is exerted on the scale?” Student 1 said that an upward buoyant force, \\(B\\), equal in magnitude to the weight of the displaced water, is exerted on the rod, and that the water depth increases. Student 2: Student 1 is correct that \\(B\\) is exerted on the rod and that water depth increases. However, depth has no effect on water pressure. Therefore, the teacher’s hand is supporting a weight equal to \\((5.00\\text{ N}) - B\\), and the force exerted on the scale is 10.00 N. Suppose that it were determined that the magnitude of \\(B\\) was 1.37 N. Based on Student 2’s argument, how much weight would the teacher’s hand have been supporting?",
+      "choices": [
+        "1.37 N",
+        "3.63 N",
+        "5.00 N",
+        "6.37 N"
+      ],
+      "answer": "B",
+      "accept": [],
+      "steps": [
+        "Student 2 says the hand supports \\((5.00\\text{ N}) - B\\).",
+        "Substitute \\(B = 1.37\\) N.",
+        "\\(5.00 - 1.37 = 3.63\\) N.",
+        "The answer is B: 3.63 N."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "1.37 N is the buoyant force itself, not the weight the hand supports."
+        },
+        {
+          "choice": "C",
+          "reason": "5.00 N ignores the buoyant force, which is Student 4's view, not Student 2's."
+        },
+        {
+          "choice": "D",
+          "reason": "6.37 N adds \\(B\\) instead of subtracting it; the buoyant force pushes up and helps the hand."
+        }
+      ],
+      "commonMistake": "Adding the buoyant force to the rod's weight instead of subtracting it.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "27",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Evaluation of Models, Inferences, and Experimental Results",
+      "skill": "Extending a viewpoint to a new case",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "A teacher performed a demonstration on forces. She placed a beaker on a digital scale and added water until the combined weight (the force of gravity on an object) of the beaker and water was 10.00 newtons (N). She then covered the display panel and held a solid steel rod at rest, partially submerged in the water such that it was not in contact with the beaker. The teacher then asked her students, “The rod has a weight of 5.00 N. How much of that weight is supported by my hand, and how much force is exerted on the scale?” Student 1: The rod displaces some water, producing 2 simultaneous effects: (1) An upward buoyant force, \\(B\\), is exerted on the rod. Regardless of the rod’s density, \\(B\\) is equal in magnitude to the weight of the water that is displaced. (2) The depth of the water increases, which causes the water pressure at the bottom of the beaker to increase. As a result, a downward force—equal in magnitude to \\(B\\)—is exerted on the bottom of the beaker. Therefore, the teacher’s hand is supporting a weight equal to \\((5.00\\text{ N}) - B\\), and the force exerted on the scale is equal to \\((10.00\\text{ N}) + B\\). Suppose that the teacher had held the rod above the water such that no portion of the rod was ever submerged. Based on Student 1’s response, how much weight would the teacher’s hand have been supporting, 0.00 N or 5.00 N?",
+      "choices": [
+        "0.00 N; the teacher’s hand would not have been supporting any weight, because the buoyant force would have been 5.00 N.",
+        "0.00 N; the teacher’s hand would not have been supporting any weight, because the buoyant force would have been zero.",
+        "5.00 N; the teacher’s hand would have been supporting the entire weight of the rod, because the buoyant force would have been 5.00 N.",
+        "5.00 N; the teacher’s hand would have been supporting the entire weight of the rod, because the buoyant force would have been zero."
+      ],
+      "answer": "D",
+      "accept": [],
+      "steps": [
+        "Student 1 says \\(B\\) equals the weight of the water the rod displaces.",
+        "If the rod is held above the water, it displaces no water, so \\(B = 0\\).",
+        "Student 1's formula for the hand gives \\((5.00\\text{ N}) - 0 = 5.00\\) N.",
+        "The answer is D: 5.00 N, because the buoyant force would be zero."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "A rod out of the water displaces no water, so the buoyant force cannot be 5.00 N."
+        },
+        {
+          "choice": "B",
+          "reason": "The buoyant force is zero, but then nothing helps the hand, so the hand must support the full 5.00 N, not 0.00 N."
+        },
+        {
+          "choice": "C",
+          "reason": "The hand value is right, but the buoyant force would be zero, not 5.00 N, and a 5.00 N buoyant force would leave the hand supporting 0.00 N."
+        }
+      ],
+      "commonMistake": "Getting the right number but the wrong reason; with no water displaced, \\(B = 0\\) and the hand holds the whole 5.00 N.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "28",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Evaluation of Models, Inferences, and Experimental Results",
+      "skill": "Comparing two viewpoints",
+      "difficulty": "Easy",
+      "type": "multiple_choice",
+      "stem": "A teacher performed a demonstration on forces. She placed a beaker on a digital scale and added water until the combined weight (the force of gravity on an object) of the beaker and water was 10.00 newtons (N). She then covered the display panel and held a solid steel rod at rest, partially submerged in the water such that it was not in contact with the beaker. The teacher then asked her students, “The rod has a weight of 5.00 N. How much of that weight is supported by my hand, and how much force is exerted on the scale?” Student 1: The rod displaces some water, producing 2 simultaneous effects: (1) An upward buoyant force, \\(B\\), is exerted on the rod. Regardless of the rod’s density, \\(B\\) is equal in magnitude to the weight of the water that is displaced. (2) The depth of the water increases, which causes the water pressure at the bottom of the beaker to increase. As a result, a downward force—equal in magnitude to \\(B\\)—is exerted on the bottom of the beaker. Therefore, the teacher’s hand is supporting a weight equal to \\((5.00\\text{ N}) - B\\), and the force exerted on the scale is equal to \\((10.00\\text{ N}) + B\\). Student 3: Student 1 is correct that \\(B\\) is exerted on the rod and that water depth increases. However, the rod is less dense than water, so \\(B\\) is equal in magnitude to the weight of the rod. Further, Student 2 is correct that depth has no effect on water pressure. Therefore, the teacher’s hand is supporting 0.00 N, and the force exerted on the scale is 15.00 N. In regard to \\(B\\), which of the following statements summarizes the responses given by Students 1 and 3?",
+      "choices": [
+        "Student 1 claimed that \\(B\\) is equal in magnitude to the weight of the displaced water, whereas Student 3 claimed that \\(B\\) is equal in magnitude to the weight of the rod.",
+        "Student 1 claimed that \\(B\\) is equal in magnitude to the weight of the rod, whereas Student 3 claimed that \\(B\\) is equal in magnitude to the weight of the displaced water.",
+        "Students 1 and 3 both claimed that \\(B\\) is equal in magnitude to the weight of the displaced water.",
+        "Students 1 and 3 both claimed that \\(B\\) is equal in magnitude to the weight of the rod."
+      ],
+      "answer": "A",
+      "accept": [],
+      "steps": [
+        "Student 1 says \\(B\\) is equal in magnitude to the weight of the water that is displaced.",
+        "Student 3 says the rod is less dense than water, so \\(B\\) is equal in magnitude to the weight of the rod.",
+        "So the two students disagree: displaced water for Student 1, the rod's weight for Student 3.",
+        "The answer is A."
+      ],
+      "whyWrong": [
+        {
+          "choice": "B",
+          "reason": "This reverses the two students' claims."
+        },
+        {
+          "choice": "C",
+          "reason": "Student 3 said \\(B\\) equals the rod's weight, not the displaced water's weight."
+        },
+        {
+          "choice": "D",
+          "reason": "Student 1 said \\(B\\) equals the displaced water's weight, not the rod's weight."
+        }
+      ],
+      "commonMistake": "Assuming Student 3 fully agrees with Student 1 about \\(B\\) because Student 3 begins by saying Student 1 is correct that \\(B\\) is exerted.",
+      "figure": {
+        "needed": false,
+        "svg": "",
+        "page": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "29",
+      "exam": "ACT",
+      "section": "Science",
+      "domain": "Interpretation of Data",
+      "skill": "Balancing forces on a system",
+      "difficulty": "Medium",
+      "type": "multiple_choice",
+      "stem": "A teacher performed a demonstration on forces. She placed a beaker on a digital scale and added water until the combined weight (the force of gravity on an object) of the beaker and water was 10.00 newtons (N). She then covered the display panel and held a solid steel rod at rest, partially submerged in the water such that it was not in contact with the beaker (see Figure 1). The rod has a weight of 5.00 N. Consider the “before” portion of Figure 1, and assume that the scale was on a lab bench. If the scale itself had a weight of 45.80 N, what total force must the lab bench have been exerting on the underside of the scale?",
+      "choices": [
+        "35.80 N",
+        "40.80 N",
+        "50.80 N",
+        "55.80 N"
+      ],
+      "answer": "D",
+      "accept": [],
+      "steps": [
+        "In the “before” picture, only the beaker and water (10.00 N) rest on the scale; the rod is not there yet.",
+        "The bench must hold up everything resting on it: the scale (45.80 N) plus the beaker and water on top of the scale (10.00 N).",
+        "Since everything is at rest, the upward force from the bench equals the total weight: \\(45.80 + 10.00 = 55.80\\) N.",
+        "The answer is D: 55.80 N."
+      ],
+      "whyWrong": [
+        {
+          "choice": "A",
+          "reason": "This subtracts the 10.00 N of beaker and water instead of adding it."
+        },
+        {
+          "choice": "B",
+          "reason": "This subtracts the rod's 5.00 N, but the rod is not part of the “before” setup and its weight would never be subtracted."
+        },
+        {
+          "choice": "C",
+          "reason": "This adds the rod's 5.00 N instead of the 10.00 N beaker and water, but the rod is not on the scale in the “before” picture."
+        }
+      ],
+      "commonMistake": "Including the rod's weight, even though the rod is not part of the “before” setup.",
+      "figure": {
+        "needed": true,
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 260' font-family='serif' font-size='12'><text x='5' y='16'>Figure 1</text><g><polygon points='40,180 170,180 185,205 25,205' fill='#ccc' stroke='black'/><rect x='25' y='205' width='160' height='27' fill='#888' stroke='black'/><rect x='70' y='209' width='70' height='18' fill='white' stroke='black'/><text x='105' y='222' text-anchor='middle' font-family='monospace' font-size='11'>10.00 N</text><rect x='71' y='118' width='68' height='61' fill='#cfe3f3'/><line x1='71' y1='118' x2='139' y2='118' stroke='#555' stroke-dasharray='3,2'/><path d='M70,85 L70,180 L140,180 L140,85' fill='none' stroke='black' stroke-width='2'/><g stroke='black'><line x1='74' y1='130' x2='82' y2='130'/><line x1='74' y1='140' x2='80' y2='140'/><line x1='74' y1='150' x2='82' y2='150'/><line x1='74' y1='160' x2='80' y2='160'/><line x1='74' y1='170' x2='82' y2='170'/></g><text x='105' y='252' text-anchor='middle'>before</text></g><g transform='translate(210,0)'><polygon points='40,180 170,180 185,205 25,205' fill='#ccc' stroke='black'/><rect x='25' y='205' width='160' height='27' fill='#888' stroke='black'/><rect x='70' y='209' width='70' height='18' fill='black' stroke='black'/><rect x='71' y='112' width='68' height='67' fill='#cfe3f3'/><line x1='71' y1='112' x2='139' y2='112' stroke='#555' stroke-dasharray='3,2'/><rect x='99' y='35' width='12' height='115' fill='#aaa' stroke='black'/><path d='M70,85 L70,180 L140,180 L140,85' fill='none' stroke='black' stroke-width='2'/><g stroke='black'><line x1='74' y1='130' x2='82' y2='130'/><line x1='74' y1='140' x2='80' y2='140'/><line x1='74' y1='150' x2='82' y2='150'/><line x1='74' y1='160' x2='80' y2='160'/><line x1='74' y1='170' x2='82' y2='170'/></g><rect x='20' y='52' width='76' height='14' fill='#f1d3b3' stroke='black'/><rect x='92' y='42' width='26' height='30' rx='6' fill='#f1d3b3' stroke='black'/><text x='105' y='252' text-anchor='middle'>after</text></g></svg>",
+        "page": 9,
+        "box": [
+          0.07,
+          0.35,
+          0.46,
+          0.47
+        ]
+      }
+    }
+  ]
+}
