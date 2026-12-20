@@ -525,8 +525,9 @@
 
   /* comparison */
   var C = DATA.comparison;
-  $('#compare-text').textContent = 'Gemini and Claude each wrote a question for the same ' + C.topics + ' SAT and ACT topics at the same difficulty. Compare all ' + C.questions +
-    ' side by side. A second AI confirmed ' + C.confirmed + ' of ' + C.questions + ' answers on its own (its one disagreement was its own mistake), and every answer was checked by hand.';
+  // C.text, when set in site-data.json, replaces the standard sentence (for results that need their own wording).
+  $('#compare-text').textContent = C.text || ('Gemini and Claude each wrote a question for the same ' + C.topics + ' SAT and ACT topics at the same difficulty. Compare all ' + C.questions +
+    ' side by side. A second AI confirmed ' + C.confirmed + ' of ' + C.questions + ' answers on its own' + (C.checkerNote ? ' (' + C.checkerNote + ')' : '') + ', and every answer was checked by hand.');
 
   /* study hubs */
   var featured = DATA.hubs.filter(function (h) { return h.tier === 'intake'; });

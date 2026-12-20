@@ -6,7 +6,8 @@
 //   node sat-act/site/build-site.mjs [--out <site root>]        (default: the repository root)
 //
 // The comparison page (demos/ai-comparison/index.html) comes from the model-test results:
-//   node sat-act/showcase/build-showcase.mjs <results dir> --page sat-act/site/ai-comparison-page.json --out demos/ai-comparison/index.html
+//   node sat-act/showcase/build-showcase.mjs bench/sat-act/results/2026-12-19-03-56-15 bench/sat-act/results/2026-12-20-02-11-08 bench/sat-act/results/2026-12-20-02-29-57 \
+//     --page sat-act/site/ai-comparison-page.json --notes sat-act/site/ai-comparison-notes.json --out demos/ai-comparison/index.html
 // Sample thumbnails live in demos/img/<slug>.jpg (screenshots of each page's first question).
 import fs from 'node:fs';
 import path from 'node:path';
