@@ -148,6 +148,55 @@
   .how-card .btn { margin-top: auto; align-self: flex-start; }
   .cta { margin: 30px 0 0; text-align: center; }
 
+  /* Step-by-step slideshow */
+  .flow { background: #fff; border: 1px solid var(--border); border-radius: 24px; box-shadow: var(--shadow); padding: 18px 22px 20px; }
+  .flow-tabs { display: flex; gap: 8px; overflow-x: auto; margin: 0 0 18px; padding-bottom: 2px; scrollbar-width: none; }
+  .flow-tabs::-webkit-scrollbar { display: none; }
+  .flow-tabs button { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--border); background: #F8FAFC; color: var(--slate); font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: background 0.15s, border-color 0.15s, color 0.15s; }
+  .flow-tabs button:hover { border-color: var(--slate); color: var(--navy); }
+  .flow-tabs button[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .flow-n { width: 24px; height: 24px; flex: none; border-radius: 50%; background: var(--navy-soft); color: var(--navy); font-size: 12.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+  .flow-tabs button[aria-selected="true"] .flow-n { background: var(--accent); color: var(--navy); }
+  .flow-slides { display: grid; }
+  .flow-slide { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr); gap: 28px; align-items: center; }
+  .flow-slide + .flow-slide { margin-top: 28px; }
+  .flow.js .flow-slide { grid-area: 1 / 1; margin-top: 0; visibility: hidden; opacity: 0; transition: opacity 0.25s ease, visibility 0s linear 0.25s; }
+  .flow.js .flow-slide.is-on { visibility: visible; opacity: 1; transition: opacity 0.25s ease; }
+  .flow-kicker { font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #6B5D3D; }
+  .flow-copy h3 { margin: 8px 0 10px; font-size: 22px; line-height: 1.25; font-weight: 800; letter-spacing: -0.015em; color: var(--navy); }
+  .flow-copy p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+  .flow-points { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .flow-points li { position: relative; padding-left: 28px; font-size: 14px; line-height: 1.5; color: var(--text); }
+  .flow-points li::before { content: ""; position: absolute; left: 0; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: var(--green-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%230D7A52' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 11px no-repeat; border: 1px solid #A7F3D0; box-sizing: border-box; }
+  .flow-link { display: inline-block; margin-top: 16px; font-size: 14px; font-weight: 700; color: var(--navy); }
+  .flow-media { margin: 0; }
+  .flow-stage { aspect-ratio: 4 / 3; container-type: size; background: var(--navy-soft); border-radius: 18px; padding: 18px; display: flex; align-items: center; justify-content: center; }
+  .flow-window { display: flex; flex-direction: column; max-width: 100%; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(15, 23, 42, 0.07); cursor: zoom-in; font: inherit; text-align: left; }
+  .flow-bar { flex: none; height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #F1F4F7; border-bottom: 1px solid var(--border); font-size: 12px; color: var(--slate); }
+  .flow-bar i { width: 9px; height: 9px; flex: none; border-radius: 50%; background: #CBD5E1; }
+  .flow-bar b { margin-left: 6px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .flow-bar span { margin-left: auto; font-size: 11.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+  .flow-window img { display: block; width: auto; height: auto; max-width: 100cqw; max-height: calc(100cqh - 31px); }
+  .flow-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .flow-nav .btn:disabled { opacity: 0.45; cursor: default; }
+  .flow-dots { display: flex; gap: 7px; }
+  .flow-dots span { width: 8px; height: 8px; border-radius: 50%; background: #CBD5E1; transition: background 0.15s, width 0.15s; }
+  .flow-dots span.on { width: 22px; border-radius: 4px; background: var(--navy); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  .zoom { padding: 0; border: 0; border-radius: 14px; max-width: 96vw; max-height: 94vh; overflow: auto; background: #fff; box-shadow: var(--shadow-lg); cursor: zoom-out; }
+  .zoom::backdrop { background: rgba(15, 23, 42, 0.74); }
+  .zoom img { display: block; max-width: min(1400px, 96vw); height: auto; }
+  .zoom-close { position: fixed; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(15, 23, 42, 0.8); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
+  @media (max-width: 860px) {
+    .flow { padding: 14px 14px 16px; border-radius: 20px; }
+    .flow-tabs button { flex: 0 0 auto; padding: 9px 12px; font-size: 13px; }
+    .flow-slide { grid-template-columns: 1fr; gap: 16px; align-items: start; align-content: start; }
+    .flow-media { order: -1; }
+    .flow-stage { aspect-ratio: 1 / 1; padding: 12px; border-radius: 14px; }
+    .flow-copy h3 { font-size: 19px; margin-top: 6px; }
+    .flow-copy p { font-size: 14.5px; }
+  }
+
   .site-footer { margin-top: 56px; border-top: 1px solid var(--border); background: #fff; }
   .footer-inner { max-width: 1180px; margin: 0 auto; padding: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); }
   .footer-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--navy); }
@@ -188,6 +237,7 @@
         <span class="brand-meta"><span class="brand-kicker">Live Demos</span><span class="brand-subtitle">Homework &amp; study pages</span></span>
       </a>
       <nav class="nav" aria-label="Sections">
+        <a href="#workflow">Step by Step</a>
         <a href="#sat-act">SAT &amp; ACT</a>
         <a href="#compare">Gemini vs Claude</a>
         <a href="#study-hubs">Study Hubs</a>
@@ -214,6 +264,134 @@
     </section>
 
     <div class="wrap">
+      <section class="block" id="workflow">
+        <div class="section-head">
+          <div>
+            <span class="pill pill-green"><span class="pill-dot"></span>SAT/ACT homework, step by step</span>
+            <h2>From Request to Results</h2>
+            <p>Click through what tutors, reviewers and students see: the form, the Google Sheet, the review email, the homework page and the results email.</p>
+          </div>
+        </div>
+        <div class="flow" id="flow" role="region" aria-roledescription="slideshow" aria-label="SAT/ACT homework, step by step">
+          <div class="flow-tabs" role="tablist" aria-label="Steps">
+            <button type="button" role="tab" id="flow-tab-1" aria-controls="flow-1" aria-selected="true"><span class="flow-n">1</span>Tutor form</button>
+            <button type="button" role="tab" id="flow-tab-2" aria-controls="flow-2" aria-selected="false"><span class="flow-n">2</span>Google Sheet</button>
+            <button type="button" role="tab" id="flow-tab-3" aria-controls="flow-3" aria-selected="false"><span class="flow-n">3</span>Review email</button>
+            <button type="button" role="tab" id="flow-tab-4" aria-controls="flow-4" aria-selected="false"><span class="flow-n">4</span>Homework page</button>
+            <button type="button" role="tab" id="flow-tab-5" aria-controls="flow-5" aria-selected="false"><span class="flow-n">5</span>Results email</button>
+          </div>
+          <div class="flow-slides">
+            <div class="flow-slide is-on" id="flow-1" role="tabpanel" aria-labelledby="flow-tab-1">
+              <div class="flow-copy">
+                <span class="flow-kicker">Step 1 of 5 &middot; Google Form</span>
+                <h3>The tutor fills out one form</h3>
+                <p>The student's name and email, the test section, and the kind of homework. Tutors can tick more than one section and more than one type.</p>
+                <ul class="flow-points">
+                  <li>A walkthrough of the student's own homework (photos or a PDF), new AI practice questions, questions from our bank, or a mix</li>
+                  <li>Plus topics, difficulty, how many questions, a due date and a note for the student</li>
+                  <li>Only tutors on the approved list can start a build</li>
+                </ul>
+              </div>
+              <figure class="flow-media">
+                <div class="flow-stage">
+                  <button type="button" class="flow-window" data-full="img/flow-1-form.jpg" aria-label="Enlarge: the Google Form">
+                    <span class="flow-bar" aria-hidden="true"><i></i><i></i><i></i><b>Google Form &middot; Next Level SAT/ACT Homework</b><span>Click to enlarge</span></span>
+                    <img src="img/flow-1-form.jpg" width="1520" height="1150" loading="lazy" alt="The SAT/ACT homework Google Form, with SAT Math, a walkthrough and new practice questions ticked" />
+                  </button>
+                </div>
+              </figure>
+            </div>
+            <div class="flow-slide" id="flow-2" role="tabpanel" aria-labelledby="flow-tab-2">
+              <div class="flow-copy">
+                <span class="flow-kicker">Step 2 of 5 &middot; Google Sheet</span>
+                <h3>The request lands in the Google Sheet</h3>
+                <p>Each request gets a row and starts building on its own. AI writes the questions and step-by-step explanations, then a second AI solves every question to check the answers. It takes about 3&ndash;5 minutes.</p>
+                <ul class="flow-points">
+                  <li>The status updates on its own: QUEUED, BUILDING ON GITHUB, READY FOR REVIEW, SENT TO STUDENT</li>
+                  <li>The page link, the answer check and the student's score fill in as it goes</li>
+                  <li>Other tabs log every submission and keep a bank of approved questions to reuse</li>
+                </ul>
+              </div>
+              <figure class="flow-media">
+                <div class="flow-stage">
+                  <button type="button" class="flow-window" data-full="img/flow-2-sheet.jpg" aria-label="Enlarge: the Google Sheet">
+                    <span class="flow-bar" aria-hidden="true"><i></i><i></i><i></i><b>Google Sheet &middot; Requests</b><span>Click to enlarge</span></span>
+                    <img src="img/flow-2-sheet.jpg" width="1600" height="1200" loading="lazy" alt="The Requests tab of the Google Sheet: one row per homework with its status, page link, answer check and last score" />
+                  </button>
+                </div>
+              </figure>
+            </div>
+            <div class="flow-slide" id="flow-3" role="tabpanel" aria-labelledby="flow-tab-3">
+              <div class="flow-copy">
+                <span class="flow-kicker">Step 3 of 5 &middot; Review email</span>
+                <h3>It's reviewed before the student sees it</h3>
+                <p>When the page is ready, the reviewer gets this email. Preview the homework, then click Approve &amp; Send.</p>
+                <ul class="flow-points">
+                  <li>Approve &amp; Send emails the student the link, with the tutor copied</li>
+                  <li>If the second AI disagrees with an answer, the email says which question to check</li>
+                  <li>No student gets the link until it's approved</li>
+                </ul>
+              </div>
+              <figure class="flow-media">
+                <div class="flow-stage">
+                  <button type="button" class="flow-window" data-full="img/flow-3-review.jpg" aria-label="Enlarge: the review email">
+                    <span class="flow-bar" aria-hidden="true"><i></i><i></i><i></i><b>Review email</b><span>Click to enlarge</span></span>
+                    <img src="img/flow-3-review.jpg" width="845" height="592" loading="lazy" alt="The review email for Sam's SAT Math homework: 10 questions, the checker agreed with all 10 answers, with Preview homework and Approve &amp; Send buttons" />
+                  </button>
+                </div>
+              </figure>
+            </div>
+            <div class="flow-slide" id="flow-4" role="tabpanel" aria-labelledby="flow-tab-4">
+              <div class="flow-copy">
+                <span class="flow-kicker">Step 4 of 5 &middot; Homework page</span>
+                <h3>The student does the homework</h3>
+                <p>The student opens the link from the email. They answer each question first, then see a step-by-step explanation.</p>
+                <ul class="flow-points">
+                  <li>They can mark any question &ldquo;I guessed&rdquo; or &ldquo;I'm confused&rdquo;</li>
+                  <li>A timer tracks the time spent on each question</li>
+                  <li>Works on phones, tablets and computers</li>
+                </ul>
+                <a class="flow-link" href="#sat-act">Try a sample homework &darr;</a>
+              </div>
+              <figure class="flow-media">
+                <div class="flow-stage">
+                  <button type="button" class="flow-window" data-full="img/flow-4-homework.jpg" aria-label="Enlarge: the homework page">
+                    <span class="flow-bar" aria-hidden="true"><i></i><i></i><i></i><b>Homework page</b><span>Click to enlarge</span></span>
+                    <img src="img/flow-4-homework.jpg" width="1920" height="1440" loading="lazy" alt="A student's SAT Math homework page: question 1 answered correctly, with the step-by-step explanation below" />
+                  </button>
+                </div>
+              </figure>
+            </div>
+            <div class="flow-slide" id="flow-5" role="tabpanel" aria-labelledby="flow-tab-5">
+              <div class="flow-copy">
+                <span class="flow-kicker">Step 5 of 5 &middot; Results email</span>
+                <h3>The tutor gets the results</h3>
+                <p>When the student submits, the tutor gets the score, the questions to go over, the time spent on each and anything the student flagged.</p>
+                <ul class="flow-points">
+                  <li>Each row shows the student's answer next to the right one</li>
+                  <li>The student gets a copy too</li>
+                  <li>Every submission is also saved in the Google Sheet</li>
+                </ul>
+              </div>
+              <figure class="flow-media">
+                <div class="flow-stage">
+                  <button type="button" class="flow-window" data-full="img/flow-5-results-full.jpg" aria-label="Enlarge: the whole results email">
+                    <span class="flow-bar" aria-hidden="true"><i></i><i></i><i></i><b>Results email</b><span>Click to see it all</span></span>
+                    <img src="img/flow-5-results.jpg" width="609" height="556" loading="lazy" alt="The results email: Sam scored 3/10, with the questions to go over and a row for each question showing the result, the answer and the time" />
+                  </button>
+                </div>
+              </figure>
+            </div>
+          </div>
+          <div class="flow-nav">
+            <button type="button" class="btn btn-white btn-sm" data-flow="prev">&larr; Back</button>
+            <div class="flow-dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+            <button type="button" class="btn btn-navy btn-sm" data-flow="next">Next &rarr;</button>
+          </div>
+          <p class="sr-only" aria-live="polite" id="flow-live"></p>
+        </div>
+      </section>
+
       <section class="block" id="sat-act">
         <div class="panel-dark">
           <div class="section-head">
@@ -297,6 +475,11 @@
       <span><a href="../start/">Start a request</a> &bull; <a href="https://nextleveleducate.com" target="_blank" rel="noopener">nextleveleducate.com</a></span>
     </div>
   </footer>
+
+<dialog class="zoom" id="flow-zoom" aria-label="Enlarged screenshot">
+  <button type="button" class="zoom-close" aria-label="Close">&times;</button>
+  <img alt="" />
+</dialog>
 
 <script type="application/json" id="demos-data">__DEMOS_JSON__</script>
 <script>
@@ -388,6 +571,59 @@
   chips('#hub-chips', [['All', 'All']].concat(subjects.map(function (s) { return [s, s]; })), function (v) { hubFilter = v; renderHubs(); });
   $('#hub-search').addEventListener('input', function (e) { query = e.target.value; renderHubs(); });
   renderHubs();
+
+  /* step-by-step slideshow: tabs, Back/Next, arrow keys, swipe, and click to enlarge */
+  (function () {
+    var flow = document.getElementById('flow');
+    if (!flow) return;
+    var all = function (s) { return Array.prototype.slice.call(flow.querySelectorAll(s)); };
+    var tabs = all('[role="tab"]'), slides = all('.flow-slide'), dots = all('.flow-dots span');
+    var prev = flow.querySelector('[data-flow="prev"]'), next = flow.querySelector('[data-flow="next"]');
+    var bar = flow.querySelector('[role="tablist"]'), live = document.getElementById('flow-live');
+    var last = slides.length - 1, cur = 0;
+    flow.classList.add('js');
+    function show(i, focusTab, announce) {
+      cur = Math.max(0, Math.min(last, i));
+      slides.forEach(function (s, k) { s.classList.toggle('is-on', k === cur); });
+      tabs.forEach(function (t, k) { t.setAttribute('aria-selected', String(k === cur)); t.tabIndex = k === cur ? 0 : -1; });
+      dots.forEach(function (d, k) { d.classList.toggle('on', k === cur); });
+      prev.disabled = cur === 0;
+      next.innerHTML = cur === last ? 'Start over &#8634;' : 'Next &rarr;';
+      // Keep the chosen tab in view on narrow screens without moving the page.
+      var t = tabs[cur];
+      if (bar.scrollWidth > bar.clientWidth) bar.scrollLeft = t.offsetLeft - bar.offsetLeft - (bar.clientWidth - t.offsetWidth) / 2;
+      if (focusTab) t.focus();
+      if (announce) live.textContent = 'Step ' + (cur + 1) + ' of ' + slides.length + ': ' + slides[cur].querySelector('h3').textContent;
+    }
+    tabs.forEach(function (t, k) { t.addEventListener('click', function () { show(k, false, true); }); });
+    bar.addEventListener('keydown', function (e) {
+      var k = { ArrowRight: cur + 1, ArrowLeft: cur - 1, Home: 0, End: last }[e.key];
+      if (k === undefined) return;
+      e.preventDefault(); show(k, true, true);
+    });
+    prev.addEventListener('click', function () { show(cur - 1, false, true); });
+    next.addEventListener('click', function () { show(cur === last ? 0 : cur + 1, false, true); });
+    var area = flow.querySelector('.flow-slides'), sx = null, sy = 0;
+    area.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    area.addEventListener('touchend', function (e) {
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      sx = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(dx < 0 ? cur + 1 : cur - 1, false, true);
+    });
+    var zoom = document.getElementById('flow-zoom'), zimg = zoom.querySelector('img');
+    area.addEventListener('click', function (e) {
+      var w = e.target.closest('.flow-window');
+      if (!w) return;
+      if (typeof zoom.showModal !== 'function') { window.open(w.getAttribute('data-full'), '_blank', 'noopener'); return; }
+      zimg.src = w.getAttribute('data-full');
+      zimg.alt = w.querySelector('img').alt;
+      zoom.showModal();
+      zoom.scrollTop = 0;
+    });
+    zoom.addEventListener('click', function () { zoom.close(); });
+    show(0);
+  })();
 })();
 </script>
 </body>
