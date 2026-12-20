@@ -115,6 +115,18 @@
    "note": "Two sections in one homework: 5 new English and 5 new Math questions, from easy to hard."
   },
   {
+   "slug": "sam-34cc256",
+   "title": "ACT Science · new AI questions",
+   "exam": "ACT",
+   "sections": [
+    "Science"
+   ],
+   "type": "new",
+   "source": "Written by AI",
+   "questions": 8,
+   "note": "8 new ACT Science questions from easy to hard, most with their own graph or table, across all three ACT Science skill areas."
+  },
+  {
    "slug": "sam-8990da8",
    "title": "SAT Math · practice test questions 11–15, plus 5 new",
    "exam": "SAT",
@@ -142,9 +154,10 @@
  ],
  "comparison": {
   "url": "ai-comparison/",
-  "questions": 44,
-  "topics": 22,
-  "confirmed": 43
+  "questions": 56,
+  "topics": 28,
+  "confirmed": 55,
+  "text": "Gemini and Claude each wrote a question for the same 28 SAT and ACT topics at the same difficulty, now including a full ACT Science set. Compare all 56 side by side. A second AI agreed with 55 of the 56 answers on its own (its one disagreement was its own mistake), and every answer was checked by hand. On an official ACT Science section, both AIs matched ACT's answer key on all 34 scored questions."
  },
  "hubs": [
   {
