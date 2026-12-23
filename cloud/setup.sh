@@ -104,7 +104,13 @@ gcloud artifacts repositories describe study-hubs --location "$REGION" >/dev/nul
 gcloud auth configure-docker "$REGION-docker.pkg.dev" --quiet 2>/dev/null
 IMAGE="$REGION-docker.pkg.dev/$PROJECT/study-hubs/builder:$(git rev-parse --short HEAD)"
 docker build --quiet -f cloud/Dockerfile -t "$IMAGE" .
-docker push --quiet "$IMAGE"
+if ! docker push --quiet "$IMAGE" 2>/dev/null; then
+  echo "  Docker couldn't send it to Google, so this window sends it instead..."
+  packed=$(mktemp -d)
+  docker save "$IMAGE" | tar -x -C "$packed"
+  settle node cloud/push.mjs "$packed" "$IMAGE"
+  rm -rf "$packed"
+fi
 
 step "5/6 Starting it"
 # Anyone with a link may open a page, as today. Starting a build needs a company's builder key.
