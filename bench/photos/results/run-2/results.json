@@ -1,0 +1,68 @@
+{
+ "requested": "2. The whole builder on tilted photos: the live version against the new one",
+ "writers": [
+  {
+   "version": "new",
+   "photo": "tank-tilted",
+   "answers": {
+    "4": "B",
+    "5": "B",
+    "6": "C"
+   },
+   "flags": [],
+   "checker": "3/3",
+   "costUsd": 0.248,
+   "seconds": 104
+  },
+  {
+   "version": "new",
+   "photo": "spring-tilted",
+   "answers": {
+    "1": "C",
+    "2": "B",
+    "3": "C"
+   },
+   "flags": [],
+   "checker": "3/3",
+   "costUsd": 0.27,
+   "seconds": 112
+  },
+  {
+   "version": "live",
+   "photo": "spring-tilted",
+   "answers": {
+    "1": "B WRONG (C)",
+    "2": "C WRONG (B)",
+    "3": "B WRONG (C)"
+   },
+   "flags": [
+    {
+     "n": 3,
+     "id": "3",
+     "writerAnswer": "B",
+     "checkerAnswer": "B",
+     "confidence": "medium",
+     "problem": "Figure 1 is ambiguous at m = 1.00 kg. The plotted SVG line gives d = 0.79 m, which yields a difference of 0.34 m (B). The printed page point looks closer to 0.75 m, which yields 0.30 m, equidistant from A (0.26) and B (0.34). The keyed answer depends on which reading is intended."
+    }
+   ],
+   "checker": "3/3",
+   "costUsd": 0.3636,
+   "seconds": 150
+  },
+  {
+   "version": "new",
+   "photo": "cooling-curled",
+   "answers": {
+    "7": "C",
+    "8": "B",
+    "9": "C"
+   },
+   "flags": [],
+   "checker": "3/3",
+   "costUsd": 0.2676,
+   "seconds": 112
+  }
+ ],
+ "checks": [],
+ "spentUsd": 1.1492
+}

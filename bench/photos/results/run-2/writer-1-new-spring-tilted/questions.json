@@ -1,0 +1,160 @@
+[
+ {
+  "id": "1",
+  "exam": "ACT",
+  "section": "Science",
+  "domain": "Interpretation of Data",
+  "skill": "Reading values from a line graph",
+  "difficulty": "Easy",
+  "type": "multiple_choice",
+  "stem": "Students hung a spring from a hook and attached blocks of different mass \\(m\\) to its lower end. For each block they measured the distance \\(d\\) that the spring stretched once the block was at rest. Figure 1 shows \\(d\\), in meters (m), for each \\(m\\), in kilograms (kg). The students then repeated the study with a second, stiffer spring; Table 1 shows those results.\n\nAccording to Figure 1, when \\(m\\) was 0.90 kg, \\(d\\) was closest to which of the following?",
+  "choices": [
+   "0.62 m",
+   "0.70 m",
+   "0.78 m",
+   "0.86 m"
+  ],
+  "answer": "C",
+  "accept": [],
+  "steps": [
+   "Locate \\(m = 0.90\\) kg on the horizontal axis of Figure 1.",
+   "Follow the vertical dotted grid line at \\(0.90\\) straight up to the plotted data point.",
+   "Trace horizontally from that point to the vertical axis: it sits just below the \\(0.80\\) m grid line, at approximately \\(0.78\\) m.",
+   "Therefore, \\(d\\) was closest to \\(0.78\\) m, which is choice C."
+  ],
+  "whyWrong": [
+   {
+    "choice": "A",
+    "reason": "0.62 m is close to the stretch for \\(m = 0.70\\) kg rather than \\(m = 0.90\\) kg."
+   },
+   {
+    "choice": "B",
+    "reason": "0.70 m is the stretch for \\(m = 0.80\\) kg, one grid line to the left of \\(0.90\\) kg."
+   },
+   {
+    "choice": "D",
+    "reason": "0.86 m is close to the stretch for \\(m = 1.00\\) kg, one grid line to the right of \\(0.90\\) kg."
+   }
+  ],
+  "commonMistake": "Misaligning the vertical grid line and reading the point for \\(m = 0.80\\) kg or \\(m = 1.00\\) kg instead of \\(m = 0.90\\) kg.",
+  "figure": {
+   "needed": true,
+   "svg": "",
+   "page": 1,
+   "box": [
+    0.18,
+    0.19,
+    0.73,
+    0.43
+   ],
+   "svgs": [
+    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 265' font-family='serif' font-size='12'><rect width='520' height='265' fill='#ffffff'/><g stroke='#888888' stroke-width='0.8' stroke-dasharray='2,2'><line x1='80' y1='54' x2='480' y2='54'/><line x1='80' y1='88' x2='480' y2='88'/><line x1='80' y1='122' x2='480' y2='122'/><line x1='80' y1='156' x2='480' y2='156'/><line x1='118' y1='20' x2='118' y2='190'/><line x1='156' y1='20' x2='156' y2='190'/><line x1='194' y1='20' x2='194' y2='190'/><line x1='232' y1='20' x2='232' y2='190'/><line x1='270' y1='20' x2='270' y2='190'/><line x1='308' y1='20' x2='308' y2='190'/><line x1='346' y1='20' x2='346' y2='190'/><line x1='384' y1='20' x2='384' y2='190'/><line x1='422' y1='20' x2='422' y2='190'/><line x1='460' y1='20' x2='460' y2='190'/></g><rect x='80' y='20' width='400' height='170' fill='none' stroke='#222222' stroke-width='1.2'/><g stroke='#222222' stroke-width='1.1'><line x1='75' y1='20' x2='80' y2='20'/><line x1='75' y1='54' x2='80' y2='54'/><line x1='75' y1='88' x2='80' y2='88'/><line x1='75' y1='122' x2='80' y2='122'/><line x1='75' y1='156' x2='80' y2='156'/><line x1='75' y1='190' x2='80' y2='190'/><line x1='118' y1='190' x2='118' y2='195'/><line x1='156' y1='190' x2='156' y2='195'/><line x1='194' y1='190' x2='194' y2='195'/><line x1='232' y1='190' x2='232' y2='195'/><line x1='270' y1='190' x2='270' y2='195'/><line x1='308' y1='190' x2='308' y2='195'/><line x1='346' y1='190' x2='346' y2='195'/><line x1='384' y1='190' x2='384' y2='195'/><line x1='422' y1='190' x2='422' y2='195'/><line x1='460' y1='190' x2='460' y2='195'/></g><g fill='#111111' text-anchor='end' font-size='11'><text x='71' y='24'>1.00</text><text x='71' y='58'>0.80</text><text x='71' y='92'>0.60</text><text x='71' y='126'>0.40</text><text x='71' y='160'>0.20</text><text x='71' y='194'>0.00</text></g><g fill='#111111' text-anchor='middle' font-size='11'><text x='118' y='210'>0.10</text><text x='156' y='210'>0.20</text><text x='194' y='210'>0.30</text><text x='232' y='210'>0.40</text><text x='270' y='210'>0.50</text><text x='308' y='210'>0.60</text><text x='346' y='210'>0.70</text><text x='384' y='210'>0.80</text><text x='422' y='210'>0.90</text><text x='460' y='210'>1.00</text></g><line x1='118' y1='175.2' x2='460' y2='42.1' stroke='#111111' stroke-width='1.8'/><g fill='#111111'><circle cx='118' cy='175.2' r='3.5'/><circle cx='156' cy='160.4' r='3.5'/><circle cx='194' cy='145.6' r='3.5'/><circle cx='232' cy='130.8' r='3.5'/><circle cx='270' cy='116.1' r='3.5'/><circle cx='308' cy='101.3' r='3.5'/><circle cx='346' cy='86.5' r='3.5'/><circle cx='384' cy='71.7' r='3.5'/><circle cx='422' cy='56.9' r='3.5'/><circle cx='460' cy='42.1' r='3.5'/></g><text x='24' y='105' text-anchor='middle' transform='rotate(-90 24 105)' fill='#111111'><tspan font-style='italic'>d</tspan> (m)</text><text x='280' y='232' text-anchor='middle' fill='#111111'><tspan font-style='italic'>m</tspan> (kg)</text><text x='280' y='254' text-anchor='middle' font-weight='bold' fill='#111111'>Figure 1</text></svg>",
+    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 455' font-family='serif' font-size='12'><rect width='520' height='455' fill='#ffffff'/><g stroke='#888888' stroke-width='0.8' stroke-dasharray='2,2'><line x1='80' y1='54' x2='480' y2='54'/><line x1='80' y1='88' x2='480' y2='88'/><line x1='80' y1='122' x2='480' y2='122'/><line x1='80' y1='156' x2='480' y2='156'/><line x1='118' y1='20' x2='118' y2='190'/><line x1='156' y1='20' x2='156' y2='190'/><line x1='194' y1='20' x2='194' y2='190'/><line x1='232' y1='20' x2='232' y2='190'/><line x1='270' y1='20' x2='270' y2='190'/><line x1='308' y1='20' x2='308' y2='190'/><line x1='346' y1='20' x2='346' y2='190'/><line x1='384' y1='20' x2='384' y2='190'/><line x1='422' y1='20' x2='422' y2='190'/><line x1='460' y1='20' x2='460' y2='190'/></g><rect x='80' y='20' width='400' height='170' fill='none' stroke='#222222' stroke-width='1.2'/><g stroke='#222222' stroke-width='1.1'><line x1='75' y1='20' x2='80' y2='20'/><line x1='75' y1='54' x2='80' y2='54'/><line x1='75' y1='88' x2='80' y2='88'/><line x1='75' y1='122' x2='80' y2='122'/><line x1='75' y1='156' x2='80' y2='156'/><line x1='75' y1='190' x2='80' y2='190'/><line x1='118' y1='190' x2='118' y2='195'/><line x1='156' y1='190' x2='156' y2='195'/><line x1='194' y1='190' x2='194' y2='195'/><line x1='232' y1='190' x2='232' y2='195'/><line x1='270' y1='190' x2='270' y2='195'/><line x1='308' y1='190' x2='308' y2='195'/><line x1='346' y1='190' x2='346' y2='195'/><line x1='384' y1='190' x2='384' y2='195'/><line x1='422' y1='190' x2='422' y2='195'/><line x1='460' y1='190' x2='460' y2='195'/></g><g fill='#111111' text-anchor='end' font-size='11'><text x='71' y='24'>1.00</text><text x='71' y='58'>0.80</text><text x='71' y='92'>0.60</text><text x='71' y='126'>0.40</text><text x='71' y='160'>0.20</text><text x='71' y='194'>0.00</text></g><g fill='#111111' text-anchor='middle' font-size='11'><text x='118' y='210'>0.10</text><text x='156' y='210'>0.20</text><text x='194' y='210'>0.30</text><text x='232' y='210'>0.40</text><text x='270' y='210'>0.50</text><text x='308' y='210'>0.60</text><text x='346' y='210'>0.70</text><text x='384' y='210'>0.80</text><text x='422' y='210'>0.90</text><text x='460' y='210'>1.00</text></g><line x1='118' y1='175.2' x2='460' y2='42.1' stroke='#111111' stroke-width='1.8'/><g fill='#111111'><circle cx='118' cy='175.2' r='3.5'/><circle cx='156' cy='160.4' r='3.5'/><circle cx='194' cy='145.6' r='3.5'/><circle cx='232' cy='130.8' r='3.5'/><circle cx='270' cy='116.1' r='3.5'/><circle cx='308' cy='101.3' r='3.5'/><circle cx='346' cy='86.5' r='3.5'/><circle cx='384' cy='71.7' r='3.5'/><circle cx='422' cy='56.9' r='3.5'/><circle cx='460' cy='42.1' r='3.5'/></g><text x='24' y='105' text-anchor='middle' transform='rotate(-90 24 105)' fill='#111111'><tspan font-style='italic'>d</tspan> (m)</text><text x='280' y='232' text-anchor='middle' fill='#111111'><tspan font-style='italic'>m</tspan> (kg)</text><text x='280' y='254' text-anchor='middle' font-weight='bold' fill='#111111'>Figure 1</text><text x='280' y='284' text-anchor='middle' font-weight='bold' fill='#111111'>Table 1</text><rect x='200' y='294' width='160' height='26' fill='#efefef'/><rect x='200' y='294' width='160' height='146' fill='none' stroke='#222222' stroke-width='1.2'/><g stroke='#222222' stroke-width='1'><line x1='280' y1='294' x2='280' y2='440'/><line x1='200' y1='320' x2='360' y2='320'/><line x1='200' y1='344' x2='360' y2='344'/><line x1='200' y1='368' x2='360' y2='368'/><line x1='200' y1='392' x2='360' y2='392'/><line x1='200' y1='416' x2='360' y2='416'/></g><g fill='#111111' text-anchor='middle' font-size='12'><text x='240' y='311'><tspan font-style='italic'>m</tspan> (kg)</text><text x='320' y='311'><tspan font-style='italic'>d</tspan> (m)</text><text x='240' y='336'>0.20</text><text x='320' y='336'>0.09</text><text x='240' y='360'>0.40</text><text x='320' y='360'>0.18</text><text x='240' y='384'>0.60</text><text x='320' y='384'>0.27</text><text x='240' y='408'>0.80</text><text x='320' y='408'>0.36</text><text x='240' y='432'>1.00</text><text x='320' y='432'>0.45</text></g></svg>"
+   ]
+  }
+ },
+ {
+  "id": "2",
+  "exam": "ACT",
+  "section": "Science",
+  "domain": "Interpretation of Data",
+  "skill": "Interpolating from a line graph",
+  "difficulty": "Easy",
+  "type": "multiple_choice",
+  "stem": "Students hung a spring from a hook and attached blocks of different mass \\(m\\) to its lower end. For each block they measured the distance \\(d\\) that the spring stretched once the block was at rest. Figure 1 shows \\(d\\), in meters (m), for each \\(m\\), in kilograms (kg). The students then repeated the study with a second, stiffer spring; Table 1 shows those results.\n\nBased on Figure 1, a block that stretched the first spring 0.65 m most likely had a mass closest to which of the following?",
+  "choices": [
+   "0.65 kg",
+   "0.75 kg",
+   "0.85 kg",
+   "0.95 kg"
+  ],
+  "answer": "B",
+  "accept": [],
+  "steps": [
+   "Locate \\(d = 0.65\\) m on the vertical axis of Figure 1, which is one-quarter of the way up from \\(0.60\\) m to \\(0.80\\) m.",
+   "Move horizontally to the line connecting the points and notice that this height lies between the points for \\(m = 0.70\\) kg (\\(d \\approx 0.61\\) m) and \\(m = 0.80\\) kg (\\(d \\approx 0.70\\) m).",
+   "Because \\(0.65\\) m is roughly halfway between \\(0.61\\) m and \\(0.70\\) m, trace straight down to the horizontal axis to find a mass halfway between \\(0.70\\) kg and \\(0.80\\) kg, which is \\(0.75\\) kg.",
+   "Therefore, the block most likely had a mass closest to \\(0.75\\) kg, which is choice B."
+  ],
+  "whyWrong": [
+   {
+    "choice": "A",
+    "reason": "0.65 kg comes from assuming \\(m\\) equals \\(d\\) instead of reading the graph; at \\(m = 0.65\\) kg, the stretch is only about \\(0.57\\) m."
+   },
+   {
+    "choice": "C",
+    "reason": "0.85 kg corresponds to a stretch of about \\(0.74\\) m, which is well above \\(0.65\\) m."
+   },
+   {
+    "choice": "D",
+    "reason": "0.95 kg corresponds to a stretch of about \\(0.83\\) m, which is above the \\(0.80\\) m grid line."
+   }
+  ],
+  "commonMistake": "Looking up \\(0.65\\) on the horizontal axis instead of the vertical axis, or assuming the mass in kilograms equals the stretch in meters.",
+  "figure": {
+   "needed": true,
+   "svg": "",
+   "page": 1,
+   "box": [
+    0.18,
+    0.19,
+    0.73,
+    0.43
+   ],
+   "svgs": [
+    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 265' font-family='serif' font-size='12'><rect width='520' height='265' fill='#ffffff'/><g stroke='#888888' stroke-width='0.8' stroke-dasharray='2,2'><line x1='80' y1='54' x2='480' y2='54'/><line x1='80' y1='88' x2='480' y2='88'/><line x1='80' y1='122' x2='480' y2='122'/><line x1='80' y1='156' x2='480' y2='156'/><line x1='118' y1='20' x2='118' y2='190'/><line x1='156' y1='20' x2='156' y2='190'/><line x1='194' y1='20' x2='194' y2='190'/><line x1='232' y1='20' x2='232' y2='190'/><line x1='270' y1='20' x2='270' y2='190'/><line x1='308' y1='20' x2='308' y2='190'/><line x1='346' y1='20' x2='346' y2='190'/><line x1='384' y1='20' x2='384' y2='190'/><line x1='422' y1='20' x2='422' y2='190'/><line x1='460' y1='20' x2='460' y2='190'/></g><rect x='80' y='20' width='400' height='170' fill='none' stroke='#222222' stroke-width='1.2'/><g stroke='#222222' stroke-width='1.1'><line x1='75' y1='20' x2='80' y2='20'/><line x1='75' y1='54' x2='80' y2='54'/><line x1='75' y1='88' x2='80' y2='88'/><line x1='75' y1='122' x2='80' y2='122'/><line x1='75' y1='156' x2='80' y2='156'/><line x1='75' y1='190' x2='80' y2='190'/><line x1='118' y1='190' x2='118' y2='195'/><line x1='156' y1='190' x2='156' y2='195'/><line x1='194' y1='190' x2='194' y2='195'/><line x1='232' y1='190' x2='232' y2='195'/><line x1='270' y1='190' x2='270' y2='195'/><line x1='308' y1='190' x2='308' y2='195'/><line x1='346' y1='190' x2='346' y2='195'/><line x1='384' y1='190' x2='384' y2='195'/><line x1='422' y1='190' x2='422' y2='195'/><line x1='460' y1='190' x2='460' y2='195'/></g><g fill='#111111' text-anchor='end' font-size='11'><text x='71' y='24'>1.00</text><text x='71' y='58'>0.80</text><text x='71' y='92'>0.60</text><text x='71' y='126'>0.40</text><text x='71' y='160'>0.20</text><text x='71' y='194'>0.00</text></g><g fill='#111111' text-anchor='middle' font-size='11'><text x='118' y='210'>0.10</text><text x='156' y='210'>0.20</text><text x='194' y='210'>0.30</text><text x='232' y='210'>0.40</text><text x='270' y='210'>0.50</text><text x='308' y='210'>0.60</text><text x='346' y='210'>0.70</text><text x='384' y='210'>0.80</text><text x='422' y='210'>0.90</text><text x='460' y='210'>1.00</text></g><line x1='118' y1='175.2' x2='460' y2='42.1' stroke='#111111' stroke-width='1.8'/><g fill='#111111'><circle cx='118' cy='175.2' r='3.5'/><circle cx='156' cy='160.4' r='3.5'/><circle cx='194' cy='145.6' r='3.5'/><circle cx='232' cy='130.8' r='3.5'/><circle cx='270' cy='116.1' r='3.5'/><circle cx='308' cy='101.3' r='3.5'/><circle cx='346' cy='86.5' r='3.5'/><circle cx='384' cy='71.7' r='3.5'/><circle cx='422' cy='56.9' r='3.5'/><circle cx='460' cy='42.1' r='3.5'/></g><text x='24' y='105' text-anchor='middle' transform='rotate(-90 24 105)' fill='#111111'><tspan font-style='italic'>d</tspan> (m)</text><text x='280' y='232' text-anchor='middle' fill='#111111'><tspan font-style='italic'>m</tspan> (kg)</text><text x='280' y='254' text-anchor='middle' font-weight='bold' fill='#111111'>Figure 1</text></svg>",
+    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 455' font-family='serif' font-size='12'><rect width='520' height='455' fill='#ffffff'/><g stroke='#888888' stroke-width='0.8' stroke-dasharray='2,2'><line x1='80' y1='54' x2='480' y2='54'/><line x1='80' y1='88' x2='480' y2='88'/><line x1='80' y1='122' x2='480' y2='122'/><line x1='80' y1='156' x2='480' y2='156'/><line x1='118' y1='20' x2='118' y2='190'/><line x1='156' y1='20' x2='156' y2='190'/><line x1='194' y1='20' x2='194' y2='190'/><line x1='232' y1='20' x2='232' y2='190'/><line x1='270' y1='20' x2='270' y2='190'/><line x1='308' y1='20' x2='308' y2='190'/><line x1='346' y1='20' x2='346' y2='190'/><line x1='384' y1='20' x2='384' y2='190'/><line x1='422' y1='20' x2='422' y2='190'/><line x1='460' y1='20' x2='460' y2='190'/></g><rect x='80' y='20' width='400' height='170' fill='none' stroke='#222222' stroke-width='1.2'/><g stroke='#222222' stroke-width='1.1'><line x1='75' y1='20' x2='80' y2='20'/><line x1='75' y1='54' x2='80' y2='54'/><line x1='75' y1='88' x2='80' y2='88'/><line x1='75' y1='122' x2='80' y2='122'/><line x1='75' y1='156' x2='80' y2='156'/><line x1='75' y1='190' x2='80' y2='190'/><line x1='118' y1='190' x2='118' y2='195'/><line x1='156' y1='190' x2='156' y2='195'/><line x1='194' y1='190' x2='194' y2='195'/><line x1='232' y1='190' x2='232' y2='195'/><line x1='270' y1='190' x2='270' y2='195'/><line x1='308' y1='190' x2='308' y2='195'/><line x1='346' y1='190' x2='346' y2='195'/><line x1='384' y1='190' x2='384' y2='195'/><line x1='422' y1='190' x2='422' y2='195'/><line x1='460' y1='190' x2='460' y2='195'/></g><g fill='#111111' text-anchor='end' font-size='11'><text x='71' y='24'>1.00</text><text x='71' y='58'>0.80</text><text x='71' y='92'>0.60</text><text x='71' y='126'>0.40</text><text x='71' y='160'>0.20</text><text x='71' y='194'>0.00</text></g><g fill='#111111' text-anchor='middle' font-size='11'><text x='118' y='210'>0.10</text><text x='156' y='210'>0.20</text><text x='194' y='210'>0.30</text><text x='232' y='210'>0.40</text><text x='270' y='210'>0.50</text><text x='308' y='210'>0.60</text><text x='346' y='210'>0.70</text><text x='384' y='210'>0.80</text><text x='422' y='210'>0.90</text><text x='460' y='210'>1.00</text></g><line x1='118' y1='175.2' x2='460' y2='42.1' stroke='#111111' stroke-width='1.8'/><g fill='#111111'><circle cx='118' cy='175.2' r='3.5'/><circle cx='156' cy='160.4' r='3.5'/><circle cx='194' cy='145.6' r='3.5'/><circle cx='232' cy='130.8' r='3.5'/><circle cx='270' cy='116.1' r='3.5'/><circle cx='308' cy='101.3' r='3.5'/><circle cx='346' cy='86.5' r='3.5'/><circle cx='384' cy='71.7' r='3.5'/><circle cx='422' cy='56.9' r='3.5'/><circle cx='460' cy='42.1' r='3.5'/></g><text x='24' y='105' text-anchor='middle' transform='rotate(-90 24 105)' fill='#111111'><tspan font-style='italic'>d</tspan> (m)</text><text x='280' y='232' text-anchor='middle' fill='#111111'><tspan font-style='italic'>m</tspan> (kg)</text><text x='280' y='254' text-anchor='middle' font-weight='bold' fill='#111111'>Figure 1</text><text x='280' y='284' text-anchor='middle' font-weight='bold' fill='#111111'>Table 1</text><rect x='200' y='294' width='160' height='26' fill='#efefef'/><rect x='200' y='294' width='160' height='146' fill='none' stroke='#222222' stroke-width='1.2'/><g stroke='#222222' stroke-width='1'><line x1='280' y1='294' x2='280' y2='440'/><line x1='200' y1='320' x2='360' y2='320'/><line x1='200' y1='344' x2='360' y2='344'/><line x1='200' y1='368' x2='360' y2='368'/><line x1='200' y1='392' x2='360' y2='392'/><line x1='200' y1='416' x2='360' y2='416'/></g><g fill='#111111' text-anchor='middle' font-size='12'><text x='240' y='311'><tspan font-style='italic'>m</tspan> (kg)</text><text x='320' y='311'><tspan font-style='italic'>d</tspan> (m)</text><text x='240' y='336'>0.20</text><text x='320' y='336'>0.09</text><text x='240' y='360'>0.40</text><text x='320' y='360'>0.18</text><text x='240' y='384'>0.60</text><text x='320' y='384'>0.27</text><text x='240' y='408'>0.80</text><text x='320' y='408'>0.36</text><text x='240' y='432'>1.00</text><text x='320' y='432'>0.45</text></g></svg>"
+   ]
+  }
+ },
+ {
+  "id": "3",
+  "exam": "ACT",
+  "section": "Science",
+  "domain": "Interpretation of Data",
+  "skill": "Comparing data across a graph and a table",
+  "difficulty": "Medium",
+  "type": "multiple_choice",
+  "stem": "Students hung a spring from a hook and attached blocks of different mass \\(m\\) to its lower end. For each block they measured the distance \\(d\\) that the spring stretched once the block was at rest. Figure 1 shows \\(d\\), in meters (m), for each \\(m\\), in kilograms (kg). The students then repeated the study with a second, stiffer spring; Table 1 shows those results.\n\nFor \\(m = 1.00\\) kg, the stretch of the first spring (Figure 1) was approximately how much greater than the stretch of the second spring (Table 1)?",
+  "choices": [
+   "0.26 m",
+   "0.34 m",
+   "0.42 m",
+   "0.50 m"
+  ],
+  "answer": "C",
+  "accept": [],
+  "steps": [
+   "In Figure 1, locate \\(m = 1.00\\) kg on the horizontal axis and move up to the data point to find the stretch of the first spring: it sits a bit more than one-third of the way from \\(0.80\\) m to \\(1.00\\) m, at approximately \\(0.87\\) m.",
+   "In Table 1, find the row for \\(m = 1.00\\) kg to read the stretch of the second spring: \\(d = 0.45\\) m.",
+   "Subtract the second spring's stretch from the first spring's stretch: \\(0.87 - 0.45 = 0.42\\) m.",
+   "Therefore, the first spring stretched approximately \\(0.42\\) m more than the second spring, which is choice C."
+  ],
+  "whyWrong": [
+   {
+    "choice": "A",
+    "reason": "0.26 m results from using the stretch at \\(m = 0.80\\) kg (about \\(0.70\\) m) in Figure 1 instead of \\(m = 1.00\\) kg before subtracting \\(0.45\\) m."
+   },
+   {
+    "choice": "B",
+    "reason": "0.34 m comes from reading the first spring's stretch as about \\(0.79\\) m (near the value for \\(m = 0.90\\) kg) instead of \\(0.87\\) m."
+   },
+   {
+    "choice": "D",
+    "reason": "0.50 m comes from overestimating the first spring's stretch at \\(m = 1.00\\) kg as about \\(0.95\\) m, close to the top of the graph."
+   }
+  ],
+  "commonMistake": "Reading the point for \\(m = 0.90\\) kg instead of \\(m = 1.00\\) kg on Figure 1, or rounding the stretch at \\(m = 1.00\\) kg down to the nearest printed grid line (\\(0.80\\) m).",
+  "figure": {
+   "needed": true,
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 455' font-family='serif' font-size='12'><rect width='520' height='455' fill='#ffffff'/><g stroke='#888888' stroke-width='0.8' stroke-dasharray='2,2'><line x1='80' y1='54' x2='480' y2='54'/><line x1='80' y1='88' x2='480' y2='88'/><line x1='80' y1='122' x2='480' y2='122'/><line x1='80' y1='156' x2='480' y2='156'/><line x1='118' y1='20' x2='118' y2='190'/><line x1='156' y1='20' x2='156' y2='190'/><line x1='194' y1='20' x2='194' y2='190'/><line x1='232' y1='20' x2='232' y2='190'/><line x1='270' y1='20' x2='270' y2='190'/><line x1='308' y1='20' x2='308' y2='190'/><line x1='346' y1='20' x2='346' y2='190'/><line x1='384' y1='20' x2='384' y2='190'/><line x1='422' y1='20' x2='422' y2='190'/><line x1='460' y1='20' x2='460' y2='190'/></g><rect x='80' y='20' width='400' height='170' fill='none' stroke='#222222' stroke-width='1.2'/><g stroke='#222222' stroke-width='1.1'><line x1='75' y1='20' x2='80' y2='20'/><line x1='75' y1='54' x2='80' y2='54'/><line x1='75' y1='88' x2='80' y2='88'/><line x1='75' y1='122' x2='80' y2='122'/><line x1='75' y1='156' x2='80' y2='156'/><line x1='75' y1='190' x2='80' y2='190'/><line x1='118' y1='190' x2='118' y2='195'/><line x1='156' y1='190' x2='156' y2='195'/><line x1='194' y1='190' x2='194' y2='195'/><line x1='232' y1='190' x2='232' y2='195'/><line x1='270' y1='190' x2='270' y2='195'/><line x1='308' y1='190' x2='308' y2='195'/><line x1='346' y1='190' x2='346' y2='195'/><line x1='384' y1='190' x2='384' y2='195'/><line x1='422' y1='190' x2='422' y2='195'/><line x1='460' y1='190' x2='460' y2='195'/></g><g fill='#111111' text-anchor='end' font-size='11'><text x='71' y='24'>1.00</text><text x='71' y='58'>0.80</text><text x='71' y='92'>0.60</text><text x='71' y='126'>0.40</text><text x='71' y='160'>0.20</text><text x='71' y='194'>0.00</text></g><g fill='#111111' text-anchor='middle' font-size='11'><text x='118' y='210'>0.10</text><text x='156' y='210'>0.20</text><text x='194' y='210'>0.30</text><text x='232' y='210'>0.40</text><text x='270' y='210'>0.50</text><text x='308' y='210'>0.60</text><text x='346' y='210'>0.70</text><text x='384' y='210'>0.80</text><text x='422' y='210'>0.90</text><text x='460' y='210'>1.00</text></g><line x1='118' y1='175.2' x2='460' y2='42.1' stroke='#111111' stroke-width='1.8'/><g fill='#111111'><circle cx='118' cy='175.2' r='3.5'/><circle cx='156' cy='160.4' r='3.5'/><circle cx='194' cy='145.6' r='3.5'/><circle cx='232' cy='130.8' r='3.5'/><circle cx='270' cy='116.1' r='3.5'/><circle cx='308' cy='101.3' r='3.5'/><circle cx='346' cy='86.5' r='3.5'/><circle cx='384' cy='71.7' r='3.5'/><circle cx='422' cy='56.9' r='3.5'/><circle cx='460' cy='42.1' r='3.5'/></g><text x='24' y='105' text-anchor='middle' transform='rotate(-90 24 105)' fill='#111111'><tspan font-style='italic'>d</tspan> (m)</text><text x='280' y='232' text-anchor='middle' fill='#111111'><tspan font-style='italic'>m</tspan> (kg)</text><text x='280' y='254' text-anchor='middle' font-weight='bold' fill='#111111'>Figure 1</text><text x='280' y='284' text-anchor='middle' font-weight='bold' fill='#111111'>Table 1</text><rect x='200' y='294' width='160' height='26' fill='#efefef'/><rect x='200' y='294' width='160' height='146' fill='none' stroke='#222222' stroke-width='1.2'/><g stroke='#222222' stroke-width='1'><line x1='280' y1='294' x2='280' y2='440'/><line x1='200' y1='320' x2='360' y2='320'/><line x1='200' y1='344' x2='360' y2='344'/><line x1='200' y1='368' x2='360' y2='368'/><line x1='200' y1='392' x2='360' y2='392'/><line x1='200' y1='416' x2='360' y2='416'/></g><g fill='#111111' text-anchor='middle' font-size='12'><text x='240' y='311'><tspan font-style='italic'>m</tspan> (kg)</text><text x='320' y='311'><tspan font-style='italic'>d</tspan> (m)</text><text x='240' y='336'>0.20</text><text x='320' y='336'>0.09</text><text x='240' y='360'>0.40</text><text x='320' y='360'>0.18</text><text x='240' y='384'>0.60</text><text x='320' y='384'>0.27</text><text x='240' y='408'>0.80</text><text x='320' y='408'>0.36</text><text x='240' y='432'>1.00</text><text x='320' y='432'>0.45</text></g></svg>",
+   "page": 1,
+   "box": [
+    0.18,
+    0.19,
+    0.73,
+    0.58
+   ]
+  }
+ }
+]

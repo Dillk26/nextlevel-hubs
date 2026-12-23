@@ -1,0 +1,152 @@
+[
+ {
+  "id": "4",
+  "exam": "SAT",
+  "section": "Math",
+  "domain": "Algebra",
+  "skill": "Linear functions",
+  "difficulty": "Easy",
+  "type": "multiple_choice",
+  "stem": "Figure A shows the amount of water in a tank as it drains at a constant rate. According to the graph, how many gallons are in the tank 8 minutes after it starts to drain?",
+  "choices": [
+   "80",
+   "90",
+   "100",
+   "110"
+  ],
+  "answer": "B",
+  "accept": [],
+  "steps": [
+   "Find \\(8\\) minutes on the horizontal axis labeled Time (minutes) and move straight up to the line.",
+   "Notice that at \\(8\\) minutes, the line crosses halfway between the horizontal grid lines for \\(80\\) and \\(100\\) gallons.",
+   "Confirm using the constant rate: the tank starts at \\((0, 190)\\) and reaches \\((12, 40)\\), so its rate of change is \\(\\frac{40 - 190}{12 - 0} = -12.5\\) gallons per minute, giving \\(190 - 12.5(8) = 190 - 100 = 90\\).",
+   "Therefore, there are \\(90\\) gallons in the tank after \\(8\\) minutes, which is choice B."
+  ],
+  "whyWrong": [
+   {
+    "choice": "A",
+    "reason": "This reads the horizontal grid line just below the graph at \\(8\\) minutes instead of recognizing that the point lies halfway between \\(80\\) and \\(100\\)."
+   },
+   {
+    "choice": "C",
+    "reason": "This reads the horizontal grid line just above the graph at \\(8\\) minutes (or checks the value near \\(7\\) minutes) instead of reading halfway between \\(80\\) and \\(100\\)."
+   },
+   {
+    "choice": "D",
+    "reason": "This mistakes the draining rate for \\(10\\) gallons per minute (giving \\(190 - 80 = 110\\)) or reads the graph closer to \\(6\\) minutes."
+   }
+  ],
+  "commonMistake": "Rounding to the nearest printed grid line (\\(80\\) or \\(100\\)) instead of noticing that each vertical grid space represents \\(20\\) gallons, so halfway between \\(80\\) and \\(100\\) is \\(90\\).",
+  "figure": {
+   "needed": true,
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 320'><rect width='560' height='320' fill='#ffffff'/><g stroke='#888888' stroke-width='1' stroke-dasharray='2,3'><line x1='118' y1='20' x2='118' y2='240'/><line x1='156' y1='20' x2='156' y2='240'/><line x1='194' y1='20' x2='194' y2='240'/><line x1='232' y1='20' x2='232' y2='240'/><line x1='270' y1='20' x2='270' y2='240'/><line x1='308' y1='20' x2='308' y2='240'/><line x1='346' y1='20' x2='346' y2='240'/><line x1='384' y1='20' x2='384' y2='240'/><line x1='422' y1='20' x2='422' y2='240'/><line x1='460' y1='20' x2='460' y2='240'/><line x1='498' y1='20' x2='498' y2='240'/><line x1='80' y1='42' x2='536' y2='42'/><line x1='80' y1='64' x2='536' y2='64'/><line x1='80' y1='86' x2='536' y2='86'/><line x1='80' y1='108' x2='536' y2='108'/><line x1='80' y1='130' x2='536' y2='130'/><line x1='80' y1='152' x2='536' y2='152'/><line x1='80' y1='174' x2='536' y2='174'/><line x1='80' y1='196' x2='536' y2='196'/><line x1='80' y1='218' x2='536' y2='218'/></g><rect x='80' y='20' width='456' height='220' fill='none' stroke='#111111' stroke-width='1.5'/><g stroke='#111111' stroke-width='1.2'><line x1='80' y1='240' x2='80' y2='245'/><line x1='118' y1='240' x2='118' y2='245'/><line x1='156' y1='240' x2='156' y2='245'/><line x1='194' y1='240' x2='194' y2='245'/><line x1='232' y1='240' x2='232' y2='245'/><line x1='270' y1='240' x2='270' y2='245'/><line x1='308' y1='240' x2='308' y2='245'/><line x1='346' y1='240' x2='346' y2='245'/><line x1='384' y1='240' x2='384' y2='245'/><line x1='422' y1='240' x2='422' y2='245'/><line x1='460' y1='240' x2='460' y2='245'/><line x1='498' y1='240' x2='498' y2='245'/><line x1='536' y1='240' x2='536' y2='245'/><line x1='75' y1='240' x2='80' y2='240'/><line x1='75' y1='218' x2='80' y2='218'/><line x1='75' y1='196' x2='80' y2='196'/><line x1='75' y1='174' x2='80' y2='174'/><line x1='75' y1='152' x2='80' y2='152'/><line x1='75' y1='130' x2='80' y2='130'/><line x1='75' y1='108' x2='80' y2='108'/><line x1='75' y1='86' x2='80' y2='86'/><line x1='75' y1='64' x2='80' y2='64'/><line x1='75' y1='42' x2='80' y2='42'/><line x1='75' y1='20' x2='80' y2='20'/></g><line x1='80' y1='31' x2='536' y2='196' stroke='#111111' stroke-width='2.2'/><circle cx='80' cy='31' r='3.8' fill='#111111'/><circle cx='536' cy='196' r='3.8' fill='#111111'/><g font-family='serif' font-size='12' fill='#111111' text-anchor='middle'><text x='80' y='260'>0</text><text x='118' y='260'>1</text><text x='156' y='260'>2</text><text x='194' y='260'>3</text><text x='232' y='260'>4</text><text x='270' y='260'>5</text><text x='308' y='260'>6</text><text x='346' y='260'>7</text><text x='384' y='260'>8</text><text x='422' y='260'>9</text><text x='460' y='260'>10</text><text x='498' y='260'>11</text><text x='536' y='260'>12</text><text x='308' y='282' font-size='13'>Time (minutes)</text><text x='308' y='306' font-size='14' font-weight='bold'>Figure A</text></g><g font-family='serif' font-size='12' fill='#111111' text-anchor='end'><text x='71' y='244'>0</text><text x='71' y='222'>20</text><text x='71' y='200'>40</text><text x='71' y='178'>60</text><text x='71' y='156'>80</text><text x='71' y='134'>100</text><text x='71' y='112'>120</text><text x='71' y='90'>140</text><text x='71' y='68'>160</text><text x='71' y='46'>180</text><text x='71' y='24'>200</text></g><text x='22' y='130' font-family='serif' font-size='13' fill='#111111' text-anchor='middle' transform='rotate(-90 22 130)'>Water in tank (gallons)</text></svg>",
+   "page": 1,
+   "box": [
+    0.26,
+    0.215,
+    0.845,
+    0.46
+   ]
+  }
+ },
+ {
+  "id": "5",
+  "exam": "SAT",
+  "section": "Math",
+  "domain": "Algebra",
+  "skill": "Linear functions",
+  "difficulty": "Medium",
+  "type": "multiple_choice",
+  "stem": "Which of the following is closest to the rate at which the tank in Figure A drains, in gallons per minute?",
+  "choices": [
+   "10.5",
+   "12.5",
+   "14.5",
+   "16.5"
+  ],
+  "answer": "B",
+  "accept": [],
+  "steps": [
+   "Pick two clear points on the line in Figure A, such as the endpoints \\((0, 190)\\) and \\((12, 40)\\) (or the grid-line intersections \\((4, 140)\\) and \\((12, 40)\\)).",
+   "Find the total amount of water drained: \\(190 - 40 = 150\\) gallons.",
+   "Divide the gallons drained by the time elapsed: \\(\\frac{150}{12} = 12.5\\) gallons per minute (which also matches \\(\\frac{140 - 40}{12 - 4} = \\frac{100}{8} = 12.5\\)).",
+   "Therefore, the tank drains at \\(12.5\\) gallons per minute, which is choice B."
+  ],
+  "whyWrong": [
+   {
+    "choice": "A",
+    "reason": "This underestimates the rate by misreading the starting water level below \\(190\\) or dividing the change in water incorrectly."
+   },
+   {
+    "choice": "C",
+    "reason": "This overestimates the rate by misreading the endpoints, such as using \\(200\\) gallons at the start and underreading the final amount."
+   },
+   {
+    "choice": "D",
+    "reason": "This comes from dividing the top label on the vertical axis by \\(12\\) minutes (\\(\\frac{200}{12} \\approx 16.7\\)), ignoring that the tank starts at \\(190\\) gallons and still holds \\(40\\) gallons at \\(12\\) minutes."
+   }
+  ],
+  "commonMistake": "Dividing the starting amount by \\(12\\) minutes instead of finding the change in gallons between two points on the line and dividing by the change in time.",
+  "figure": {
+   "needed": true,
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 320'><rect width='560' height='320' fill='#ffffff'/><g stroke='#888888' stroke-width='1' stroke-dasharray='2,3'><line x1='118' y1='20' x2='118' y2='240'/><line x1='156' y1='20' x2='156' y2='240'/><line x1='194' y1='20' x2='194' y2='240'/><line x1='232' y1='20' x2='232' y2='240'/><line x1='270' y1='20' x2='270' y2='240'/><line x1='308' y1='20' x2='308' y2='240'/><line x1='346' y1='20' x2='346' y2='240'/><line x1='384' y1='20' x2='384' y2='240'/><line x1='422' y1='20' x2='422' y2='240'/><line x1='460' y1='20' x2='460' y2='240'/><line x1='498' y1='20' x2='498' y2='240'/><line x1='80' y1='42' x2='536' y2='42'/><line x1='80' y1='64' x2='536' y2='64'/><line x1='80' y1='86' x2='536' y2='86'/><line x1='80' y1='108' x2='536' y2='108'/><line x1='80' y1='130' x2='536' y2='130'/><line x1='80' y1='152' x2='536' y2='152'/><line x1='80' y1='174' x2='536' y2='174'/><line x1='80' y1='196' x2='536' y2='196'/><line x1='80' y1='218' x2='536' y2='218'/></g><rect x='80' y='20' width='456' height='220' fill='none' stroke='#111111' stroke-width='1.5'/><g stroke='#111111' stroke-width='1.2'><line x1='80' y1='240' x2='80' y2='245'/><line x1='118' y1='240' x2='118' y2='245'/><line x1='156' y1='240' x2='156' y2='245'/><line x1='194' y1='240' x2='194' y2='245'/><line x1='232' y1='240' x2='232' y2='245'/><line x1='270' y1='240' x2='270' y2='245'/><line x1='308' y1='240' x2='308' y2='245'/><line x1='346' y1='240' x2='346' y2='245'/><line x1='384' y1='240' x2='384' y2='245'/><line x1='422' y1='240' x2='422' y2='245'/><line x1='460' y1='240' x2='460' y2='245'/><line x1='498' y1='240' x2='498' y2='245'/><line x1='536' y1='240' x2='536' y2='245'/><line x1='75' y1='240' x2='80' y2='240'/><line x1='75' y1='218' x2='80' y2='218'/><line x1='75' y1='196' x2='80' y2='196'/><line x1='75' y1='174' x2='80' y2='174'/><line x1='75' y1='152' x2='80' y2='152'/><line x1='75' y1='130' x2='80' y2='130'/><line x1='75' y1='108' x2='80' y2='108'/><line x1='75' y1='86' x2='80' y2='86'/><line x1='75' y1='64' x2='80' y2='64'/><line x1='75' y1='42' x2='80' y2='42'/><line x1='75' y1='20' x2='80' y2='20'/></g><line x1='80' y1='31' x2='536' y2='196' stroke='#111111' stroke-width='2.2'/><circle cx='80' cy='31' r='3.8' fill='#111111'/><circle cx='536' cy='196' r='3.8' fill='#111111'/><g font-family='serif' font-size='12' fill='#111111' text-anchor='middle'><text x='80' y='260'>0</text><text x='118' y='260'>1</text><text x='156' y='260'>2</text><text x='194' y='260'>3</text><text x='232' y='260'>4</text><text x='270' y='260'>5</text><text x='308' y='260'>6</text><text x='346' y='260'>7</text><text x='384' y='260'>8</text><text x='422' y='260'>9</text><text x='460' y='260'>10</text><text x='498' y='260'>11</text><text x='536' y='260'>12</text><text x='308' y='282' font-size='13'>Time (minutes)</text><text x='308' y='306' font-size='14' font-weight='bold'>Figure A</text></g><g font-family='serif' font-size='12' fill='#111111' text-anchor='end'><text x='71' y='244'>0</text><text x='71' y='222'>20</text><text x='71' y='200'>40</text><text x='71' y='178'>60</text><text x='71' y='156'>80</text><text x='71' y='134'>100</text><text x='71' y='112'>120</text><text x='71' y='90'>140</text><text x='71' y='68'>160</text><text x='71' y='46'>180</text><text x='71' y='24'>200</text></g><text x='22' y='130' font-family='serif' font-size='13' fill='#111111' text-anchor='middle' transform='rotate(-90 22 130)'>Water in tank (gallons)</text></svg>",
+   "page": 1,
+   "box": [
+    0.26,
+    0.215,
+    0.845,
+    0.46
+   ]
+  }
+ },
+ {
+  "id": "6",
+  "exam": "SAT",
+  "section": "Math",
+  "domain": "Problem-Solving and Data Analysis",
+  "skill": "Two-variable data: Models and scatterplots",
+  "difficulty": "Easy",
+  "type": "multiple_choice",
+  "stem": "Figure B shows the reading speed of ten students and a line of best fit. According to the line of best fit, what is the predicted number of pages read per hour after 11 weeks of practice?",
+  "choices": [
+   "54",
+   "60",
+   "66",
+   "72"
+  ],
+  "answer": "C",
+  "accept": [],
+  "steps": [
+   "Locate \\(11\\) weeks of practice on the horizontal axis, halfway between the labeled grid lines for \\(10\\) and \\(12\\).",
+   "Follow straight up from \\(11\\) to the line of best fit. Notice that at \\(10\\) weeks the line is just above \\(60\\) (around \\(61.5\\)) and at \\(12\\) weeks the line reaches \\(70\\).",
+   "Because the line of best fit is linear, the predicted value at \\(11\\) weeks is halfway between about \\(61.5\\) and \\(70\\): \\(\\frac{61.5 + 70}{2} \\approx 65.8\\).",
+   "The closest choice is \\(66\\) pages per hour, which is choice C."
+  ],
+  "whyWrong": [
+   {
+    "choice": "A",
+    "reason": "This corresponds to the line of best fit near \\(8\\) weeks of practice rather than \\(11\\) weeks."
+   },
+   {
+    "choice": "B",
+    "reason": "This reads the last plotted data point at \\((10, 60)\\) instead of using the line of best fit at \\(11\\) weeks."
+   },
+   {
+    "choice": "D",
+    "reason": "This is above \\(70\\), which is higher than the line of best fit reaches even at \\(12\\) weeks."
+   }
+  ],
+  "commonMistake": "Reading the last data point at \\(10\\) weeks (\\(60\\) pages per hour) instead of locating \\(11\\) halfway between \\(10\\) and \\(12\\) and reading the line of best fit.",
+  "figure": {
+   "needed": true,
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 340'><rect width='420' height='340' fill='#ffffff'/><g stroke='#888888' stroke-width='1' stroke-dasharray='2,3'><line x1='130' y1='20' x2='130' y2='260'/><line x1='180' y1='20' x2='180' y2='260'/><line x1='230' y1='20' x2='230' y2='260'/><line x1='280' y1='20' x2='280' y2='260'/><line x1='330' y1='20' x2='330' y2='260'/><line x1='80' y1='50' x2='380' y2='50'/><line x1='80' y1='80' x2='380' y2='80'/><line x1='80' y1='110' x2='380' y2='110'/><line x1='80' y1='140' x2='380' y2='140'/><line x1='80' y1='170' x2='380' y2='170'/><line x1='80' y1='200' x2='380' y2='200'/><line x1='80' y1='230' x2='380' y2='230'/></g><rect x='80' y='20' width='300' height='240' fill='none' stroke='#111111' stroke-width='1.5'/><g stroke='#111111' stroke-width='1.2'><line x1='80' y1='260' x2='80' y2='265'/><line x1='130' y1='260' x2='130' y2='265'/><line x1='180' y1='260' x2='180' y2='265'/><line x1='230' y1='260' x2='230' y2='265'/><line x1='280' y1='260' x2='280' y2='265'/><line x1='330' y1='260' x2='330' y2='265'/><line x1='380' y1='260' x2='380' y2='265'/><line x1='75' y1='260' x2='80' y2='260'/><line x1='75' y1='230' x2='80' y2='230'/><line x1='75' y1='200' x2='80' y2='200'/><line x1='75' y1='170' x2='80' y2='170'/><line x1='75' y1='140' x2='80' y2='140'/><line x1='75' y1='110' x2='80' y2='110'/><line x1='75' y1='80' x2='80' y2='80'/><line x1='75' y1='50' x2='80' y2='50'/><line x1='75' y1='20' x2='80' y2='20'/></g><line x1='80' y1='206' x2='380' y2='50' stroke='#111111' stroke-width='2'/><g fill='#111111'><circle cx='105' cy='191' r='3.5'/><circle cx='130' cy='185' r='3.5'/><circle cx='155' cy='161' r='3.5'/><circle cx='180' cy='158' r='3.5'/><circle cx='205' cy='134' r='3.5'/><circle cx='230' cy='131' r='3.5'/><circle cx='255' cy='110' r='3.5'/><circle cx='280' cy='107' r='3.5'/><circle cx='305' cy='83' r='3.5'/><circle cx='330' cy='80' r='3.5'/></g><g font-family='serif' font-size='12' fill='#111111' text-anchor='middle'><text x='80' y='280'>0</text><text x='130' y='280'>2</text><text x='180' y='280'>4</text><text x='230' y='280'>6</text><text x='280' y='280'>8</text><text x='330' y='280'>10</text><text x='380' y='280'>12</text><text x='230' y='302' font-size='13'>Weeks of practice</text><text x='230' y='326' font-size='14' font-weight='bold'>Figure B</text></g><g font-family='serif' font-size='12' fill='#111111' text-anchor='end'><text x='71' y='264'>0</text><text x='71' y='234'>10</text><text x='71' y='204'>20</text><text x='71' y='174'>30</text><text x='71' y='144'>40</text><text x='71' y='114'>50</text><text x='71' y='84'>60</text><text x='71' y='54'>70</text><text x='71' y='24'>80</text></g><text x='26' y='140' font-family='serif' font-size='13' fill='#111111' text-anchor='middle' transform='rotate(-90 26 140)'>Pages read per hour</text></svg>",
+   "page": 1,
+   "box": [
+    0.365,
+    0.56,
+    0.74,
+    0.79
+   ]
+  }
+ }
+]
