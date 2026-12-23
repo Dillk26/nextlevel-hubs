@@ -27,7 +27,7 @@ Paste the same line again whenever you want to update the builder or see the add
 
 Do this in the test copy of the SAT/ACT Sheet and of the large study guide Sheet. Never do it in the live ones.
 
-1. In the test Sheet, open **Tools > Manage form > Edit form**. Make sure this opens the copy of the form, not the live one.
+1. In the test Sheet, open **Tools > Manage form > Edit form**. Make sure this opens the copy of the form, not the live one. Check that its file upload question is there, and click **Publish** if the top right doesn't already say "Published".
 2. Open **Extensions > Apps Script**. Find `https://api.github.com` (it appears once), replace it with the builder address and save. If the script is empty, first paste in the live version's code.
 3. Choose **Deploy > New deployment > Web app**, with "Execute as: Me" and "Who has access: Anyone". Copy the web app address it gives you.
 4. In **Project Settings > Script properties**, set these five:
@@ -59,7 +59,7 @@ Paste this in Cloud Shell after step 1:
 bash ~/nextlevel-hubs/cloud/deploy-site.sh
 ```
 
-It signs you in to Vercel, puts up a small site and asks you to paste that site's address. New test pages then open there. Vercel's free plan is for non-commercial use only, so work for a paying client needs the Pro plan.
+It signs you in to Vercel, puts up a small site and asks you to paste that site's address. New test pages then open there. Vercel's free plan is [for non-commercial use only](https://vercel.com/docs/limits/fair-use-guidelines), so work for a paying client needs the Pro plan.
 
 For a client's own address, such as `hub.theirsite.com`, add it to the project in Vercel, have the client add the DNS record Vercel shows, then run the script again and paste that address.
 
