@@ -39,7 +39,9 @@ async function serve(answer) {
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   return { address: `http://127.0.0.1:${server.address().port}`, close: () => server.close() };
 }
-const LOGO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 36"><rect width="190" height="36" fill="#0B5D4E"/></svg>';
+// A logo with light letters and empty margins: a round symbol, a gap, and a bar that stands for the name
+const LOGO = '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200"><circle cx="100" cy="100" r="30" fill="#F2A33A"/><rect x="150" y="80" width="200" height="40" fill="#FFF"/></svg>';
+const ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50"><circle cx="25" cy="25" r="25" fill="#0B5D4E"/></svg>';
 
 // ---- The Google side: each script's web app. Like Google, it answers with a redirect to the reply.
 const scripts = {};
@@ -49,7 +51,7 @@ const google = await serve(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   const [, name] = url.pathname.split('/');
   if (name === 'reply') return res.end(replies[url.searchParams.get('n')]);
-  if (name === 'icon') return res.writeHead(200, { 'Content-Type': 'image/svg+xml' }).end(LOGO);
+  if (name === 'icon') return res.end(ICON);
   if (name !== 'direct' && !scripts[name]) return res.writeHead(404).end();
   const chunks = [];
   for await (const c of req) chunks.push(c);
@@ -108,18 +110,19 @@ try {
   fs.writeFileSync(logo, LOGO);
   const [next, bright] = await Promise.all([
     company(['next-level'], ['not an email', 'approver@next.example', '']),
-    company(['bright-path'], ['Bright Path <Tutoring>', '', 'Tutoring  that sticks', 'nonsense', 'brightpath.example/', 'green', '#FFD54F', '0b5d4e', '#2f6f8f', '#0C5E4F', '#F2A33A', '/no/such/logo.png', logo, `${google.address}/icon`, logo, 'ann@bright.example, bo@bright.example', 'many', '2']),
+    company(['bright-path'], ['Bright Path <Tutoring>', '', 'Tutoring  that sticks', 'nonsense', 'brightpath.example/', 'green', '#FFD54F', '0b5d4e', '#2f6f8f', '#0C5E4F', '#F2A33A', '/no/such/logo.png', import.meta.filename, logo, `${google.address}/nothing`, `${google.address}/icon`, 'ann@bright.example, bo@bright.example', 'many', '2']),
   ]);
   check('Next Level: added, with a key and a sample page', next.ok && next.key && /ready \d+ seconds after/.test(next.text), next.text);
   check('Next Level: the sample page has the look of the live site', same(brandOf((await open(`${door}/next-level/hw/sample/`)).text), loadBrand()));
 
   check('Bright Path: added after a few wrong answers', bright.ok && bright.key && bright.key !== next.key, bright.text);
-  const look = `data:image/svg+xml;base64,${Buffer.from(LOGO).toString('base64')}`;
   const saved = JSON.parse(read('companies/bright-path/settings.json'));
-  check('Bright Path: its settings are saved as typed', same(saved, {
-    id: 'bright-path', address: '', approver: 'ann@bright.example, bo@bright.example', pagesPerMonth: 2,
+  const { image: picture, ...bar } = saved.brand.logo;
+  check('Bright Path: its logo is cut to size, and goes on the main color because its letters are light', same(bar, { width: 185, height: 40, on: 'main' }) && picture.startsWith('data:image/png') && bright.text.includes('Its letters are light, so it goes on a bar in the main color.'), [bar, bright.text]);
+  check('Bright Path: its settings are saved as typed', saved.brand.icon.startsWith('data:image/png') && same(saved, {
+    id: 'bright-path', address: '', approver: 'ann@bright.example, bo@bright.example', pagesPerMonth: 2, ownIcon: true,
     brand: {
-      name: 'Bright Path <Tutoring>', shortName: 'Bright Path <Tutoring>', tagline: 'Tutoring that sticks', website: 'https://brightpath.example', logoOnLight: look, icon: look,
+      name: 'Bright Path <Tutoring>', shortName: 'Bright Path <Tutoring>', tagline: 'Tutoring that sticks', website: 'https://brightpath.example', logo: saved.brand.logo, icon: saved.brand.icon,
       colors: { primary: '#0B5D4E', secondary: '#2F6F8F', accent: '#F2A33A', accentSoft: '#FDEEDC', accentOnPrimary: '#F6BF75' },
     },
   }), saved);
@@ -230,6 +233,8 @@ try {
     check(`${who} study guide: ready, one review email`, g['Hub Status'] === 'READY FOR REVIEW' && guide.mails.length === 1, [g['Hub Status'], guide.mails.map((m) => m.subject)]);
     const text = (await open(g['Live Study Hub URL'])).text;
     check(`${who} study guide: the page opens at its link, with the company’s name`, g['Live Study Hub URL'].startsWith(`${door}/${id}/drafts/`) && text.includes(who === 'Next Level' ? 'Built by Next Level Education • nextleveleducate.com' : 'Built by Bright Path <Tutoring> • brightpath.example'), text);
+    check(`${who} study guide: ${id === 'next-level' ? 'no logo bar, as on the live site' : 'the company’s logo is above the page'}`, text.includes('data:image/png') === (id !== 'next-level') && (id === 'next-level' || (text.includes(picture) && text.includes('background:#0B5D4E;border-bottom:3px solid #F2A33A'))), text.slice(0, 600));
+    check(`${who} study guide: the link has a first name and a random code, nothing else`, /\/drafts\/sam-[0-9a-f]{10}\/$/.test(g['Live Study Hub URL']), g['Live Study Hub URL']);
     guide.call('approveAndSendRow', 'Form Responses 1', 2, g['Approval Token'], 'family@example.com', '');
     const card = guide.get({ sheet: 'Form Responses 1', row: '2', token: g['Approval Token'] });
     if (id === 'bright-path') check('Bright Path study guide: the AI cost is only in the Sheet', !showsCost(guide) && !/\$\d/.test(card) && /^\$\d/.test(g['Est. Cost ($)']), g['Est. Cost ($)']);
@@ -262,8 +267,13 @@ try {
   check('changing one setting keeps the others and the key', off.ok && off.key === bright.key && same(JSON.parse(read('companies/bright-path/settings.json')), { ...saved, pagesPerMonth: 0 }), off.text);
   brightSat.submit(satRequest);
   check('0 pages switches new pages off', brightSat.sheet.last().Status === 'NOT STARTED: New pages are switched off for Bright Path <Tutoring>.', brightSat.sheet.last().Status);
-  const more = await company(['bright-path'], ['', '', '', '', '', '', '', '', '', '', '-']);
-  check('a dash removes the limit', more.ok && JSON.parse(read('companies/bright-path/settings.json')).pagesPerMonth === null, more.text);
+  const more = await company(['bright-path'], ['', '', '', '', '', '', '', '', '-', '', '-']);
+  const now = JSON.parse(read('companies/bright-path/settings.json'));
+  check('a dash removes the limit', more.ok && now.pagesPerMonth === null, more.text);
+  check('without an icon of its own, the company gets one made from its logo', !now.ownIcon && now.brand.icon.startsWith('data:image/png') && now.brand.icon !== saved.brand.icon && same(now.brand.logo, saved.brand.logo), now);
+  await company(['bright-path'], ['', '', '', '', '', '', '', '-', '', '', '']);
+  const bare = JSON.parse(read('companies/bright-path/settings.json')).brand;
+  check('without a logo too, it gets the first letter of its name', !bare.logo && Buffer.from(bare.icon.split('base64,')[1], 'base64').toString().includes('>B</text>'), bare);
   const renewed = await company(['bright-path', '--new-key']);
   check('a new key works and the old one stops', renewed.ok && renewed.key !== bright.key && (await post(bright.key, hub)).status === 401 && (await open(`${door}/bright-path/hw/sample/`)).status === 200, renewed.text);
 

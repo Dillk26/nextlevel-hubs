@@ -170,6 +170,19 @@
   }
   .btn-ghost:hover { color: var(--brand-primary); border-color: #CBD5E1; background: #F8FAFC; }
 
+  /* A company's own logo (B.logo, prepared by cloud/logo.mjs). It shrinks to fit next to the timer on small phones,
+     and it can need a bar in another color than white. */
+  .topbar.fitted .topbar-inner { flex-wrap: nowrap; }
+  .topbar.fitted :is(.brand-meta, .topbar-controls) { flex: none; }
+  .topbar.fitted .brand-wordmark { flex: 0 1 var(--logo-width); min-width: 0; max-width: none; height: var(--logo-height); object-position: left; }
+  .topbar.colored { background: var(--bar); }
+  .topbar.colored :is(.brand-name-text, .brand-subtitle) { color: var(--bar-ink); }
+  .topbar.colored .brand-kicker { color: var(--bar-soft); }
+  .topbar.colored .brand-divider { background: var(--bar-line); }
+  .topbar.colored .timer-pill:not(.paused) { background: var(--bar-fill); border-color: var(--bar-line); color: var(--bar-ink); }
+  .topbar.colored .btn-ghost { border-color: var(--bar-line); color: var(--bar-soft); }
+  .topbar.colored :is(.timer-pill:not(.paused), .btn-ghost):hover { background: var(--bar-line); color: var(--bar-ink); }
+
   /* Container */
   .container {
     max-width: 1020px;
@@ -1223,7 +1236,24 @@
     var showName = function () { nameText.textContent = B.name || 'Homework'; nameText.hidden = false; };
     if (B.icon) fb.src = B.icon;
     fb.alt = B.name || '';
-    if (B.logoOnLight) {
+    if (B.logo) {
+      wm.src = B.logo.image;
+      wm.alt = B.name;
+      $('.topbar').classList.add('fitted');
+      setVar('--logo-width', B.logo.width + 'px');
+      setVar('--logo-height', B.logo.height + 'px');
+      if (B.logo.on !== 'white') {
+        var bar = B.logo.on === 'main' ? primary : B.logo.on;
+        var rgbBar = hexToRgb(bar);
+        var ink = rgbBar[0] * 0.299 + rgbBar[1] * 0.587 + rgbBar[2] * 0.114 > 145 ? '#0f172a' : '#ffffff'; // dark text on a light bar
+        $('.topbar').classList.add('colored');
+        setVar('--bar', bar);
+        setVar('--bar-ink', ink);
+        setVar('--bar-soft', mix(ink, bar, 0.22));
+        setVar('--bar-line', mix(ink, bar, 0.72));
+        setVar('--bar-fill', mix(ink, bar, 0.88));
+      }
+    } else if (B.logoOnLight) {
       wm.src = B.logoOnLight;
       wm.alt = B.name || 'Home';
       wm.onerror = function () { wm.style.display = 'none'; if (B.icon) fb.style.display = 'block'; else showName(); };

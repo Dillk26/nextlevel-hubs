@@ -12,6 +12,7 @@ import os from 'node:os';
 import path from 'node:path';
 import readline from 'node:readline';
 import { execFileSync } from 'node:child_process';
+import { contrast, mix, shadeThatShows } from './colors.mjs';
 
 const [id, option, value] = process.argv.slice(2);
 const REGION = 'us-central1'; // these names come from cloud/setup.sh
@@ -76,18 +77,6 @@ if (option && !old) stop(`There is no company "${id}" yet. Add it first: node cl
 
 // ---------------------------------------------------------------- the answers, tidied up or refused
 
-const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-const mix = (hex, other, part) => `#${rgb(hex).map((v, i) => Math.round(v + (rgb(other)[i] - v) * part).toString(16).padStart(2, '0')).join('')}`.toUpperCase();
-const brightness = (hex) => rgb(hex).map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4)).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
-// 4.5 or more is easy to read, the usual minimum for small text.
-const contrast = (a, b) => (Math.max(brightness(a), brightness(b)) + 0.05) / (Math.min(brightness(a), brightness(b)) + 0.05);
-// The color itself if it stands out enough from the background, or else the first lighter shade that does.
-function shadeThatShows(hex, background, needed) {
-  let shade = hex;
-  for (let part = 0.1; contrast(shade, background) < needed; part += 0.1) shade = mix(hex, '#FFFFFF', part);
-  return shade;
-}
-
 const words = (answer) => answer.replace(/\s+/g, ' ');
 function color(answer) {
   const hex = answer.replace('#', '').toUpperCase();
@@ -120,32 +109,33 @@ function number(answer) {
   if (!/^\d+$/.test(answer)) throw new Error('Write a whole number, such as 100.');
   return answer;
 }
-async function image(answer) {
-  const TYPES = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', svg: 'image/svg+xml' };
-  let type;
-  let bytes;
+async function file(answer) {
   if (/^https?:/i.test(answer)) {
     const res = await fetch(answer).catch(() => null);
     if (!res?.ok) throw new Error('That link didn’t open. Try another one, or upload the file to Cloud Shell and type its name.');
-    type = res.headers.get('content-type')?.split(';')[0];
-    bytes = Buffer.from(await res.arrayBuffer());
-  } else {
-    const file = path.resolve(os.homedir(), answer.replace(/^~\//, ''));
-    if (!fs.existsSync(file)) throw new Error(`There is no file ${file}. Upload it with the ⋮ button at the top right of Cloud Shell.`);
-    type = TYPES[path.extname(file).slice(1).toLowerCase()];
-    bytes = fs.readFileSync(file);
+    return Buffer.from(await res.arrayBuffer());
   }
-  if (!Object.values(TYPES).includes(type)) throw new Error('That isn’t a picture this can use. It has to be a PNG, JPG, WebP or SVG.');
-  // It becomes part of every page, so a big one would make every page slow to open.
-  if (bytes.length > 300 * 1024) throw new Error(`That picture is ${Math.ceil(bytes.length / 1024)} KB. Use one under 300 KB; 600 pixels wide is plenty.`);
-  return `data:${type};base64,${bytes.toString('base64')}`;
+  const name = path.resolve(os.homedir(), answer.replace(/^~\//, ''));
+  if (!fs.existsSync(name)) throw new Error(`There is no file ${name}. Upload it with the ⋮ button at the top right of Cloud Shell.`);
+  return fs.readFileSync(name);
 }
+// The tool that gets pictures ready. Its one part from the internet is installed the first time it's needed.
+function pictures() {
+  if (!fs.existsSync(`${import.meta.dirname}/node_modules/sharp`)) {
+    console.log('  Getting the picture tool. This happens once...');
+    execFileSync('npm', ['ci', '--no-audit', '--no-fund', '--prefix', import.meta.dirname], { stdio: 'pipe', encoding: 'utf8' });
+  }
+  return import('./logo.mjs');
+}
+// For a logo without a symbol, or a company without a logo: the first letter of its name on its main color
+const letterIcon = (name, main) => `data:image/svg+xml;base64,${Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="${main}"/><text x="24" y="34" font-family="system-ui,Arial,sans-serif" font-size="28" font-weight="700" text-anchor="middle" fill="#FFFFFF">${name.match(/[\p{L}\p{N}]/u)?.[0].toUpperCase() || ''}</text></svg>`).toString('base64')}`;
 
 const typed = readline.createInterface({ input: process.stdin })[Symbol.asyncIterator]();
 // Asks until the answer is usable. Enter keeps the current value; a dash clears one that may stay empty.
 async function ask(question, current, tidy, optional = false) {
+  const shown = current?.image || /^data:/.test(current) ? 'saved' : current;
   while (true) {
-    process.stdout.write(`${question}${current ? ` [${current.startsWith('data:') ? 'saved' : current}]` : optional ? ' (optional)' : ''}: `);
+    process.stdout.write(`${question}${shown ? ` [${shown}]` : optional ? ' (optional)' : ''}: `);
     const { value: line, done } = await typed.next();
     if (done) stop('Stopped. Nothing was changed.');
     const answer = line.trim();
@@ -180,9 +170,11 @@ async function askSettings() {
     const accent = await ask('Accent color, for thin lines and highlights', shadeThatShows(was.colors.accent || secondary, primary, 3), colorOn(primary));
     // The small titles in emails are the accent color on the main color, so they have to be readable.
     brand.colors = { primary, secondary, accent, accentSoft: mix(accent, '#FFFFFF', 0.82), accentOnPrimary: shadeThatShows(accent, primary, 4.5) };
-    console.log('For the two pictures, paste a link (on their website, right-click the logo and copy the image address) or type the name of a file you uploaded to Cloud Shell.');
-    brand.logoOnLight = await ask('Wide logo for the top of homework pages, on white', was.logoOnLight, image, true);
-    brand.icon = await ask('Square icon', was.icon, image, true);
+    console.log('For the logo, paste a link (on their website, right-click it and copy the image address) or type the name of a file you uploaded to Cloud Shell. Any size and shape works, and so do light letters.');
+    brand.logo = await ask('Logo', was.logo, async (answer) => (await pictures()).prepareLogo(await file(answer), primary, (note) => console.log(`  ${note}`)), true);
+    const icon = await ask('Square icon for the browser tab, or Enter to make one', old?.ownIcon && was.icon, async (answer) => (await pictures()).prepareIcon(await file(answer), primary), true);
+    settings.ownIcon = Boolean(icon);
+    brand.icon = icon || (brand.logo && await (await pictures()).iconFrom(brand.logo, primary)) || letterIcon(brand.name, primary);
   }
   settings.approver = await ask('Email that approves pages', old?.approver, emails);
   const limit = await ask('Page limit per month, or 0 to switch new pages off', String(old?.pagesPerMonth ?? ''), number, true);

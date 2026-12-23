@@ -40,7 +40,7 @@ function sendJson(res, status, body) {
 async function showSettings(req, res) {
   const company = await senderOf(req);
   if (!company) return sendJson(res, 401, WRONG_KEY);
-  const { logoOnLight, icon, ...brand } = company.brand || {}; // the script keeps a copy, and images are too big for that
+  const { logo, icon, ...brand } = company.brand || {}; // the script keeps a copy, and images are too big for that
   return sendJson(res, 200, {
     brand: company.brand && brand,
     approver: company.approver,

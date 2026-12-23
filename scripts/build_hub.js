@@ -98,7 +98,7 @@ async function main() {
       aiResult = await generateCompleteHtmlWithGemini(geminiKey, promptText, uploadedParts);
     }
 
-    const cleanHtml = extractAndValidateHtml(aiResult.text);
+    const cleanHtml = addLogoBar(extractAndValidateHtml(aiResult.text));
     const costUsd =
       (aiResult.inputTokens / 1_000_000) * PRICE_INPUT_PER_M +
       (aiResult.outputAndThinkTokens / 1_000_000) * PRICE_OUTPUT_PER_M;
@@ -356,18 +356,37 @@ function companyLook() {
   if (!process.env.BRAND_FILE) {
     return { name: 'Next Level Education', site: 'nextleveleducate.com', colors: 'deep navy #0f172a, royal blue #1e3a8a, warm gold #f59e0b accent' };
   }
-  const { name, website, colors } = JSON.parse(fs.readFileSync(process.env.BRAND_FILE, 'utf8'));
-  return { name, site: website.replace(/^https?:\/\//, ''), colors: `main color ${colors.primary}, second color ${colors.secondary}, ${colors.accent} accent` };
+  const { name, website, colors, logo } = JSON.parse(fs.readFileSync(process.env.BRAND_FILE, 'utf8'));
+  return { name, site: website.replace(/^https?:\/\//, ''), colors: `main color ${colors.primary}, second color ${colors.secondary}, ${colors.accent} accent`, logo };
+}
+
+// A company's logo goes in a bar above the page the AI wrote, so it looks the same on every study guide. The bar sits
+// before <body>, where the page's own layout can't move it. Next Level's pages stay as they are.
+function addLogoBar(html) {
+  const { name, colors, logo } = process.env.BRAND_FILE ? JSON.parse(fs.readFileSync(process.env.BRAND_FILE, 'utf8')) : {};
+  if (!logo) return html;
+  const background = { white: '#FFFFFF', main: colors.primary }[logo.on] || logo.on;
+  const alt = name.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+  const bar = `<div style="all:initial;display:block;background:${background};border-bottom:3px solid ${colors.accent}">` +
+    `<div style="all:initial;display:block;box-sizing:border-box;max-width:72rem;margin:0 auto;padding:12px 16px">` +
+    `<img src="${logo.image}" alt="${alt}" width="${logo.width}" height="${logo.height}" style="all:initial;display:block;width:min(${logo.width}px,60vw);height:${logo.height}px;object-fit:contain;object-position:left"></div></div>`;
+  const script = `<script>(function(d){var t=d.createElement('template');t.innerHTML=${JSON.stringify(bar).replace(/</g, '\\u003c')};d.documentElement.insertBefore(t.content,d.body);d.currentScript.remove()})(document)</script>`;
+  const withBar = html.replace(/<body\b(?:"[^"]*"|'[^']*'|[^>"'])*>/i, (tag) => tag + script);
+  return withBar === html ? html.replace(/<\/html>\s*$/i, () => `${script}</html>`) : withBar;
 }
 
 function buildBrandedPrompt(studentName, subjectInfo, features, extraNotes) {
   const look = companyLook();
+  const title = `"${studentName}'s Study Hub — ${subjectInfo}"`;
   return [
     `${studentName} has a ${subjectInfo}.`,
     `Use ALL attached study guides, worksheets, notes, diagrams, and photos to build a complete, interactive, single-file HTML Study Hub tailored specifically for ${studentName}.`,
     ``,
     `${look.name.toUpperCase()} BRANDING:`,
-    `- Top branded header with a subtle "${look.name.toUpperCase()}" pill badge (${look.colors}) and "${studentName}'s Study Hub — ${subjectInfo}".`,
+    look.logo
+      ? `- A bar with the company's logo is added above your page automatically, so don't draw a logo or repeat the company's name at the top. Start with a header in the company's colors (${look.colors}) that says ${title}.\n` +
+        `- The whole page scrolls normally: a sticky header is fine, but no position: fixed header, and no fixed height or overflow: hidden on html or body.`
+      : `- Top branded header with a subtle "${look.name.toUpperCase()}" pill badge (${look.colors}) and ${title}.`,
     `- Crisp modern UI, mobile-first layout, and a clean footer: "Built by ${look.name} • ${look.site}".`,
     ``,
     `REQUIRED STUDY HUB FEATURES:`,

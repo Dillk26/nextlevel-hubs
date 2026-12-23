@@ -1,0 +1,7 @@
+{
+  "name": "study-hub-companies",
+  "private": true,
+  "description": "The picture tool cloud/company.mjs uses to get a company's logo ready. The builder itself doesn't need it.",
+  "engines": { "node": ">=20.11" },
+  "dependencies": { "sharp": "^0.35.6" }
+}
