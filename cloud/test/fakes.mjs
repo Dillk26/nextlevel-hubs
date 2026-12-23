@@ -6,7 +6,8 @@
 //   Gemini     writes simple sums (the second one of each set has a wrong answer key) or a small study hub page with
 //              the footer it was asked for; the uploaded sums share a passage with a graph and a table, and each is
 //              drawn for only one of them
-//   Claude     works the sums out, so it disagrees with the wrong answer keys
+//   Claude     works the sums out, so it disagrees with the wrong answer keys; compared with the uploaded page, it finds
+//              the graph drawn wrong. It refuses a request that hands it the writer's drawings along with the page
 // A request can ask for a problem with a word in its notes or page name: BREAK, SLOW, nosave.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -56,16 +57,26 @@ function startJob(options) {
 }
 
 function claude(options) {
-  const text = JSON.parse(options.body).messages[0].content.map((c) => c.text || '').join('\n');
-  const answers = JSON.parse(text.split('QUESTIONS:\n')[1]).map((q) => {
-    const [a, b] = q.stem.split('\n\n').at(-1).match(/\d+/g).map(Number);
-    return { id: q.id, answer: 'ABCD'[q.choices.indexOf(String(a + b))], confidence: 'high', problem: '' };
-  });
+  const { content } = JSON.parse(options.body).messages[0];
+  const text = content.map((c) => c.text || '').join('\n');
+  const pages = content.some((c) => c.type === 'image');
+  let reply;
+  if (text.includes('DRAWINGS:\n')) {
+    if (!pages) return json({ error: { message: 'no page to compare with' } }, 400);
+    reply = { drawings: JSON.parse(text.split('DRAWINGS:\n')[1]).map((d) => ({ id: d.id, original: '', drawing: '', problem: d.svg.includes('Figure 1') ? 'The line ends at 3, but at 4 on the original page.' : '' })) };
+  } else {
+    const questions = JSON.parse(text.split('QUESTIONS:\n')[1]);
+    if (questions.some((q) => ('figureSvg' in q) === pages)) return json({ error: { message: 'drawings and page do not go together' } }, 400);
+    reply = { answers: questions.map((q) => {
+      const [a, b] = q.stem.split('\n\n').at(-1).match(/\d+/g).map(Number);
+      return { id: q.id, answer: 'ABCD'[q.choices.indexOf(String(a + b))], confidence: 'high', problem: '' };
+    }) };
+  }
   const usage = { input_tokens: 500, output_tokens: 100 };
   const events = [
     { type: 'message_start', message: { id: 'msg_1', type: 'message', role: 'assistant', model: 'claude-haiku-5-5', content: [], stop_reason: null, stop_sequence: null, usage } },
     { type: 'content_block_start', index: 0, content_block: { type: 'text', text: '' } },
-    { type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text: JSON.stringify({ answers }) } },
+    { type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text: JSON.stringify(reply) } },
     { type: 'content_block_stop', index: 0 },
     { type: 'message_delta', delta: { stop_reason: 'end_turn', stop_sequence: null }, usage },
     { type: 'message_stop' },

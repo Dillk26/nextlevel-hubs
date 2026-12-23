@@ -78,6 +78,10 @@ function notesLine(job, forNew = false) {
     : `\nTutor's instructions (follow them unless they conflict with the rules above): ${notes}`;
 }
 
+// A photo taken at an angle tilts a graph's grid lines; reading straight across the picture then gives a wrong value.
+// Photos are levelled first (tools/straighten.py); this covers what is left, and photos inside a PDF.
+const ALONG_THE_GRID = 'A page may have been photographed at an angle or lie curved, so read a graph along its printed grid lines and tick marks, never straight across the picture.';
+
 // job.sections: the request's sections ([{ name }]); the older job.sectionName still works.
 export function walkthroughPrompt(job) {
   const names = Array.isArray(job.sections) && job.sections.length ? job.sections.map((s) => s.name) : [job.sectionName];
@@ -94,7 +98,7 @@ ${infos.map((info) => `  - exam "${info.exam}", section "${info.section}": ${dom
 First, in "inventory", list the label of every question you can see, in order: its printed number or Question ID (for example "12" or "6d99b141"). Include every question, even one that is partly hard to read. If the tutor's instructions below say which questions to use (for example, certain pages, a section, a passage, or question numbers) or that an upload is an answer key, follow them: list and write only the questions they ask for, and use an answer key only to confirm answers. Every label must be unique: if numbers repeat (for example, two modules that both start at 1), add the section or module, like "Math 1" and "Reading 1".
 Then write exactly one item in "questions" for each inventory entry, in the same order, with id set to that label.
 - Copy each question's text and answer choices faithfully; the student reads them on the page.
-- The student sees one item at a time, so each item must stand on its own. When questions share a passage, table, or graph, put the passage text first (for an English test, the paragraph with the underlined part; otherwise the whole passage), then a blank line, then the question. Redraw any table or graph the question needs as that item's figure.
+- The student sees one item at a time, so each item must stand on its own. When questions share a passage, table, or graph, put the passage text first (for an English test, the paragraph with the underlined part; otherwise the whole passage), then a blank line, then the question. Redraw any table or graph the question needs as that item's figure. ${ALONG_THE_GRID}
 ${sectionText}
 - Then solve each question yourself and fill in answer, accept, steps, whyWrong, commonMistake, and figure.${notesLine(job)}`;
 }
@@ -146,7 +150,8 @@ Return the complete corrected JSON with every item, fixing only what is needed.`
 
 export const SYSTEM_CHECKER = `You check SAT and ACT homework before a tutor sends it to a student. You get questions without their answer key. Solve each one independently and carefully. Report any problem you notice: a question that is ambiguous, has no correct answer or more than one, is missing information, or whose figure does not match the text.`;
 
-export const CHECK_WALK = `Solve every question below. The original pages are attached; use them for figures and to read each question exactly. For multiple_choice, answer with the letter of the choice by position (A, B, C, D, or E, in the order the choices are listed below); for grid_in, give the exact value. Set problem to "" when the question is fine.`;
+// The checker isn't shown the writer's drawings here: it would take a misread value from them. CHECK_DRAWINGS compares those.
+export const CHECK_WALK = `Solve every question below. The original pages are attached; read each question exactly, and every graph, table, and figure, from them. ${ALONG_THE_GRID} For multiple_choice, answer with the letter of the choice by position (A, B, C, D, or E, in the order the choices are listed below); for grid_in, give the exact value. Set problem to "" when the question is fine.`;
 
 export const CHECK_GEN = `Solve every question below. Figures are given as SVG markup in figureSvg. For multiple_choice, answer with the letter of the choice by position (A, B, C, D, or E, in the order the choices are listed below); for grid_in, give the exact value. Set problem to "" when the question is fine.`;
 
@@ -163,6 +168,25 @@ export const CHECK_SCHEMA = {
         required: ['id', 'answer', 'confidence', 'problem'],
         properties: { id: { type: 'string' }, answer: { type: 'string' }, confidence: { type: 'string', enum: ['high', 'medium', 'low'] }, problem: { type: 'string' } },
       },
+    },
+  },
+};
+
+export const SYSTEM_DRAWINGS = `You compare redrawn graphs, tables, and diagrams with the homework pages they were copied from, before a student uses them.`;
+
+export const CHECK_DRAWINGS = `The attached pages are the originals. Each drawing below, as SVG markup, is a copy of a figure on them; usedBy lists the questions it belongs to. For each drawing:
+1. original: find the figure on the pages and note what a student would read from it. For a graph: the axis labels and ranges, every marked point or bar, and where each line starts and ends. For a table: every cell. For a diagram: every label, length, and angle. ${ALONG_THE_GRID}
+2. drawing: note the same things as the drawing shows them. Work out plotted values from the coordinates of the points and of the axis ticks.
+3. problem: if a student would read a different value, label, or shape from the drawing, say so in one short sentence with both values, like "The line ends at 0.76 m, but at 0.85 m on the original page." Otherwise "". Ignore style, size, fonts, and differences smaller than a quarter of a grid step.`;
+
+export const DRAWINGS_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['drawings'],
+  properties: {
+    drawings: {
+      type: 'array',
+      items: { type: 'object', additionalProperties: false, required: ['id', 'original', 'drawing', 'problem'], properties: { id: { type: 'string' }, original: { type: 'string' }, drawing: { type: 'string' }, problem: { type: 'string' } } },
     },
   },
 };

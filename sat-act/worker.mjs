@@ -151,8 +151,9 @@ async function fetchUploads(job) {
       const dst = path.join(dir, `out-${i + 1}.jpg`);
       fs.writeFileSync(src, buffer);
       try {
-        execFileSync('python3', [path.join(here, 'tools', 'prep_images.py'), src, dst], { stdio: ['ignore', 'pipe', 'pipe'] });
+        const did = execFileSync('python3', [path.join(here, 'tools', 'prep_images.py'), src, dst], { stdio: ['ignore', 'pipe', 'pipe'] });
         file.jpeg = fs.readFileSync(dst);
+        log(`  photo ${file.n}: ${String(did).trim()}`);
       } catch (err) {
         log(`  could not convert ${file.name} (${String(err.stderr || err.message).trim().slice(0, 120)}); sending the original`);
       }
@@ -323,10 +324,13 @@ function sameAnswer(q, other) {
 }
 
 // The checker solves one group of questions blind. Returns its answers by id, or why it couldn't.
+// When it can see the uploaded pages, it isn't given the writer's drawings: a value misread there would lead it to the
+// same wrong answer. checkDrawings compares the drawings with the pages instead.
 async function askChecker(kind, questions, files, usage) {
-  const blind = questions.map((q) => ({ id: q.id, type: q.type, stem: q.stem, choices: q.choices, figureSvg: drawingsOf(q).join('\n') }));
   const content = kind === 'walkthrough' ? claudeFileBlocks(files) : [];
-  content.push({ type: 'text', text: `${kind === 'walkthrough' ? P.CHECK_WALK : P.CHECK_GEN}\n\nQUESTIONS:\n${JSON.stringify(blind, null, 1)}` });
+  const seesPages = content.length > 0;
+  const blind = questions.map((q) => ({ id: q.id, type: q.type, stem: q.stem, choices: q.choices, ...(seesPages ? {} : { figureSvg: drawingsOf(q).join('\n') }) }));
+  content.push({ type: 'text', text: `${seesPages ? P.CHECK_WALK : P.CHECK_GEN}\n\nQUESTIONS:\n${JSON.stringify(blind, null, 1)}` });
   try {
     const res = await callClaude({ model: CHECKER_MODEL, effort: 'high', system: P.SYSTEM_CHECKER, messages: [{ role: 'user', content }], schema: P.CHECK_SCHEMA });
     usage.push({ role: 'checker', model: CHECKER_MODEL, inputTokens: res.inputTokens, outputTokens: res.outputTokens, seconds: res.seconds, stop: res.stop });
@@ -339,6 +343,29 @@ async function askChecker(kind, questions, files, usage) {
   }
 }
 
+// Compares the drawings of uploaded questions with the pages they were copied from. Returns the wrong ones as
+// [{ questions: those that show the drawing, problem }], or why it couldn't.
+async function checkDrawings(questions, files, usage) {
+  const shownBy = new Map(); // each drawing once, though questions on one passage share theirs
+  for (const q of questions) for (const svg of drawingsOf(q)) shownBy.set(svg, [...(shownBy.get(svg) || []), q]);
+  const drawings = [...shownBy].map(([svg, qs], i) => ({ id: `drawing-${i + 1}`, usedBy: qs.map((q) => q.id), svg }));
+  const content = claudeFileBlocks(files);
+  if (!drawings.length || !content.length) return { ok: true, wrong: [] };
+  content.push({ type: 'text', text: `${P.CHECK_DRAWINGS}\n\nDRAWINGS:\n${JSON.stringify(drawings, null, 1)}` });
+  try {
+    const res = await callClaude({ model: CHECKER_MODEL, effort: 'high', system: P.SYSTEM_DRAWINGS, messages: [{ role: 'user', content }], schema: P.DRAWINGS_SCHEMA });
+    usage.push({ role: 'checker', model: CHECKER_MODEL, inputTokens: res.inputTokens, outputTokens: res.outputTokens, seconds: res.seconds, stop: res.stop });
+    if (!res.ok) throw new Error(`checker stopped early (${res.stop})`);
+    const replies = parseJson(res.text, 'The checker').drawings;
+    const wrong = [...shownBy.values()].map((qs, i) => ({ questions: qs, problem: replies.filter((d) => norm(d.id) === drawings[i].id).map((d) => d.problem.trim()).filter(Boolean).join(' ') })).filter((d) => d.problem);
+    log(`  checker ${CHECKER_MODEL} (drawings): ${wrong.length} of ${drawings.length} differ from the page | ${res.seconds.toFixed(0)}s`);
+    return { ok: true, wrong };
+  } catch (err) {
+    log(`  checker failed (drawings): ${err.message}`);
+    return { ok: false, reason: err.message.slice(0, 200), wrong: [] };
+  }
+}
+
 // Haiku checks the walkthrough questions (against the uploads) and the new ones. Bank questions were
 // checked before they were approved. Flags carry page numbers, so the review email matches the page.
 async function checkAnswers(final, files, usage) {
@@ -348,6 +375,7 @@ async function checkAnswers(final, files, usage) {
     { kind: 'generate', questions: final.filter((q) => q.origin === 'new') },
   ].filter((g) => g.questions.length);
   if (!groups.length) return { ran: false, reason: 'not needed for bank questions', flags: [] };
+  const drawingCheck = checkDrawings(final.filter((q) => q.origin === 'walkthrough'), files, usage);
   const replies = await Promise.all(groups.map(async (g) => {
     const reply = await askChecker(g.kind, g.questions, files, usage);
     if (reply.ok || g.kind !== 'walkthrough' || !files.length) return reply;
@@ -377,9 +405,17 @@ async function checkAnswers(final, files, usage) {
       if (!a || !same || a.problem) flags.push({ n: pageNo(q), id: q.id, writerAnswer: q.answer, checkerAnswer: a ? a.answer : '(no answer)', confidence: a ? a.confidence : '', problem: a ? a.problem : 'checker skipped this question' });
     });
   });
+  // A wrong drawing is noted once, on the first question that shows it.
+  const drawn = await drawingCheck;
+  for (const { questions: [q, ...others], problem } of drawn.wrong) {
+    const text = `Drawing: ${problem}${others.length ? ` (Also on question ${others.map(pageNo).join(', ')}.)` : ''}`;
+    const flag = flags.find((f) => f.n === pageNo(q));
+    if (flag) flag.problem = [flag.problem, text].filter(Boolean).join(' ');
+    else flags.push({ n: pageNo(q), id: q.id, writerAnswer: q.answer, checkerAnswer: q.answer, confidence: '', problem: text });
+  }
   if (!total) return { ran: false, reason: reasons.join('; '), flags: [] };
   flags.sort((a, b) => a.n - b.n);
-  const note = replies.map((r) => r.note).filter(Boolean).join(' ');
+  const note = [...replies.map((r) => r.note), drawn.ok ? '' : `The drawings were not compared with the uploaded pages (${drawn.reason}).`].filter(Boolean).join(' ');
   return { ran: true, agree, total, flags, ...(note ? { note } : {}) };
 }
 

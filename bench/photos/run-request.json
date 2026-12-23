@@ -1,0 +1,11 @@
+{
+  "note": "1. The answer checker alone: today's way (photo and the AI's drawing together) against the new way (photo only, drawings compared separately)",
+  "budgetUsd": 0.45,
+  "checks": [
+    { "kind": "together", "photos": ["spring-tilted", "tank-tilted", "cooling-tilted", "cooling-curled", "spring-curled", "tank-steep"], "prep": ["taken"], "drawings": ["misread"], "repeats": 2 },
+    { "kind": "alone", "photos": ["spring-tilted", "tank-tilted", "cooling-tilted", "cooling-curled", "spring-curled", "tank-steep", "spring-straight"], "prep": ["taken", "levelled"], "drawings": ["none"], "repeats": 3 },
+    { "kind": "drawings", "photos": ["spring-tilted", "tank-tilted", "cooling-tilted", "cooling-curled", "spring-curled", "tank-steep", "spring-straight"], "prep": ["levelled"], "drawings": ["right", "misread"], "repeats": 3 },
+    { "kind": "drawings", "photos": ["spring-tilted", "tank-tilted", "cooling-tilted", "cooling-curled"], "prep": ["taken"], "drawings": ["right", "misread"], "repeats": 2 }
+  ],
+  "writers": []
+}

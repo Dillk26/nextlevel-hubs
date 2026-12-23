@@ -3,7 +3,7 @@
 // report -> emails, and the tool that adds a company. The Google scripts and both builders are the real ones.
 // Google Cloud, Gemini and Claude are stand-ins (fakes.mjs and gcloud), so nothing is spent and nothing live is touched.
 //
-//   npm ci --prefix sat-act && pip install pillow pillow-heif      once
+//   npm ci --prefix sat-act && pip install pillow pillow-heif numpy opencv-python-headless      once
 //   node cloud/test/end-to-end.mjs                     uses this computer's Node and Python
 //   node cloud/test/end-to-end.mjs --image <name>      uses the container image instead
 //   ... --hub-script <file>                            also runs the large study guide script (it isn't in this repo)
@@ -80,6 +80,16 @@ const server = image
   : spawn(process.execPath, ['cloud/server.mjs'], { cwd: ROOT, env: { ...settings, PATH: process.env.PATH, FAKE_BUCKET: bucket, NODE_OPTIONS: `--import=${import.meta.dirname}/fakes.mjs` } });
 let log = '';
 for (const s of [server.stdout, server.stderr]) s.on('data', (d) => { log += d; });
+
+// ---- The photo step on its own, in the container when there is one
+const levelling = new Promise((done) => {
+  const child = image
+    ? spawn('docker', ['run', '--rm', '-v', `${import.meta.dirname}:/app/cloud/test:ro`, image, 'python3', 'cloud/test/level.py'])
+    : spawn('python3', [path.join(import.meta.dirname, 'level.py')]);
+  let text = '';
+  for (const s of [child.stdout, child.stderr]) s.on('data', (d) => { text += d; });
+  child.on('close', (code) => done({ ok: code === 0, text }));
+});
 
 // ---- The company tool, answered line by line like a person would
 function company(args, answers = []) {
@@ -210,8 +220,9 @@ try {
   const pages = {};
   for (const [who, id, script, approver] of [['Next Level', 'next-level', sat, 'approver@next.example'], ['Bright Path', 'bright-path', brightSat, 'ann@bright.example, bo@bright.example']]) {
     const r = row(script, 1);
-    check(`${who} SAT/ACT: ready, with the wrong answer keys flagged`, r.Status === 'READY: check flagged answers' && r.Questions === 8 && r.Checker === '6/8 agree (2 flagged)', [r.Status, r.Questions, r.Checker]);
+    check(`${who} SAT/ACT: ready, with the wrong answer keys flagged`, r.Status === 'READY: check flagged answers' && r.Questions === 8 && r.Checker === '6/8 agree (3 flagged)', [r.Status, r.Questions, r.Checker]);
     const reviews = script.mails.filter((m) => m.htmlBody?.includes(r['Page URL']));
+    check(`${who} SAT/ACT: a drawing that differs from the uploaded page is in the review email, once`, reviews.length === 1 && reviews[0].htmlBody.split('Drawing: The line ends at 3, but at 4 on the original page. (Also on question 2, 3.)').length === 2, reviews.map((m) => m.htmlBody));
     check(`${who} SAT/ACT: one review email, to its approver`, reviews.length === 1 && reviews[0].to === approver, script.mails.map((m) => [m.to, m.subject]));
     check(`${who} SAT/ACT: the page link is the company’s own`, r['Page URL'] === `${door}/${id}/hw/${r['Page Slug']}/`, r['Page URL']);
     pages[id] = await open(r['Page URL']);
@@ -220,6 +231,8 @@ try {
     check(`${who} SAT/ACT: the student and then the tutor get their emails`, same(script.mails.slice(-2).map((m) => m.to), ['sam@example.com', 'tutor@example.com']), script.mails.map((m) => [m.to, m.subject]));
   }
   check('the iPhone photos were converted', log.split('upload 1: IMG_0001.HEIC').length === 3 && !/could not convert/.test(log));
+  const levelled = await levelling;
+  check('a photo taken at an angle is levelled; a straight one and a blank one are left alone', levelled.ok, levelled.text);
   const page = pages['next-level'];
   check('the page opens, hidden from search engines and compressed', page.status === 200 && page.headers.get('content-type') === 'text/html; charset=utf-8' && page.headers.get('x-robots-tag') === 'noindex, nofollow' && page.headers.get('content-encoding') === 'gzip', page.status);
   check('the page also opens without the last slash', (await open(row(sat, 1)['Page URL'].slice(0, -1))).status === 200);

@@ -31,7 +31,8 @@ Typical cost is about 20–50¢ for a 10-question homework, and bank sets cost $
 | `build-page.mjs` | Puts one set of questions into the template. It refuses questions that can't be shown or graded. |
 | `worker.mjs` | The GitHub Actions builder: writer → completeness and validity checks → answer check → page → report back. |
 | `lib/` | Model calls, prompts and schema, the SAT/ACT topic lists, and `figures.mjs`, which gives questions on one passage the same graphs and tables. |
-| `tools/prep_images.py` | Rotates, converts (HEIC→JPEG) and resizes phone photos. |
+| `tools/prep_images.py` | Rotates, levels, converts (HEIC→JPEG) and resizes phone photos. |
+| `tools/straighten.py` | Levels a page that was photographed at an angle, so its graphs are read correctly. |
 | `../apps-script/sat-act/Code.js` | The Apps Script for the new Google Sheet. |
 | `../.github/workflows/build-sat-act-hw.yml` | The workflow, started only by the Apps Script. |
 

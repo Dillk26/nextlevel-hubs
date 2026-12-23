@@ -42,6 +42,7 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           python3 -m pip install --quiet --disable-pip-version-check pillow pillow-heif || echo "Image tools unavailable; photos will be sent as uploaded"
+          python3 -m pip install --quiet --disable-pip-version-check numpy opencv-python-headless || echo "OpenCV unavailable; photos taken at an angle won't be levelled"
 
       - name: Write the questions and build the page
         env:

@@ -1,0 +1,157 @@
+// Tests how well tilted and curled photos are read, with real AI calls. Runs on GitHub (bench-photos.yml), never on main.
+//
+//   node run.mjs <photos folder from make.py> <results folder>
+//
+// run-request.json says what to run:
+//   writers  [{ version: "live" | "new", photo }]   the whole builder on one photo. "live" is the code on main (in ../../live)
+//   checks   [{ kind, photos, drawings, prep, repeats }]   the answer checker alone (a fraction of a cent per call)
+//            kind      together: solves with the photo and the AI's drawing (as on main) | alone: with the photo only
+//                      drawings: compares each drawing with the photo
+//            drawings  right | misread (every value read straight across the tilted photo)
+//            prep      taken (as on main) | levelled
+//   budgetUsd   nothing starts that could go over it; a builder run is counted as RESERVE until its real cost is known
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import { execFileSync, spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { callClaude, costOf } from '../../sat-act/lib/models.mjs';
+import * as P from '../../sat-act/lib/prompts.mjs';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(here, '../..');
+const LIVE = path.join(ROOT, 'live');
+const [shots, out] = process.argv.slice(2).map((p) => path.resolve(p));
+const request = JSON.parse(fs.readFileSync(path.join(here, 'run-request.json'), 'utf8'));
+const cases = JSON.parse(fs.readFileSync(path.join(shots, 'cases.json'), 'utf8'));
+const CHECKER = 'claude-haiku-5-5';
+const RESERVE = 0.6;
+fs.mkdirSync(out, { recursive: true });
+
+let spent = 0;
+const log = (msg) => console.log(`[${new Date().toISOString().slice(11, 19)}] ${msg}`);
+// The results are saved to a public repository.
+const noKeys = (text) => [process.env.ANTHROPIC_API_KEY, process.env.GEMINI_API_KEY].filter(Boolean).reduce((t, key) => t.split(key.trim()).join('(key)'), text);
+const live = await import(path.join(LIVE, 'sat-act/lib/prompts.mjs'));
+
+// ---------------------------------------------------------------- the whole builder
+
+// Hands the builder its uploads, as the Sheet's script would.
+const door = http.createServer((req, res) => {
+  const id = new URL(req.url, 'http://x').searchParams.get('fileId');
+  res.setHeader('Content-Type', 'application/json');
+  res.end(JSON.stringify({ ok: true, name: `${id}.jpg`, mimeType: 'image/jpeg', base64: fs.readFileSync(path.join(shots, `${id}.jpg`)).toString('base64') }));
+}).listen(0, '127.0.0.1');
+await new Promise((r) => door.once('listening', r));
+
+const questionsOf = (html) => { // the page keeps them scrambled with the assignment's ID
+  const { questionsEncoded, assignment: { id } } = JSON.parse(html.match(/id="homework-data">(.*?)<\/script>/s)[1]);
+  return JSON.parse(Buffer.from(questionsEncoded, 'base64').map((byte, i) => byte ^ id.charCodeAt(i % id.length)).toString());
+};
+
+async function build({ version, photo }, n) {
+  const dir = path.join(out, `writer-${n}-${version}-${photo}`);
+  fs.mkdirSync(dir, { recursive: true });
+  const job = { assignmentId: `test-${n}`, slug: `test-${n}`, modes: ['walkthrough'], sections: [{ name: cases[photo].section, domains: [] }], count: 1, fileIds: [photo], webAppUrl: `http://127.0.0.1:${door.address().port}/`, sheetName: 'Test', row: 2, token: 'test', submitToken: 'test', title: photo };
+  fs.writeFileSync(path.join(dir, 'job.json'), JSON.stringify(job));
+  const code = path.join(version === 'live' ? LIVE : ROOT, 'sat-act/worker.mjs');
+  const text = await new Promise((resolve) => {
+    const child = spawn('node', [code, '--local', path.join(dir, 'job.json'), '--out', dir], { stdio: ['ignore', 'pipe', 'pipe'] });
+    let all = '';
+    child.stdout.on('data', (c) => { all += c; });
+    child.stderr.on('data', (c) => { all += c; });
+    child.on('close', () => resolve(all));
+  });
+  fs.writeFileSync(path.join(dir, 'log.txt'), noKeys(text));
+  const result = JSON.parse(fs.readFileSync(path.join(dir, '.build_result.json'), 'utf8'));
+  if (!result.ok) { spent += 0.5; return { version, photo, error: result.error }; } // the cost of a failed run isn't reported, so count it high
+  spent += result.costUsd;
+  const questions = questionsOf(fs.readFileSync(path.join(dir, result.pagePath), 'utf8'));
+  fs.writeFileSync(path.join(dir, 'questions.json'), JSON.stringify(questions, null, 1));
+  fs.rmSync(path.join(dir, 'hw'), { recursive: true });
+  const answers = Object.fromEntries(cases[photo].questions.map((k) => {
+    const q = questions.find((x) => String(x.id).replace(/\D/g, '') === k.id);
+    return [k.id, q ? `${q.answer}${q.answer === k.answer ? '' : ` WRONG (${k.answer})`}` : 'MISSING'];
+  }));
+  return { version, photo, answers, flags: result.checker.flags, checker: `${result.checker.agree}/${result.checker.total}`, costUsd: result.costUsd, seconds: result.durationSec };
+}
+
+// ---------------------------------------------------------------- the checker alone
+
+const python = process.env.PYTHON || 'python3';
+const prepared = new Map();
+function jpeg(photo, prep) {
+  const key = `${photo}-${prep}`;
+  if (!prepared.has(key)) {
+    const file = path.join(shots, `${key}.prepared.jpg`);
+    const note = execFileSync(python, [path.join(prep === 'taken' ? LIVE : ROOT, 'sat-act/tools/prep_images.py'), path.join(shots, `${photo}.jpg`), file]).toString().trim();
+    log(`  ${key}: ${note}`);
+    prepared.set(key, fs.readFileSync(file).toString('base64'));
+  }
+  return prepared.get(key);
+}
+
+async function ask({ kind, photo, drawings, prep }) {
+  const { questions, right, misread } = cases[photo];
+  const svg = drawings === 'misread' ? misread : right;
+  const picture = { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: jpeg(photo, prep) } };
+  let text;
+  let system = P.SYSTEM_CHECKER;
+  let schema = P.CHECK_SCHEMA;
+  if (kind === 'drawings') {
+    system = P.SYSTEM_DRAWINGS;
+    schema = P.DRAWINGS_SCHEMA;
+    text = `${P.CHECK_DRAWINGS}\n\nDRAWINGS:\n${JSON.stringify(Object.keys(svg).map((f, i) => ({ id: `drawing-${i + 1}`, usedBy: questions.filter((q) => q.figures.includes(f)).map((q) => q.id), svg: svg[f] })), null, 1)}`;
+  } else {
+    const blind = questions.map((q) => ({ id: q.id, type: q.type, stem: q.stem, choices: q.choices, ...(kind === 'together' ? { figureSvg: q.figures.map((f) => svg[f]).join('\n') } : {}) }));
+    text = `${kind === 'together' ? live.CHECK_WALK : P.CHECK_WALK}\n\nQUESTIONS:\n${JSON.stringify(blind, null, 1)}`;
+  }
+  const res = await callClaude({ model: CHECKER, effort: 'high', system, messages: [{ role: 'user', content: [picture, { type: 'text', text }] }], schema });
+  const costUsd = costOf(CHECKER, res.inputTokens, res.outputTokens);
+  spent += costUsd;
+  const base = { kind, photo, drawings, prep, costUsd, seconds: res.seconds, inputTokens: res.inputTokens, outputTokens: res.outputTokens };
+  if (!res.ok) return { ...base, error: res.stop };
+  const json = JSON.parse(res.text);
+  if (kind === 'drawings') return { ...base, drawingsSeen: json.drawings, flagged: json.drawings.filter((d) => d.problem.trim()).length, of: Object.keys(svg).length };
+  return { ...base, answers: json.answers, correct: questions.filter((q) => (json.answers.find((a) => a.id === q.id) || {}).answer?.trim()[0] === q.answer).length, notes: json.answers.filter((a) => a.problem).length, of: questions.length };
+}
+
+// ---------------------------------------------------------------- run
+
+const results = { requested: request.note, writers: [], checks: [] };
+const save = () => fs.writeFileSync(path.join(out, 'results.json'), noKeys(JSON.stringify({ ...results, spentUsd: +spent.toFixed(4) }, null, 1)));
+
+const queue = (request.checks || []).flatMap((c) => c.photos.flatMap((photo) => c.prep.flatMap((prep) => c.drawings.flatMap((drawings) => Array.from({ length: c.repeats || 1 }, () => ({ kind: c.kind, photo, prep, drawings }))))))
+  .filter((t) => t.drawings !== 'misread' || Object.keys(cases[t.photo].right).some((f) => cases[t.photo].right[f] !== cases[t.photo].misread[f])); // a straight photo has nothing to misread
+for (const { photo, prep } of queue) jpeg(photo, prep);
+await Promise.all(Array.from({ length: 8 }, async () => {
+  while (queue.length) {
+    const task = queue.shift();
+    if (spent + 0.05 > request.budgetUsd) { results.checks.push({ ...task, error: 'budget' }); continue; }
+    results.checks.push(await ask(task).catch((err) => ({ ...task, error: String(err.message).slice(0, 300) })));
+  }
+}));
+const groups = new Map();
+for (const r of results.checks) {
+  const key = `${r.kind} | ${r.prep} photo | ${r.drawings} drawings`;
+  const g = groups.get(key) || groups.set(key, { runs: 0, good: 0, of: 0, notes: 0, errors: 0 }).get(key);
+  g.runs++;
+  if (r.error) g.errors++;
+  else { g.good += r.kind === 'drawings' ? r.flagged : r.correct; g.of += r.of; g.notes += r.notes || 0; }
+}
+for (const [key, g] of [...groups].sort()) log(`${key}: ${key.startsWith('drawings') ? `flagged ${g.good} of ${g.of}` : `right answer ${g.good} of ${g.of}, notes ${g.notes}`} (${g.runs} calls${g.errors ? `, ${g.errors} failed` : ''})`);
+log(`checker calls: $${spent.toFixed(3)}`);
+save();
+
+let n = 0;
+for (const job of request.writers || []) {
+  n++;
+  if (spent + RESERVE > request.budgetUsd) { log(`skipped ${job.version} ${job.photo}: could pass the budget`); results.writers.push({ ...job, error: 'budget' }); continue; }
+  const r = await build(job, n).catch((err) => ({ ...job, error: String(err.message).slice(0, 300) }));
+  results.writers.push(r);
+  log(`${job.version} | ${job.photo}: ${r.error || `${JSON.stringify(r.answers)} | checker ${r.checker}, ${r.flags.length} flagged | $${r.costUsd} | ${r.seconds}s`}`);
+  save();
+}
+log(`total: $${spent.toFixed(3)} of $${request.budgetUsd}`);
+save();
+door.close();
