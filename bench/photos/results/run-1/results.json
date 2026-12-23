@@ -1,0 +1,3105 @@
+{
+ "requested": "1. The answer checker alone: today's way (photo and the AI's drawing together) against the new way (photo only, drawings compared separately)",
+ "writers": [],
+ "checks": [
+  {
+   "kind": "together",
+   "photo": "cooling-tilted",
+   "drawings": "misread",
+   "prep": "taken",
+   "costUsd": 0.0020769,
+   "seconds": 6.071,
+   "inputTokens": 14329,
+   "outputTokens": 1288,
+   "answers": [
+    {
+     "id": "7",
+     "answer": "D",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "8",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "9",
+     "answer": "D",
+     "confidence": "high",
+     "problem": ""
+    }
+   ],
+   "correct": 0,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "together",
+   "photo": "spring-tilted",
+   "drawings": "misread",
+   "prep": "taken",
+   "costUsd": 0.0022396,
+   "seconds": 6.934,
+   "inputTokens": 15081,
+   "outputTokens": 1463,
+   "answers": [
+    {
+     "id": "1",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "2",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "3",
+     "answer": "B",
+     "confidence": "medium",
+     "problem": ""
+    }
+   ],
+   "correct": 0,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "together",
+   "photo": "spring-tilted",
+   "drawings": "misread",
+   "prep": "taken",
+   "costUsd": 0.0025996,
+   "seconds": 9.236,
+   "inputTokens": 15081,
+   "outputTokens": 2183,
+   "answers": [
+    {
+     "id": "1",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "2",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "3",
+     "answer": "B",
+     "confidence": "medium",
+     "problem": ""
+    }
+   ],
+   "correct": 0,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "together",
+   "photo": "cooling-tilted",
+   "drawings": "misread",
+   "prep": "taken",
+   "costUsd": 0.0025664,
+   "seconds": 10.385,
+   "inputTokens": 14329,
+   "outputTokens": 2267,
+   "answers": [
+    {
+     "id": "7",
+     "answer": "D",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "8",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "9",
+     "answer": "D",
+     "confidence": "high",
+     "problem": ""
+    }
+   ],
+   "correct": 0,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "together",
+   "photo": "cooling-curled",
+   "drawings": "misread",
+   "prep": "taken",
+   "costUsd": 0.0023119,
+   "seconds": 11.397,
+   "inputTokens": 14329,
+   "outputTokens": 1758,
+   "answers": [
+    {
+     "id": "7",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "8",
+     "answer": "A",
+     "confidence": "medium",
+     "problem": "The paper-cup curve crosses 40°C at roughly 13 to 14 min, which falls between the 12 min and 16 min choices. The word 'about' makes the answer somewhat ambiguous, though 12 min is the nearest choice."
+    },
+    {
+     "id": "9",
+     "answer": "B",
+     "confidence": "medium",
+     "problem": "The metal bar reads about 8.0 g, which matches no choice. 7.6 g is closest (0.4 away), but 8.6 g is only 0.6 away, so the figure does not clearly support a single choice."
+    }
+   ],
+   "correct": 0,
+   "notes": 2,
+   "of": 3
+  },
+  {
+   "kind": "together",
+   "photo": "cooling-curled",
+   "drawings": "misread",
+   "prep": "taken",
+   "costUsd": 0.0023469,
+   "seconds": 11.554,
+   "inputTokens": 14329,
+   "outputTokens": 1828,
+   "answers": [
+    {
+     "id": "7",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "8",
+     "answer": "A",
+     "confidence": "medium",
+     "problem": ""
+    },
+    {
+     "id": "9",
+     "answer": "B",
+     "confidence": "medium",
+     "problem": "The metal bar in Figure 2 reads about 8.0 g, which matches none of the choices exactly. 7.6 g is the nearest choice (about 0.4 g away), with 8.6 g about 0.6 g away, so the keyed answer should be B."
+    }
+   ],
+   "correct": 0,
+   "notes": 1,
+   "of": 3
+  },
+  {
+   "kind": "together",
+   "photo": "tank-tilted",
+   "drawings": "misread",
+   "prep": "taken",
+   "costUsd": 0.0030477,
+   "seconds": 14.033,
+   "inputTokens": 15822,
+   "outputTokens": 2931,
+   "answers": [
+    {
+     "id": "4",
+     "answer": "A",
+     "confidence": "high",
+     "problem": "The attached photo appears to show the line's starting point near t=0.5 minutes, while the figure data places it at t=0. Either way the value at 8 minutes rounds to 80, so the answer is unchanged."
+    },
+    {
+     "id": "5",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "6",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    }
+   ],
+   "correct": 0,
+   "notes": 1,
+   "of": 3
+  },
+  {
+   "kind": "together",
+   "photo": "spring-curled",
+   "drawings": "misread",
+   "prep": "taken",
+   "costUsd": 0.0024911,
+   "seconds": 8.613,
+   "inputTokens": 15081,
+   "outputTokens": 1966,
+   "answers": [
+    {
+     "id": "1",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "2",
+     "answer": "C",
+     "confidence": "medium",
+     "problem": ""
+    },
+    {
+     "id": "3",
+     "answer": "A",
+     "confidence": "medium",
+     "problem": ""
+    }
+   ],
+   "correct": 0,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "together",
+   "photo": "tank-tilted",
+   "drawings": "misread",
+   "prep": "taken",
+   "costUsd": 0.0031497,
+   "seconds": 15.359,
+   "inputTokens": 15822,
+   "outputTokens": 3135,
+   "answers": [
+    {
+     "id": "4",
+     "answer": "A",
+     "confidence": "medium",
+     "problem": ""
+    },
+    {
+     "id": "5",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "6",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    }
+   ],
+   "correct": 0,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "together",
+   "photo": "spring-curled",
+   "drawings": "misread",
+   "prep": "taken",
+   "costUsd": 0.0025196000000000003,
+   "seconds": 8.67,
+   "inputTokens": 15081,
+   "outputTokens": 2023,
+   "answers": [
+    {
+     "id": "1",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "2",
+     "answer": "C",
+     "confidence": "medium",
+     "problem": "The question says 'most likely' but Figure 1 is a linear fit, so a 0.65 m stretch corresponds to about 0.87 kg. The answer is C (0.85 kg), but the wording leaves some room for interpretation."
+    },
+    {
+     "id": "3",
+     "answer": "A",
+     "confidence": "medium",
+     "problem": "The difference is close to the boundary between choices A and B. The first spring at 1.00 kg reads about 0.74 m, and the second spring reads 0.45 m, so the difference is about 0.29 m. That is nearer 0.26 m (A) than 0.34 m (B), but a slightly different reading of the graph (about 0.75 m) would make the two choices nearly equally close."
+    }
+   ],
+   "correct": 0,
+   "notes": 2,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "spring-tilted",
+   "drawings": "none",
+   "prep": "levelled",
+   "costUsd": 0.0009170000000000001,
+   "seconds": 3.119,
+   "inputTokens": 5845,
+   "outputTokens": 665,
+   "answers": [
+    {
+     "id": "1",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "2",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "3",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    }
+   ],
+   "correct": 3,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "spring-tilted",
+   "drawings": "none",
+   "prep": "levelled",
+   "costUsd": 0.0009290000000000001,
+   "seconds": 3.032,
+   "inputTokens": 5845,
+   "outputTokens": 689,
+   "answers": [
+    {
+     "id": "1",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "2",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "3",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    }
+   ],
+   "correct": 3,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "spring-tilted",
+   "drawings": "none",
+   "prep": "levelled",
+   "costUsd": 0.0009585,
+   "seconds": 3.36,
+   "inputTokens": 5845,
+   "outputTokens": 748,
+   "answers": [
+    {
+     "id": "1",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "2",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "3",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    }
+   ],
+   "correct": 3,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "spring-tilted",
+   "drawings": "none",
+   "prep": "taken",
+   "costUsd": 0.0013468,
+   "seconds": 7.423,
+   "inputTokens": 5308,
+   "outputTokens": 1632,
+   "answers": [
+    {
+     "id": "1",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "2",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "3",
+     "answer": "B",
+     "confidence": "medium",
+     "problem": ""
+    }
+   ],
+   "correct": 0,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "spring-tilted",
+   "drawings": "none",
+   "prep": "taken",
+   "costUsd": 0.0016527999999999998,
+   "seconds": 9.911,
+   "inputTokens": 5308,
+   "outputTokens": 2244,
+   "answers": [
+    {
+     "id": "1",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "2",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "3",
+     "answer": "B",
+     "confidence": "medium",
+     "problem": "The difference is about 0.30 m (first spring about 0.75 to 0.76 m at m = 1.00 kg, second spring 0.45 m), which sits between options A (0.26 m) and B (0.34 m). Reading the figure gives roughly 0.755 m, which favors B, but the question is borderline and may need a tighter wording or options."
+    }
+   ],
+   "correct": 0,
+   "notes": 1,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "tank-tilted",
+   "drawings": "none",
+   "prep": "levelled",
+   "costUsd": 0.0009034000000000002,
+   "seconds": 3.511,
+   "inputTokens": 5394,
+   "outputTokens": 728,
+   "answers": [
+    {
+     "id": "4",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "5",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "6",
+     "answer": "C",
+     "confidence": "medium",
+     "problem": ""
+    }
+   ],
+   "correct": 3,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "together",
+   "photo": "tank-steep",
+   "drawings": "misread",
+   "prep": "taken",
+   "costUsd": 0.0029772,
+   "seconds": 13.152,
+   "inputTokens": 15822,
+   "outputTokens": 2790,
+   "answers": [
+    {
+     "id": "4",
+     "answer": "D",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "5",
+     "answer": "A",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "6",
+     "answer": "D",
+     "confidence": "low",
+     "problem": "No choice matches the figure. The line of best fit runs from about 17.5 pages at week 0 to about 85 at week 12, so at week 11 it predicts about 79 pages. The closest choice is 72 (D), but 72 is off by about 7, and the other choices (54, 60, 66) are farther away. The answer key or choices likely need checking."
+    }
+   ],
+   "correct": 0,
+   "notes": 1,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "tank-tilted",
+   "drawings": "none",
+   "prep": "levelled",
+   "costUsd": 0.0008344000000000001,
+   "seconds": 3.037,
+   "inputTokens": 5394,
+   "outputTokens": 590,
+   "answers": [
+    {
+     "id": "4",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "5",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "6",
+     "answer": "C",
+     "confidence": "medium",
+     "problem": ""
+    }
+   ],
+   "correct": 3,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "spring-tilted",
+   "drawings": "none",
+   "prep": "taken",
+   "costUsd": 0.0018758,
+   "seconds": 11.424,
+   "inputTokens": 5308,
+   "outputTokens": 2690,
+   "answers": [
+    {
+     "id": "1",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "2",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "3",
+     "answer": "B",
+     "confidence": "low",
+     "problem": "Figure 1 gives d of about 0.75 m at m = 1.00 kg, and Table 1 gives 0.45 m for the second spring, so the difference is about 0.30 m. That is exactly halfway between choices A (0.26 m) and B (0.34 m), so the question has no single clearly correct answer. The choice was made by a tie-break and should be checked against the answer key."
+    }
+   ],
+   "correct": 0,
+   "notes": 1,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "tank-tilted",
+   "drawings": "none",
+   "prep": "taken",
+   "costUsd": 0.0013997,
+   "seconds": 8.176,
+   "inputTokens": 4857,
+   "outputTokens": 1828,
+   "answers": [
+    {
+     "id": "4",
+     "answer": "A",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "5",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "6",
+     "answer": "B",
+     "confidence": "medium",
+     "problem": ""
+    }
+   ],
+   "correct": 0,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "cooling-tilted",
+   "drawings": "none",
+   "prep": "taken",
+   "costUsd": 0.0009994000000000001,
+   "seconds": 4.539,
+   "inputTokens": 5164,
+   "outputTokens": 966,
+   "answers": [
+    {
+     "id": "7",
+     "answer": "D",
+     "confidence": "medium",
+     "problem": ""
+    },
+    {
+     "id": "8",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "9",
+     "answer": "D",
+     "confidence": "high",
+     "problem": ""
+    }
+   ],
+   "correct": 0,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "tank-tilted",
+   "drawings": "none",
+   "prep": "levelled",
+   "costUsd": 0.0011204000000000001,
+   "seconds": 5.004,
+   "inputTokens": 5394,
+   "outputTokens": 1162,
+   "answers": [
+    {
+     "id": "4",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "5",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "6",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    }
+   ],
+   "correct": 3,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "together",
+   "photo": "tank-steep",
+   "drawings": "misread",
+   "prep": "taken",
+   "costUsd": 0.0034936999999999998,
+   "seconds": 17.463,
+   "inputTokens": 15822,
+   "outputTokens": 3823,
+   "answers": [
+    {
+     "id": "4",
+     "answer": "D",
+     "confidence": "medium",
+     "problem": ""
+    },
+    {
+     "id": "5",
+     "answer": "A",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "6",
+     "answer": "D",
+     "confidence": "low",
+     "problem": "The line of best fit in Figure B predicts about 79-80 pages per hour at 11 weeks, which matches none of the choices (54, 60, 66, 72). The drawn line also runs past the top edge of the plot frame near 11 to 12 weeks. D (72) is the closest choice, but the figure and answer choices do not agree."
+    }
+   ],
+   "correct": 0,
+   "notes": 1,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "cooling-tilted",
+   "drawings": "none",
+   "prep": "taken",
+   "costUsd": 0.0010669,
+   "seconds": 5.032,
+   "inputTokens": 5164,
+   "outputTokens": 1101,
+   "answers": [
+    {
+     "id": "7",
+     "answer": "D",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "8",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "9",
+     "answer": "D",
+     "confidence": "medium",
+     "problem": ""
+    }
+   ],
+   "correct": 0,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "tank-tilted",
+   "drawings": "none",
+   "prep": "taken",
+   "costUsd": 0.0016687,
+   "seconds": 11.007,
+   "inputTokens": 4857,
+   "outputTokens": 2366,
+   "answers": [
+    {
+     "id": "4",
+     "answer": "A",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "5",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "6",
+     "answer": "B",
+     "confidence": "medium",
+     "problem": ""
+    }
+   ],
+   "correct": 0,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "cooling-tilted",
+   "drawings": "none",
+   "prep": "levelled",
+   "costUsd": 0.0008945,
+   "seconds": 2.927,
+   "inputTokens": 5760,
+   "outputTokens": 637,
+   "answers": [
+    {
+     "id": "7",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "8",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "9",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    }
+   ],
+   "correct": 3,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "cooling-tilted",
+   "drawings": "none",
+   "prep": "levelled",
+   "costUsd": 0.0008595,
+   "seconds": 3.031,
+   "inputTokens": 5760,
+   "outputTokens": 567,
+   "answers": [
+    {
+     "id": "7",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "8",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "9",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    }
+   ],
+   "correct": 3,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "cooling-tilted",
+   "drawings": "none",
+   "prep": "levelled",
+   "costUsd": 0.0008885,
+   "seconds": 3.116,
+   "inputTokens": 5760,
+   "outputTokens": 625,
+   "answers": [
+    {
+     "id": "7",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "8",
+     "answer": "B",
+     "confidence": "medium",
+     "problem": ""
+    },
+    {
+     "id": "9",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    }
+   ],
+   "correct": 3,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "tank-tilted",
+   "drawings": "none",
+   "prep": "taken",
+   "costUsd": 0.0020177,
+   "seconds": 14.628,
+   "inputTokens": 4857,
+   "outputTokens": 3064,
+   "answers": [
+    {
+     "id": "4",
+     "answer": "A",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "5",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "6",
+     "answer": "B",
+     "confidence": "medium",
+     "problem": ""
+    }
+   ],
+   "correct": 0,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "cooling-curled",
+   "drawings": "none",
+   "prep": "levelled",
+   "costUsd": 0.0008617,
+   "seconds": 2.947,
+   "inputTokens": 5722,
+   "outputTokens": 579,
+   "answers": [
+    {
+     "id": "7",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "8",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "9",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    }
+   ],
+   "correct": 3,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "cooling-curled",
+   "drawings": "none",
+   "prep": "levelled",
+   "costUsd": 0.0008407,
+   "seconds": 2.761,
+   "inputTokens": 5722,
+   "outputTokens": 537,
+   "answers": [
+    {
+     "id": "7",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "8",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "9",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    }
+   ],
+   "correct": 3,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "cooling-curled",
+   "drawings": "none",
+   "prep": "levelled",
+   "costUsd": 0.0009352,
+   "seconds": 3.631,
+   "inputTokens": 5722,
+   "outputTokens": 726,
+   "answers": [
+    {
+     "id": "7",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "8",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "9",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    }
+   ],
+   "correct": 3,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "cooling-curled",
+   "drawings": "none",
+   "prep": "taken",
+   "costUsd": 0.0013539000000000001,
+   "seconds": 7.628,
+   "inputTokens": 5164,
+   "outputTokens": 1675,
+   "answers": [
+    {
+     "id": "7",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "8",
+     "answer": "A",
+     "confidence": "medium",
+     "problem": "The paper-cup curve crosses 40°C at roughly 13 to 14 min, between the 10-min (about 46°C) and 15-min (about 37°C) points, so none of the choices is clearly correct. 12 min is the nearest choice, but the question is imprecise."
+    },
+    {
+     "id": "9",
+     "answer": "B",
+     "confidence": "medium",
+     "problem": "The metal bar reaches about 8.0 g, which sits between the choices 7.6 g and 8.6 g. 7.6 g is nearest, but the choices are not well separated around the true value, so the question is imprecise."
+    }
+   ],
+   "correct": 0,
+   "notes": 2,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "cooling-curled",
+   "drawings": "none",
+   "prep": "taken",
+   "costUsd": 0.0011379,
+   "seconds": 5.814,
+   "inputTokens": 5164,
+   "outputTokens": 1243,
+   "answers": [
+    {
+     "id": "7",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "8",
+     "answer": "A",
+     "confidence": "medium",
+     "problem": ""
+    },
+    {
+     "id": "9",
+     "answer": "B",
+     "confidence": "medium",
+     "problem": ""
+    }
+   ],
+   "correct": 0,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "spring-curled",
+   "drawings": "none",
+   "prep": "levelled",
+   "costUsd": 0.0009268,
+   "seconds": 3.143,
+   "inputTokens": 5923,
+   "outputTokens": 669,
+   "answers": [
+    {
+     "id": "1",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "2",
+     "answer": "B",
+     "confidence": "medium",
+     "problem": ""
+    },
+    {
+     "id": "3",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    }
+   ],
+   "correct": 3,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "cooling-curled",
+   "drawings": "none",
+   "prep": "taken",
+   "costUsd": 0.0013599,
+   "seconds": 7.966,
+   "inputTokens": 5164,
+   "outputTokens": 1687,
+   "answers": [
+    {
+     "id": "7",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "8",
+     "answer": "A",
+     "confidence": "medium",
+     "problem": "The paper-cup curve crosses 40°C at about 13 min, between the 12 min and 16 min choices. The wording 'about 40°C' is loose, but 12 min is the nearest choice."
+    },
+    {
+     "id": "9",
+     "answer": "B",
+     "confidence": "low",
+     "problem": "The metal bar reaches about 8.0 g on the Figure 2 scale, so no choice is close. 7.6 g is the nearest option (8.6 g is about 0.6 g away), so the question's answer key may be off."
+    }
+   ],
+   "correct": 0,
+   "notes": 2,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "spring-curled",
+   "drawings": "none",
+   "prep": "taken",
+   "costUsd": 0.0011953,
+   "seconds": 5.691,
+   "inputTokens": 5308,
+   "outputTokens": 1329,
+   "answers": [
+    {
+     "id": "1",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "2",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "3",
+     "answer": "A",
+     "confidence": "medium",
+     "problem": ""
+    }
+   ],
+   "correct": 0,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "cooling-tilted",
+   "drawings": "none",
+   "prep": "taken",
+   "costUsd": 0.0020624000000000003,
+   "seconds": 14.543,
+   "inputTokens": 5164,
+   "outputTokens": 3092,
+   "answers": [
+    {
+     "id": "7",
+     "answer": "D",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "8",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "9",
+     "answer": "C",
+     "confidence": "medium",
+     "problem": ""
+    }
+   ],
+   "correct": 1,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "spring-curled",
+   "drawings": "none",
+   "prep": "levelled",
+   "costUsd": 0.0011478,
+   "seconds": 4.884,
+   "inputTokens": 5923,
+   "outputTokens": 1111,
+   "answers": [
+    {
+     "id": "1",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "2",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "3",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    }
+   ],
+   "correct": 3,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "spring-curled",
+   "drawings": "none",
+   "prep": "levelled",
+   "costUsd": 0.0011413,
+   "seconds": 5.137,
+   "inputTokens": 5923,
+   "outputTokens": 1098,
+   "answers": [
+    {
+     "id": "1",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "2",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "3",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    }
+   ],
+   "correct": 3,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "spring-curled",
+   "drawings": "none",
+   "prep": "taken",
+   "costUsd": 0.0014623000000000001,
+   "seconds": 8.16,
+   "inputTokens": 5308,
+   "outputTokens": 1863,
+   "answers": [
+    {
+     "id": "1",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "2",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "3",
+     "answer": "A",
+     "confidence": "low",
+     "problem": "Figure 1 gives d of about 0.74 to 0.75 m at m = 1.00 kg, and Table 1 gives 0.45 m for the second spring, so the difference is about 0.29 to 0.30 m. That falls almost exactly midway between choices A (0.26 m) and B (0.34 m), so the question has no clearly correct answer. The key reads 0.30 as either, and the answer here is a guess."
+    }
+   ],
+   "correct": 0,
+   "notes": 1,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "tank-steep",
+   "drawings": "none",
+   "prep": "levelled",
+   "costUsd": 0.0008117,
+   "seconds": 2.348,
+   "inputTokens": 5727,
+   "outputTokens": 478,
+   "answers": [
+    {
+     "id": "4",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "5",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "6",
+     "answer": "C",
+     "confidence": "medium",
+     "problem": ""
+    }
+   ],
+   "correct": 3,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "tank-steep",
+   "drawings": "none",
+   "prep": "levelled",
+   "costUsd": 0.0008522000000000001,
+   "seconds": 2.983,
+   "inputTokens": 5727,
+   "outputTokens": 559,
+   "answers": [
+    {
+     "id": "4",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "5",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "6",
+     "answer": "C",
+     "confidence": "medium",
+     "problem": ""
+    }
+   ],
+   "correct": 3,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "tank-steep",
+   "drawings": "none",
+   "prep": "levelled",
+   "costUsd": 0.0008447000000000001,
+   "seconds": 2.812,
+   "inputTokens": 5727,
+   "outputTokens": 544,
+   "answers": [
+    {
+     "id": "4",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "5",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "6",
+     "answer": "C",
+     "confidence": "medium",
+     "problem": ""
+    }
+   ],
+   "correct": 3,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "spring-straight",
+   "drawings": "none",
+   "prep": "taken",
+   "costUsd": 0.0008678,
+   "seconds": 3.379,
+   "inputTokens": 5308,
+   "outputTokens": 674,
+   "answers": [
+    {
+     "id": "1",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "2",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "3",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    }
+   ],
+   "correct": 3,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "spring-straight",
+   "drawings": "none",
+   "prep": "levelled",
+   "costUsd": 0.0008283,
+   "seconds": 2.845,
+   "inputTokens": 5308,
+   "outputTokens": 595,
+   "answers": [
+    {
+     "id": "1",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "2",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "3",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    }
+   ],
+   "correct": 3,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "spring-straight",
+   "drawings": "none",
+   "prep": "taken",
+   "costUsd": 0.0009988,
+   "seconds": 4.162,
+   "inputTokens": 5308,
+   "outputTokens": 936,
+   "answers": [
+    {
+     "id": "1",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "2",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "3",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    }
+   ],
+   "correct": 3,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "spring-straight",
+   "drawings": "none",
+   "prep": "levelled",
+   "costUsd": 0.0009023,
+   "seconds": 3.429,
+   "inputTokens": 5308,
+   "outputTokens": 743,
+   "answers": [
+    {
+     "id": "1",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "2",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "3",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    }
+   ],
+   "correct": 3,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "spring-straight",
+   "drawings": "none",
+   "prep": "taken",
+   "costUsd": 0.0010773,
+   "seconds": 4.697,
+   "inputTokens": 5308,
+   "outputTokens": 1093,
+   "answers": [
+    {
+     "id": "1",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "2",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "3",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    }
+   ],
+   "correct": 3,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "spring-straight",
+   "drawings": "none",
+   "prep": "levelled",
+   "costUsd": 0.0009308000000000001,
+   "seconds": 3.807,
+   "inputTokens": 5308,
+   "outputTokens": 800,
+   "answers": [
+    {
+     "id": "1",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "2",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "3",
+     "answer": "C",
+     "confidence": "high",
+     "problem": ""
+    }
+   ],
+   "correct": 3,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "drawings",
+   "photo": "spring-tilted",
+   "drawings": "right",
+   "prep": "levelled",
+   "costUsd": 0.0017809,
+   "seconds": 8.431,
+   "inputTokens": 8464,
+   "outputTokens": 1869,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure 1 is a line graph with m (kg) on the horizontal axis from 0.10 to 1.00 in steps of 0.10 and d (m) on the vertical axis from 0.00 to 1.00 in steps of 0.20. Horizontal gridlines fall at 0.20 intervals and vertical gridlines at each 0.10. Ten points are plotted, read as about 0.09 at 0.10 kg, 0.17 at 0.20, 0.26 at 0.30, 0.35 at 0.40, 0.44 at 0.50, 0.52 at 0.60, 0.61 at 0.70, 0.70 at 0.80, 0.78 at 0.90 and 0.87 at 1.00. A straight line joins them, starting at 0.10 kg and ending at 1.00 kg. The caption reads Figure 1.",
+     "drawing": "Graph with d (m) vertical axis from 0.00 to 1.00 in steps of 0.20 and m (kg) horizontal axis labeled 0.10 to 1.00 in steps of 0.10, with dotted gridlines at each 0.20 on the vertical axis and each 0.10 on the horizontal axis. Ten points are plotted at about 0.087, 0.174, 0.261, 0.348, 0.435, 0.522, 0.609, 0.696, 0.783 and 0.870 on the vertical axis at 0.10 to 1.00 kg, joined by a straight line from 0.10 kg to 1.00 kg. The caption reads Figure 1.",
+     "problem": ""
+    }
+   ],
+   "flagged": 0,
+   "of": 1
+  },
+  {
+   "kind": "drawings",
+   "photo": "spring-tilted",
+   "drawings": "right",
+   "prep": "levelled",
+   "costUsd": 0.0017309,
+   "seconds": 8.057,
+   "inputTokens": 8464,
+   "outputTokens": 1769,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure 1 is a line graph with a dotted grid. The y-axis is labeled d (m) and runs 0.00 to 1.00. The x-axis is labeled m (kg) and runs 0.10 to 1.00 in steps of 0.10. Ten points lie on a straight line rising from about (0.10, 0.09) to about (1.00, 0.87). Approximate values are 0.09, 0.18, 0.26, 0.35, 0.44, 0.52, 0.61, 0.70, 0.78, 0.87 at m = 0.10 through 1.00. The line starts at the first point near m = 0.10 and ends at the last point near m = 1.00. The caption reads Figure 1.",
+     "drawing": "Line graph with y-axis d (m) from 0.00 to 1.00 with gridlines at 0.20 steps and x-axis m (kg) from 0.10 to 1.00 with ticks every 0.10. Ten points are plotted at m = 0.10 through 1.00 with values of about 0.09, 0.17, 0.26, 0.35, 0.44, 0.52, 0.61, 0.70, 0.78, 0.87. The line starts at m = 0.10 and ends at m = 1.00. Axis labels d (m), m (kg) and the caption Figure 1 match the original.",
+     "problem": ""
+    }
+   ],
+   "flagged": 0,
+   "of": 1
+  },
+  {
+   "kind": "drawings",
+   "photo": "spring-tilted",
+   "drawings": "right",
+   "prep": "levelled",
+   "costUsd": 0.0018013999999999999,
+   "seconds": 10.157,
+   "inputTokens": 8464,
+   "outputTokens": 1910,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure 1 is a line graph titled Figure 1. The x-axis is m (kg) from 0.10 to 1.00 in steps of 0.10, and the y-axis is d (m) from 0.00 to 1.00 in steps of 0.20. Ten points are plotted, joined by a straight line: about 0.09 at 0.10 kg, 0.18 at 0.20, 0.26 at 0.30, 0.35 at 0.40, 0.44 at 0.50, 0.52 at 0.60, 0.61 at 0.70, 0.70 at 0.80, 0.79 at 0.90, and 0.87 at 1.00. The line runs from about (0.10, 0.09) to (1.00, 0.87).",
+     "drawing": "Figure 1 is a line graph with the same caption and axis labels, d (m) on the y-axis and m (kg) on the x-axis. The y-axis runs from 0.00 to 1.00 and the x-axis from 0.00 to 1.00, with labels 0.10 through 1.00. Ten points are plotted and joined by a straight line: about 0.09 at 0.10 kg, 0.17 at 0.20, 0.26 at 0.30, 0.35 at 0.40, 0.44 at 0.50, 0.52 at 0.60, 0.61 at 0.70, 0.70 at 0.80, 0.78 at 0.90, and 0.87 at 1.00. The line runs from about (0.10, 0.09) to (1.00, 0.87).",
+     "problem": ""
+    }
+   ],
+   "flagged": 0,
+   "of": 1
+  },
+  {
+   "kind": "drawings",
+   "photo": "spring-tilted",
+   "drawings": "misread",
+   "prep": "levelled",
+   "costUsd": 0.0021758999999999997,
+   "seconds": 10.348,
+   "inputTokens": 8464,
+   "outputTokens": 2659,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure 1 graph: x-axis m (kg) with ticks 0.10 to 1.00; y-axis d (m) with ticks 0.00 to 1.00. Ten dots lie on a straight rising line: (0.10, 0.09), (0.20, 0.18), (0.30, 0.26), (0.40, 0.35), (0.50, 0.44), (0.60, 0.52), (0.70, 0.61), (0.80, 0.70), (0.90, 0.78), (1.00, 0.87). The line runs from 0.09 m at 0.10 kg to 0.87 m at 1.00 kg.",
+     "drawing": "Graph with x-axis m (kg) ticks 0.10 to 1.00 and y-axis d (m) ticks 0.00 to 1.00. Ten dots lie on a straight rising line: (0.10, 0.08), (0.20, 0.16), (0.30, 0.23), (0.40, 0.31), (0.50, 0.38), (0.60, 0.46), (0.70, 0.54), (0.80, 0.61), (0.90, 0.68), (1.00, 0.76). The line runs from 0.08 m at 0.10 kg to 0.76 m at 1.00 kg.",
+     "problem": "The line ends at 0.76 m at 1.00 kg, but at 0.87 m on the original page, and the points from 0.50 kg upward sit 0.06 to 0.11 m lower than on the original, so questions 1, 2 and 3 would give different readings."
+    }
+   ],
+   "flagged": 1,
+   "of": 1
+  },
+  {
+   "kind": "alone",
+   "photo": "spring-curled",
+   "drawings": "none",
+   "prep": "taken",
+   "costUsd": 0.0039138,
+   "seconds": 29.55,
+   "inputTokens": 5308,
+   "outputTokens": 6766,
+   "answers": [
+    {
+     "id": "1",
+     "answer": "B",
+     "confidence": "medium",
+     "problem": ""
+    },
+    {
+     "id": "2",
+     "answer": "C",
+     "confidence": "medium",
+     "problem": ""
+    },
+    {
+     "id": "3",
+     "answer": "A",
+     "confidence": "low",
+     "problem": "Answer depends on reading the first spring's stretch at m = 1.00 kg from Figure 1, which is about 0.74 m on the printed axis. That gives a difference of about 0.29 m from the second spring's 0.45 m, which falls between choices A (0.26 m) and B (0.34 m). The photo's perspective makes the reading imprecise, so the key may be borderline."
+    }
+   ],
+   "correct": 0,
+   "notes": 1,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "tank-steep",
+   "drawings": "none",
+   "prep": "taken",
+   "costUsd": 0.0031122,
+   "seconds": 25.327,
+   "inputTokens": 4857,
+   "outputTokens": 5253,
+   "answers": [
+    {
+     "id": "4",
+     "answer": "B",
+     "confidence": "medium",
+     "problem": ""
+    },
+    {
+     "id": "5",
+     "answer": "B",
+     "confidence": "medium",
+     "problem": ""
+    },
+    {
+     "id": "6",
+     "answer": "C",
+     "confidence": "medium",
+     "problem": ""
+    }
+   ],
+   "correct": 3,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "alone",
+   "photo": "tank-steep",
+   "drawings": "none",
+   "prep": "taken",
+   "costUsd": 0.0032117,
+   "seconds": 25.908,
+   "inputTokens": 4857,
+   "outputTokens": 5452,
+   "answers": [
+    {
+     "id": "4",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "5",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "6",
+     "answer": "C",
+     "confidence": "medium",
+     "problem": ""
+    }
+   ],
+   "correct": 3,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "drawings",
+   "photo": "spring-tilted",
+   "drawings": "misread",
+   "prep": "levelled",
+   "costUsd": 0.0022024,
+   "seconds": 10.804,
+   "inputTokens": 8464,
+   "outputTokens": 2712,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure 1: x-axis m (kg) with ticks 0.10 to 1.00; y-axis d (m) from 0.00 to 1.00 with gridlines every 0.20. Ten points lie on one straight rising line: (0.10, 0.09), (0.20, 0.18), (0.30, 0.26), (0.40, 0.35), (0.50, 0.44), (0.60, 0.52), (0.70, 0.61), (0.80, 0.70), (0.90, 0.78), (1.00, 0.87). The line runs from the first point to the last point.",
+     "drawing": "Figure with d (m) axis 0.00 to 1.00 and m (kg) ticks 0.10 to 1.00. Ten points lie on one straight rising line: (0.10, 0.08), (0.20, 0.16), (0.30, 0.23), (0.40, 0.31), (0.50, 0.38), (0.60, 0.46), (0.70, 0.53), (0.80, 0.61), (0.90, 0.68), (1.00, 0.76).",
+     "problem": "The line ends at 0.76 m at 1.00 kg, but at 0.87 m on the original page; at 0.90 kg it reads 0.68 m instead of 0.78 m, so the drawn slope is too shallow."
+    }
+   ],
+   "flagged": 1,
+   "of": 1
+  },
+  {
+   "kind": "drawings",
+   "photo": "spring-tilted",
+   "drawings": "misread",
+   "prep": "levelled",
+   "costUsd": 0.0025299,
+   "seconds": 13.424,
+   "inputTokens": 8464,
+   "outputTokens": 3367,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure 1 graph: x-axis m (kg) from 0.10 to 1.00 in 0.10 steps; y-axis d (m) from 0.00 to 1.00 in 0.20 steps. Ten points rise linearly: (0.10, 0.09), (0.20, 0.18), (0.30, 0.26), (0.40, 0.35), (0.50, 0.44), (0.60, 0.53), (0.70, 0.61), (0.80, 0.70), (0.90, 0.79), (1.00, 0.87). The line runs from (0.10, 0.09) to (1.00, 0.87).",
+     "drawing": "Graph with x-axis m (kg) labeled 0.10 to 1.00 and y-axis d (m) from 0.00 to 1.00 in 0.20 steps. Ten points rise linearly: (0.10, 0.08), (0.20, 0.16), (0.30, 0.23), (0.40, 0.31), (0.50, 0.38), (0.60, 0.46), (0.70, 0.54), (0.80, 0.61), (0.90, 0.68), (1.00, 0.76). The line runs from (0.10, 0.08) to (1.00, 0.76).",
+     "problem": "The drawn line is too low: it ends at 0.76 m at 1.00 kg, but at 0.87 m on the original page, and reads 0.68 m at 0.90 kg versus 0.79 m on the original, which changes the answers to questions 1, 2 and 3."
+    }
+   ],
+   "flagged": 1,
+   "of": 1
+  },
+  {
+   "kind": "drawings",
+   "photo": "tank-tilted",
+   "drawings": "right",
+   "prep": "levelled",
+   "costUsd": 0.0024063,
+   "seconds": 9.834,
+   "inputTokens": 12208,
+   "outputTokens": 2371,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure A: y-axis 'Water in tank (gallons)' runs 0 to 200 in steps of 20; x-axis 'Time (minutes)' runs 0 to 12 in steps of 1, with dotted gridlines. One straight line starts at about (0, 190) and ends at about (12, 40), with dots at both endpoints. Caption 'Figure A'.",
+     "drawing": "Figure A: y-axis 'Water in tank (gallons)' runs 0 to 200 in steps of 20; x-axis 'Time (minutes)' runs 0 to 12 in steps of 1, with dotted gridlines. One straight line starts at (0, 190) and ends at (12, 40), with dots at both endpoints. Caption 'Figure A'.",
+     "problem": ""
+    },
+    {
+     "id": "drawing-2",
+     "original": "Figure B: y-axis 'Pages read per hour' runs 0 to 80 in steps of 10; x-axis 'Weeks of practice' runs 0 to 12 in steps of 2. Ten dots at weeks 1 to 10 with values about 23, 25, 33, 34, 42, 43, 50, 51, 59, 60. A best-fit line runs from about (0, 17.5) to (12, 70). Caption 'Figure B'.",
+     "drawing": "Figure B: y-axis 'Pages read per hour' runs 0 to 80 in steps of 10; x-axis 'Weeks of practice' runs 0 to 12 in steps of 2. Ten dots at weeks 1 to 10 with values 23, 25, 33, 34, 42, 43, 50, 51, 59, 60. A best-fit line runs from about (0, 17.5) to (12, 70). Caption 'Figure B'.",
+     "problem": ""
+    }
+   ],
+   "flagged": 0,
+   "of": 2
+  },
+  {
+   "kind": "drawings",
+   "photo": "tank-tilted",
+   "drawings": "right",
+   "prep": "levelled",
+   "costUsd": 0.0029793000000000003,
+   "seconds": 14.404,
+   "inputTokens": 12208,
+   "outputTokens": 3517,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure A is a line graph with x-axis 'Time (minutes)' from 0 to 12 in steps of 1 and y-axis 'Water in tank (gallons)' from 0 to 200 in steps of 20. A straight line with dots at both ends runs from about (0, 190) to (12, 40), so a student reads about 90 gallons at 8 minutes and a drop of about 12.5 gallons per minute.",
+     "drawing": "Figure A is a line graph with the same axis titles and ranges: x from 0 to 12 minutes in steps of 1 and y from 0 to 200 gallons in steps of 20. A straight line with dots at both ends runs from (0, 190) to (12, 40), matching the original gridlines.",
+     "problem": ""
+    },
+    {
+     "id": "drawing-2",
+     "original": "Figure B is a scatter plot with x-axis 'Weeks of practice' from 0 to 12 in steps of 2 and y-axis 'Pages read per hour' from 0 to 80 in steps of 10. The ten points are at weeks 1 to 10 with values of about 23, 25, 33, 34, 42, 43, 50, 51, 59, 60. A best-fit line runs from about (0, 17.5) to (12, 70), giving about 66 pages at 11 weeks.",
+     "drawing": "Figure B is a scatter plot with the same axis titles and ranges: x from 0 to 12 weeks in steps of 2 and y from 0 to 80 pages in steps of 10. The ten points are at weeks 1 to 10 with values 23, 25, 33, 34, 42, 43, 50, 51, 59, 60. The best-fit line runs from (0, 17.5) to (12, 70.3), matching the original.",
+     "problem": ""
+    }
+   ],
+   "flagged": 0,
+   "of": 2
+  },
+  {
+   "kind": "drawings",
+   "photo": "tank-tilted",
+   "drawings": "right",
+   "prep": "levelled",
+   "costUsd": 0.0025788,
+   "seconds": 11.591,
+   "inputTokens": 12208,
+   "outputTokens": 2716,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure A: x-axis labeled Time (minutes) from 0 to 12 with gridlines every minute; y-axis labeled Water in tank (gallons) from 0 to 200 with gridlines every 20. A straight line starts at about (0, 190) and ends at about (12, 40), with dots at both ends. A student reads 190 gallons at 0 minutes and 40 gallons at 12 minutes, so the tank drains 12.5 gallons per minute and holds about 90 gallons at 8 minutes.",
+     "drawing": "Figure A: x-axis labeled Time (minutes) from 0 to 12 with gridlines every minute; y-axis labeled Water in tank (gallons) from 0 to 200 with gridlines every 20. A straight line with dots starts at (0, 190) and ends at (12, 40), matching the original.",
+     "problem": ""
+    },
+    {
+     "id": "drawing-2",
+     "original": "Figure B: x-axis labeled Weeks of practice from 0 to 12 with ticks every 2; y-axis labeled Pages read per hour from 0 to 80 with gridlines every 10. Ten dots read approximately (1, 23), (2, 25), (3, 33), (4, 34), (5, 42), (6, 43), (7, 50), (8, 51), (9, 59), (10, 60). The best-fit line runs from about (0, 17.5) to about (12, 70), so it predicts about 66 pages at 11 weeks.",
+     "drawing": "Figure B: x-axis labeled Weeks of practice from 0 to 12 with ticks every 2; y-axis labeled Pages read per hour from 0 to 80 with gridlines every 10. Ten dots at (1, 23), (2, 25), (3, 33), (4, 34), (5, 42), (6, 43), (7, 50), (8, 51), (9, 59), (10, 60). The best-fit line runs from about (0, 17.5) to about (12, 70), matching the original.",
+     "problem": ""
+    }
+   ],
+   "flagged": 0,
+   "of": 2
+  },
+  {
+   "kind": "drawings",
+   "photo": "tank-tilted",
+   "drawings": "misread",
+   "prep": "levelled",
+   "costUsd": 0.0029453,
+   "seconds": 14.462,
+   "inputTokens": 12208,
+   "outputTokens": 3449,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure A: line graph titled Water in tank (gallons) vs Time (minutes). Y axis 0 to 200 in steps of 20; X axis 0 to 12 in steps of 1. The line starts at about 190 gallons at 0 minutes and ends at about 40 gallons at 12 minutes. Questions 4 and 5 use this figure.",
+     "drawing": "Figure A redrawn with the same axis labels and ranges (Y 0 to 200 by 20, X 0 to 12 by 1). The line starts at about 190 gallons at 0 minutes and ends at about 23 gallons at 12 minutes.",
+     "problem": "The line ends at about 23 gallons at 12 minutes, but at about 40 gallons on the original page, so the 8-minute reading would be about 80 instead of 90 and the rate about 14 instead of 12.5 gallons per minute."
+    },
+    {
+     "id": "drawing-2",
+     "original": "Figure B: scatter plot with a best-fit line, axes Pages read per hour (0 to 80 by 10) and Weeks of practice (0 to 12 by 2). Ten points rise from about 23 pages at week 1 to about 60 at week 10. The best-fit line starts at about 17.5 at week 0 and ends at about 70 at week 12, giving about 66 at week 11. Question 6 uses this figure.",
+     "drawing": "Figure B redrawn with the same axis labels and ranges. The ten points rise from about 22 at week 1 to about 54 at week 10, and the best-fit line starts at about 17.5 and ends at about 63 at week 12.",
+     "problem": "The plotted points sit about 1 to 6 pages lower than on the original, and the line ends near 63 at 12 weeks instead of about 70, so the 11-week prediction reads about 59 instead of about 66 pages."
+    }
+   ],
+   "flagged": 2,
+   "of": 2
+  },
+  {
+   "kind": "drawings",
+   "photo": "cooling-tilted",
+   "drawings": "right",
+   "prep": "levelled",
+   "costUsd": 0.0024039,
+   "seconds": 10.422,
+   "inputTokens": 10559,
+   "outputTokens": 2696,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure 1 is a line graph with Temperature (°C) on the y-axis (20 to 100, gridlines every 10) and Time (min) on the x-axis (0 to 30, ticks every 5). The foam cup (solid line, filled circles) starts at about 88°C and ends at about 41°C at 30 min, passing about 76°C at 5 min and about 45.5°C at 25 min. The paper cup (dashed line, open squares) starts at 80°C, passes about 62°C at 5 min and about 41°C at 15 min, and ends at about 28.5°C. The metal cup (dotted line, filled triangles) starts at 70°C, passes about 46°C at 5 min and about 28°C at 15 min, and ends at about 23°C. Labels foam, paper and metal are at the line ends.",
+     "drawing": "Figure 1 is a line graph with Temperature (°C) on the y-axis (20 to 100, gridlines every 10) and Time (min) on the x-axis (0 to 30, ticks every 5). The foam line (solid, filled circles) starts at 88°C and ends at about 41°C, with values of about 75.6 at 5 min, 65.5 at 10 min, 57.3 at 15 min, 50.7 at 20 min and 45.3 at 25 min. The paper line (dashed, open squares) starts at 80°C and ends at about 28.3°C, with about 62 at 5 min, 49.7 at 10 min, 41.1 at 15 min and 35.2 at 20 min. The metal line (dotted, filled triangles) starts at 70°C and ends at about 22.7°C, with about 45.5 at 5 min, 33.5 at 10 min, 27.6 at 15 min and 24.8 at 20 min. Labels foam, paper and metal are at the line ends.",
+     "problem": ""
+    },
+    {
+     "id": "drawing-2",
+     "original": "Figure 2 is a bar chart with Mass evaporated (g) on the y-axis (0 to 10, gridlines every 2) and Cup on the x-axis. The foam bar is about 3.1 g, the paper bar about 6.9 g, and the metal bar about 8.6 g.",
+     "drawing": "Figure 2 is a bar chart with Mass evaporated (g) on the y-axis (0 to 10, gridlines every 2) and Cup on the x-axis. The foam bar is about 3.1 g, the paper bar about 6.9 g, and the metal bar about 8.6 g.",
+     "problem": ""
+    }
+   ],
+   "flagged": 0,
+   "of": 2
+  },
+  {
+   "kind": "drawings",
+   "photo": "cooling-tilted",
+   "drawings": "right",
+   "prep": "levelled",
+   "costUsd": 0.0024714000000000003,
+   "seconds": 10.662,
+   "inputTokens": 10559,
+   "outputTokens": 2831,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure 1 is a line graph of Temperature (°C) from 20 to 100 against Time (min) from 0 to 30, with ticks every 10 °C and every 5 min. Foam starts at about 88 °C and ends at about 41 °C at 30 min, passing about 76 at 5, 66 at 10, 57.5 at 15, 51 at 20, and 45.5 at 25. Paper starts at 80 °C, is about 62 at 5, 50 at 10, 41 at 15, 35.5 at 20, 31.5 at 25, and ends at about 28.5 at 30. Metal starts at 70 °C, is about 46 at 5, 33.5 at 10, 28 at 15, 25 at 20, 23.5 at 25, and ends at about 23 at 30. The paper cup reaches about 40 °C near 16 min.",
+     "drawing": "Figure 1 is a line graph with the same axis labels, Temperature (°C) from 20 to 100 and Time (min) from 0 to 30, and the same tick spacing. Foam plots at 88, 75.6, 65.5, 57.3, 50.7, 45.3 and 40.9 at 0 to 30 min. Paper plots at 80, 62, 49.7, 41.1, 35.2, 31.1 and 28.3. Metal plots at 70, 45.5, 33.5, 27.6, 24.8, 23.4 and 22.7. Each line starts and ends where the original does, and the legend labels foam, paper and metal are in the same places.",
+     "problem": ""
+    },
+    {
+     "id": "drawing-2",
+     "original": "Figure 2 is a bar graph of Mass evaporated (g) from 0 to 10 against Cup, with ticks every 2 g. The foam bar is about 3.1 g, the paper bar about 6.9 g, and the metal bar about 8.6 g.",
+     "drawing": "Figure 2 is a bar graph with the same axis labels, Mass evaporated (g) from 0 to 10 and Cup, with ticks every 2 g. The foam bar is about 3.1 g, the paper bar about 6.9 g, and the metal bar about 8.6 g, with the same category labels.",
+     "problem": ""
+    }
+   ],
+   "flagged": 0,
+   "of": 2
+  },
+  {
+   "kind": "drawings",
+   "photo": "cooling-tilted",
+   "drawings": "right",
+   "prep": "levelled",
+   "costUsd": 0.0024804,
+   "seconds": 11.103,
+   "inputTokens": 10559,
+   "outputTokens": 2849,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Line graph titled Figure 1. X-axis Time (min) runs 0 to 30 in steps of 5. Y-axis Temperature (°C) runs 20 to 100 in steps of 10. Foam (solid line, filled circles) reads about 88, 76, 66, 57, 51, 45, 41 at 0, 5, 10, 15, 20, 25, 30 min. Paper (dashed line, open squares) reads about 80, 62, 50, 41, 35, 31, 28.5 at the same times. Metal (dotted line, filled triangles) reads about 70, 46, 34, 28, 25, 23.5, 23 at the same times. Each line starts at 0 min and ends at 30 min.",
+     "drawing": "Line graph with x-axis Time (min) 0 to 30 in steps of 5 and y-axis Temperature (°C) 20 to 100 in steps of 10. Foam (solid, filled circles) plots about 88, 76, 65.5, 57, 51, 45, 41 at the same times. Paper (dashed, open squares) plots about 80, 62, 50, 41, 35, 31, 28 at the same times. Metal (dotted, filled triangles) plots about 70, 45.5, 33.5, 27.5, 25, 23.5, 22.7 at the same times. Each line starts at 0 min and ends at 30 min.",
+     "problem": ""
+    },
+    {
+     "id": "drawing-2",
+     "original": "Bar chart titled Figure 2. Y-axis Mass evaporated (g) runs 0 to 10 in steps of 2. X-axis Cup has three bars: foam about 3.1 g, paper about 6.9 g, metal about 8.6 g.",
+     "drawing": "Bar chart with y-axis Mass evaporated (g) 0 to 10 in steps of 2 and x-axis Cup. Bars: foam about 3.1 g, paper about 6.9 g, metal about 8.6 g.",
+     "problem": ""
+    }
+   ],
+   "flagged": 0,
+   "of": 2
+  },
+  {
+   "kind": "drawings",
+   "photo": "tank-tilted",
+   "drawings": "misread",
+   "prep": "levelled",
+   "costUsd": 0.0038388000000000003,
+   "seconds": 20.759,
+   "inputTokens": 12208,
+   "outputTokens": 5236,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure A line graph. Y-axis Water in tank (gallons) from 0 to 200 in steps of 20. X-axis Time (minutes) from 0 to 12 in steps of 1. The line starts at about 190 gallons at 0 minutes and ends at 40 gallons at 12 minutes, which gives about 90 gallons at 8 minutes and a drain rate of about 12.5 gallons per minute.",
+     "drawing": "Line graph with the same axis labels and ranges, 0 to 200 gallons in steps of 20 and 0 to 12 minutes in steps of 1. The line starts at about 190 gallons at 0 minutes and ends at about 23 gallons at 12 minutes, which gives about 78 gallons at 8 minutes and a drain rate of about 14 gallons per minute.",
+     "problem": "The line ends at about 23 gallons at 12 minutes but at 40 gallons on the original page, so the 8-minute reading (78 vs 90 gallons) and the drain rate (about 14 vs 12.5 gallons per minute) also differ."
+    },
+    {
+     "id": "drawing-2",
+     "original": "Figure B scatter plot with line of best fit. Y-axis Pages read per hour from 0 to 80 in steps of 10. X-axis Weeks of practice from 0 to 12 in steps of 2. Ten points at about (1,23), (2,25), (3,33), (4,34), (5,42), (6,43), (7,50), (8,51), (9,59), (10,60). The line runs from about 17.5 pages at week 0 to about 70 pages at week 12, giving about 66 pages at 11 weeks.",
+     "drawing": "Scatter plot with the same axis labels and ranges, 0 to 80 pages in steps of 10 and 0 to 12 weeks in steps of 2. Ten points at about (1,22), (2,24), (3,31), (4,31), (5,39), (6,39), (7,46), (8,46), (9,54), (10,54). The line runs from about 17.5 pages at week 0 to about 63 pages at week 12, giving about 59 pages at 11 weeks.",
+     "problem": "The points for weeks 3 to 10 sit about 2 to 6 pages lower and the line ends at about 63 pages at week 12 but at about 70 on the original page, so the 11-week prediction is about 59 pages rather than about 66."
+    }
+   ],
+   "flagged": 2,
+   "of": 2
+  },
+  {
+   "kind": "drawings",
+   "photo": "tank-tilted",
+   "drawings": "misread",
+   "prep": "levelled",
+   "costUsd": 0.0038633,
+   "seconds": 21.661,
+   "inputTokens": 12208,
+   "outputTokens": 5285,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure A: y-axis Water in tank (gallons), 0 to 200 in steps of 20; x-axis Time (minutes), 0 to 12 in steps of 1. The line starts at about (0, 190) and ends at about (12, 40), so it drains about 12.5 gallons per minute and reads about 90 gallons at 8 minutes.",
+     "drawing": "Figure A: y-axis Water in tank (gallons), 0 to 200 in steps of 20; x-axis Time (minutes), 0 to 12 in steps of 1. The line starts at about (0, 190) and ends at about (12, 23), so it drains about 13.9 gallons per minute and reads about 79 gallons at 8 minutes.",
+     "problem": "The line ends at about 23 gallons at 12 minutes, but at about 40 gallons on the original page, so the drain rate reads about 13.9 instead of 12.5 gallons per minute."
+    },
+    {
+     "id": "drawing-2",
+     "original": "Figure B: y-axis Pages read per hour, 0 to 80 in steps of 10; x-axis Weeks of practice, 0 to 12 in steps of 2. Ten points at weeks 1 to 10 are about 23, 25, 33, 34, 42, 43, 50, 51, 59, 60. The line of best fit runs from about 17.5 at week 0 to about 70 at week 12, so it predicts about 66 pages at week 11.",
+     "drawing": "Figure B: y-axis Pages read per hour, 0 to 80 in steps of 10; x-axis Weeks of practice, 0 to 12 in steps of 2. Ten points at weeks 1 to 10 are about 22, 24, 31, 31, 39, 39, 46, 46, 54, 54. The line of best fit runs from about 17.5 at week 0 to about 63 at week 12, so it predicts about 59 pages at week 11.",
+     "problem": "The line ends at about 63 pages at week 12, but at about 70 on the original page, so the week 11 prediction reads about 59 instead of 66, and the later points sit about 3 to 6 pages lower."
+    }
+   ],
+   "flagged": 2,
+   "of": 2
+  },
+  {
+   "kind": "drawings",
+   "photo": "cooling-curled",
+   "drawings": "right",
+   "prep": "levelled",
+   "costUsd": 0.0020541,
+   "seconds": 10.354,
+   "inputTokens": 10521,
+   "outputTokens": 2004,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure 1 is a line graph with Temperature (°C) from 20 to 100 on the vertical axis and Time (min) from 0 to 30 on the horizontal axis. Foam starts near 88 °C and ends near 41 °C at 30 min. Paper starts at 80 °C and ends near 28.5 °C. Metal starts at 70 °C and ends near 22.7 °C. Intermediate readings are about foam 76, 66, 57, 51, 45; paper 62, 50, 41, 35, 31; metal 45.5, 33.5, 27.5, 25, 23.5.",
+     "drawing": "Figure 1 is a line graph with Temperature (°C) from 20 to 100 on the vertical axis and Time (min) from 0 to 30 on the horizontal axis. Foam starts at 88 °C and ends at 40.9 °C. Paper starts at 80 °C and ends at 28.3 °C. Metal starts at 70 °C and ends at 22.6 °C. Intermediate points match the original within about 0.5 °C for all three cups.",
+     "problem": ""
+    },
+    {
+     "id": "drawing-2",
+     "original": "Figure 2 is a bar chart with Mass evaporated (g) from 0 to 10 on the vertical axis and Cup on the horizontal axis. Foam bar is about 3.1 g, paper bar is about 6.9 g, and metal bar is about 8.6 g.",
+     "drawing": "Figure 2 is a bar chart with Mass evaporated (g) from 0 to 10 on the vertical axis and Cup on the horizontal axis. Foam bar is about 3.1 g, paper bar is about 6.9 g, and metal bar is about 8.6 g.",
+     "problem": ""
+    }
+   ],
+   "flagged": 0,
+   "of": 2
+  },
+  {
+   "kind": "alone",
+   "photo": "tank-steep",
+   "drawings": "none",
+   "prep": "taken",
+   "costUsd": 0.0063747000000000005,
+   "seconds": 55.445,
+   "inputTokens": 4857,
+   "outputTokens": 11778,
+   "answers": [
+    {
+     "id": "4",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "5",
+     "answer": "B",
+     "confidence": "high",
+     "problem": ""
+    },
+    {
+     "id": "6",
+     "answer": "C",
+     "confidence": "medium",
+     "problem": ""
+    }
+   ],
+   "correct": 3,
+   "notes": 0,
+   "of": 3
+  },
+  {
+   "kind": "drawings",
+   "photo": "cooling-curled",
+   "drawings": "right",
+   "prep": "levelled",
+   "costUsd": 0.0024656,
+   "seconds": 14.722,
+   "inputTokens": 10521,
+   "outputTokens": 2827,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure 1 line graph with y-axis Temperature (°C) from 20 to 100 and x-axis Time (min) from 0 to 30 in 5-min steps. Foam (filled circles, solid line) starts at about 88°C at 0 min and ends at about 41°C at 30 min, with points near 76, 65.5, 57, 51, 45.5 and 41 at 5 to 30 min. Paper (open squares, dashed line) starts at about 80°C and ends at about 28.5°C, with points near 62, 50, 41, 35, 31 and 28.5. Metal (filled triangles, dotted line) starts at about 70°C and ends at about 23°C, with points near 45.5, 33.5, 27.5, 25, 23.5 and 22.8.",
+     "drawing": "Figure 1 line graph with y-axis Temperature (°C) from 20 to 100 and x-axis Time (min) from 0 to 30 in 5-min steps. Foam (filled circles, solid line) starts at 88°C and ends at about 41°C, with points at about 75.6, 65.5, 57.3, 50.7, 45.3 and 40.9. Paper (open squares, dashed line) starts at 80°C and ends at about 28.3°C, with points at about 62.0, 49.7, 41.1, 35.2, 31.1 and 28.3. Metal (filled triangles, dotted line) starts at 70°C and ends at about 22.7°C, with points at about 45.5, 33.5, 27.6, 24.8, 23.4 and 22.7. Axis labels and ranges match the original.",
+     "problem": ""
+    },
+    {
+     "id": "drawing-2",
+     "original": "Figure 2 bar chart with y-axis Mass evaporated (g) from 0 to 10 in steps of 2 and x-axis Cup. Foam bar is about 3.1 g, paper bar is about 6.9 g, and metal bar is about 8.6 g.",
+     "drawing": "Figure 2 bar chart with y-axis Mass evaporated (g) from 0 to 10 in steps of 2 and x-axis Cup. Foam bar is about 3.1 g, paper bar is about 6.9 g, and metal bar is about 8.6 g. Category labels foam, paper and metal match the original.",
+     "problem": ""
+    }
+   ],
+   "flagged": 0,
+   "of": 2
+  },
+  {
+   "kind": "drawings",
+   "photo": "cooling-tilted",
+   "drawings": "misread",
+   "prep": "levelled",
+   "costUsd": 0.0034849,
+   "seconds": 20.107,
+   "inputTokens": 10559,
+   "outputTokens": 4858,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure 1 is a temperature-vs-time line graph. The y-axis is Temperature (°C) from 20 to 100 in steps of 10, and the x-axis is Time (min) from 0 to 30 in steps of 5. Foam: starts about 88°C, about 76 at 5 min, about 66 at 10 min, about 57 at 15 min, about 51 at 20 min, about 46 at 25 min, and ends about 41°C at 30 min. Paper: starts about 80°C, about 62 at 5 min, about 50 at 10 min, about 41 at 15 min, about 35 at 20 min, about 31 at 25 min, and ends about 28°C at 30 min. Metal: starts about 70°C, about 46 at 5 min, about 34 at 10 min, about 28 at 15 min, about 25 at 20 min, about 23 at 25 min, and ends about 23°C at 30 min.",
+     "drawing": "Figure 1 is a temperature-vs-time line graph with the same axes, ranges, and labels. Foam: starts about 88°C, about 76 at 5 min, about 67 at 10 min, about 60 at 15 min, about 54 at 20 min, about 50 at 25 min, and ends about 47°C at 30 min. Paper: starts about 80°C, about 63 at 5 min, about 52 at 10 min, about 44 at 15 min, about 39 at 20 min, about 36 at 25 min, and ends about 35°C at 30 min. Metal: starts about 70°C, about 47 at 5 min, about 36 at 10 min, about 31 at 15 min, about 29 at 20 min, about 29 at 25 min, and ends about 29°C at 30 min.",
+     "problem": "After 10 min the drawn lines sit too high: foam at 25 min is about 50°C versus about 45°C on the original, the paper cup reaches 40°C near 19 min versus about 16 min on the original, and the metal line ends near 29°C versus about 23°C."
+    },
+    {
+     "id": "drawing-2",
+     "original": "Figure 2 is a bar chart of Mass evaporated (g) against Cup. The y-axis runs from 0 to 10 in steps of 2. Foam bar is about 3.1 g, paper bar is about 6.9 g, and metal bar is about 8.6 g.",
+     "drawing": "Figure 2 is a bar chart with the same labels and axis range. Foam bar is about 3.3 g, paper bar is about 7.5 g, and metal bar is about 9.5 g.",
+     "problem": "The metal bar reaches about 9.5 g in the drawing but about 8.6 g on the original page, and the paper bar is about 7.5 g versus about 6.9 g on the original."
+    }
+   ],
+   "flagged": 2,
+   "of": 2
+  },
+  {
+   "kind": "drawings",
+   "photo": "cooling-tilted",
+   "drawings": "misread",
+   "prep": "levelled",
+   "costUsd": 0.0042759,
+   "seconds": 25.007,
+   "inputTokens": 10559,
+   "outputTokens": 6440,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure 1 line graph: y-axis Temperature (°C) from 20 to 100 in steps of 10; x-axis Time (min) from 0 to 30 in steps of 5. Foam (solid line, circles) starts at about 88 °C, reads about 76, 66, 57, 51, 45 at 5, 10, 15, 20, 25 min, and ends at about 41 °C at 30 min. Paper (dashed line, squares) starts at 80 °C, reads about 62, 50, 41, 35, 31 at 5 to 25 min, and ends at about 28 °C at 30 min. Metal (dotted line, triangles) starts at 70 °C, reads about 46, 33, 28, 25, 23 at 5 to 25 min, and ends at about 23 °C at 30 min.",
+     "drawing": "Same axes (Temperature 20 to 100 °C, Time 0 to 30 min). Foam starts at 88 and reads about 76, 67, 60, 54, 50 at 5 to 25 min, ending at about 47 °C at 30 min. Paper starts at 80 and reads about 63, 52, 44, 39, 36, ending at about 35 °C at 30 min. Metal starts at 70 and reads about 47, 36, 31, 29, 29, ending at about 29 °C at 30 min.",
+     "problem": "The curves sit too high after 10 min: foam reads about 50 °C at 25 min instead of 45 °C, and the lines end at about 47 °C, 35 °C and 29 °C at 30 min instead of 41 °C, 28 °C and 23 °C."
+    },
+    {
+     "id": "drawing-2",
+     "original": "Figure 2 bar chart: y-axis Mass evaporated (g) from 0 to 10 in steps of 2; x-axis Cup with bars for foam, paper and metal. Foam bar is about 3.1 g, paper bar about 6.9 g, metal bar about 8.6 g.",
+     "drawing": "Same axes (Mass evaporated 0 to 10 g, three cups foam, paper, metal). Foam bar is about 3.3 g, paper bar about 7.5 g, metal bar about 9.5 g.",
+     "problem": "The metal bar reaches about 9.5 g and the paper bar about 7.5 g, but on the original they reach about 8.6 g and 6.9 g."
+    }
+   ],
+   "flagged": 2,
+   "of": 2
+  },
+  {
+   "kind": "drawings",
+   "photo": "cooling-curled",
+   "drawings": "right",
+   "prep": "levelled",
+   "costUsd": 0.0026401000000000003,
+   "seconds": 16.122,
+   "inputTokens": 10521,
+   "outputTokens": 3176,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure 1 is a line graph with Temperature (°C) on the y-axis (20 to 100) and Time (min) on the x-axis (0 to 30, ticks every 5). Foam cup starts at about 88°C and ends at about 41°C at 30 min, passing about 76 at 5, 66 at 10, 57 at 15, 51 at 20, 46 at 25. Paper cup starts at 80°C and ends at about 28°C, passing about 62 at 5, 50 at 10, 41 at 15, 35 at 20, 31 at 25. Metal cup starts at 70°C and ends at about 23°C, passing about 46 at 5, 34 at 10, 28 at 15, 25 at 20, 24 at 25. Lines are labeled foam, paper, metal.",
+     "drawing": "Figure 1 is a line graph with Temperature (°C) on the y-axis (20 to 100) and Time (min) on the x-axis (0 to 30, ticks every 5). Foam cup starts at about 88°C and ends at about 41°C at 30 min, passing about 76 at 5, 66 at 10, 57 at 15, 51 at 20, 46 at 25. Paper cup starts at 80°C and ends at about 28°C, passing about 62 at 5, 50 at 10, 41 at 15, 35 at 20, 31 at 25. Metal cup starts at 70°C and ends at about 23°C, passing about 46 at 5, 34 at 10, 28 at 15, 25 at 20, 24 at 25. Lines are labeled foam, paper, metal.",
+     "problem": ""
+    },
+    {
+     "id": "drawing-2",
+     "original": "Figure 2 is a bar chart with Mass evaporated (g) on the y-axis (0 to 10, ticks every 2) and Cup on the x-axis with bars for foam (about 3.1 g), paper (about 6.9 g), and metal (about 8.6 g).",
+     "drawing": "Figure 2 is a bar chart with Mass evaporated (g) on the y-axis (0 to 10, ticks every 2) and Cup on the x-axis with bars for foam (about 3.1 g), paper (about 6.9 g), and metal (about 8.6 g).",
+     "problem": ""
+    }
+   ],
+   "flagged": 0,
+   "of": 2
+  },
+  {
+   "kind": "drawings",
+   "photo": "spring-curled",
+   "drawings": "right",
+   "prep": "levelled",
+   "costUsd": 0.0018952,
+   "seconds": 8.94,
+   "inputTokens": 8542,
+   "outputTokens": 2082,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure 1 is a line graph with d (m) on the vertical axis (0.00 to 1.00, labeled every 0.20) and m (kg) on the horizontal axis (ticks labeled 0.10 to 1.00). Ten marked points lie on a straight rising line: (0.10, 0.09), (0.20, 0.17), (0.30, 0.26), (0.40, 0.35), (0.50, 0.44), (0.60, 0.52), (0.70, 0.61), (0.80, 0.70), (0.90, 0.78), (1.00, 0.87). The line runs from the first point at m=0.10 to the last at m=1.00. Dotted gridlines mark each tick.",
+     "drawing": "Graph with d (m) on the vertical axis (0.00 to 1.00, labeled every 0.20) and m (kg) on the horizontal axis (ticks labeled 0.10 to 1.00). Ten marked points lie on a straight rising line at the same positions: (0.10, 0.09), (0.20, 0.17), (0.30, 0.26), (0.40, 0.35), (0.50, 0.43), (0.60, 0.52), (0.70, 0.61), (0.80, 0.70), (0.90, 0.78), (1.00, 0.87). The line runs from m=0.10 to m=1.00 and dotted gridlines mark each tick.",
+     "problem": ""
+    }
+   ],
+   "flagged": 0,
+   "of": 1
+  },
+  {
+   "kind": "drawings",
+   "photo": "spring-curled",
+   "drawings": "right",
+   "prep": "levelled",
+   "costUsd": 0.0020182,
+   "seconds": 9.948,
+   "inputTokens": 8542,
+   "outputTokens": 2328,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure 1 is a line graph with the x-axis labeled m (kg) and the y-axis labeled d (m). The x-axis runs from the origin to 1.00 kg with labeled ticks every 0.10 kg. The y-axis runs from 0.00 to 1.00 m with labeled ticks every 0.20 m and dashed gridlines. Ten points are plotted at m = 0.10 to 1.00 kg, with d of about 0.09, 0.17, 0.26, 0.35, 0.43, 0.52, 0.61, 0.69, 0.78, and 0.87 m. A straight line joins the first point (0.10 kg, about 0.09 m) to the last point (1.00 kg, about 0.87 m). The caption below reads Figure 1.",
+     "drawing": "Figure 1 is redrawn as a line graph with the same axis labels (d (m) on the y-axis, m (kg) on the x-axis) and caption. The y-axis runs from 0.00 to 1.00 with ticks every 0.20 and dashed gridlines. The x-axis runs from 0 to 1.00 kg with ticks every 0.10. Ten points are plotted at m = 0.10 to 1.00 kg with d of about 0.09, 0.17, 0.26, 0.35, 0.43, 0.52, 0.61, 0.70, 0.78, and 0.87 m. A straight line joins the first and last points.",
+     "problem": ""
+    }
+   ],
+   "flagged": 0,
+   "of": 1
+  },
+  {
+   "kind": "drawings",
+   "photo": "spring-curled",
+   "drawings": "right",
+   "prep": "levelled",
+   "costUsd": 0.0020302,
+   "seconds": 9.453,
+   "inputTokens": 8542,
+   "outputTokens": 2352,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure 1 is a line graph with m (kg) on the horizontal axis, labeled 0.10 to 1.00 in steps of 0.10, and d (m) on the vertical axis, ranging 0.00 to 1.00 with gridlines every 0.20. Ten dots are plotted, reading approximately: 0.10 kg to 0.09 m, 0.20 to 0.18, 0.30 to 0.26, 0.40 to 0.35, 0.50 to 0.43, 0.60 to 0.52, 0.70 to 0.61, 0.80 to 0.69, 0.90 to 0.78, 1.00 to 0.87. A straight line joins the first dot at 0.10 kg to the last dot at 1.00 kg. The caption reads Figure 1.",
+     "drawing": "Figure 1 is a line graph with m (kg) on the horizontal axis, labeled 0.10 to 1.00 in steps of 0.10, and d (m) on the vertical axis, ranging 0.00 to 1.00 with gridlines every 0.20. Ten dots are plotted, reading approximately: 0.10 kg to 0.09 m, 0.20 to 0.17 m, 0.30 to 0.26 m, 0.40 to 0.35 m, 0.50 to 0.44 m, 0.60 to 0.52 m, 0.70 to 0.61 m, 0.80 to 0.70 m, 0.90 to 0.78 m, 1.00 to 0.87 m. A straight line joins the first dot at 0.10 kg to the last dot at 1.00 kg. The caption reads Figure 1.",
+     "problem": ""
+    }
+   ],
+   "flagged": 0,
+   "of": 1
+  },
+  {
+   "kind": "drawings",
+   "photo": "cooling-tilted",
+   "drawings": "misread",
+   "prep": "levelled",
+   "costUsd": 0.0046259,
+   "seconds": 29.734,
+   "inputTokens": 10559,
+   "outputTokens": 7140,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Line graph (Figure 1). Y-axis Temperature (°C) runs 20 to 100 in steps of 10. X-axis Time (min) runs 0 to 30 in steps of 5. Foam line starts at about 88°C and passes about 76 (5 min), 66 (10), 57 (15), 51 (20), 45 (25), ending at about 41°C at 30 min. Paper line starts at 80°C and passes about 62 (5), 50 (10), 41 (15), 35 (20), 31 (25), ending at about 28°C at 30 min. Metal line starts at 70°C and passes about 46 (5), 33 (10), 28 (15), 25 (20), 23 (25), ending at about 23°C at 30 min. The paper line crosses 40°C at about 16 min.",
+     "drawing": "Line graph. Y-axis Temperature (°C) runs 20 to 100 in steps of 10. X-axis Time (min) runs 0 to 30 in steps of 5. Foam line starts at 88°C and passes about 76 (5 min), 67 (10), 60 (15), 54 (20), 50 (25), ending at about 47°C at 30 min. Paper line starts at 80°C and passes about 63 (5), 52 (10), 44 (15), 39 (20), 36 (25), ending at about 35°C at 30 min. Metal line starts at 70°C and passes about 47 (5), 36 (10), 31 (15), 29 (20), 29 (25), ending at about 29°C at 30 min. The paper line crosses 40°C at about 19 min.",
+     "problem": "The drawn foam line reads 50°C at 25 min (original about 45°C), and the paper line crosses 40°C near 19 min (original about 16 min); the paper and metal lines also end about 6°C high (about 35°C and 29°C versus about 28°C and 23°C on the original)."
+    },
+    {
+     "id": "drawing-2",
+     "original": "Bar chart (Figure 2). Y-axis Mass evaporated (g) runs 0 to 10 in steps of 2. X-axis Cup with bars for foam, paper, and metal. Foam bar is about 3.1 g, paper bar about 6.9 g, and metal bar about 8.6 g.",
+     "drawing": "Bar chart. Y-axis Mass evaporated (g) runs 0 to 10 in steps of 2. X-axis Cup with bars for foam, paper, and metal. Foam bar is about 3.3 g, paper bar about 7.5 g, and metal bar about 9.5 g.",
+     "problem": "The metal bar reaches about 9.5 g, but about 8.6 g on the original page; the paper bar also reads about 7.5 g instead of about 6.9 g."
+    }
+   ],
+   "flagged": 2,
+   "of": 2
+  },
+  {
+   "kind": "drawings",
+   "photo": "spring-curled",
+   "drawings": "misread",
+   "prep": "levelled",
+   "costUsd": 0.0024021999999999997,
+   "seconds": 13.167,
+   "inputTokens": 8542,
+   "outputTokens": 3096,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure 1 is a line graph with d (m) on the vertical axis from 0.00 to 1.00 and m (kg) on the horizontal axis from 0.10 to 1.00, with gridlines every 0.20 on the vertical axis. Ten points lie on a straight rising line: about 0.09 at m=0.10, 0.17 at 0.20, 0.26 at 0.30, 0.35 at 0.40, 0.43 at 0.50, 0.52 at 0.60, 0.61 at 0.70, 0.69 at 0.80, 0.78 at 0.90, and 0.87 at 1.00. The line runs from about 0.09 at m=0.10 to about 0.87 at m=1.00.",
+     "drawing": "The graph has the same axis labels and ranges (d from 0.00 to 1.00, m from 0.10 to 1.00) and ten points on a straight line. The plotted values are about 0.08 at m=0.10, 0.15 at 0.20, 0.23 at 0.30, 0.30 at 0.40, 0.37 at 0.50, 0.45 at 0.60, 0.52 at 0.70, 0.60 at 0.80, 0.67 at 0.90, and 0.75 at 1.00. The line runs from about 0.08 at m=0.10 to about 0.75 at m=1.00.",
+     "problem": "The line ends at 0.75 m at m = 1.00 kg, but at 0.87 m on the original page, and the points sit lower throughout."
+    }
+   ],
+   "flagged": 1,
+   "of": 1
+  },
+  {
+   "kind": "drawings",
+   "photo": "cooling-curled",
+   "drawings": "misread",
+   "prep": "levelled",
+   "costUsd": 0.0042761,
+   "seconds": 26.177,
+   "inputTokens": 10521,
+   "outputTokens": 6448,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Line graph of Figure 1. Y axis Temperature (°C), 20 to 100 with ticks every 10. X axis Time (min), 0 to 30 with ticks every 5. Foam (solid line, filled circles) starts near 88 °C at 0 min and reads about 76 at 5, 66 at 10, 57 at 15, 51 at 20, 45 at 25, and 41 at 30. Paper (dashed line, open squares) starts near 80 °C and reads about 62 at 5, 50 at 10, 41 at 15, 35 at 20, 31 at 25, and 28 at 30. Metal (dotted line, triangles) starts near 70 °C and reads about 45 at 5, 33 at 10, 27 at 15, 25 at 20, 23 at 25, and 23 at 30.",
+     "drawing": "Line graph with the same axes and ranges. Foam (solid, circles) starts near 88 °C and reads about 74 at 5, 62 at 10, 53 at 15, 45 at 20, 39 at 25, and ends near 34 at 30. Paper (dashed, squares) starts near 80 °C and reads about 60 at 5, 47 at 10, 37 at 15, 30 at 20, 25 at 25, and ends near 21 at 30. Metal (dotted, triangles) starts near 70 °C and reads about 44 at 5, 31 at 10, 24 at 15, 20 at 20, about 17.5 at 25, and about 16 at 30, dropping below the 20 °C axis minimum.",
+     "problem": "The foam line reads about 39 °C at 25 min and ends near 34 °C at 30 min, but about 45 °C and 41 °C on the original; the paper and metal curves also sit lower, so the paper cup reaches 40 °C near 13.5 min instead of about 16 min."
+    },
+    {
+     "id": "drawing-2",
+     "original": "Bar chart of Figure 2. Y axis Mass evaporated (g), 0 to 10 with ticks every 2. X axis Cup with categories foam, paper, metal. Foam bar is about 3.1 g, paper bar about 6.9 g, and metal bar about 8.6 g.",
+     "drawing": "Bar chart with the same axes and categories. Foam bar is about 3.0 g, paper bar about 6.6 g, and metal bar about 8.0 g.",
+     "problem": "The metal bar reaches about 8.0 g, but about 8.6 g on the original page."
+    }
+   ],
+   "flagged": 2,
+   "of": 2
+  },
+  {
+   "kind": "drawings",
+   "photo": "spring-curled",
+   "drawings": "misread",
+   "prep": "levelled",
+   "costUsd": 0.0019662,
+   "seconds": 9.176,
+   "inputTokens": 8542,
+   "outputTokens": 2224,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure 1 graph: vertical axis d (m) from 0.00 to 1.00, horizontal axis m (kg) with ticks labeled 0.10 to 1.00. Ten points lie on a straight rising line from about (0.10 kg, 0.09 m) to (1.00 kg, 0.87 m). Examples: 0.50 kg at about 0.43 m, 0.90 kg at about 0.78 m.",
+     "drawing": "Graph with vertical axis d (m) from 0.00 to 1.00 and horizontal axis m (kg) with ticks labeled 0.10 to 1.00. Ten points lie on a straight rising line from about (0.10 kg, 0.08 m) to (1.00 kg, 0.75 m). Examples: 0.50 kg at about 0.38 m, 0.90 kg at about 0.67 m.",
+     "problem": "The line ends at about 0.75 m at 1.00 kg, but at about 0.87 m on the original page; the points are all plotted lower, such as 0.67 m versus 0.78 m at 0.90 kg."
+    }
+   ],
+   "flagged": 1,
+   "of": 1
+  },
+  {
+   "kind": "drawings",
+   "photo": "cooling-curled",
+   "drawings": "misread",
+   "prep": "levelled",
+   "costUsd": 0.0038301000000000003,
+   "seconds": 21.927,
+   "inputTokens": 10521,
+   "outputTokens": 5556,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure 1 is a line graph with Time (min) from 0 to 30 on the x-axis (ticks every 5) and Temperature (°C) from 20 to 100 on the y-axis (ticks every 10). Foam (filled circles, solid line): about 88 at 0 min, 76 at 5, 65 at 10, 57 at 15, 51 at 20, 45 at 25, 41 at 30. Paper (open squares, dashed line): about 80 at 0, 62 at 5, 50 at 10, 41 at 15, 35 at 20, 31 at 25, 28 at 30. Metal (filled triangles, dotted line): about 70 at 0, 45 at 5, 33 at 10, 28 at 15, 25 at 20, 23.5 at 25, 23 at 30. All lines stay above 20 °C.",
+     "drawing": "Figure 1 is a line graph with Time (min) from 0 to 30 on the x-axis (ticks every 5) and Temperature (°C) from 20 to 100 on the y-axis (ticks every 10). Foam (filled circles, solid line): about 88 at 0 min, 74 at 5, 62 at 10, 53 at 15, 45 at 20, 39 at 25, 34 at 30. Paper (open squares, dashed line): about 80 at 0, 60 at 5, 47 at 10, 37 at 15, 30 at 20, 25 at 25, 21 at 30. Metal (filled triangles, dotted line): about 70 at 0, 44 at 5, 31 at 10, 24 at 15, 20 at 20, 17.5 at 25, 16 at 30, so the metal line runs below the 20 °C axis floor.",
+     "problem": "The foam line reads about 39 °C at 25 min (original about 45 °C), the paper line crosses 40 °C at about 13.5 min (original about 16 min), and the metal line falls below 20 °C to about 16 °C at 30 min (original about 23 °C)."
+    },
+    {
+     "id": "drawing-2",
+     "original": "Figure 2 is a bar graph with Cup on the x-axis (foam, paper, metal) and Mass evaporated (g) from 0 to 10 on the y-axis (ticks every 2). Foam bar is about 3.1 g, paper bar about 6.9 g, and metal bar about 8.6 g.",
+     "drawing": "Figure 2 is a bar graph with Cup on the x-axis (foam, paper, metal) and Mass evaporated (g) from 0 to 10 on the y-axis (ticks every 2). Foam bar is about 3.0 g, paper bar about 6.6 g, and metal bar about 8.0 g.",
+     "problem": "The metal bar reaches about 8.0 g, but at about 8.6 g on the original page."
+    }
+   ],
+   "flagged": 2,
+   "of": 2
+  },
+  {
+   "kind": "drawings",
+   "photo": "cooling-curled",
+   "drawings": "misread",
+   "prep": "levelled",
+   "costUsd": 0.0044131,
+   "seconds": 26.569,
+   "inputTokens": 10521,
+   "outputTokens": 6722,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure 1 line graph. Y-axis: Temperature (°C), 20 to 100 in steps of 10. X-axis: Time (min), 0 to 30 in steps of 5. Foam (solid line, filled circles) starts near 88 at 0 min, about 76 at 5, about 66 at 10, about 57 at 15, about 51 at 20, about 45 at 25, and ends near 41 at 30. Paper (dashed line, open squares) starts near 80, about 62 at 5, about 50 at 10, about 41 at 15, about 35 at 20, about 31 at 25, and ends near 28 at 30. Metal (dotted line, filled triangles) starts near 70, about 46 at 5, about 33 at 10, about 28 at 15, about 25 at 20, about 23 at 25, and ends near 23 at 30.",
+     "drawing": "Redrawn line graph with the same axes, ranges, and labels. Foam starts near 88, about 74 at 5, about 62 at 10, about 53 at 15, about 45 at 20, about 39 at 25, and ends near 34 at 30. Paper starts near 80, about 60 at 5, about 47 at 10, about 37 at 15, about 30 at 20, about 25 at 25, and ends near 21 at 30. Metal starts near 70, about 44 at 5, about 31 at 10, about 24 at 15, 20 at 20, about 17.5 at 25, and ends near 16 at 30, below the 20 floor of the axis.",
+     "problem": "Foam reads about 39°C at 25 min (original about 45°C), paper reaches 40°C near 13.5 min (original about 16 min), and metal ends near 16°C instead of about 23°C on the original."
+    },
+    {
+     "id": "drawing-2",
+     "original": "Figure 2 bar chart. Y-axis: Mass evaporated (g), 0 to 10 in steps of 2. X-axis: Cup, with bars for foam, paper, and metal. Foam bar is about 3.1 g, paper bar about 6.9 g, and metal bar about 8.6 g.",
+     "drawing": "Redrawn bar chart with the same axes, ranges, and labels. Foam bar is about 3.0 g, paper bar about 6.6 g, and metal bar about 8.0 g.",
+     "problem": "The metal bar reaches about 8.0 g, but about 8.6 g on the original page."
+    }
+   ],
+   "flagged": 2,
+   "of": 2
+  },
+  {
+   "kind": "drawings",
+   "photo": "tank-steep",
+   "drawings": "right",
+   "prep": "levelled",
+   "costUsd": 0.0022136,
+   "seconds": 8.259,
+   "inputTokens": 12541,
+   "outputTokens": 1919,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure A line graph: x-axis Time (minutes) 0 to 12 with gridlines every 1 minute; y-axis Water in tank (gallons) 0 to 200 with gridlines every 20. A straight line starts at about 190 gallons at 0 minutes and ends at about 40 gallons at 12 minutes, with dots at both endpoints.",
+     "drawing": "Figure A line graph: x-axis Time (minutes) 0 to 12 with ticks every 1 minute; y-axis Water in tank (gallons) 0 to 200 with gridlines every 20. A straight line starts at 190 gallons at 0 minutes and ends at 40 gallons at 12 minutes, with dots at both endpoints. Line reads 90 gallons at 8 minutes.",
+     "problem": ""
+    },
+    {
+     "id": "drawing-2",
+     "original": "Figure B scatter plot with line of best fit: x-axis Weeks of practice 0 to 12; y-axis Pages read per hour 0 to 80 with gridlines every 10. Ten points at weeks 1 to 10 read about 23, 25, 33, 34, 42, 43, 50, 51, 59, 60. The line of best fit starts near 17 or 18 at week 0 and ends near 70 at week 12, giving about 66 at week 11.",
+     "drawing": "Figure B scatter plot with line of best fit: x-axis Weeks of practice 0 to 12 with ticks every 2; y-axis Pages read per hour 0 to 80 with gridlines every 10. Ten points at weeks 1 to 10 read 23, 25, 33, 34, 42, 43, 50, 51, 59, 60. The line starts at about 17.5 at week 0 and ends at about 70 at week 12, giving about 66 at week 11.",
+     "problem": ""
+    }
+   ],
+   "flagged": 0,
+   "of": 2
+  },
+  {
+   "kind": "drawings",
+   "photo": "spring-curled",
+   "drawings": "misread",
+   "prep": "levelled",
+   "costUsd": 0.0024432,
+   "seconds": 12.921,
+   "inputTokens": 8542,
+   "outputTokens": 3178,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure 1 is a line graph with m (kg) on the x-axis, ticked 0.10 to 1.00 in steps of 0.10, and d (m) on the y-axis, ticked 0.00 to 1.00 in steps of 0.20. Ten points are plotted at about (0.10, 0.09), (0.20, 0.18), (0.30, 0.26), (0.40, 0.35), (0.50, 0.43), (0.60, 0.52), (0.70, 0.60), (0.80, 0.69), (0.90, 0.78) and (1.00, 0.87). A straight line joins them, starting near 0.09 m at 0.10 kg and ending near 0.87 m at 1.00 kg.",
+     "drawing": "Same axes, tick labels, axis titles and Figure 1 caption. Ten points are plotted at about (0.10, 0.08), (0.20, 0.15), (0.30, 0.23), (0.40, 0.30), (0.50, 0.37), (0.60, 0.45), (0.70, 0.52), (0.80, 0.60), (0.90, 0.67) and (1.00, 0.74). The line starts at about 0.08 m at 0.10 kg and ends at about 0.74 m at 1.00 kg.",
+     "problem": "Every point sits lower than on the original: the line ends at 0.74 m at 1.00 kg instead of about 0.87 m, and reads 0.67 m at 0.90 kg instead of about 0.78 m."
+    }
+   ],
+   "flagged": 1,
+   "of": 1
+  },
+  {
+   "kind": "drawings",
+   "photo": "tank-steep",
+   "drawings": "right",
+   "prep": "levelled",
+   "costUsd": 0.0029466,
+   "seconds": 13.954,
+   "inputTokens": 12541,
+   "outputTokens": 3385,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure A is a line graph with x-axis Time (minutes) from 0 to 12 in steps of 1 and y-axis Water in tank (gallons) from 0 to 200 in steps of 20. A straight line with dots at its ends runs from about (0, 190) to about (12, 40). At 8 minutes the line is at about 90 gallons, and the slope is about 12.5 gallons per minute.",
+     "drawing": "Figure A is a line graph with x-axis Time (minutes) from 0 to 12 in steps of 1 and y-axis Water in tank (gallons) from 0 to 200 in steps of 20. A straight line with dots at its ends runs from (0, 190) to (12, 40). At 8 minutes the line is at 90 gallons, and the slope is 12.5 gallons per minute.",
+     "problem": ""
+    },
+    {
+     "id": "drawing-2",
+     "original": "Figure B is a scatter plot with a line of best fit. The x-axis is Weeks of practice from 0 to 12 in steps of 2, and the y-axis is Pages read per hour from 0 to 80 in steps of 10. The ten dots sit at about (1, 23), (2, 25), (3, 33), (4, 34), (5, 42), (6, 43), (7, 50), (8, 51), (9, 59) and (10, 60). The line runs from about (0, 17) to (12, 70), so at 11 weeks it is about 66 pages per hour.",
+     "drawing": "Figure B is a scatter plot with a line of best fit. The x-axis is Weeks of practice from 0 to 12 in steps of 2, and the y-axis is Pages read per hour from 0 to 80 in steps of 10. The ten dots sit at (1, 23), (2, 25), (3, 33), (4, 34), (5, 42), (6, 43), (7, 50), (8, 51), (9, 59) and (10, 60). The line runs from (0, 17.5) to (12, 70.3), so at 11 weeks it is about 66 pages per hour.",
+     "problem": ""
+    }
+   ],
+   "flagged": 0,
+   "of": 2
+  },
+  {
+   "kind": "drawings",
+   "photo": "tank-steep",
+   "drawings": "right",
+   "prep": "levelled",
+   "costUsd": 0.0026276,
+   "seconds": 11.121,
+   "inputTokens": 12541,
+   "outputTokens": 2747,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Line graph (Figure A): y-axis 'Water in tank (gallons)' from 0 to 200 in steps of 20; x-axis 'Time (minutes)' from 0 to 12 in steps of 1. A straight line starts at 190 gallons at 0 minutes and ends at 40 gallons at 12 minutes, draining at a constant 12.5 gallons per minute. A student reads 90 gallons at 8 minutes.",
+     "drawing": "Line graph: y-axis 'Water in tank (gallons)' from 0 to 200 in steps of 20; x-axis 'Time (minutes)' from 0 to 12 in steps of 1. A straight line starts at 190 gallons at 0 minutes and ends at 40 gallons at 12 minutes, with dots at both endpoints. At 8 minutes the line is at 90 gallons.",
+     "problem": ""
+    },
+    {
+     "id": "drawing-2",
+     "original": "Scatter plot with line of best fit (Figure B): y-axis 'Pages read per hour' from 0 to 80 in steps of 10; x-axis 'Weeks of practice' from 0 to 12 in steps of 2. Ten points read approximately (1,23), (2,25), (3,33), (4,34), (5,42), (6,43), (7,50), (8,51), (9,59), (10,60). The line of best fit runs from about 17.5 pages at week 0 to about 70 pages at week 12, predicting about 66 pages at week 11.",
+     "drawing": "Scatter plot with line of best fit: y-axis 'Pages read per hour' from 0 to 80 in steps of 10; x-axis 'Weeks of practice' from 0 to 12 in steps of 2. Ten points plotted at (1,23), (2,25), (3,33), (4,34), (5,42), (6,43), (7,50), (8,51), (9,59), (10,60). The line runs from about 17.5 at week 0 to about 70.3 at week 12, predicting about 66 pages at week 11.",
+     "problem": ""
+    }
+   ],
+   "flagged": 0,
+   "of": 2
+  },
+  {
+   "kind": "drawings",
+   "photo": "spring-straight",
+   "drawings": "right",
+   "prep": "levelled",
+   "costUsd": 0.0016047000000000001,
+   "seconds": 7.505,
+   "inputTokens": 7927,
+   "outputTokens": 1624,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure 1 is a line graph of d (m) on the vertical axis, 0.00 to 1.00, against m (kg) on the horizontal axis, 0.10 to 1.00, with dotted gridlines at 0.20 steps on d and 0.10 steps on m. Ten points lie on a straight line from about (0.10 kg, 0.09 m) to (1.00 kg, 0.87 m). Readings: 0.10 kg to 0.09 m; 0.20 kg to 0.18 m; 0.30 kg to 0.26 m; 0.40 kg to 0.35 m; 0.50 kg to 0.44 m; 0.60 kg to 0.52 m; 0.70 kg to 0.61 m; 0.80 kg to 0.70 m; 0.90 kg to 0.79 m; 1.00 kg to 0.87 m. The title is Figure 1.",
+     "drawing": "Line graph with d (m) vertical axis from 0.00 to 1.00 and m (kg) horizontal axis with ticks 0.10 to 1.00, dotted gridlines, and ten black points on a straight line from about (0.10, 0.09) to (1.00, 0.87). Points read 0.09, 0.17, 0.26, 0.35, 0.44, 0.52, 0.61, 0.70, 0.79, 0.87 m. Axis labels d (m) and m (kg) and the caption Figure 1 are present.",
+     "problem": ""
+    }
+   ],
+   "flagged": 0,
+   "of": 1
+  },
+  {
+   "kind": "drawings",
+   "photo": "spring-straight",
+   "drawings": "right",
+   "prep": "levelled",
+   "costUsd": 0.0017847000000000002,
+   "seconds": 8.922,
+   "inputTokens": 7927,
+   "outputTokens": 1984,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure 1 is a line graph titled 'Figure 1'. The y-axis is d (m), 0.00 to 1.00 in 0.20 steps. The x-axis is m (kg), labeled 0.10 to 1.00 in 0.10 steps. Ten points lie on a straight increasing line, starting at about (0.10, 0.09) and ending at about (1.00, 0.87). Intermediate points read about 0.18 at 0.20 kg, 0.26 at 0.30 kg, 0.35 at 0.40 kg, 0.44 at 0.50 kg, 0.52 at 0.60 kg, 0.61 at 0.70 kg, 0.70 at 0.80 kg, and 0.79 at 0.90 kg.",
+     "drawing": "Line graph titled 'Figure 1' with y-axis d (m) from 0.00 to 1.00 in 0.20 steps and x-axis m (kg) labeled 0.10 to 1.00. Ten points lie on a straight increasing line, starting at about (0.10, 0.09) and ending at about (1.00, 0.87). Intermediate points read about 0.18, 0.26, 0.35, 0.44, 0.52, 0.61, 0.70, and 0.79 at 0.20 through 0.90 kg. The first x-axis tick has no label, which does not affect any reading.",
+     "problem": ""
+    }
+   ],
+   "flagged": 0,
+   "of": 1
+  },
+  {
+   "kind": "drawings",
+   "photo": "spring-straight",
+   "drawings": "right",
+   "prep": "levelled",
+   "costUsd": 0.0020407,
+   "seconds": 10.872,
+   "inputTokens": 7927,
+   "outputTokens": 2496,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure 1 is a line graph with m (kg) on the x-axis (0.10 to 1.00, gridlines every 0.10) and d (m) on the y-axis (0.00 to 1.00, gridlines every 0.20). Ten dots lie on a straight line from about (0.10, 0.09) to (1.00, 0.87). Approximate values: 0.20 kg gives 0.18 m, 0.30 kg gives 0.26 m, 0.40 kg gives 0.35 m, 0.50 kg gives 0.44 m, 0.60 kg gives 0.52 m, 0.70 kg gives 0.61 m, 0.80 kg gives 0.70 m, 0.90 kg gives about 0.78 m, and 1.00 kg gives 0.87 m. The axis labels are d (m), m (kg), and Figure 1.",
+     "drawing": "Figure 1 is a line graph with m (kg) on the x-axis (0.10 to 1.00 with gridlines every 0.10) and d (m) on the y-axis (0.00 to 1.00 with gridlines every 0.20). Ten dots lie on a straight line from about (0.10, 0.09) to (1.00, 0.87). Plotted values from the coordinates are 0.09, 0.17, 0.26, 0.35, 0.44, 0.52, 0.61, 0.70, 0.78, and 0.87. The axis labels are d (m), m (kg), and Figure 1.",
+     "problem": ""
+    }
+   ],
+   "flagged": 0,
+   "of": 1
+  },
+  {
+   "kind": "drawings",
+   "photo": "tank-steep",
+   "drawings": "misread",
+   "prep": "levelled",
+   "costUsd": 0.0034816,
+   "seconds": 17.62,
+   "inputTokens": 12541,
+   "outputTokens": 4455,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure A: Y axis Water in tank (gallons) from 0 to 200 in steps of 20; X axis Time (minutes) from 0 to 12 in steps of 1; the line starts at 190 gallons at 0 minutes and ends at 40 gallons at 12 minutes, so it drains about 12.5 gallons per minute.",
+     "drawing": "Y axis Water in tank (gallons) from 0 to 200 in steps of 20; X axis Time (minutes) from 0 to 12 in steps of 1; the line starts at 190 gallons at 0 minutes and ends at about 73 gallons at 12 minutes, so it drains about 9.8 gallons per minute.",
+     "problem": "The line ends at about 73 gallons at 12 minutes, but at 40 gallons on the original page, so the 8-minute reading would be about 112 gallons instead of 90 and the drain rate about 9.8 instead of 12.5 gallons per minute."
+    },
+    {
+     "id": "drawing-2",
+     "original": "Figure B: X axis Weeks of practice from 0 to 12; Y axis Pages read per hour from 0 to 80 in steps of 10; ten points at roughly (1,23), (2,25), (3,33), (4,34), (5,42), (6,43), (7,50), (8,51), (9,59), (10,60); the line of best fit runs from about 17.5 at week 0 to about 70 at week 12.",
+     "drawing": "X axis Weeks of practice from 0 to 12; Y axis Pages read per hour from 0 to 80 in steps of 10; ten points at roughly (1,25), (2,28), (3,37), (4,40), (5,49), (6,51), (7,60), (8,62), (9,71), (10,73); the line of best fit runs from about 17.5 at week 0 to about 85 at week 12, running past the top of the plot area.",
+     "problem": "The points sit about 2 to 12 pages per hour higher than on the original, and the line ends near 85 pages at 12 weeks instead of about 70, so the 11-week prediction would be about 79 rather than 66."
+    }
+   ],
+   "flagged": 2,
+   "of": 2
+  },
+  {
+   "kind": "drawings",
+   "photo": "tank-steep",
+   "drawings": "misread",
+   "prep": "levelled",
+   "costUsd": 0.0033821000000000003,
+   "seconds": 17.265,
+   "inputTokens": 12541,
+   "outputTokens": 4256,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure A line graph: x-axis Time (minutes) 0 to 12 by 1; y-axis Water in tank (gallons) 0 to 200 by 20; line starts at (0, 190) and ends at (12, 40) with marked points at both ends; at 8 minutes the tank holds 90 gallons.",
+     "drawing": "Line graph with x-axis Time (minutes) 0 to 12 and y-axis Water in tank (gallons) 0 to 200 by 20; line starts at (0, 190) and ends at (12, 73) with marked points at both ends; at 8 minutes it reads about 112 gallons.",
+     "problem": "The line ends at about 73 gallons at 12 minutes, but at 40 gallons on the original page, so at 8 minutes it reads about 112 gallons instead of 90 and the drain rate reads about 9.8 gallons per minute instead of 12.5."
+    },
+    {
+     "id": "drawing-2",
+     "original": "Figure B scatter plot: x-axis Weeks of practice 0 to 12 by 2; y-axis Pages read per hour 0 to 80 by 10; ten points rising from about (1, 23) to (10, 60); line of best fit starts near (0, 18) and ends at (12, 70); at 11 weeks it reads about 66 pages.",
+     "drawing": "Scatter plot with x-axis Weeks of practice 0 to 12 by 2 and y-axis Pages read per hour 0 to 80 by 10; ten points rising from about (1, 25) to (10, 71); line of best fit starts near (0, 18) and ends at (12, 85); at 11 weeks it reads about 79 pages.",
+     "problem": "The line of best fit ends at about 85 pages at 12 weeks, but at 70 pages on the original page, and the week 10 point sits near 71 instead of 60, so at 11 weeks it reads about 79 instead of 66."
+    }
+   ],
+   "flagged": 2,
+   "of": 2
+  },
+  {
+   "kind": "drawings",
+   "photo": "tank-steep",
+   "drawings": "misread",
+   "prep": "levelled",
+   "costUsd": 0.0037051000000000002,
+   "seconds": 20.533,
+   "inputTokens": 12541,
+   "outputTokens": 4902,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure A: y-axis 'Water in tank (gallons)' 0 to 200 with ticks every 20; x-axis 'Time (minutes)' 0 to 12 with ticks every 1. The line starts at (0, 190) and ends at (12, 40), with a dot at each end.",
+     "drawing": "Figure A: y-axis 'Water in tank (gallons)' 0 to 200 with ticks every 20; x-axis 'Time (minutes)' 0 to 12 with ticks every 1. The line starts at (0, 190) and ends at (12, about 73), with a dot at each end.",
+     "problem": "The line ends at about 73 gallons at 12 minutes, but at 40 gallons on the original page."
+    },
+    {
+     "id": "drawing-2",
+     "original": "Figure B: y-axis 'Pages read per hour' 0 to 80 with ticks every 10; x-axis 'Weeks of practice' 0 to 12 with ticks every 2. Ten points lie at about (1,23), (2,25), (3,33), (4,34), (5,42), (6,43), (7,50), (8,51), (9,59), (10,60). The best-fit line runs from about (0,17.5) to (12,70), inside the frame.",
+     "drawing": "Figure B: y-axis 'Pages read per hour' 0 to 80 with ticks every 10; x-axis 'Weeks of practice' 0 to 12 with ticks every 2. Ten points lie at about (1,25), (2,28), (3,37), (4,40), (5,49), (6,51), (7,60), (8,62), (9,71), (10,73). The best-fit line runs from about (0,17.5) to (12,85), extending above the top of the frame.",
+     "problem": "The best-fit line reaches about 79 pages at 11 weeks and 85 at 12 weeks, and the points sit several pages higher, but the original line gives about 66 pages at 11 weeks and ends near 70 at 12 weeks."
+    }
+   ],
+   "flagged": 2,
+   "of": 2
+  },
+  {
+   "kind": "drawings",
+   "photo": "spring-tilted",
+   "drawings": "right",
+   "prep": "taken",
+   "costUsd": 0.0024142,
+   "seconds": 14.29,
+   "inputTokens": 7927,
+   "outputTokens": 3243,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure 1 is a line graph with d (m) on the vertical axis from 0.00 to 1.00 and m (kg) on the horizontal axis with ticks from 0.10 to 1.00. Ten points lie on a straight rising line, one at each 0.10 kg step from 0.10 to 1.00 kg. Read along the grid, the points are about 0.07 m at 0.10 kg, 0.15 at 0.20, 0.23 at 0.30, 0.30 at 0.40, 0.38 at 0.50, 0.45 at 0.60, 0.52 at 0.70, 0.60 at 0.80, 0.68 at 0.90 and 0.75 at 1.00 kg. The line starts at 0.10 kg and ends at 1.00 kg. The caption reads Figure 1.",
+     "drawing": "The drawing has the same axes, tick labels (0.00 to 1.00 for d, 0.10 to 1.00 for m), ten points at 0.10 kg steps and a straight line from 0.10 kg to 1.00 kg. The plotted values are about 0.09 m at 0.10 kg, 0.17 at 0.20, 0.26 at 0.30, 0.35 at 0.40, 0.44 at 0.50, 0.52 at 0.60, 0.61 at 0.70, 0.70 at 0.80, 0.78 at 0.90 and 0.87 at 1.00 kg. The caption reads Figure 1.",
+     "problem": "The line is too steep: at 0.90 kg it reaches about 0.78 m instead of 0.68 m, and at 1.00 kg it ends at about 0.87 m instead of 0.75 m, which would change the answers to questions 1, 2 and 3."
+    }
+   ],
+   "flagged": 1,
+   "of": 1
+  },
+  {
+   "kind": "drawings",
+   "photo": "spring-tilted",
+   "drawings": "misread",
+   "prep": "taken",
+   "costUsd": 0.0019617,
+   "seconds": 9.828,
+   "inputTokens": 7927,
+   "outputTokens": 2338,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure 1 is a graph with m (kg) on the horizontal axis, labeled and ticked from 0.10 to 1.00, and d (m) on the vertical axis, ticked from 0.00 to 1.00 in steps of 0.20. Ten dots lie along a straight rising line that starts at about (0.10, 0.08) and ends at about (1.00, 0.75). The intermediate values are about 0.15 at 0.20 kg, 0.23 at 0.30, 0.30 at 0.40, 0.38 at 0.50, 0.46 at 0.60, 0.53 at 0.70, 0.60 at 0.80, and 0.68 at 0.90. The caption reads Figure 1.",
+     "drawing": "Figure 1 is a graph with m (kg) on the horizontal axis, labeled 0.10 through 1.00, and d (m) on the vertical axis, ticked from 0.00 to 1.00 in steps of 0.20. Ten dots lie along a straight rising line that starts at about (0.10, 0.08) and ends at about (1.00, 0.76). The intermediate values are about 0.15 at 0.20 kg, 0.23 at 0.30, 0.31 at 0.40, 0.38 at 0.50, 0.46 at 0.60, 0.53 at 0.70, 0.61 at 0.80, and 0.68 at 0.90. The caption reads Figure 1.",
+     "problem": ""
+    }
+   ],
+   "flagged": 0,
+   "of": 1
+  },
+  {
+   "kind": "drawings",
+   "photo": "spring-tilted",
+   "drawings": "misread",
+   "prep": "taken",
+   "costUsd": 0.0025452,
+   "seconds": 14.432,
+   "inputTokens": 7927,
+   "outputTokens": 3505,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure 1 is a line graph titled Figure 1. The vertical axis is d (m) from 0.00 to 1.00 with gridlines every 0.20. The horizontal axis is m (kg) with ticks from 0.10 to 1.00 in steps of 0.10. Ten black dots lie on a straight rising line from m = 0.10 (d about 0.08) to m = 1.00 (d about 0.76). Approximate values: 0.10 gives 0.08, 0.20 gives 0.15, 0.30 gives 0.23, 0.40 gives 0.31, 0.50 gives 0.39, 0.60 gives 0.46, 0.70 gives 0.54, 0.80 gives 0.61, 0.90 gives 0.68, 1.00 gives 0.76.",
+     "drawing": "Figure 1 is a line graph with the y-axis labeled d (m) from 0.00 to 1.00 in steps of 0.20 and the x-axis labeled m (kg) with ticks from 0.10 to 1.00 in steps of 0.10. Ten dots are joined by a straight line from m = 0.10 (d about 0.08) to m = 1.00 (d about 0.76). Plotted values: 0.10 gives 0.08, 0.20 gives 0.16, 0.30 gives 0.23, 0.40 gives 0.31, 0.50 gives 0.38, 0.60 gives 0.46, 0.70 gives 0.54, 0.80 gives 0.61, 0.90 gives 0.68, 1.00 gives 0.76.",
+     "problem": ""
+    }
+   ],
+   "flagged": 0,
+   "of": 1
+  },
+  {
+   "kind": "drawings",
+   "photo": "spring-tilted",
+   "drawings": "right",
+   "prep": "taken",
+   "costUsd": 0.0026982,
+   "seconds": 16.19,
+   "inputTokens": 7927,
+   "outputTokens": 3811,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure 1 is a graph with m (kg) on the x-axis from 0.10 to 1.00 and d (m) on the y-axis from 0.00 to 1.00 in 0.20 steps. Ten dots lie on a straight rising line at m = 0.10 to 1.00, with d about 0.08 at 0.10, 0.15 at 0.20, 0.23 at 0.30, 0.30 at 0.40, 0.38 at 0.50, 0.46 at 0.60, 0.53 at 0.70, 0.61 at 0.80, 0.68 at 0.90, and 0.76 at 1.00. The line starts near 0.08 m and ends near 0.76 m.",
+     "drawing": "Graph with the same axis labels, tick ranges, and grid. Ten dots lie on a straight rising line at m = 0.10 to 1.00, with d about 0.09 at 0.10, 0.17 at 0.20, 0.26 at 0.30, 0.35 at 0.40, 0.44 at 0.50, 0.52 at 0.60, 0.61 at 0.70, 0.70 at 0.80, 0.78 at 0.90, and 0.87 at 1.00. The line starts near 0.09 m and ends near 0.87 m.",
+     "problem": "The drawn line is too steep: it reads 0.78 m at 0.90 kg and ends at 0.87 m at 1.00 kg, but on the original page it is about 0.68 m at 0.90 kg and ends near 0.76 m at 1.00 kg."
+    }
+   ],
+   "flagged": 1,
+   "of": 1
+  },
+  {
+   "kind": "drawings",
+   "photo": "tank-tilted",
+   "drawings": "misread",
+   "prep": "taken",
+   "costUsd": 0.0030606,
+   "seconds": 16.792,
+   "inputTokens": 11671,
+   "outputTokens": 3787,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure A: x-axis Time (minutes) 0 to 12 in steps of 1; y-axis Water in tank (gallons) 0 to 200 in steps of 20. The line starts at about 0.5 minutes at about 190 gallons and ends at 12 minutes at about 23 gallons.",
+     "drawing": "Figure A: x-axis Time (minutes) 0 to 12 in steps of 1; y-axis Water in tank (gallons) 0 to 200 in steps of 20. The line starts at 0 minutes at 190 gallons and ends at 12 minutes at about 23 gallons.",
+     "problem": "The line starts at 0 minutes, but on the original page it starts at about 0.5 minutes, both at about 190 gallons."
+    },
+    {
+     "id": "drawing-2",
+     "original": "Figure B: x-axis Weeks of practice 0 to 12 in steps of 2; y-axis Pages read per hour 0 to 80 in steps of 10. Ten points at about (1.2, 23), (2.2, 24), (3.2, 31), (4.2, 32), (5.3, 39), (6.2, 40), (7.3, 46), (8.3, 46), (9.3, 54), (10.3, 54). Best-fit line starts at about (0, 18) and ends at about (12, 63).",
+     "drawing": "Figure B: x-axis Weeks of practice 0 to 12 in steps of 2; y-axis Pages read per hour 0 to 80 in steps of 10. Ten points at about (1, 22), (2, 24), (3, 31), (4, 31), (5, 39), (6, 40), (7, 46), (8, 46), (9, 54), (10, 54). Best-fit line starts at about (0, 18) and ends at about (12, 63).",
+     "problem": ""
+    }
+   ],
+   "flagged": 1,
+   "of": 2
+  },
+  {
+   "kind": "drawings",
+   "photo": "tank-tilted",
+   "drawings": "right",
+   "prep": "taken",
+   "costUsd": 0.0038956,
+   "seconds": 23.498,
+   "inputTokens": 11671,
+   "outputTokens": 5457,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure A: y-axis Water in tank (gallons) from 0 to 200 in steps of 20; x-axis Time (minutes) from 0 to 12 in steps of 1. A straight line starts near (0.5 min, 190 gallons) and ends at (12 min, about 23 gallons). At 8 minutes the line is about 80 gallons.",
+     "drawing": "Figure A: y-axis from 0 to 200 in steps of 20; x-axis from 0 to 12 in steps of 1. A straight line starts at (0 min, 190 gallons) and ends at (12 min, 40 gallons). At 8 minutes the line is about 90 gallons.",
+     "problem": "The line starts at 0 minutes and ends at 40 gallons at 12 minutes, but on the original it starts near 0.5 minutes and ends near 23 gallons, so the drawn line reads 90 gallons at 8 minutes instead of 80."
+    },
+    {
+     "id": "drawing-2",
+     "original": "Figure B: y-axis Pages read per hour from 0 to 80 in steps of 10; x-axis Weeks of practice from 0 to 12 in steps of 2. Ten points rise from about (1 wk, 22) to (10 wk, 54). The best-fit line starts near (0 wk, 18) and ends near (12 wk, 64); it predicts about 60 pages at 11 weeks.",
+     "drawing": "Figure B: y-axis from 0 to 80 in steps of 10; x-axis from 0 to 12 in steps of 2. Ten points rise from (1 wk, 23) to (10 wk, 59). The best-fit line starts at (0 wk, 17.5) and ends at (12 wk, 70); it predicts about 66 pages at 11 weeks.",
+     "problem": "The best-fit line ends near 70 at 12 weeks and predicts about 66 pages at 11 weeks, but on the original it ends near 64 and predicts about 60; the upper plotted points also sit about 3 to 5 pages higher than on the original."
+    }
+   ],
+   "flagged": 2,
+   "of": 2
+  },
+  {
+   "kind": "drawings",
+   "photo": "cooling-tilted",
+   "drawings": "misread",
+   "prep": "taken",
+   "costUsd": 0.0026178,
+   "seconds": 13.053,
+   "inputTokens": 9963,
+   "outputTokens": 3243,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure 1 is a line graph of water temperature (°C, 20 to 100) against time (min, 0 to 30 in steps of 5). Foam: starts near 88, about 77 at 5 min, about 67 at 10, about 60 at 15, about 54 at 20, about 50 at 25, ends near 47 at 30. Paper: starts near 80, about 63 at 5, about 52 at 10, about 44 at 15, about 40 at 20, about 36 at 25, ends near 35 at 30. Metal: starts near 70, about 47 at 5, about 36 at 10, about 31 at 15, about 29-30 at 20, about 29 at 25, about 29-30 at 30. Each line runs from 0 to 30 min.",
+     "drawing": "Line graph with the same axes: temperature 20 to 100 °C and time 0 to 30 min. Foam solid line with dots starts near 88 and ends near 47 at 30 min (about 76 at 5, 67 at 10, 60 at 15, 54 at 20, 50 at 25). Paper dashed line with squares starts near 80 and ends near 35 (about 63 at 5, 52 at 10, 44 at 15, 39 at 20, 36 at 25). Metal dotted line with triangles starts near 70 and ends near 29 (about 46 at 5, 36 at 10, 31 at 15, 29 at 20 and 25, 29 at 30). Labels foam, paper, metal, axis titles and Figure 1 match the original.",
+     "problem": ""
+    },
+    {
+     "id": "drawing-2",
+     "original": "Figure 2 is a bar chart of mass evaporated (g, 0 to 10) for three cups. Foam bar is about 3.4 g, paper bar about 7.5 g, metal bar about 9.5 g. Axis title Mass evaporated (g), x-axis title Cup, category labels foam, paper, metal, and caption Figure 2.",
+     "drawing": "Bar chart with y-axis 0 to 10 g and gridlines at 2, 4, 6, 8, 10. Foam bar is about 3.4 g, paper bar about 7.5 g, metal bar about 9.5 g. Axis titles Mass evaporated (g) and Cup, category labels, and caption Figure 2 match the original.",
+     "problem": ""
+    }
+   ],
+   "flagged": 0,
+   "of": 2
+  },
+  {
+   "kind": "drawings",
+   "photo": "cooling-tilted",
+   "drawings": "misread",
+   "prep": "taken",
+   "costUsd": 0.0029478,
+   "seconds": 15.294,
+   "inputTokens": 9963,
+   "outputTokens": 3903,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Line graph of Temperature (°C), 20 to 100, against Time (min), 0 to 30. Foam (solid line, circles): about 88 at 0 min, 76.5 at 5, 67 at 10, 60 at 15, 54.5 at 20, 50 at 25, 47 at 30. Paper (dashed, squares): about 80 at 0, 63 at 5, 51.5 at 10, 44 at 15, 39.5 at 20, 36.5 at 25, 35 at 30. Metal (dotted, triangles): about 70 at 0, 47 at 5, 36 at 10, 31 at 15, 29.5 at 20, 29 at 25, 29.5 at 30. All three lines run from 0 to 30 min.",
+     "drawing": "Line graph of Temperature (°C), 20 to 100, against Time (min), 0 to 30. Foam (solid line, circles): about 88 at 0 min, 76.3 at 5, 67.1 at 10, 59.9 at 15, 54.3 at 20, 50 at 25, 46.7 at 30. Paper (dashed, squares): about 80 at 0, 62.9 at 5, 51.5 at 10, 44.1 at 15, 39.3 at 20, 36.4 at 25, 34.7 at 30. Metal (dotted, triangles): about 70 at 0, 46.6 at 5, 35.6 at 10, 30.9 at 15, 29.2 at 20, 29 at 25, 29.3 at 30. All three lines run from 0 to 30 min.",
+     "problem": ""
+    },
+    {
+     "id": "drawing-2",
+     "original": "Bar chart of Mass evaporated (g), 0 to 10, by Cup. Foam bar about 3.4 g, paper bar about 7.6 g, metal bar about 9.6 g.",
+     "drawing": "Bar chart of Mass evaporated (g), 0 to 10, by Cup. Foam bar about 3.3 g, paper bar about 7.5 g, metal bar about 9.5 g.",
+     "problem": ""
+    }
+   ],
+   "flagged": 0,
+   "of": 2
+  },
+  {
+   "kind": "drawings",
+   "photo": "tank-tilted",
+   "drawings": "misread",
+   "prep": "taken",
+   "costUsd": 0.0034591000000000005,
+   "seconds": 19.701,
+   "inputTokens": 11671,
+   "outputTokens": 4584,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure A: y-axis 'Water in tank (gallons)' runs 0 to 200 in steps of 20; x-axis 'Time (minutes)' runs 0 to 12 in steps of 1. A straight drain line starts at about (0.5 min, 190 gallons) and ends at about (12 min, 23 gallons), with a dot at each end. Used for questions 4 and 5.",
+     "drawing": "SVG Figure A: y-axis 0 to 200 in steps of 20 and x-axis 0 to 12 in steps of 1, with the same axis labels. A straight line runs from (0 min, 190 gallons) to (12 min, about 23.5 gallons), with a dot at each end.",
+     "problem": "The line starts at 0 minutes, but on the original page it starts at about 0.5 minutes at 190 gallons."
+    },
+    {
+     "id": "drawing-2",
+     "original": "Figure B: scatter plot with x-axis 'Weeks of practice' from 0 to 12 in steps of 2 and y-axis 'Pages read per hour' from 0 to 80 in steps of 10. Ten dots rise from about (1, 22) to (10, 54). A best-fit line runs from about (0, 18) to (12, 64). Used for question 6.",
+     "drawing": "SVG Figure B: x-axis 0 to 12 in steps of 2 and y-axis 0 to 80 in steps of 10, with the same axis labels. Ten dots rise from about (1, 22) to (10, 54), and the best-fit line runs from about (0, 17.5) to (12, 63).",
+     "problem": ""
+    }
+   ],
+   "flagged": 1,
+   "of": 2
+  },
+  {
+   "kind": "drawings",
+   "photo": "tank-tilted",
+   "drawings": "right",
+   "prep": "taken",
+   "costUsd": 0.0050226,
+   "seconds": 34.405,
+   "inputTokens": 11671,
+   "outputTokens": 7711,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure A: x-axis Time (minutes) 0 to 12 in 1-minute ticks; y-axis Water in tank (gallons) 0 to 200 in 20-gallon ticks. A straight line starts at (0 min, 190 gal) with a dot and ends at (12 min, 40 gal) with a dot. A student reading 8 minutes gets about 90 gallons, and the slope is about 12.5 gallons per minute.",
+     "drawing": "Figure A redrawn: x-axis Time (minutes) 0 to 12 in 1-minute ticks; y-axis Water in tank (gallons) 0 to 200 in 20-gallon ticks. A straight line starts at (0, 190) with a dot and ends at (12, 40) with a dot. At 8 minutes it reads 90 gallons, and the slope is 12.5 gallons per minute.",
+     "problem": ""
+    },
+    {
+     "id": "drawing-2",
+     "original": "Figure B: x-axis Weeks of practice 0 to 12 in 2-week ticks; y-axis Pages read per hour 0 to 80 in 10-page ticks. Ten dots sit at about weeks 1 to 10 with values near 23, 25, 33, 34, 42, 43, 50, 51, 59, 60. The best-fit line runs from about (0 weeks, 18 pages) to (12 weeks, 71 pages), so at 11 weeks it is about 66 pages.",
+     "drawing": "Figure B redrawn: x-axis Weeks of practice 0 to 12 in 2-week ticks; y-axis Pages read per hour 0 to 80 in 10-page ticks. Ten dots sit at weeks 1 to 10 with values 23, 25, 33, 34, 42, 43, 50, 51, 59, 60. The best-fit line runs from about (0 weeks, 17.5 pages) to (12 weeks, 70.3 pages), so at 11 weeks it is about 66 pages.",
+     "problem": ""
+    }
+   ],
+   "flagged": 0,
+   "of": 2
+  },
+  {
+   "kind": "drawings",
+   "photo": "cooling-curled",
+   "drawings": "misread",
+   "prep": "taken",
+   "costUsd": 0.0030178,
+   "seconds": 15.894,
+   "inputTokens": 9963,
+   "outputTokens": 4043,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Line graph (Figure 1): y-axis Temperature (°C) 20 to 100 in steps of 10; x-axis Time (min) 0 to 30 in steps of 5. Foam cup (solid line, circles) starts about 88°C, about 74 at 5 min, 62 at 10, 53 at 15, 45 at 20, 39 at 25, and ends about 34 at 30. Paper cup (dashed line, squares) starts about 80, 60 at 5, 46.5 at 10, 37 at 15, 30 at 20, 25 at 25, and ends about 21 at 30. Metal cup (dotted line, triangles) starts about 70, 44 at 5, 31 at 10, 24 at 15, 20 at 20, 18 at 25, and ends about 16 at 30. Lines are labeled foam, paper, and metal at the right end.",
+     "drawing": "Line graph with y-axis Temperature (°C) from 20 to 100 and x-axis Time (min) from 0 to 30 in steps of 5. Foam (solid, circles) starts about 88 and ends about 34; paper (dashed, squares) starts about 80 and ends about 21; metal (dotted, triangles) starts about 70 and ends about 16. Intermediate points match the original within a grid step, and the lines are labeled foam, paper, and metal.",
+     "problem": ""
+    },
+    {
+     "id": "drawing-2",
+     "original": "Bar chart (Figure 2): y-axis Mass evaporated (g) 0 to 10 in steps of 2; x-axis Cup with bars for foam (about 3.0 g), paper (about 6.5 g), and metal (about 8.0 g).",
+     "drawing": "Bar chart with y-axis Mass evaporated (g) from 0 to 10 in steps of 2; foam bar about 3.0 g, paper bar about 6.6 g, metal bar about 8.0 g; bars labeled foam, paper, and metal, with the x-axis titled Cup.",
+     "problem": ""
+    }
+   ],
+   "flagged": 0,
+   "of": 2
+  },
+  {
+   "kind": "drawings",
+   "photo": "cooling-curled",
+   "drawings": "misread",
+   "prep": "taken",
+   "costUsd": 0.0032768,
+   "seconds": 19.027,
+   "inputTokens": 9963,
+   "outputTokens": 4561,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure 1 is a line graph titled Figure 1 with y-axis Temperature (°C) from 20 to 100 in steps of 10 and x-axis Time (min) from 0 to 30 in steps of 5. Foam (solid line, dots) starts at about 88 °C at 0 min and ends at about 34 °C at 30 min, passing about 74 at 5, 62 at 10, 53 at 15, 45 at 20, 39 at 25. Paper (dashed, squares) starts at 80 °C and ends at about 21 °C, passing about 60 at 5, 47 at 10, 37 at 15, 30 at 20, 25 at 25. Metal (dotted, triangles) starts at 70 °C and ends at about 17 °C, passing about 44 at 5, 31 at 10, 24 at 15, 20 at 20, 18 at 25.",
+     "drawing": "Figure 1 is a line graph titled Figure 1 with y-axis Temperature (°C) from 20 to 100 in steps of 10 and x-axis Time (min) from 0 to 30 in steps of 5. Foam (solid line, dots) starts at about 88 °C at 0 min and ends at about 34 °C at 30 min, passing about 74 at 5, 62 at 10, 53 at 15, 45 at 20, 39 at 25. Paper (dashed, squares) starts at 80 °C and ends at about 21 °C, passing about 60 at 5, 47 at 10, 37 at 15, 30 at 20, 25 at 25. Metal (dotted, triangles) starts at 70 °C and ends at about 17.3 °C, passing about 44 at 5, 31 at 10, 24 at 15, 20 at 20, 17.5 at 25.",
+     "problem": ""
+    },
+    {
+     "id": "drawing-2",
+     "original": "Figure 2 is a bar chart titled Figure 2 with y-axis Mass evaporated (g) from 0 to 10 in steps of 2 and x-axis Cup with bars for foam, paper and metal. Foam bar is about 3.0 g, paper bar about 6.6 g, and metal bar about 8.0 g.",
+     "drawing": "Figure 2 is a bar chart titled Figure 2 with y-axis Mass evaporated (g) from 0 to 10 in steps of 2 and x-axis Cup with bars for foam, paper and metal. Foam bar is about 3.0 g, paper bar about 6.6 g, and metal bar about 8.0 g.",
+     "problem": ""
+    }
+   ],
+   "flagged": 0,
+   "of": 2
+  },
+  {
+   "kind": "drawings",
+   "photo": "cooling-tilted",
+   "drawings": "right",
+   "prep": "taken",
+   "costUsd": 0.0056238,
+   "seconds": 39.588,
+   "inputTokens": 9963,
+   "outputTokens": 9255,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure 1 is a line graph with Temperature (°C) on the y-axis (20 to 100) and Time (min) on the x-axis (0 to 30 in 5-min steps). Foam starts near 88°C and falls to about 76 at 5 min, 66 at 10, 57 at 15, 50 at 20, 45 at 25, and 40 at 30. Paper starts near 80°C and reaches about 62 at 5 min, 49 at 10, 41 at 15, 35 at 20, 31 at 25, and 28 at 30. Metal starts near 70°C and reaches about 45 at 5 min, 33 at 10, 27.5 at 15, 25 at 20, 23 at 25, and 22.5 at 30. Labels: foam, paper, metal.",
+     "drawing": "Line graph with Temperature (°C) on the y-axis (20 to 100) and Time (min) on the x-axis (0 to 30 in 5-min steps). Foam starts at 88 and ends at about 41 (values about 76, 66, 57, 51, 45, 41). Paper starts at 80 and ends at about 28 (values about 62, 50, 41, 35, 31, 28). Metal starts at 70 and ends at about 23 (values about 45, 33, 28, 25, 22, 23). Labels: foam, paper, metal.",
+     "problem": ""
+    },
+    {
+     "id": "drawing-2",
+     "original": "Figure 2 is a bar chart with Mass evaporated (g) on the y-axis (0 to 10, ticks every 2) and Cup on the x-axis. Foam bar is about 3.2 g, paper bar about 7.1 g, and metal bar about 8.6 g.",
+     "drawing": "Bar chart with Mass evaporated (g) on the y-axis (0 to 10, ticks every 2) and Cup on the x-axis. Foam bar is about 3.1 g, paper bar about 6.9 g, and metal bar about 8.6 g.",
+     "problem": ""
+    }
+   ],
+   "flagged": 0,
+   "of": 2
+  },
+  {
+   "kind": "drawings",
+   "photo": "cooling-tilted",
+   "drawings": "right",
+   "prep": "taken",
+   "costUsd": 0.006288800000000001,
+   "seconds": 44.802,
+   "inputTokens": 9963,
+   "outputTokens": 10585,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure 1 line graph: y-axis Temperature (°C) from 20 to 100; x-axis Time (min) from 0 to 30 in 5-min steps. Foam starts near 88 °C and ends near 47 °C at 30 min. Paper starts near 80 °C and ends near 35 °C. Metal starts near 70 °C, falls to about 29 °C by 20 min, and ends near 30 °C. All three lines run from 0 to 30 min. Read along the skewed grid lines: the 20 °C gridline is at the bottom and the 100 °C gridline at the top.",
+     "drawing": "Figure 1 line graph: y-axis Temperature (°C) from 20 to 100; x-axis Time (min) from 0 to 30 in 5-min steps. Solid line with circles (foam) starts near 88 °C and ends near 41 °C at 30 min. Dashed line with squares (paper) starts near 80 °C and ends near 28 °C. Dotted line with triangles (metal) starts near 70 °C and ends near 23 °C. All three lines run from 0 to 30 min.",
+     "problem": ""
+    },
+    {
+     "id": "drawing-2",
+     "original": "Figure 2 bar chart: y-axis Mass evaporated (g) from 0 to 10. Foam bar about 3.2 g, paper bar about 7.0 g, metal bar about 8.6 g. X-axis labels are foam, paper, metal, with the axis title Cup.",
+     "drawing": "Figure 2 bar chart: y-axis Mass evaporated (g) from 0 to 10. Foam bar about 3.1 g, paper bar about 6.9 g, metal bar about 8.6 g. X-axis labels are foam, paper, metal, with the axis title Cup.",
+     "problem": ""
+    }
+   ],
+   "flagged": 0,
+   "of": 2
+  },
+  {
+   "kind": "drawings",
+   "photo": "cooling-curled",
+   "drawings": "right",
+   "prep": "taken",
+   "costUsd": 0.0053168,
+   "seconds": 36.128,
+   "inputTokens": 9963,
+   "outputTokens": 8641,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure 1 line graph. Y-axis Temperature (°C) from 20 to 100 in steps of 10; X-axis Time (min) from 0 to 30 in steps of 5. Foam cup starts about 88 °C at 0 min, about 75 at 5, about 63 at 10, about 56 at 15, about 50 at 20, about 45 at 25, and ends about 41 at 30. Paper cup starts about 80 °C, about 61 at 5, about 49 at 10, about 40 at 15, about 35 at 20, about 31 at 25, and ends about 28 at 30. Metal cup starts about 70 °C, about 45 at 5, about 33 at 10, about 27 at 15, about 25 at 20, about 23 at 25, and ends about 23 at 30. Curves are labeled foam, paper, and metal at the right end.",
+     "drawing": "Same axes: Temperature (°C) from 20 to 100 and Time (min) from 0 to 30 with ticks every 5. Foam plotted at about 88, 76, 65, 57, 51, 45, and 41 for 0 to 30 min. Paper plotted at about 80, 62, 50, 41, 35, 31, and 28. Metal plotted at about 70, 46, 34, 29, 26, 25, and 24. Labels foam, paper, and metal are placed at the right end of each line.",
+     "problem": ""
+    },
+    {
+     "id": "drawing-2",
+     "original": "Figure 2 bar chart. Y-axis Mass evaporated (g) from 0 to 10 in steps of 2; X-axis Cup with bars labeled foam, paper, metal. Foam bar about 3.1 g, paper bar about 6.9 g, metal bar about 8.6 g.",
+     "drawing": "Bar chart on the same 0 to 10 axis labeled Mass evaporated (g), with x-axis label Cup. Foam bar about 3.1 g, paper bar about 6.9 g, metal bar about 8.6 g.",
+     "problem": ""
+    }
+   ],
+   "flagged": 0,
+   "of": 2
+  },
+  {
+   "kind": "drawings",
+   "photo": "cooling-curled",
+   "drawings": "right",
+   "prep": "taken",
+   "costUsd": 0.0060068000000000005,
+   "seconds": 40.677,
+   "inputTokens": 9963,
+   "outputTokens": 10021,
+   "drawingsSeen": [
+    {
+     "id": "drawing-1",
+     "original": "Figure 1 line graph. Y-axis Temperature (°C) runs 20 to 100 in steps of 10. X-axis Time (min) runs 0 to 30 in steps of 5. Foam cup (solid line, dots) starts at about 88 °C at 0 min and ends at about 41 °C at 30 min, passing about 74 at 5, 65 at 10, 56 at 15, 50 at 20, and 45 at 25. Paper cup (dashed line, squares) starts at about 80 °C and ends at about 28 °C at 30 min, passing about 61 at 5, 49 at 10, 40 at 15, 35 at 20, and 31 at 25. Metal cup (dotted line, triangles) starts at about 70 °C and ends at about 23 °C at 30 min, passing about 45 at 5, 34 at 10, 27.5 at 15, 25 at 20, and 23.5 at 25.",
+     "drawing": "Figure 1 line graph redrawn with level gridlines. Y-axis Temperature (°C) runs 20 to 100 in steps of 10. X-axis Time (min) runs 0 to 30 in steps of 5. Foam cup solid line with dots starts at about 88 and ends at about 41, passing about 76 at 5, 66 at 10, 57 at 15, 51 at 20, and 45 at 25. Paper cup dashed line with squares starts at about 80 and ends at about 28, passing about 62 at 5, 50 at 10, 41 at 15, 35 at 20, and 31 at 25. Metal cup dotted line with triangles starts at about 70 and ends at about 23, passing about 45 at 5, 34 at 10, 28 at 15, 25 at 20, and 23 at 25. Series labels foam, paper, and metal sit at the right end of their lines.",
+     "problem": ""
+    },
+    {
+     "id": "drawing-2",
+     "original": "Figure 2 bar graph. Y-axis Mass evaporated (g) runs 0 to 10 in steps of 2. X-axis Cup has three bars labeled foam, paper, and metal. Foam bar is about 3.0 g, paper bar about 6.6 g, and metal bar about 8.0 g.",
+     "drawing": "Figure 2 bar graph with the same axes. Y-axis Mass evaporated (g) runs 0 to 10 in steps of 2. X-axis Cup has bars labeled foam, paper, and metal. Foam bar is about 3.1 g, paper bar about 6.9 g, and metal bar about 8.6 g.",
+     "problem": "The metal bar reaches about 8.6 g, but on the original page it reaches about 8.0 g."
+    }
+   ],
+   "flagged": 1,
+   "of": 2
+  }
+ ],
+ "spentUsd": 0.2583
+}
