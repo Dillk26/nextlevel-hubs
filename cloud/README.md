@@ -6,6 +6,8 @@ This folder is the **test** version of the builder behind the Google Forms. It m
 - Pages open at the builder's own address, or at a Vercel address, instead of github.io.
 - It works for more than one company. Each has its own name, logo, colors, approver, page limit and key.
 
+Homework pages also have two small fixes that the live version doesn't have yet. Words in italics show as italics, not with stars around them. When several questions share a passage, each one shows every graph and table the passage mentions, as long as the AI drew it for at least one of them.
+
 Nothing here touches the live forms, sheets, scripts or pages.
 
 A form's script sends each request to the front door (`server.mjs`) with the company's key. The front door checks the page limit and starts a build job (`run-job.mjs`). The job saves the finished page in private storage and reports back. The script then emails the review to the company's approver.

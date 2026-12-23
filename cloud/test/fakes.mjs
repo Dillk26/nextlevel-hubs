@@ -4,7 +4,8 @@
 //   job start  runs cloud/run-job.mjs in its own copy of the app (each real job gets its own container), with only
 //              the settings cloud/setup.sh gives the real job
 //   Gemini     writes simple sums (the second one of each set has a wrong answer key) or a small study hub page with
-//              the footer it was asked for
+//              the footer it was asked for; the uploaded sums share a passage with a graph and a table, and each is
+//              drawn for only one of them
 //   Claude     works the sums out, so it disagrees with the wrong answer keys
 // A request can ask for a problem with a word in its notes or page name: BREAK, SLOW, nosave.
 import fs from 'node:fs';
@@ -57,7 +58,7 @@ function startJob(options) {
 function claude(options) {
   const text = JSON.parse(options.body).messages[0].content.map((c) => c.text || '').join('\n');
   const answers = JSON.parse(text.split('QUESTIONS:\n')[1]).map((q) => {
-    const [a, b] = q.stem.match(/\d+/g).map(Number);
+    const [a, b] = q.stem.split('\n\n').at(-1).match(/\d+/g).map(Number);
     return { id: q.id, answer: 'ABCD'[q.choices.indexOf(String(a + b))], confidence: 'high', problem: '' };
   });
   const usage = { input_tokens: 500, output_tokens: 100 };
@@ -87,12 +88,18 @@ const sums = (n, from) => Array.from({ length: n }, (_, i) => {
   return { id: String(i + 1), exam: 'SAT', section: 'Math', domain: 'Algebra', skill: 'Adding', difficulty: 'Easy', type: 'multiple_choice', stem: `What is ${from + i} + 7?`, choices: [total - 1, total, total + 1, total + 2].map(String), answer: i === 1 ? 'A' : 'B', accept: [], steps: ['Add the two numbers.'], whyWrong: [], commonMistake: '', figure: { needed: false, svg: '' } };
 });
 
+const onOnePassage = ([first, second, third]) => {
+  const draw = (name) => ({ needed: true, svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 20"><text y="15">${name}</text></svg>` });
+  return [{ ...first, figure: draw('Table 1') }, second, { ...third, figure: draw('Figure 1') }]
+    .map((q) => ({ ...q, stem: `A class counted marbles in jars (see Figure 1 and Table 1).\n\n${q.stem}` }));
+};
+
 function gemini(body) {
   const prompt = body.contents[0].parts.map((p) => p.text || '').join('\n');
   if (prompt.includes('BREAK')) return 'this is not a finished page';
   if (body.generationConfig.responseMimeType !== 'application/json') return `<!DOCTYPE html><html><head><title>Study hub</title></head><body><h1>Cells</h1><footer>${prompt.match(/clean footer: "(.+?)"/)[1]}</footer></body></html>`;
   const wanted = prompt.match(/Write (\d+) new, original/);
-  const questions = wanted ? sums(Number(wanted[1]), 50) : sums(3, 10);
+  const questions = wanted ? sums(Number(wanted[1]), 50) : onOnePassage(sums(3, 10));
   return JSON.stringify({ inventory: questions.map((q) => q.id), questions });
 }
 

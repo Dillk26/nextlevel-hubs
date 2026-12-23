@@ -11,6 +11,7 @@ Interactive SAT/ACT homework pages. The AI writes only the questions; every page
      - *Walkthrough:* every question on the uploaded pages, first. For a long PDF such as a full practice test, the tutor can use **Instructions for the AI** to pick part of it, for example "Use only questions 1–10 of Math Module 1" or "Use only Passage I of the Science test".
      - *Bank:* approved questions from the bank, with no AI.
      - *New questions:* written from the chosen topics.
+   - **Questions on the same passage all show its graphs and tables.** Gemini draws each one for the questions that need it, and the builder adds it to the others.
    - **How the number of questions is used:** it's the total of bank and new questions, split evenly across the chosen sections (10 over two sections is 5 each). With both bank and new ticked, about half come from the bank and Gemini writes the rest, plus any the bank is short. A walkthrough is always added in full on top. With a walkthrough and no topics picked, the practice questions follow the homework's own topics.
    - **Missing or broken questions are caught.** The writer first lists every question it sees. Any it skipped are requested again, and broken items go back for one fix.
    - **Claude Haiku 5.5 checks every answer** without seeing the key. Disagreements are flagged.
@@ -29,7 +30,7 @@ Typical cost is about 20–50¢ for a 10-question homework, and bank sets cost $
 | `brand/` | Logo files and brand settings (`next-level.json`). Swap these to white-label the pages. |
 | `build-page.mjs` | Puts one set of questions into the template. It refuses questions that can't be shown or graded. |
 | `worker.mjs` | The GitHub Actions builder: writer → completeness and validity checks → answer check → page → report back. |
-| `lib/` | Model calls, prompts and schema, and the SAT/ACT topic lists. |
+| `lib/` | Model calls, prompts and schema, the SAT/ACT topic lists, and `figures.mjs`, which gives questions on one passage the same graphs and tables. |
 | `tools/prep_images.py` | Rotates, converts (HEIC→JPEG) and resizes phone photos. |
 | `../apps-script/sat-act/Code.js` | The Apps Script for the new Google Sheet. |
 | `../.github/workflows/build-sat-act-hw.yml` | The workflow, started only by the Apps Script. |

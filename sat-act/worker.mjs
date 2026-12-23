@@ -26,6 +26,7 @@ import { buildPage, loadBrand, checkQuestions, positionLetter } from './build-pa
 import { callGemini, callClaude, geminiUploadFile, costOf, providerOf } from './lib/models.mjs';
 import * as P from './lib/prompts.mjs';
 import { sectionInfo } from './lib/taxonomy.mjs';
+import { drawingsOf, shareFigures } from './lib/figures.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(here, '..');
@@ -323,7 +324,7 @@ function sameAnswer(q, other) {
 
 // The checker solves one group of questions blind. Returns its answers by id, or why it couldn't.
 async function askChecker(kind, questions, files, usage) {
-  const blind = questions.map((q) => ({ id: q.id, type: q.type, stem: q.stem, choices: q.choices, figureSvg: q.figure && q.figure.needed ? q.figure.svg : '' }));
+  const blind = questions.map((q) => ({ id: q.id, type: q.type, stem: q.stem, choices: q.choices, figureSvg: drawingsOf(q).join('\n') }));
   const content = kind === 'walkthrough' ? claudeFileBlocks(files) : [];
   content.push({ type: 'text', text: `${kind === 'walkthrough' ? P.CHECK_WALK : P.CHECK_GEN}\n\nQUESTIONS:\n${JSON.stringify(blind, null, 1)}` });
   try {
@@ -411,10 +412,12 @@ async function build() {
       const w = await writeQuestions('walkthrough', job, files, usage);
       inventory = w.inventory;
       missing.push(...w.missing);
-      walk = w.questions.map((q) => {
+      walk = shareFigures(w.questions).map((q) => {
         const info = sectionOf(job, q);
         return { ...q, exam: info.exam, section: info.section, origin: 'walkthrough' };
       });
+      const shared = walk.filter((q) => q.figure.svgs).length;
+      if (shared) log(`  added graphs or tables from the same passage to ${shared} question(s) whose text mentions them`);
     }
 
     // 2. Practice: bank questions first, since a short bank means more new ones; then new ones, one writer per section.

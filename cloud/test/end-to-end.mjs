@@ -96,7 +96,12 @@ function company(args, answers = []) {
 const post = (key, body) => fetch(`${door}/repos/dillk26/nextlevel-hubs/dispatches`, { method: 'POST', headers: { Authorization: `Bearer ${key}` }, body: typeof body === 'string' ? body : JSON.stringify(body) });
 const direct = (key, type, slug, extra) => post(key, { event_type: type, client_payload: { job: { sheetName: 'Form Responses 1', row: 2, token: slug, webAppUrl: `${google.address}/direct/exec`, slug, ...extra } } });
 const open = async (address) => { const res = await fetch(address); return { status: res.status, headers: res.headers, text: await res.text() }; };
-const brandOf = (html) => JSON.parse(html.match(/id="homework-data">(.*?)<\/script>/s)[1]).brand;
+const dataOf = (html) => JSON.parse(html.match(/id="homework-data">(.*?)<\/script>/s)[1]);
+const brandOf = (html) => dataOf(html).brand;
+const questionsOf = (html) => { // they are scrambled with the assignment's ID
+  const { questionsEncoded, assignment: { id } } = dataOf(html);
+  return JSON.parse(Buffer.from(questionsEncoded, 'base64').map((byte, i) => byte ^ id.charCodeAt(i % id.length)).toString());
+};
 const namesNextLevel = (what) => /next ?level/i.test(typeof what === 'string' ? what : JSON.stringify(what));
 let site; // stands in for a company's own web address on Vercel
 
@@ -219,6 +224,8 @@ try {
   check('the page opens, hidden from search engines and compressed', page.status === 200 && page.headers.get('content-type') === 'text/html; charset=utf-8' && page.headers.get('x-robots-tag') === 'noindex, nofollow' && page.headers.get('content-encoding') === 'gzip', page.status);
   check('the page also opens without the last slash', (await open(row(sat, 1)['Page URL'].slice(0, -1))).status === 200);
   check('Next Level: the page has the look of the live site', same(brandOf(page.text), loadBrand()));
+  const figures = questionsOf(page.text).slice(0, 4).map((q) => (q.figure.svgs || [q.figure.svg]).map((svg) => svg.replace(/<[^>]*>/g, '')).join(' and '));
+  check('every question on a shared passage shows the graph and the table it mentions', same(figures, ['Figure 1 and Table 1', 'Figure 1 and Table 1', 'Figure 1 and Table 1', '']), figures);
   check('Bright Path: the page has its own name, logo and colors', same(brandOf(pages['bright-path'].text), saved.brand));
   check('Bright Path: its page and emails never name Next Level', !namesNextLevel(pages['bright-path'].text) && !namesNextLevel(brightSat.mails) && brightSat.mails.at(-2).name === 'Bright Path <Tutoring>' && brightSat.mails.at(-2).htmlBody.includes('Bright Path &lt;Tutoring&gt;'), brightSat.mails.at(-2));
 

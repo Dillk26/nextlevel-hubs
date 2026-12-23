@@ -472,6 +472,7 @@
     background: #FFFFFF;
   }
   .stimulus-figure.with-text { margin-bottom: 14px; }
+  .stimulus-figure svg + svg { margin-top: 14px; }
   .stimulus-box p { margin: 0 0 10px; }
   .stimulus-box p:last-child { margin-bottom: 0; }
 
@@ -1039,7 +1040,7 @@
   }
 
   /* =====================================================================
-     2. RICH TEXT: escaped text + <u> underlines + KaTeX math + ___ blanks
+     2. RICH TEXT: escaped text + <u> underlines + *italics* and **bold** + KaTeX math + ___ blanks
      ===================================================================== */
   var MATH_RE = /(\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|\$\$[\s\S]+?\$\$)/g;
   function mathHtml(tok) {
@@ -1051,8 +1052,21 @@
     }
     return '<span class="tex-fallback">' + esc(tex) + '</span>';
   }
+  // The AI writes *Elodea* for italics and **not** for bold. Other stars stay stars: 3 * 4, 2*3*4, p*, (*).
+  var STAR_BEFORE = '(^|[\\s(\\["\'\u201c\u2018\u2013\u2014\\-/>])', STAR_AFTER = '(?=$|[\\s.,;:!?)\\]"\'\u201d\u2019\u2013\u2014\\-/<])';
+  var STAR_TEXT = '([^\\s*).,;:!?\\]](?:[^*\\n]*[^\\s*(\\[])?)';
+  var BOLD_RE = new RegExp(STAR_BEFORE + '\\*\\*' + STAR_TEXT + '\\*\\*' + STAR_AFTER, 'g');
+  var ITALIC_RE = new RegExp(STAR_BEFORE + '\\*' + STAR_TEXT + '\\*' + STAR_AFTER, 'g');
+  // Marks where bold (3, 4) and italics (1, 2) start and end. Math is protected first, because it has stars of its own.
+  function markStars(s) {
+    var store = [];
+    var safe = s.replace(MATH_RE, function (m) { store.push(m); return '\u0000' + (store.length - 1) + '\u0000'; });
+    return safe.replace(BOLD_RE, '$1\u0003$2\u0004').replace(ITALIC_RE, '$1\u0001$2\u0002')
+      .replace(/\u0000(\d+)\u0000/g, function (_, n) { return store[+n]; });
+  }
+  var STAR_TAGS = { '\u0001': '<em>', '\u0002': '</em>', '\u0003': '<strong>', '\u0004': '</strong>' };
   function textHtml(s) {
-    var h = esc(s);
+    var h = esc(s).replace(/[\u0001-\u0004]/g, function (c) { return STAR_TAGS[c]; });
     h = h.replace(/&lt;u&gt;/gi, '<u>').replace(/&lt;\/u&gt;/gi, '</u>');
     var open = (h.match(/<u>/g) || []).length, close = (h.match(/<\/u>/g) || []).length;
     while (close < open) { h += '</u>'; close++; }
@@ -1060,7 +1074,7 @@
     return h.replace(/\n/g, '<br>');
   }
   function rich(s) {
-    return String(s == null ? '' : s).split(MATH_RE).map(function (part, i) {
+    return markStars(String(s == null ? '' : s)).split(MATH_RE).map(function (part, i) {
       return i % 2 ? mathHtml(part) : textHtml(part);
     }).join('');
   }
@@ -1072,7 +1086,7 @@
       return p.replace(/\u0000(\d+)\u0000/g, function (_, n) { return store[+n]; }).trim();
     }).filter(Boolean);
   }
-  function plain(s) { return String(s == null ? '' : s).replace(/\\\(|\\\)|\\\[|\\\]|\$\$/g, '').replace(/<\/?u>/gi, '').replace(/\s+/g, ' ').trim(); }
+  function plain(s) { return markStars(String(s == null ? '' : s)).replace(/[\u0001-\u0004]|\\\(|\\\)|\\\[|\\\]|\$\$/g, '').replace(/<\/?u>/gi, '').replace(/\s+/g, ' ').trim(); }
 
   // Reading/English/Science: the passage goes in the left-hand box and the final question stays with the choices.
   // Math keeps the whole question together.
@@ -1092,7 +1106,10 @@
      3. FIGURES: allow-listed SVG only
      ===================================================================== */
   var SVG_TAGS = ['svg', 'g', 'path', 'line', 'polyline', 'polygon', 'rect', 'circle', 'ellipse', 'text', 'tspan', 'defs', 'marker', 'title', 'desc', 'clippath', 'lineargradient', 'radialgradient', 'stop', 'pattern', 'use', 'symbol', 'mask'];
-  function cleanSvg(str) {
+  // nth: 0 for a question's first drawing, 1 for its second, and so on. Drawings often reuse ids such as "arrow", so the
+  // ids in every drawing after the first get a prefix.
+  function cleanSvg(str, nth) {
+    var prefix = nth ? 'd' + nth + '-' : '';
     try {
       var doc = new DOMParser().parseFromString(String(str), 'image/svg+xml');
       var root = doc.documentElement;
@@ -1106,7 +1123,12 @@
           var n = a.name.toLowerCase(), v = String(a.value).trim();
           if (n.indexOf('on') === 0 || /javascript:/i.test(v) ||
               ((n === 'href' || n === 'xlink:href') && v.charAt(0) !== '#') ||
-              /url\(\s*['"]?(?!#)/i.test(v)) el.removeAttribute(a.name);
+              /url\(\s*['"]?(?!#)/i.test(v)) { el.removeAttribute(a.name); return; }
+          if (!prefix) return;
+          if (n === 'id') a.value = prefix + v;
+          else if (n === 'href' || n === 'xlink:href') a.value = '#' + prefix + v.slice(1);
+          else if (n === 'aria-labelledby' || n === 'aria-describedby') a.value = v.replace(/\S+/g, prefix + '$&');
+          else if (/url\(/i.test(v)) a.value = v.replace(/(url\(\s*['"]?#)/gi, '$1' + prefix);
         });
       })(root);
       if (!root.getAttribute('viewBox')) {
@@ -1126,8 +1148,12 @@
     if (typeof f.image === 'string' && /^(data:image\/(png|jpe?g|webp|gif);base64,|https:\/\/)/i.test(f.image)) {
       return '<img src="' + esc(f.image) + '" alt="' + label + '">';
     }
-    var svg = f.svg ? cleanSvg(f.svg) : '';
-    return svg ? svg.replace(/^<svg/, '<svg aria-label="' + label + '"') : '';
+    // Questions on a shared passage can have several: its graph and its table, for example.
+    var list = f.svgs || [f.svg];
+    return list.map(function (one, i) {
+      var svg = one ? cleanSvg(one, i) : '';
+      return svg ? svg.replace(/^<svg/, '<svg aria-label="' + label + (list.length > 1 ? ' (' + (i + 1) + ' of ' + list.length + ')' : '') + '"') : '';
+    }).join('');
   }
 
   /* =====================================================================
@@ -1459,7 +1485,8 @@
     var stim = '';
     if (hasStim) {
       var isAct = /act/i.test(q.exam || A.exam || '');
-      var label = fig && !parts.passage.length ? 'Figure' : !fig ? (isAct ? 'Passage' : 'Text') : (isAct ? 'Figure and passage' : 'Figure and text');
+      var figures = 'Figure' + (q.figure && q.figure.svgs && q.figure.svgs.length > 1 ? 's' : '');
+      var label = fig && !parts.passage.length ? figures : !fig ? (isAct ? 'Passage' : 'Text') : figures + (isAct ? ' and passage' : ' and text');
       stim = '<div class="stimulus-box"><div class="stimulus-label">' + label + '</div>' +
         (fig ? '<div class="stimulus-figure' + (parts.passage.length ? ' with-text' : '') + '">' + fig + '</div>' : '') +
         parts.passage.map(function (p) { return '<p>' + rich(p) + '</p>'; }).join('') + '</div>';

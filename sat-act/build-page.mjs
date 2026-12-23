@@ -43,6 +43,9 @@ export function positionLetter(v) {
 // Models sometimes write HTML line breaks or entities; the page expects plain text (plus <u> for underlines).
 const cleanText = (v) => String(v ?? '').replace(/<br\s*\/?>/gi, '\n').replace(/&nbsp;/g, ' ').replace(/\r\n?/g, '\n');
 
+// The page sanitises SVG again before showing it; this is a second line of defence.
+const cleanSvg = (svg) => String(svg).replace(/<script[\s\S]*?<\/script>/gi, '').replace(/\son\w+\s*=\s*("[^"]*"|'[^']*')/gi, '');
+
 // Normalises the writer's questions and rejects anything a student page can't use safely.
 export function checkQuestions(input) {
   const list = Array.isArray(input) ? input : input && input.questions;
@@ -69,10 +72,8 @@ export function checkQuestions(input) {
     if (ids.has(id)) id = `${id}-${n}`;
     ids.add(id);
     const figure = q.figure && typeof q.figure === 'object' ? { ...q.figure } : { needed: false, svg: '' };
-    if (typeof figure.svg === 'string') {
-      // The page sanitises SVG again before showing it; this is a second line of defence.
-      figure.svg = figure.svg.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/\son\w+\s*=\s*("[^"]*"|'[^']*')/gi, '');
-    }
+    if (typeof figure.svg === 'string') figure.svg = cleanSvg(figure.svg);
+    if (figure.svgs) figure.svgs = figure.svgs.map(cleanSvg);
     return {
       id,
       exam: String(q.exam || ''),
