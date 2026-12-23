@@ -1,0 +1,10 @@
+# Only the builder's own files go into the image.
+*
+!cloud
+!sat-act
+!scripts
+**/node_modules
+cloud/test
+sat-act/demo
+sat-act/showcase
+sat-act/site
