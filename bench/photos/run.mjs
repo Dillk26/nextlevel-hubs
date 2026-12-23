@@ -16,6 +16,7 @@ import path from 'node:path';
 import { execFileSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { callClaude, costOf } from '../../sat-act/lib/models.mjs';
+import { positionLetter } from '../../sat-act/build-page.mjs';
 import * as P from '../../sat-act/lib/prompts.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -64,14 +65,14 @@ async function build({ version, photo }, n) {
   });
   fs.writeFileSync(path.join(dir, 'log.txt'), noKeys(text));
   const result = JSON.parse(fs.readFileSync(path.join(dir, '.build_result.json'), 'utf8'));
-  if (!result.ok) { spent += 0.5; return { version, photo, error: result.error }; } // the cost of a failed run isn't reported, so count it high
+  if (!result.ok) { spent += RESERVE; return { version, photo, error: result.error }; } // the cost of a failed run isn't reported
   spent += result.costUsd;
   const questions = questionsOf(fs.readFileSync(path.join(dir, result.pagePath), 'utf8'));
   fs.writeFileSync(path.join(dir, 'questions.json'), JSON.stringify(questions, null, 1));
   fs.rmSync(path.join(dir, 'hw'), { recursive: true });
   const answers = Object.fromEntries(cases[photo].questions.map((k) => {
     const q = questions.find((x) => String(x.id).replace(/\D/g, '') === k.id);
-    return [k.id, q ? `${q.answer}${q.answer === k.answer ? '' : ` WRONG (${k.answer})`}` : 'MISSING'];
+    return [k.id, q ? `${q.answer}${positionLetter(q.answer) === k.answer ? '' : ` WRONG (${k.answer})`}` : 'MISSING'];
   }));
   return { version, photo, answers, flags: result.checker.flags, checker: `${result.checker.agree}/${result.checker.total}`, costUsd: result.costUsd, seconds: result.durationSec };
 }
@@ -143,15 +144,25 @@ for (const [key, g] of [...groups].sort()) log(`${key}: ${key.startsWith('drawin
 log(`checker calls: $${spent.toFixed(3)}`);
 save();
 
-let n = 0;
-for (const job of request.writers || []) {
-  n++;
-  if (spent + RESERVE > request.budgetUsd) { log(`skipped ${job.version} ${job.photo}: could pass the budget`); results.writers.push({ ...job, error: 'budget' }); continue; }
-  const r = await build(job, n).catch((err) => ({ ...job, error: String(err.message).slice(0, 300) }));
-  results.writers.push(r);
-  log(`${job.version} | ${job.photo}: ${r.error || `${JSON.stringify(r.answers)} | checker ${r.checker}, ${r.flags.length} flagged | $${r.costUsd} | ${r.seconds}s`}`);
-  save();
-}
+// Three builds at a time, as long as all of them together fit in the budget.
+const jobs = (request.writers || []).map((job, i) => ({ ...job, n: i + 1 }));
+let running = 0;
+await Promise.all(Array.from({ length: 3 }, async () => {
+  while (jobs.length) {
+    if (spent + (running + 1) * RESERVE > request.budgetUsd) {
+      if (!running) for (const { version, photo } of jobs.splice(0)) { log(`skipped ${version} ${photo}: could go over the budget`); results.writers.push({ version, photo, error: 'budget' }); }
+      else await new Promise((r) => setTimeout(r, 1000));
+      continue;
+    }
+    const { n, version, photo } = jobs.shift();
+    running++;
+    const r = await build({ version, photo }, n).catch((err) => { spent += RESERVE; return { version, photo, error: String(err.message).slice(0, 300) }; });
+    running--;
+    results.writers.push(r);
+    log(`${version} | ${photo}: ${r.error || `${JSON.stringify(r.answers)} | checker ${r.checker}, ${r.flags.length} flagged | $${r.costUsd} | ${r.seconds}s`} | so far $${spent.toFixed(3)}`);
+    save();
+  }
+}));
 log(`total: $${spent.toFixed(3)} of $${request.budgetUsd}`);
 save();
 door.close();
