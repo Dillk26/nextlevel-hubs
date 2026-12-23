@@ -1,0 +1,2619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aiden's Plant Cell Science Study Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-display: 'Fredoka', system-ui, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    body {
+      font-family: var(--font-body);
+      background: radial-gradient(circle at top right, #ecfdf5 0%, #f8fafc 45%, #eff6ff 100%);
+      color: #0f172a;
+      min-height: 100vh;
+    }
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+    }
+
+    /* Interactive SVG Organelle Styles */
+    .organelle-part {
+      cursor: pointer;
+      transition: filter 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .organelle-part:hover {
+      filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.75)) brightness(1.06);
+    }
+    .organelle-selected {
+      filter: drop-shadow(0 0 12px rgba(79, 70, 229, 0.9)) brightness(1.08) !important;
+    }
+    .organelle-dimmed {
+      opacity: 0.35;
+    }
+    .organelle-target-pulse {
+      animation: targetPulse 1.4s ease-in-out infinite;
+    }
+    @keyframes targetPulse {
+      0%, 100% { filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.95)) brightness(1.08); }
+      50% { filter: drop-shadow(0 0 18px rgba(239, 68, 68, 1)) brightness(1.2); }
+    }
+    .pin-bounce {
+      animation: pinBounce 1.1s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    @keyframes pinBounce {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-6px) scale(1.08); }
+    }
+
+    /* 3D Flashcard Flip */
+    .perspective {
+      perspective: 1200px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card-inner.flipped {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* Subtle pop animation */
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(8px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-pop {
+      animation: popIn 0.28s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="pb-16">
+
+  <!-- Top Navigation & Progress Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-md shadow-emerald-200 text-2xl">
+            🌿
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">Aiden's Plant Cell Hub</h1>
+              <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Science Test Prep</span>
+            </div>
+            <p class="text-xs text-slate-500 font-medium">Master all 14 organelles & crush your test!</p>
+          </div>
+        </div>
+
+        <!-- Readiness & Controls -->
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2.5 bg-slate-50 border border-slate-200 rounded-2xl px-3.5 py-1.5">
+            <div class="text-right">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Test Readiness</div>
+              <div class="flex items-center gap-2">
+                <div class="w-20 sm:w-28 h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                  <div id="readiness-bar" class="h-full bg-gradient-to-r from-emerald-500 to-indigo-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <span id="readiness-pct" class="text-sm font-extrabold text-emerald-700">0%</span>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="openResetModal()" title="Reset all saved progress"
+            class="px-3 py-2 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-rose-50 hover:text-rose-600 border border-slate-200 hover:border-rose-200 transition flex items-center gap-1.5">
+            <span>↺</span>
+            <span class="hidden sm:inline">Reset</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Tab Bar -->
+      <nav class="mt-3 flex gap-1.5 overflow-x-auto pb-1 -mx-1 px-1" id="main-tabs">
+        <button data-tab="explore" onclick="switchTab('explore')" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2">
+          <span>🔬</span> Explore & Learn
+        </button>
+        <button data-tab="walkthrough" onclick="switchTab('walkthrough')" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2">
+          <span>🧭</span> Worksheet Walkthrough
+        </button>
+        <button data-tab="flashcards" onclick="switchTab('flashcards')" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2">
+          <span>🗂️</span> Flashcards & Drills
+        </button>
+        <button data-tab="quizzes" onclick="switchTab('quizzes')" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2">
+          <span>⚡</span> Topic Quizzes
+        </button>
+        <button data-tab="exam" onclick="switchTab('exam')" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2">
+          <span>🏆</span> Final Practice Exam
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-6">
+
+    <!-- ==================== TAB 1: EXPLORE & LEARN ==================== -->
+    <section id="tab-explore" class="tab-panel space-y-8 animate-pop">
+
+      <!-- Quick Stats Banner -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl font-bold">🧬</div>
+          <div>
+            <div class="text-xs font-bold text-slate-400 uppercase">Organelles Learned</div>
+            <div class="text-xl font-extrabold text-slate-900"><span id="stat-learned">0</span> / 14</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl font-bold">🧭</div>
+          <div>
+            <div class="text-xs font-bold text-slate-400 uppercase">Walkthrough</div>
+            <div class="text-xl font-extrabold text-slate-900"><span id="stat-walkthrough">0</span> / 14</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl font-bold">🗂️</div>
+          <div>
+            <div class="text-xs font-bold text-slate-400 uppercase">Cards Mastered</div>
+            <div class="text-xl font-extrabold text-slate-900"><span id="stat-cards">0</span> / 14</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-xl font-bold">🏆</div>
+          <div>
+            <div class="text-xs font-bold text-slate-400 uppercase">Best Final Exam</div>
+            <div class="text-xl font-extrabold text-slate-900" id="stat-exam">--</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Plant Cell Diagram + Deep Explanation Inspector -->
+      <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
+        <div class="px-5 sm:px-7 py-4 bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 text-white flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold">Interactive Plant Cell Explorer</h2>
+            <p class="text-emerald-100 text-sm">Tap or click ANY part inside the plant cell to learn what it does, how to spot it, and how to remember it!</p>
+          </div>
+          <label class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 px-3.5 py-2 rounded-xl cursor-pointer text-sm font-bold backdrop-blur-sm transition">
+            <input type="checkbox" id="toggle-svg-labels" checked onchange="toggleExplorerLabels(this.checked)" class="w-4 h-4 accent-emerald-300 rounded">
+            <span>Show Diagram Labels</span>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-0">
+          <!-- Left: Interactive SVG -->
+          <div class="lg:col-span-7 p-4 sm:p-6 bg-slate-50/70 flex flex-col items-center justify-center border-b lg:border-b-0 lg:border-r border-slate-200">
+            <div id="explorer-svg-container" class="w-full max-w-[620px]"></div>
+            <!-- Quick Selector Pills -->
+            <div class="mt-4 w-full">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 text-center">Or jump straight to an organelle:</div>
+              <div id="explorer-pills" class="flex flex-wrap justify-center gap-1.5"></div>
+            </div>
+          </div>
+
+          <!-- Right: Rich Organelle Inspector Card -->
+          <div class="lg:col-span-5 p-5 sm:p-7 flex flex-col justify-between bg-white" id="explorer-inspector">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Complete Organelle Encyclopedia Grouped by 4 Learning Zones -->
+      <div class="space-y-6">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-bold text-slate-900">Complete Organelle Guide (All 14 Parts)</h2>
+            <p class="text-slate-600 text-sm">Grouped into 4 easy-to-remember "Cell Teams" so you understand how everything works together.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="zone-filter-btns">
+            <button onclick="filterEncyclopedia('all')" data-zone="all" class="zone-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white">All (14)</button>
+            <button onclick="filterEncyclopedia('borders')" data-zone="borders" class="zone-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-800 hover:bg-emerald-200">🛡️ Borders (3)</button>
+            <button onclick="filterEncyclopedia('command')" data-zone="command" class="zone-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-100 text-indigo-800 hover:bg-indigo-200">🧠 Command & Factory (6)</button>
+            <button onclick="filterEncyclopedia('energy')" data-zone="energy" class="zone-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-100 text-amber-800 hover:bg-amber-200">⚡ Energy (2)</button>
+            <button onclick="filterEncyclopedia('storage')" data-zone="storage" class="zone-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-cyan-100 text-cyan-800 hover:bg-cyan-200">💎 Storage & Specials (3)</button>
+          </div>
+        </div>
+
+        <div id="encyclopedia-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- Side-by-Side Tricky Pairs Cheat Sheet -->
+      <div class="bg-gradient-to-br from-indigo-900 via-slate-900 to-emerald-950 rounded-3xl p-6 sm:p-8 text-white shadow-lg">
+        <div class="flex items-center gap-3 mb-5">
+          <span class="text-3xl">🎯</span>
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold">Aiden's "Don't Mix These Up!" Test Cheat Sheet</h3>
+            <p class="text-slate-300 text-sm">Teachers LOVE testing these commonly confused pairs. Master these 4 differences!</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4">
+            <div class="text-emerald-300 font-bold text-sm uppercase tracking-wider mb-1">1. Cell Wall vs. Cell Membrane</div>
+            <p class="text-sm text-slate-200 leading-relaxed"><strong class="text-white">Cell Wall</strong> is the tough <em>outermost</em> armor that protects and gives shape. <strong class="text-white">Cell Membrane</strong> sits <em>inside</em> the wall and acts like a security guard controlling what goes in and out.</p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4">
+            <div class="text-indigo-300 font-bold text-sm uppercase tracking-wider mb-1">2. Rough ER vs. Smooth ER</div>
+            <p class="text-sm text-slate-200 leading-relaxed"><strong class="text-white">Rough ER</strong> is studded with millions of bumpy <strong class="text-white">ribosomes</strong> and makes/checks <strong class="text-white">proteins</strong>. <strong class="text-white">Smooth ER</strong> has NO ribosomes and makes <strong class="text-white">lipids</strong> (fats).</p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4">
+            <div class="text-amber-300 font-bold text-sm uppercase tracking-wider mb-1">3. Chloroplast vs. Mitochondria</div>
+            <p class="text-sm text-slate-200 leading-relaxed"><strong class="text-white">Chloroplast</strong> uses sunlight (<em>photosynthesis</em>) to make <strong class="text-white">sugar</strong>. <strong class="text-white">Mitochondria</strong> is the <strong class="text-white">"powerhouse"</strong> that turns food/sugar into usable cell energy!</p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4">
+            <div class="text-cyan-300 font-bold text-sm uppercase tracking-wider mb-1">4. Nucleus vs. Nucleolus</div>
+            <p class="text-sm text-slate-200 leading-relaxed"><strong class="text-white">Nucleus</strong> is the big control center giving instructions to the whole cell. <strong class="text-white">Nucleolus</strong> is the smaller ball <em>inside</em> the nucleus—the <strong class="text-white">"brain of the nucleus"</strong>!</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 2: WORKSHEET WALKTHROUGH ==================== -->
+    <section id="tab-walkthrough" class="tab-panel hidden space-y-6 animate-pop">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-5 sm:px-7 py-5 bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600 text-white flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full mb-1.5">
+              <span>📄</span> Exact Worksheet Practice
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold">Step-by-Step Worksheet Walkthrough</h2>
+            <p class="text-indigo-100 text-sm">Go through every single part from "Label the Parts of the Plant Cell" one by one. Pick or type your answer first, then unlock the full breakdown!</p>
+          </div>
+          <div class="flex items-center gap-2 bg-white/15 p-1.5 rounded-xl">
+            <button id="wt-mode-pick" onclick="setWalkthroughMode('pick')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm transition">Pick Answer</button>
+            <button id="wt-mode-type" onclick="setWalkthroughMode('type')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-white hover:bg-white/10 transition">Type Answer</button>
+          </div>
+        </div>
+
+        <!-- Step Dots Navigation -->
+        <div class="px-5 sm:px-7 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-1.5 flex-wrap" id="wt-step-dots"></div>
+          <div class="text-sm font-bold text-slate-600">
+            Item <span id="wt-current-num" class="text-indigo-600">1</span> of 14 •
+            Score: <span id="wt-score" class="text-emerald-600">0</span>/14
+          </div>
+        </div>
+
+        <!-- Walkthrough Body -->
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <!-- Left: Highlighted Cell Diagram -->
+          <div class="lg:col-span-6 p-5 bg-slate-50/60 border-b lg:border-b-0 lg:border-r border-slate-200 flex flex-col items-center justify-center">
+            <div class="mb-2 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
+              <span>📍</span> Look at the glowing highlighted part with the "?" pin!
+            </div>
+            <div id="wt-svg-container" class="w-full max-w-[540px]"></div>
+          </div>
+
+          <!-- Right: Interactive Question + Step-by-Step Reveal -->
+          <div class="lg:col-span-6 p-5 sm:p-7 flex flex-col justify-between space-y-5">
+            <div id="wt-question-area" class="space-y-4">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Navigation Footer -->
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+              <button onclick="prevWalkthrough()" id="wt-prev-btn" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition disabled:opacity-40">
+                ← Previous
+              </button>
+              <button onclick="resetWalkthrough()" class="text-xs font-bold text-slate-400 hover:text-indigo-600 transition">
+                Restart Walkthrough
+              </button>
+              <button onclick="nextWalkthrough()" id="wt-next-btn" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm transition">
+                Next Part →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: FLASHCARDS & DRILLS ==================== -->
+    <section id="tab-flashcards" class="tab-panel hidden space-y-6 animate-pop">
+      <!-- Sub-mode toggle -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm">
+          <button id="fc-sub-cards" onclick="setFlashcardSubMode('cards')" class="px-4 py-2 rounded-xl text-sm font-bold bg-emerald-600 text-white shadow-sm transition">🗂️ 3D Flashcards</button>
+          <button id="fc-sub-drill" onclick="setFlashcardSubMode('drill')" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:text-slate-900 transition">⚡ Speed Vocab Match</button>
+        </div>
+
+        <div id="fc-filter-bar" class="flex flex-wrap items-center gap-1.5">
+          <button onclick="setCardFilter('all')" data-cf="all" class="cf-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white">All (14)</button>
+          <button onclick="setCardFilter('unmastered')" data-cf="unmastered" class="cf-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">Still Learning</button>
+          <button onclick="setCardFilter('borders')" data-cf="borders" class="cf-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">Borders</button>
+          <button onclick="setCardFilter('command')" data-cf="command" class="cf-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">Command & ER</button>
+          <button onclick="setCardFilter('energy')" data-cf="energy" class="cf-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">Energy</button>
+          <button onclick="setCardFilter('storage')" data-cf="storage" class="cf-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">Storage</button>
+        </div>
+      </div>
+
+      <!-- 3D Flashcards Area -->
+      <div id="fc-cards-view" class="max-w-2xl mx-auto space-y-5">
+        <div class="flex items-center justify-between text-sm font-bold text-slate-500 px-1">
+          <span id="fc-counter">Card 1 of 14</span>
+          <div class="flex items-center gap-3">
+            <button onclick="toggleCardFrontSide()" class="text-xs font-bold text-indigo-600 hover:underline" id="fc-side-toggle">Front: Organelle Name</button>
+            <button onclick="shuffleCards()" class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-bold">🔀 Shuffle</button>
+          </div>
+        </div>
+
+        <!-- 3D Flip Card -->
+        <div class="perspective h-[340px] sm:h-[360px] cursor-pointer select-none" onclick="flipCard()">
+          <div id="fc-inner" class="flip-card-inner">
+            <!-- Front -->
+            <div id="fc-front" class="flip-face bg-white rounded-3xl border-2 border-slate-200 shadow-lg p-7 flex flex-col items-center justify-center text-center">
+              <!-- Populated by JS -->
+            </div>
+            <!-- Back -->
+            <div id="fc-back" class="flip-face flip-back bg-gradient-to-br from-emerald-50 to-indigo-50 rounded-3xl border-2 border-emerald-300 shadow-lg p-7 flex flex-col items-center justify-center text-center">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <button onclick="prevCard()" class="px-5 py-3 rounded-2xl bg-white border border-slate-200 font-bold text-slate-700 hover:bg-slate-50 shadow-sm transition">← Prev</button>
+
+          <div class="flex items-center gap-2.5">
+            <button onclick="markCardMastery(false)" class="px-4 py-3 rounded-2xl bg-amber-100 text-amber-800 hover:bg-amber-200 font-bold text-sm transition flex items-center gap-1.5">
+              <span>🔁</span> Still Learning
+            </button>
+            <button onclick="markCardMastery(true)" class="px-5 py-3 rounded-2xl bg-emerald-600 text-white hover:bg-emerald-700 font-bold text-sm shadow-sm transition flex items-center gap-1.5">
+              <span>✅</span> Got It!
+            </button>
+          </div>
+
+          <button onclick="nextCard()" class="px-5 py-3 rounded-2xl bg-white border border-slate-200 font-bold text-slate-700 hover:bg-slate-50 shadow-sm transition">Next →</button>
+        </div>
+
+        <p class="text-center text-xs text-slate-400 font-medium">Tip: Click the card (or press <kbd class="px-1.5 py-0.5 bg-slate-200 rounded text-slate-700">Space</kbd>) to flip, and use <kbd class="px-1.5 py-0.5 bg-slate-200 rounded text-slate-700">←</kbd> <kbd class="px-1.5 py-0.5 bg-slate-200 rounded text-slate-700">→</kbd> arrow keys!</p>
+      </div>
+
+      <!-- Speed Vocab Match Drill Area -->
+      <div id="fc-drill-view" class="hidden max-w-4xl mx-auto">
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-6 py-4 bg-gradient-to-r from-amber-500 to-orange-500 text-white flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-xl font-bold">⚡ Speed Vocab Match Drill</h3>
+              <p class="text-amber-50 text-sm">Click an Organelle on the left, then match it with its exact job on the right!</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="bg-white/20 px-3.5 py-1.5 rounded-xl text-sm font-bold">🔥 Streak: <span id="drill-streak">0</span></div>
+              <div class="bg-white/20 px-3.5 py-1.5 rounded-xl text-sm font-bold">Round: <span id="drill-round">1</span></div>
+              <button onclick="startNewDrillRound()" class="px-3.5 py-1.5 rounded-xl bg-white text-orange-600 text-sm font-bold hover:bg-orange-50 transition">New Round</button>
+            </div>
+          </div>
+          <div class="p-6">
+            <div id="drill-feedback" class="hidden mb-4 p-3 rounded-2xl text-sm font-bold text-center"></div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="space-y-2.5">
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-400 px-1">1. Pick an Organelle</div>
+                <div id="drill-left" class="space-y-2.5"></div>
+              </div>
+              <div class="space-y-2.5">
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-400 px-1">2. Match Its Function</div>
+                <div id="drill-right" class="space-y-2.5"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: TOPIC QUIZZES ==================== -->
+    <section id="tab-quizzes" class="tab-panel hidden space-y-6 animate-pop">
+      <!-- Topic Quiz Selector Grid -->
+      <div id="topic-quiz-menu" class="space-y-6">
+        <div class="text-center max-w-2xl mx-auto">
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Practice Quizzes by Topic</h2>
+          <p class="text-slate-600 text-sm mt-1">Focus on one cell zone at a time, get instant grading, and read clear explanations after every question.</p>
+        </div>
+
+        <div id="topic-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Active Topic Quiz Runner -->
+      <div id="topic-quiz-runner" class="hidden max-w-3xl mx-auto">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: FULL FINAL PRACTICE EXAM ==================== -->
+    <section id="tab-exam" class="tab-panel hidden space-y-6 animate-pop">
+      <!-- Exam Intro / Start Screen -->
+      <div id="exam-intro" class="max-w-3xl mx-auto bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-7 sm:p-9 bg-gradient-to-br from-slate-900 via-indigo-950 to-emerald-950 text-white text-center">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-white/15 flex items-center justify-center text-4xl mb-4">🏆</div>
+          <h2 class="text-2xl sm:text-3xl font-bold">Aiden's Full Plant Cell Final Practice Exam</h2>
+          <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-xl mx-auto">20 comprehensive questions covering every organelle on your worksheet, visual diagram identification, tricky comparisons, and real-world analogies.</p>
+        </div>
+        <div class="p-6 sm:p-8 space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+              <div class="text-2xl font-extrabold text-indigo-600">20</div>
+              <div class="text-xs font-bold text-slate-500 uppercase mt-0.5">Questions</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+              <div class="text-2xl font-extrabold text-emerald-600">All 14</div>
+              <div class="text-xs font-bold text-slate-500 uppercase mt-0.5">Organelles Tested</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+              <div class="text-2xl font-extrabold text-amber-600" id="exam-best-badge">Not Taken</div>
+              <div class="text-xs font-bold text-slate-500 uppercase mt-0.5">Best Score</div>
+            </div>
+          </div>
+
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-sm text-emerald-900 flex items-start gap-3">
+            <span class="text-xl">💡</span>
+            <div>
+              <strong>How it works:</strong> Answer all 20 questions at your own pace, then hit <strong>"Submit & Grade Exam"</strong> to see your exact score, letter grade, zone breakdown, and step-by-step explanations for every question!
+            </div>
+          </div>
+
+          <div class="text-center">
+            <button onclick="startFinalExam()" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-indigo-600 hover:from-emerald-700 hover:to-indigo-700 text-white font-bold text-base shadow-lg shadow-emerald-200 transition transform hover:-translate-y-0.5">
+              🚀 Start Final Practice Exam
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Exam Questions -->
+      <div id="exam-active" class="hidden max-w-4xl mx-auto space-y-5">
+        <!-- Sticky Exam Progress Bar -->
+        <div class="sticky top-[118px] sm:top-[122px] z-30 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200 shadow-sm px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="font-bold text-slate-800 text-sm">Final Practice Exam</span>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700"><span id="exam-answered-count">0</span> / 20 Answered</span>
+          </div>
+          <div class="flex items-center gap-3 flex-1 max-w-xs">
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+              <div id="exam-progress-bar" class="h-full bg-indigo-600 rounded-full transition-all" style="width: 0%"></div>
+            </div>
+          </div>
+          <button onclick="submitFinalExam()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+            Grade Exam ✓
+          </button>
+        </div>
+
+        <div id="exam-questions-list" class="space-y-4"></div>
+
+        <div class="text-center pt-4">
+          <button onclick="submitFinalExam()" class="px-8 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base shadow-lg transition">
+            Submit & Grade Final Exam ✓
+          </button>
+        </div>
+      </div>
+
+      <!-- Exam Results Report Card -->
+      <div id="exam-results" class="hidden max-w-4xl mx-auto space-y-6">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 animate-pop">
+      <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mb-4">⚠️</div>
+      <h3 class="text-xl font-bold text-slate-900">Reset All Study Progress?</h3>
+      <p class="text-slate-600 text-sm mt-2">This will clear Aiden's learned organelles, flashcard mastery, walkthrough score, topic quiz bests, and final exam history from this browser.</p>
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button onclick="closeResetModal()" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Cancel</button>
+        <button onclick="confirmResetProgress()" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-rose-600 text-white hover:bg-rose-700 transition">Yes, Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Unanswered Exam Warning Modal -->
+  <div id="exam-warn-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 animate-pop">
+      <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mb-4">📝</div>
+      <h3 class="text-xl font-bold text-slate-900">Some Questions Are Blank!</h3>
+      <p class="text-slate-600 text-sm mt-2" id="exam-warn-text">You haven't answered all 20 questions yet. Want to go back and finish them, or grade it now?</p>
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button onclick="closeExamWarnModal()" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition">Go Back & Finish</button>
+        <button onclick="forceGradeExam()" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Grade Anyway</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ============================================================================
+   1. MASTER CURRICULUM DATA (ALL 14 ORGANELLES FROM AIDEN'S PLANT CELL KEY)
+============================================================================ */
+const ZONES = {
+  borders: {
+    id: 'borders',
+    name: 'Borders & Structure',
+    icon: '🛡️',
+    color: 'emerald',
+    badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+    accentBg: 'from-emerald-500 to-teal-600',
+    desc: 'Protects the plant cell, gives it shape, fills its space, and controls traffic.'
+  },
+  command: {
+    id: 'command',
+    name: 'Command & Protein Factory',
+    icon: '🧠',
+    color: 'indigo',
+    badgeClass: 'bg-indigo-100 text-indigo-800 border-indigo-200',
+    accentBg: 'from-indigo-500 to-violet-600',
+    desc: 'Gives instructions, builds & checks proteins, makes lipids, and sorts packages.'
+  },
+  energy: {
+    id: 'energy',
+    name: 'Energy Power Plants',
+    icon: '⚡',
+    color: 'amber',
+    badgeClass: 'bg-amber-100 text-amber-800 border-amber-200',
+    accentBg: 'from-amber-500 to-orange-500',
+    desc: 'Captures sunlight to make sugar and converts fuel into usable cell power.'
+  },
+  storage: {
+    id: 'storage',
+    name: 'Storage & Plant Specials',
+    icon: '💎',
+    color: 'cyan',
+    badgeClass: 'bg-cyan-100 text-cyan-800 border-cyan-200',
+    accentBg: 'from-cyan-500 to-sky-600',
+    desc: 'Stores water, waste, nutrients, starch, and excess calcium crystals.'
+  }
+};
+
+const ORGANELLES = [
+  {
+    id: 'cell-wall',
+    name: 'Cell Wall',
+    shortName: 'Cell Wall',
+    aliases: ['cell wall', 'wall'],
+    zone: 'borders',
+    emoji: '🧱',
+    colorHex: '#15803d',
+    worksheetDef: "It is the cell's outer cover. It protects and gives shape to the cell.",
+    deepExplain: "Unlike animal cells, plant cells have a rigid, sturdy outer box called the Cell Wall (made of cellulose). Because plants don't have bones or skeletons, cell walls stack together like bricks so trees and stems can stand up tall!",
+    analogy: "Castle Wall / Brick Armor — tough outside protection that holds the building's sturdy shape.",
+    visualClue: "Look for the THICKEST outermost line wrapping all the way around the outside edge of the cell.",
+    memoryHook: "WALL = outside bricks that give a house its SHAPE and PROTECTION.",
+    pinPos: { x: 545, y: 62 },
+    labelPos: { x: 560, y: 40 }
+  },
+  {
+    id: 'cell-membrane',
+    name: 'Cell Membrane',
+    shortName: 'Cell Membrane',
+    aliases: ['cell membrane', 'plasma membrane', 'membrane'],
+    zone: 'borders',
+    emoji: '🚪',
+    colorHex: '#d97706',
+    worksheetDef: "Found inside the cell wall, it controls what materials go in and out of the cell.",
+    deepExplain: "Right inside the rigid cell wall sits a thin, flexible layer called the Cell Membrane. It is selectively permeable—meaning it lets good stuff like water and nutrients in while keeping harmful stuff out and letting waste exit.",
+    analogy: "Security Guard at a Gate — checks IDs and decides who enters and who leaves.",
+    visualClue: "Look for the thin inner boundary line tucked RIGHT INSIDE the thick outer cell wall.",
+    memoryHook: "Membrane = 'Members Only' gatekeeper inside the wall!",
+    pinPos: { x: 590, y: 175 },
+    labelPos: { x: 575, y: 155 }
+  },
+  {
+    id: 'cytoplasm',
+    name: 'Cytoplasm',
+    shortName: 'Cytoplasm',
+    aliases: ['cytoplasm', 'cytosol'],
+    zone: 'borders',
+    emoji: '🫧',
+    colorHex: '#0d9488',
+    worksheetDef: "It is a thick liquid that fills spaces in the cell to help retain its form.",
+    deepExplain: "Cytoplasm is the clear, jelly-like fluid filling the entire inside of the cell around all the organelles. It cushions every part so nothing crashes around, helps the cell keep its plump shape, and lets chemicals move from place to place.",
+    analogy: "Jell-O in a Fruit Cup — thick gel holding all the fruit pieces suspended in place.",
+    visualClue: "Look for a pointer aiming into the open, empty-looking fluid space between the other organelles.",
+    memoryHook: "Cyto-PLASM sounds like slime/plasma — the thick liquid filling the cell!",
+    pinPos: { x: 545, y: 315 },
+    labelPos: { x: 540, y: 315 }
+  },
+  {
+    id: 'nucleus',
+    name: 'Nucleus',
+    shortName: 'Nucleus',
+    aliases: ['nucleus'],
+    zone: 'command',
+    emoji: '🏛️',
+    colorHex: '#6366f1',
+    worksheetDef: "It gives instructions for different activities in the cell.",
+    deepExplain: "The Nucleus is the headquarters of the entire plant cell. It stores the cell's DNA (the instruction manual) and sends out orders telling every other organelle when to grow, make proteins, or divide.",
+    analogy: "The Boss / Principal's Office — holds all the master plans and directs every activity.",
+    visualClue: "Look for the large prominent round double-ringed sphere on the upper-left side containing a smaller ball inside.",
+    memoryHook: "NUCLEUS = Mission Control giving instructions to the cell!",
+    pinPos: { x: 245, y: 235 },
+    labelPos: { x: 245, y: 195 }
+  },
+  {
+    id: 'nucleolus',
+    name: 'Nucleolus',
+    shortName: 'Nucleolus',
+    aliases: ['nucleolus'],
+    zone: 'command',
+    emoji: '🧠',
+    colorHex: '#a21caf',
+    worksheetDef: "It is the 'brain' of the nucleus.",
+    deepExplain: "Tucked right inside the center of the nucleus is the dense little sphere called the Nucleolus. Your worksheet calls it the 'brain' of the nucleus—its key biological job is building ribosomes so the cell can make proteins!",
+    analogy: "The CEO's Desk inside Headquarters — the inner command core right inside the Nucleus.",
+    visualClue: "Look for the SMALLER solid circle sitting RIGHT INSIDE the big Nucleus.",
+    memoryHook: "Nucle-O-lus has an extra 'O' — think of the little 'o' INSIDE the big Nucleus!",
+    pinPos: { x: 248, y: 266 },
+    labelPos: { x: 248, y: 266 }
+  },
+  {
+    id: 'ribosomes',
+    name: 'Ribosomes',
+    shortName: 'Ribosomes',
+    aliases: ['ribosomes', 'ribosome'],
+    zone: 'command',
+    emoji: '⚙️',
+    colorHex: '#e11d48',
+    worksheetDef: "It is where protein synthesis takes place.",
+    deepExplain: "Ribosomes are tiny, dot-like protein builders! Some float freely in the cytoplasm, while millions stick onto the Rough ER. They read instructions from the nucleus and assemble amino acids into proteins (that's what 'protein synthesis' means!).",
+    analogy: "Tiny 3D Printers / Factory Workers — snapping parts together to build proteins.",
+    visualClue: "Look for a cluster of tiny pepper-like DOTS scattered in the cytoplasm (and stuck to Rough ER).",
+    memoryHook: "RIBS have PROTEIN! Ribo-somes = Protein Synthesis!",
+    pinPos: { x: 145, y: 235 },
+    labelPos: { x: 145, y: 215 }
+  },
+  {
+    id: 'rough-er',
+    name: 'Rough Endoplasmic Reticulum (ER)',
+    shortName: 'Rough ER',
+    aliases: ['rough endoplasmic reticulum', 'rough er', 'rough endoplasmic reticulum (er)', 'rer'],
+    zone: 'command',
+    emoji: '🏭',
+    colorHex: '#4f46e5',
+    worksheetDef: "This ER helps in the production and quality control of proteins. It also has millions of ribosomes.",
+    deepExplain: "Wrapped closely around the nucleus is a maze of folded membranes covered in bumpy dots (ribosomes). Those dots make it look 'rough' under a microscope! Because ribosomes cover it, the Rough ER manufactures, folds, and quality-checks proteins.",
+    analogy: "Bumpy Assembly Line — covered in tiny worker bots (ribosomes) building and inspecting proteins.",
+    visualClue: "Look for folded ribbons right next to the nucleus that are COVERED WITH TINY DOTS.",
+    memoryHook: "ROUGH = bumpy with RIBOSOMES → makes PROTEINS!",
+    pinPos: { x: 185, y: 315 },
+    labelPos: { x: 170, y: 325 }
+  },
+  {
+    id: 'smooth-er',
+    name: 'Smooth Endoplasmic Reticulum (ER)',
+    shortName: 'Smooth ER',
+    aliases: ['smooth endoplasmic reticulum', 'smooth er', 'smooth endoplasmic reticulum (er)', 'ser'],
+    zone: 'command',
+    emoji: '🧪',
+    colorHex: '#7c3aed',
+    worksheetDef: "This ER has no ribosomes. It helps in the production and synthesis of lipids.",
+    deepExplain: "Connected near the Rough ER is the Smooth ER—it looks smooth because it has ZERO ribosomes stuck to it! Instead of making proteins, it specializes in producing and synthesizing lipids (fats & oils) that help build cell membranes.",
+    analogy: "Smooth Butter & Oil Lab — clean tubes with no bumps, making smooth lipids/fats.",
+    visualClue: "Look for folded tubular membranes near the Rough ER that have NO DOTS on them.",
+    memoryHook: "SMOOTH like butter/oil → makes LIPIDS (and has NO ribosomes)!",
+    pinPos: { x: 170, y: 365 },
+    labelPos: { x: 165, y: 380 }
+  },
+  {
+    id: 'mitochondria',
+    name: 'Mitochondria',
+    shortName: 'Mitochondria',
+    aliases: ['mitochondria', 'mitochondrion'],
+    zone: 'energy',
+    emoji: '🔋',
+    colorHex: '#ea580c',
+    worksheetDef: "It is also called the 'powerhouse' of the cell.",
+    deepExplain: "Mitochondria take the sugar made by chloroplasts (or food) and break it down to release usable energy (ATP) that powers every job in the cell. Even plant cells need mitochondria to turn their sugar into active power—day and night!",
+    analogy: "Power Plant / Rechargeable Battery — turns fuel into electricity to run the whole city.",
+    visualClue: "Look for an oval bean shape with a zigzag/wavy folded ribbon running back and forth inside.",
+    memoryHook: "MIGHTY Mitochondria = the 'POWERHOUSE' of the cell!",
+    pinPos: { x: 195, y: 425 },
+    labelPos: { x: 195, y: 425 }
+  },
+  {
+    id: 'chloroplast',
+    name: 'Chloroplast',
+    shortName: 'Chloroplast',
+    aliases: ['chloroplast', 'chloroplasts'],
+    zone: 'energy',
+    emoji: '☀️',
+    colorHex: '#16a34a',
+    worksheetDef: "Through photosynthesis, this organelle makes sugar for the cell.",
+    deepExplain: "Chloroplasts are special green organelles found in plant cells (NOT animal cells!). They contain green chlorophyll that traps sunlight and runs photosynthesis—turning sunlight, water, and CO₂ into sweet sugar food for the plant.",
+    analogy: "Solar-Powered Kitchen — uses sunlight energy to bake sugar food for the cell.",
+    visualClue: "Look for bright green oval pods containing neat little stacks of green coin-like discs inside.",
+    memoryHook: "CHLORO-plast = green Chlorophyll → PHOTOsynthesis makes SUGAR!",
+    pinPos: { x: 355, y: 118 },
+    labelPos: { x: 355, y: 118 }
+  },
+  {
+    id: 'golgi-apparatus',
+    name: 'Golgi Apparatus',
+    shortName: 'Golgi Apparatus',
+    aliases: ['golgi apparatus', 'golgi body', 'golgi bodies', 'golgi'],
+    zone: 'command',
+    emoji: '📦',
+    colorHex: '#db2777',
+    worksheetDef: "It is a series of flattened sacs that help sort proteins.",
+    deepExplain: "After proteins are made by the Rough ER, they travel to the Golgi Apparatus. It looks like a stack of curved flattened sacs (like pancakes). It inspects, modifies, sorts, and packages proteins so they get shipped to the exact right spot!",
+    analogy: "Post Office / Amazon Sorting Center — sorts and packs boxes for delivery.",
+    visualClue: "Look for a neat stack of curved flattened pancake-like sacs near the bottom-center.",
+    memoryHook: "GOLGI = 'Go-Mail!' Flattened sacs that SORT proteins.",
+    pinPos: { x: 345, y: 460 },
+    labelPos: { x: 345, y: 465 }
+  },
+  {
+    id: 'vacuole',
+    name: 'Vacuole',
+    shortName: 'Vacuole',
+    aliases: ['vacuole', 'central vacuole', 'large central vacuole'],
+    zone: 'storage',
+    emoji: '💧',
+    colorHex: '#0284c7',
+    worksheetDef: "It stores waste, water, and nutrients. Most plants only have one of this part.",
+    deepExplain: "Plant cells usually have ONE giant central Vacuole that takes up a huge chunk of the cell! It acts like a massive storage tank holding water, nutrients, and waste. When it's full of water, the plant stands tall and crisp; when it empties, the plant wilts!",
+    analogy: "Giant Water Tower & Storage Warehouse — stores water, nutrients, and waste.",
+    visualClue: "Look for the BIGGEST single curved bean/pool-shaped sac taking up most of the right side of the cell.",
+    memoryHook: "VACUOLE sounds like VACUUM bag — ONE giant storage sac for Water, Waste & Nutrients!",
+    pinPos: { x: 455, y: 245 },
+    labelPos: { x: 455, y: 235 }
+  },
+  {
+    id: 'golgi-vesicles',
+    name: 'Golgi Vesicles',
+    shortName: 'Golgi Vesicles',
+    aliases: ['golgi vesicles', 'golgi vesicle', 'vesicles', 'vesicle'],
+    zone: 'storage',
+    emoji: '🫧',
+    colorHex: '#0891b2',
+    worksheetDef: "It serves as starch storage for plants.",
+    deepExplain: "On your class worksheet, Golgi Vesicles are defined as small round sacs that serve as starch storage for plants (memorize this exact match for your test!). Bonus science tip: tiny round vesicles also pinch off the Golgi Apparatus like little delivery bubbles carrying materials around the cell.",
+    analogy: "Little Pantry Bubbles — tiny round pods storing starch reserves (and carrying cargo).",
+    visualClue: "Look for small round bubble-like circles floating near the Golgi Apparatus and lower-right side.",
+    memoryHook: "For your test key: Golgi VESICLES = STARCH storage for plants!",
+    pinPos: { x: 515, y: 382 },
+    labelPos: { x: 515, y: 382 }
+  },
+  {
+    id: 'druse-crystal',
+    name: 'Druse Crystal',
+    shortName: 'Druse Crystal',
+    aliases: ['druse crystal', 'druse', 'crystal'],
+    zone: 'storage',
+    emoji: '✨',
+    colorHex: '#d97706',
+    worksheetDef: "It stores excess calcium, called calcium oxalate, in plants.",
+    deepExplain: "A Druse Crystal is a spiky, star-shaped crystal found inside many plant vacuoles. Plants absorb calcium from the soil, and when there's extra, they lock it safely away as calcium oxalate crystals. Bonus: those sharp microscopic crystals also deter bugs and animals from eating the plant!",
+    analogy: "Spiky Mineral Vault — stores extra calcium safely as a star-shaped crystal.",
+    visualClue: "Look for the unmistakable SPIKY STAR / FLOWER-SHAPED crystal sitting inside the lower part of the big vacuole!",
+    memoryHook: "DRUSE CRYSTAL = spiky star crystal storing excess CALCIUM (calcium oxalate)!",
+    pinPos: { x: 432, y: 365 },
+    labelPos: { x: 432, y: 365 }
+  }
+];
+
+const ORGANELLE_MAP = Object.fromEntries(ORGANELLES.map(o => [o.id, o]));
+
+/* ============================================================================
+   2. STATE & LOCAL STORAGE PERSISTENCE
+============================================================================ */
+const STORAGE_KEY = 'aiden_plant_cell_hub_v1';
+
+const DEFAULT_STATE = {
+  activeTab: 'explore',
+  selectedOrganelle: 'nucleus',
+  learned: [],                // array of organelle IDs
+  walkthroughAnswers: {},     // { organelleId: { correct: bool, userAnswer: string } }
+  walkthroughIndex: 0,
+  walkthroughMode: 'pick',
+  masteredCards: [],          // array of organelle IDs
+  topicScores: {},            // { topicId: { best: number, total: number } }
+  examBest: null,             // { score: number, total: number, pct: number }
+  examHistory: []
+};
+
+let state = loadState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return structuredClone(DEFAULT_STATE);
+    const parsed = JSON.parse(raw);
+    return { ...structuredClone(DEFAULT_STATE), ...parsed };
+  } catch (e) {
+    return structuredClone(DEFAULT_STATE);
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+  updateDashboardStats();
+}
+
+function openResetModal() {
+  const m = document.getElementById('reset-modal');
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+}
+function closeResetModal() {
+  const m = document.getElementById('reset-modal');
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+}
+function confirmResetProgress() {
+  localStorage.removeItem(STORAGE_KEY);
+  state = structuredClone(DEFAULT_STATE);
+  saveState();
+  closeResetModal();
+  renderAll();
+  switchTab('explore');
+}
+
+/* ============================================================================
+   3. REUSABLE INTERACTIVE SVG PLANT CELL GENERATOR
+   mode: 'explorer' | 'walkthrough' | 'quiz'
+============================================================================ */
+function buildPlantCellSVG({ mode = 'explorer', selectedId = null, targetId = null, showLabels = true, onClickFn = 'selectExplorerOrganelle' }) {
+  const isTargetMode = (mode === 'walkthrough' || mode === 'quiz');
+  const partClass = (id) => {
+    let cls = 'organelle-part';
+    if (isTargetMode) {
+      if (targetId === id) cls += ' organelle-target-pulse';
+      else cls += ' organelle-dimmed';
+    } else {
+      if (selectedId === id) cls += ' organelle-selected';
+    }
+    return cls;
+  };
+  const clickAttr = (id) => (mode === 'explorer' ? `onclick="${onClickFn}('${id}')"` : '');
+
+  // Optional glowing "?" pin for walkthrough/quiz target
+  let pinMarkup = '';
+  if (isTargetMode && targetId && ORGANELLE_MAP[targetId]) {
+    const p = ORGANELLE_MAP[targetId].pinPos;
+    pinMarkup = `
+      <g class="pin-bounce" pointer-events="none">
+        <circle cx="${p.x}" cy="${p.y}" r="22" fill="#ef4444" stroke="#ffffff" stroke-width="4" filter="drop-shadow(0 4px 8px rgba(0,0,0,0.35))"/>
+        <text x="${p.x}" y="${p.y + 8}" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="24" font-weight="700">?</text>
+      </g>
+    `;
+  }
+
+  // Explorer clean callout pills
+  let labelsMarkup = '';
+  if (mode === 'explorer' && showLabels) {
+    const labelCoords = [
+      { id: 'cell-wall', x: 565, y: 40, text: 'Cell Wall' },
+      { id: 'cell-membrane', x: 560, y: 170, text: 'Cell Membrane' },
+      { id: 'chloroplast', x: 365, y: 100, text: 'Chloroplast' },
+      { id: 'nucleus', x: 245, y: 184, text: 'Nucleus' },
+      { id: 'nucleolus', x: 248, y: 280, text: 'Nucleolus' },
+      { id: 'ribosomes', x: 120, y: 205, text: 'Ribosomes' },
+      { id: 'rough-er', x: 120, y: 318, text: 'Rough ER' },
+      { id: 'smooth-er', x: 120, y: 375, text: 'Smooth ER' },
+      { id: 'mitochondria', x: 185, y: 486, text: 'Mitochondria' },
+      { id: 'golgi-apparatus', x: 350, y: 500, text: 'Golgi Apparatus' },
+      { id: 'vacuole', x: 455, y: 222, text: 'Vacuole' },
+      { id: 'druse-crystal', x: 432, y: 416, text: 'Druse Crystal' },
+      { id: 'cytoplasm', x: 568, y: 315, text: 'Cytoplasm' },
+      { id: 'golgi-vesicles', x: 545, y: 420, text: 'Golgi Vesicles' }
+    ];
+    labelsMarkup = labelCoords.map(l => {
+      const active = selectedId === l.id;
+      const w = l.text.length * 7.2 + 16;
+      return `
+        <g class="cursor-pointer" onclick="${onClickFn}('${l.id}')">
+          <rect x="${l.x - w/2}" y="${l.y - 12}" width="${w}" height="22" rx="11"
+            fill="${active ? '#4f46e5' : 'rgba(15, 23, 42, 0.82)'}"
+            stroke="${active ? '#ffffff' : 'rgba(255,255,255,0.4)'}" stroke-width="1.5"/>
+          <text x="${l.x}" y="${l.y + 3}" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">${l.text}</text>
+        </g>
+      `;
+    }).join('');
+  }
+
+  return `
+  <svg viewBox="0 0 680 540" class="w-full h-auto select-none" role="img" aria-label="Interactive Plant Cell Diagram">
+    <defs>
+      <linearGradient id="wallGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#15803d"/>
+        <stop offset="100%" stop-color="#166534"/>
+      </linearGradient>
+      <linearGradient id="cytoGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#f0fdf4"/>
+        <stop offset="100%" stop-color="#dcfce7"/>
+      </linearGradient>
+      <radialGradient id="vacGrad" cx="45%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.95"/>
+        <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.72"/>
+      </radialGradient>
+      <radialGradient id="nucGrad" cx="40%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#c4b5fd"/>
+        <stop offset="100%" stop-color="#7c3aed"/>
+      </radialGradient>
+      <linearGradient id="mitoGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fb923c"/>
+        <stop offset="100%" stop-color="#ea580c"/>
+      </linearGradient>
+      <linearGradient id="chloroGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#4ade80"/>
+        <stop offset="100%" stop-color="#15803d"/>
+      </linearGradient>
+    </defs>
+
+    <!-- 1. CELL WALL (Thick outer layer) -->
+    <g class="${partClass('cell-wall')}" ${clickAttr('cell-wall')}>
+      <rect x="42" y="34" width="596" height="472" rx="92" fill="url(#wallGrad)" stroke="#14532d" stroke-width="5"/>
+      <rect x="52" y="44" width="576" height="452" rx="84" fill="#86efac" opacity="0.28"/>
+    </g>
+
+    <!-- 2. CELL MEMBRANE (Thin amber/gold layer just inside cell wall) -->
+    <g class="${partClass('cell-membrane')}" ${clickAttr('cell-membrane')}>
+      <rect x="64" y="56" width="552" height="428" rx="74" fill="#f59e0b" stroke="#b45309" stroke-width="3.5"/>
+    </g>
+
+    <!-- 3. CYTOPLASM (Thick liquid interior filling the cell) -->
+    <g class="${partClass('cytoplasm')}" ${clickAttr('cytoplasm')}>
+      <rect x="74" y="66" width="532" height="408" rx="66" fill="url(#cytoGrad)"/>
+      <!-- Subtle liquid sheen bubbles -->
+      <circle cx="555" cy="295" r="5" fill="#86efac" opacity="0.6"/>
+      <circle cx="570" cy="312" r="3.5" fill="#86efac" opacity="0.6"/>
+      <circle cx="532" cy="332" r="4" fill="#86efac" opacity="0.6"/>
+      <circle cx="115" cy="145" r="4" fill="#86efac" opacity="0.5"/>
+    </g>
+
+    <!-- 4. VACUOLE (Huge curved central water/storage sac) -->
+    <g class="${partClass('vacuole')}" ${clickAttr('vacuole')}>
+      <path d="M 385 162
+               C 445 142, 525 170, 525 240
+               C 525 300, 515 390, 445 415
+               C 380 435, 345 380, 365 322
+               C 382 275, 422 268, 405 225
+               C 392 195, 365 172, 385 162 Z"
+            fill="url(#vacGrad)" stroke="#0284c7" stroke-width="4"/>
+      <!-- Water highlight -->
+      <path d="M 412 182 C 452 175, 492 195, 498 232" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+    </g>
+
+    <!-- 5. DRUSE CRYSTAL (Spiky star crystal inside lower vacuole) -->
+    <g class="${partClass('druse-crystal')}" ${clickAttr('druse-crystal')}>
+      <polygon points="432,330 441,350 462,344 449,362 468,376 446,377 446,399 432,383 416,399 418,377 396,376 415,362 402,344 423,350"
+               fill="#fde047" stroke="#b45309" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="432" cy="365" r="7" fill="#f59e0b" opacity="0.8"/>
+    </g>
+
+    <!-- 6. CHLOROPLASTS (Green ovals with stacked grana discs) -->
+    <g class="${partClass('chloroplast')}" ${clickAttr('chloroplast')}>
+      <!-- Top Chloroplast -->
+      <g transform="translate(355, 118) rotate(-4)">
+        <ellipse cx="0" cy="0" rx="52" ry="26" fill="url(#chloroGrad)" stroke="#14532d" stroke-width="3"/>
+        <ellipse cx="0" cy="0" rx="44" ry="20" fill="#22c55e" opacity="0.4"/>
+        <!-- Stacked thylakoids (grana) -->
+        <g fill="#14532d" opacity="0.85">
+          <rect x="-30" y="-10" width="14" height="4" rx="2"/><rect x="-30" y="-4" width="14" height="4" rx="2"/><rect x="-30" y="2" width="14" height="4" rx="2"/><rect x="-30" y="8" width="14" height="4" rx="2"/>
+          <rect x="-7" y="-12" width="14" height="4" rx="2"/><rect x="-7" y="-6" width="14" height="4" rx="2"/><rect x="-7" y="0" width="14" height="4" rx="2"/><rect x="-7" y="6" width="14" height="4" rx="2"/>
+          <rect x="16" y="-8" width="14" height="4" rx="2"/><rect x="16" y="-2" width="14" height="4" rx="2"/><rect x="16" y="4" width="14" height="4" rx="2"/>
+        </g>
+        <line x1="-22" y1="0" x2="22" y2="0" stroke="#bbf7d0" stroke-width="2" opacity="0.7"/>
+      </g>
+      <!-- Upper-Right Chloroplast -->
+      <g transform="translate(545, 132) rotate(56)">
+        <ellipse cx="0" cy="0" rx="44" ry="22" fill="url(#chloroGrad)" stroke="#14532d" stroke-width="3"/>
+        <g fill="#14532d" opacity="0.85">
+          <rect x="-24" y="-8" width="12" height="3.5" rx="1.5"/><rect x="-24" y="-2" width="12" height="3.5" rx="1.5"/><rect x="-24" y="4" width="12" height="3.5" rx="1.5"/>
+          <rect x="-4" y="-9" width="12" height="3.5" rx="1.5"/><rect x="-4" y="-3" width="12" height="3.5" rx="1.5"/><rect x="-4" y="3" width="12" height="3.5" rx="1.5"/>
+          <rect x="14" y="-7" width="12" height="3.5" rx="1.5"/><rect x="14" y="-1" width="12" height="3.5" rx="1.5"/><rect x="14" y="5" width="12" height="3.5" rx="1.5"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- 7. MITOCHONDRIA (Orange/red bean shapes with zigzag cristae) -->
+    <g class="${partClass('mitochondria')}" ${clickAttr('mitochondria')}>
+      <!-- Lower-Left Mitochondrion -->
+      <g transform="translate(198, 424) rotate(-28)">
+        <ellipse cx="0" cy="0" rx="48" ry="24" fill="url(#mitoGrad)" stroke="#9a3412" stroke-width="3"/>
+        <path d="M -34,0 C -26,-14 -18,14 -10,0 C -2,-14 6,14 14,0 C 22,-14 30,12 35,0"
+              fill="none" stroke="#ffedd5" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <!-- Upper-Left Mitochondrion -->
+      <g transform="translate(178, 132) rotate(-32)">
+        <ellipse cx="0" cy="0" rx="38" ry="20" fill="url(#mitoGrad)" stroke="#9a3412" stroke-width="3"/>
+        <path d="M -26,0 C -18,-11 -12,11 -4,0 C 4,-11 10,11 18,0 C 23,-8 26,6 28,0"
+              fill="none" stroke="#ffedd5" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+      <!-- Bottom-Right Mitochondrion -->
+      <g transform="translate(535, 430) rotate(-38)">
+        <ellipse cx="0" cy="0" rx="34" ry="18" fill="url(#mitoGrad)" stroke="#9a3412" stroke-width="2.5"/>
+        <path d="M -22,0 C -15,-10 -9,10 -2,0 C 5,-10 11,10 19,0"
+              fill="none" stroke="#ffedd5" stroke-width="3" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- 8. ROUGH ENDOPLASMIC RETICULUM (ER) (Folded indigo ribbons WITH ribosome dots) -->
+    <g class="${partClass('rough-er')}" ${clickAttr('rough-er')}>
+      <!-- Top-right Rough ER arc -->
+      <path d="M 275 186 C 305 170, 336 184, 344 206 C 350 222, 330 232, 318 218 C 310 208, 294 202, 278 206"
+            fill="#818cf8" stroke="#3730a3" stroke-width="3" stroke-linecap="round"/>
+      <!-- Lower-left Rough ER folded ribbon -->
+      <path d="M 188 282 C 165 292, 162 325, 192 332 C 218 338, 240 326, 250 315"
+            fill="none" stroke="#4f46e5" stroke-width="14" stroke-linecap="round"/>
+      <path d="M 188 282 C 165 292, 162 325, 192 332 C 218 338, 240 326, 250 315"
+            fill="none" stroke="#c7d2fe" stroke-width="7" stroke-linecap="round"/>
+      <!-- Tiny ribosome dots studded onto Rough ER -->
+      <g fill="#be123c">
+        <circle cx="172" cy="292" r="2.8"/><circle cx="166" cy="306" r="2.8"/><circle cx="174" cy="322" r="2.8"/>
+        <circle cx="188" cy="332" r="2.8"/><circle cx="204" cy="336" r="2.8"/><circle cx="220" cy="333" r="2.8"/>
+        <circle cx="236" cy="326" r="2.8"/><circle cx="292" cy="182" r="2.8"/><circle cx="312" cy="180" r="2.8"/>
+        <circle cx="330" cy="188" r="2.8"/><circle cx="342" cy="202" r="2.8"/>
+      </g>
+    </g>
+
+    <!-- 9. SMOOTH ENDOPLASMIC RETICULUM (ER) (Smooth purple-lavender tubes WITHOUT dots) -->
+    <g class="${partClass('smooth-er')}" ${clickAttr('smooth-er')}>
+      <path d="M 142 346 C 158 340, 178 352, 198 350 C 214 348, 224 362, 206 368 C 186 374, 152 362, 144 374 C 138 384, 168 388, 192 382"
+            fill="none" stroke="#7c3aed" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 142 346 C 158 340, 178 352, 198 350 C 214 348, 224 362, 206 368 C 186 374, 152 362, 144 374 C 138 384, 168 388, 192 382"
+            fill="none" stroke="#ddd6fe" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- 10. NUCLEUS (Large purple control center sphere) -->
+    <g class="${partClass('nucleus')}" ${clickAttr('nucleus')}>
+      <circle cx="248" cy="252" r="56" fill="url(#nucGrad)" stroke="#4c1d95" stroke-width="4"/>
+      <circle cx="248" cy="252" r="47" fill="none" stroke="#ddd6fe" stroke-width="2" stroke-dasharray="7 5"/>
+    </g>
+
+    <!-- 11. NUCLEOLUS (Dense inner 'brain' of the nucleus) -->
+    <g class="${partClass('nucleolus')}" ${clickAttr('nucleolus')}>
+      <circle cx="248" cy="252" r="21" fill="#a21caf" stroke="#fdf4ff" stroke-width="3"/>
+      <circle cx="242" cy="246" r="6" fill="#f0abfc" opacity="0.65"/>
+    </g>
+
+    <!-- 12. RIBOSOMES (Cluster of tiny protein-making dots + large invisible hit target) -->
+    <g class="${partClass('ribosomes')}" ${clickAttr('ribosomes')}>
+      <circle cx="142" cy="236" r="32" fill="rgba(225, 29, 72, 0.08)" stroke="#fda4af" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <g fill="#e11d48">
+        <circle cx="128" cy="222" r="3.8"/><circle cx="140" cy="216" r="3.5"/><circle cx="154" cy="224" r="3.8"/>
+        <circle cx="122" cy="238" r="3.5"/><circle cx="136" cy="234" r="4"/><circle cx="148" cy="238" r="3.5"/>
+        <circle cx="160" cy="234" r="3.5"/><circle cx="128" cy="250" r="3.8"/><circle cx="142" cy="248" r="3.8"/>
+        <circle cx="155" cy="250" r="3.5"/><circle cx="136" cy="260" r="3.2"/>
+      </g>
+    </g>
+
+    <!-- 13. GOLGI APPARATUS (Stack of flattened curved sorting sacs) -->
+    <g class="${partClass('golgi-apparatus')}" ${clickAttr('golgi-apparatus')}>
+      <g transform="translate(348, 444)">
+        <path d="M -38 -18 C -15 -28, 15 -28, 38 -18" fill="none" stroke="#be185d" stroke-width="10" stroke-linecap="round"/>
+        <path d="M -38 -18 C -15 -28, 15 -28, 38 -18" fill="none" stroke="#fbcfe8" stroke-width="4.5" stroke-linecap="round"/>
+
+        <path d="M -46 -2 C -18 -13, 18 -13, 46 -2" fill="none" stroke="#db2777" stroke-width="10" stroke-linecap="round"/>
+        <path d="M -46 -2 C -18 -13, 18 -13, 46 -2" fill="none" stroke="#fce7f3" stroke-width="4.5" stroke-linecap="round"/>
+
+        <path d="M -40 14 C -15 4, 15 4, 40 14" fill="none" stroke="#be185d" stroke-width="10" stroke-linecap="round"/>
+        <path d="M -40 14 C -15 4, 15 4, 40 14" fill="none" stroke="#fbcfe8" stroke-width="4.5" stroke-linecap="round"/>
+
+        <path d="M -26 28 C -8 21, 8 21, 26 28" fill="none" stroke="#db2777" stroke-width="9" stroke-linecap="round"/>
+        <path d="M -26 28 C -8 21, 8 21, 26 28" fill="none" stroke="#fce7f3" stroke-width="4" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- 14. GOLGI VESICLES (Small round storage/transport spheres + generous hit circle) -->
+    <g class="${partClass('golgi-vesicles')}" ${clickAttr('golgi-vesicles')}>
+      <circle cx="515" cy="378" r="28" fill="rgba(8, 145, 178, 0.08)" stroke="#67e8f9" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <circle cx="516" cy="378" r="13" fill="#06b6d4" stroke="#155e75" stroke-width="3"/>
+      <circle cx="512" cy="374" r="4" fill="#cffafe"/>
+      <!-- Extra companion vesicles near Golgi -->
+      <circle cx="408" cy="454" r="8" fill="#06b6d4" stroke="#155e75" stroke-width="2.5"/>
+      <circle cx="292" cy="456" r="7.5" fill="#06b6d4" stroke="#155e75" stroke-width="2.5"/>
+      <circle cx="545" cy="248" r="10" fill="#06b6d4" stroke="#155e75" stroke-width="2.5"/>
+    </g>
+
+    ${labelsMarkup}
+    ${pinMarkup}
+  </svg>
+  `;
+}
+
+/* ============================================================================
+   4. NAVIGATION & DASHBOARD STATS
+============================================================================ */
+function switchTab(tabId) {
+  state.activeTab = tabId;
+  saveState();
+
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+  const target = document.getElementById(`tab-${tabId}`);
+  if (target) target.classList.remove('hidden');
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    const active = btn.dataset.tab === tabId;
+    btn.className = active
+      ? 'tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-slate-900 text-white shadow-sm'
+      : 'tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2 text-slate-600 hover:bg-slate-100';
+  });
+
+  if (tabId === 'walkthrough') renderWalkthrough();
+  if (tabId === 'flashcards') renderFlashcards();
+  if (tabId === 'quizzes') renderTopicQuizMenu();
+  if (tabId === 'exam') updateExamIntroStats();
+}
+
+function updateDashboardStats() {
+  const learnedCount = state.learned.length;
+  const wtCorrect = Object.values(state.walkthroughAnswers).filter(a => a.correct).length;
+  const cardsCount = state.masteredCards.length;
+  const examPct = state.examBest ? state.examBest.pct : null;
+
+  document.getElementById('stat-learned').textContent = learnedCount;
+  document.getElementById('stat-walkthrough').textContent = wtCorrect;
+  document.getElementById('stat-cards').textContent = cardsCount;
+  document.getElementById('stat-exam').textContent = examPct !== null ? `${examPct}%` : '--';
+
+  // Weighted readiness score: 25% learned, 25% walkthrough, 20% cards, 30% final exam/quizzes
+  const topicValues = Object.values(state.topicScores);
+  const topicAvg = topicValues.length > 0
+    ? topicValues.reduce((acc, t) => acc + (t.best / t.total), 0) / 5
+    : 0;
+  const examFactor = examPct !== null ? (examPct / 100) : topicAvg;
+
+  const readiness = Math.round(
+    (learnedCount / 14) * 25 +
+    (wtCorrect / 14) * 25 +
+    (cardsCount / 14) * 20 +
+    examFactor * 30
+  );
+  const clamped = Math.min(100, Math.max(0, readiness));
+  document.getElementById('readiness-bar').style.width = `${clamped}%`;
+  document.getElementById('readiness-pct').textContent = `${clamped}%`;
+}
+
+/* ============================================================================
+   5. TAB 1: EXPLORE & LEARN (SVG EXPLORER + ORGANELLE ENCYCLOPEDIA)
+============================================================================ */
+let showExplorerLabelsState = true;
+let activeEncyclopediaZone = 'all';
+
+function toggleExplorerLabels(val) {
+  showExplorerLabelsState = val;
+  renderExplorer();
+}
+
+function selectExplorerOrganelle(id) {
+  state.selectedOrganelle = id;
+  saveState();
+  renderExplorer();
+}
+
+function toggleLearned(id) {
+  if (state.learned.includes(id)) {
+    state.learned = state.learned.filter(x => x !== id);
+  } else {
+    state.learned.push(id);
+  }
+  saveState();
+  renderExplorer();
+  renderEncyclopedia();
+}
+
+function renderExplorer() {
+  const selId = state.selectedOrganelle || 'nucleus';
+  const org = ORGANELLE_MAP[selId];
+  const zone = ZONES[org.zone];
+  const isLearned = state.learned.includes(selId);
+
+  // Render SVG
+  document.getElementById('explorer-svg-container').innerHTML = buildPlantCellSVG({
+    mode: 'explorer',
+    selectedId: selId,
+    showLabels: showExplorerLabelsState,
+    onClickFn: 'selectExplorerOrganelle'
+  });
+
+  // Render quick pills
+  document.getElementById('explorer-pills').innerHTML = ORGANELLES.map(o => {
+    const active = o.id === selId;
+    const done = state.learned.includes(o.id);
+    return `
+      <button onclick="selectExplorerOrganelle('${o.id}')"
+        class="px-2.5 py-1 rounded-lg text-xs font-bold border transition flex items-center gap-1 ${
+          active
+            ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+            : done
+              ? 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'
+              : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+        }">
+        ${done ? '<span>✓</span>' : ''}
+        <span>${o.shortName}</span>
+      </button>
+    `;
+  }).join('');
+
+  // Render Inspector Panel
+  document.getElementById('explorer-inspector').innerHTML = `
+    <div class="space-y-4 animate-pop">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border ${zone.badgeClass}">
+            <span>${zone.icon}</span> ${zone.name}
+          </span>
+          <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-2 flex items-center gap-2">
+            <span>${org.emoji}</span> ${org.name}
+          </h3>
+        </div>
+      </div>
+
+      <!-- Exact Worksheet Key -->
+      <div class="bg-amber-50 border-l-4 border-amber-400 rounded-r-2xl p-4">
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700 mb-1">📄 Exact Worksheet Definition</div>
+        <p class="text-sm sm:text-base font-bold text-slate-900">"${org.worksheetDef}"</p>
+      </div>
+
+      <!-- Deep Tutor Explanation -->
+      <div class="space-y-1.5">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400">🔬 How It Actually Works</div>
+        <p class="text-sm text-slate-700 leading-relaxed">${org.deepExplain}</p>
+      </div>
+
+      <!-- Real-World Analogy -->
+      <div class="bg-indigo-50/80 border border-indigo-100 rounded-2xl p-3.5">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 mb-1">🏙️ Think of It Like...</div>
+        <p class="text-sm font-semibold text-indigo-950">${org.analogy}</p>
+      </div>
+
+      <!-- Visual Spotter + Memory Trick -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div class="text-[11px] font-extrabold uppercase text-slate-500 mb-1">👀 How to Spot It</div>
+          <p class="text-xs text-slate-700 leading-relaxed">${org.visualClue}</p>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+          <div class="text-[11px] font-extrabold uppercase text-emerald-700 mb-1">🧠 Memory Trick</div>
+          <p class="text-xs text-emerald-900 font-semibold leading-relaxed">${org.memoryHook}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Action Bar -->
+    <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+      <button onclick="stepExplorer(-1)" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">← Prev</button>
+      <button onclick="toggleLearned('${org.id}')"
+        class="flex-1 py-2.5 px-4 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 ${
+          isLearned
+            ? 'bg-emerald-100 text-emerald-800 border border-emerald-300 hover:bg-emerald-200'
+            : 'bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm'
+        }">
+        <span>${isLearned ? '✅ Learned! (Click to undo)' : '✓ Mark Organelle as Learned'}</span>
+      </button>
+      <button onclick="stepExplorer(1)" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Next →</button>
+    </div>
+  `;
+}
+
+function stepExplorer(delta) {
+  const idx = ORGANELLES.findIndex(o => o.id === state.selectedOrganelle);
+  const nextIdx = (idx + delta + ORGANELLES.length) % ORGANELLES.length;
+  selectExplorerOrganelle(ORGANELLES[nextIdx].id);
+}
+
+function filterEncyclopedia(zone) {
+  activeEncyclopediaZone = zone;
+  document.querySelectorAll('.zone-filter-btn').forEach(btn => {
+    const active = btn.dataset.zone === zone;
+    btn.classList.toggle('ring-2', active);
+    btn.classList.toggle('ring-slate-900', active);
+    btn.classList.toggle('ring-offset-1', active);
+  });
+  renderEncyclopedia();
+}
+
+function renderEncyclopedia() {
+  const list = activeEncyclopediaZone === 'all'
+    ? ORGANELLES
+    : ORGANELLES.filter(o => o.zone === activeEncyclopediaZone);
+
+  document.getElementById('encyclopedia-grid').innerHTML = list.map(org => {
+    const z = ZONES[org.zone];
+    const done = state.learned.includes(org.id);
+    return `
+      <div class="bg-white rounded-2xl border ${done ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200'} p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-3">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${z.badgeClass}">${z.icon} ${z.name}</span>
+            <button onclick="toggleLearned('${org.id}')" class="text-xs font-bold px-2.5 py-1 rounded-lg transition ${done ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-emerald-100 hover:text-emerald-800'}">
+              ${done ? '✓ Learned' : 'Mark Learned'}
+            </button>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <span class="text-xl">${org.emoji}</span> ${org.name}
+          </h3>
+          <p class="text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200/80 rounded-xl px-3 py-2">"${org.worksheetDef}"</p>
+          <p class="text-xs text-slate-600 leading-relaxed">${org.deepExplain}</p>
+          <div class="text-xs text-indigo-800 bg-indigo-50/70 rounded-xl px-3 py-2">
+            <strong>Analogy:</strong> ${org.analogy}
+          </div>
+        </div>
+        <button onclick="selectExplorerOrganelle('${org.id}'); window.scrollTo({top: 0, behavior: 'smooth'});"
+          class="w-full py-2 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-indigo-600 hover:text-white transition">
+          🔍 Highlight on Cell Diagram
+        </button>
+      </div>
+    `;
+  }).join('');
+}
+
+/* ============================================================================
+   6. TAB 2: STEP-BY-STEP WORKSHEET WALKTHROUGH
+============================================================================ */
+// Ordered cleanly matching clockwise/worksheet sequence
+const WALKTHROUGH_ORDER = [
+  'nucleus', 'nucleolus', 'cell-wall', 'cell-membrane', 'vacuole', 'cytoplasm',
+  'golgi-vesicles', 'druse-crystal', 'golgi-apparatus', 'chloroplast',
+  'mitochondria', 'smooth-er', 'rough-er', 'ribosomes'
+];
+
+let wtHintVisible = false;
+
+function setWalkthroughMode(mode) {
+  state.walkthroughMode = mode;
+  saveState();
+  renderWalkthrough();
+}
+
+function jumpWalkthrough(idx) {
+  state.walkthroughIndex = idx;
+  wtHintVisible = false;
+  saveState();
+  renderWalkthrough();
+}
+
+function prevWalkthrough() {
+  if (state.walkthroughIndex > 0) {
+    state.walkthroughIndex--;
+    wtHintVisible = false;
+    saveState();
+    renderWalkthrough();
+  }
+}
+
+function nextWalkthrough() {
+  if (state.walkthroughIndex < WALKTHROUGH_ORDER.length - 1) {
+    state.walkthroughIndex++;
+    wtHintVisible = false;
+    saveState();
+    renderWalkthrough();
+  }
+}
+
+function resetWalkthrough() {
+  state.walkthroughAnswers = {};
+  state.walkthroughIndex = 0;
+  wtHintVisible = false;
+  saveState();
+  renderWalkthrough();
+}
+
+function getWalkthroughOptions(targetId) {
+  // Deterministic 4 options (target + 3 plausible distractors)
+  const others = ORGANELLES.filter(o => o.id !== targetId);
+  const seed = WALKTHROUGH_ORDER.indexOf(targetId);
+  const picked = [];
+  for (let i = 0; i < 3; i++) {
+    picked.push(others[(seed * 3 + i * 4) % others.length]);
+  }
+  const all = [ORGANELLE_MAP[targetId], ...picked];
+  // Deterministic shuffle
+  return all.sort((a, b) => ((a.id.charCodeAt(0) + seed * 7) % 13) - ((b.id.charCodeAt(0) + seed * 7) % 13));
+}
+
+function submitWalkthroughPick(chosenId) {
+  const targetId = WALKTHROUGH_ORDER[state.walkthroughIndex];
+  const isCorrect = chosenId === targetId;
+  state.walkthroughAnswers[targetId] = {
+    correct: isCorrect,
+    userAnswer: ORGANELLE_MAP[chosenId].name
+  };
+  if (isCorrect && !state.learned.includes(targetId)) {
+    state.learned.push(targetId);
+  }
+  saveState();
+  renderWalkthrough();
+}
+
+function submitWalkthroughType() {
+  const input = document.getElementById('wt-type-input');
+  if (!input) return;
+  const raw = input.value.trim();
+  if (!raw) return;
+  const normalized = raw.toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
+  const targetId = WALKTHROUGH_ORDER[state.walkthroughIndex];
+  const org = ORGANELLE_MAP[targetId];
+  const isCorrect = org.aliases.some(a => normalized === a || normalized.includes(a));
+  state.walkthroughAnswers[targetId] = {
+    correct: isCorrect,
+    userAnswer: raw
+  };
+  if (isCorrect && !state.learned.includes(targetId)) {
+    state.learned.push(targetId);
+  }
+  saveState();
+  renderWalkthrough();
+}
+
+function retryWalkthroughItem() {
+  const targetId = WALKTHROUGH_ORDER[state.walkthroughIndex];
+  delete state.walkthroughAnswers[targetId];
+  saveState();
+  renderWalkthrough();
+}
+
+function toggleWtHint() {
+  wtHintVisible = !wtHintVisible;
+  renderWalkthrough();
+}
+
+function renderWalkthrough() {
+  const idx = state.walkthroughIndex;
+  const targetId = WALKTHROUGH_ORDER[idx];
+  const org = ORGANELLE_MAP[targetId];
+  const existing = state.walkthroughAnswers[targetId];
+  const totalCorrect = Object.values(state.walkthroughAnswers).filter(a => a.correct).length;
+
+  // Mode buttons
+  document.getElementById('wt-mode-pick').className = state.walkthroughMode === 'pick'
+    ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm transition'
+    : 'px-3 py-1.5 rounded-lg text-xs font-bold text-white hover:bg-white/10 transition';
+  document.getElementById('wt-mode-type').className = state.walkthroughMode === 'type'
+    ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm transition'
+    : 'px-3 py-1.5 rounded-lg text-xs font-bold text-white hover:bg-white/10 transition';
+
+  // Step dots
+  document.getElementById('wt-step-dots').innerHTML = WALKTHROUGH_ORDER.map((id, i) => {
+    const ans = state.walkthroughAnswers[id];
+    const isCur = i === idx;
+    let bg = 'bg-slate-200 text-slate-600';
+    if (ans) bg = ans.correct ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white';
+    if (isCur) bg += ' ring-2 ring-indigo-600 ring-offset-2';
+    return `<button onclick="jumpWalkthrough(${i})" class="w-7 h-7 rounded-full text-xs font-extrabold transition ${bg}">${i + 1}</button>`;
+  }).join('');
+
+  document.getElementById('wt-current-num').textContent = idx + 1;
+  document.getElementById('wt-score').textContent = totalCorrect;
+  document.getElementById('wt-prev-btn').disabled = idx === 0;
+  document.getElementById('wt-next-btn').textContent = idx === WALKTHROUGH_ORDER.length - 1 ? 'All Done! 🎉' : 'Next Part →';
+
+  // SVG highlighting ONLY this target organelle
+  document.getElementById('wt-svg-container').innerHTML = buildPlantCellSVG({
+    mode: 'walkthrough',
+    targetId: targetId,
+    showLabels: false
+  });
+
+  const qArea = document.getElementById('wt-question-area');
+
+  if (!existing) {
+    // Question NOT answered yet — Aiden must try first!
+    let inputUI = '';
+    if (state.walkthroughMode === 'pick') {
+      const opts = getWalkthroughOptions(targetId);
+      inputUI = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${opts.map(o => `
+            <button onclick="submitWalkthroughPick('${o.id}')"
+              class="p-3.5 rounded-2xl border-2 border-slate-200 hover:border-indigo-500 hover:bg-indigo-50 text-left font-bold text-slate-800 text-sm transition flex items-center gap-2.5">
+              <span class="text-xl">${o.emoji}</span>
+              <span>${o.name}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+    } else {
+      inputUI = `
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input id="wt-type-input" type="text" placeholder="Type organelle name (e.g., Nucleus)..."
+            onkeydown="if(event.key==='Enter') submitWalkthroughType()"
+            class="flex-1 px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:outline-none text-sm font-bold text-slate-900" />
+          <button onclick="submitWalkthroughType()" class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition">
+            Check Answer
+          </button>
+        </div>
+      `;
+    }
+
+    qArea.innerHTML = `
+      <div class="space-y-4">
+        <div>
+          <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Worksheet Label #${idx + 1}</div>
+          <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Which plant cell organelle is highlighted?</h3>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Worksheet Clue</div>
+          <p class="text-sm sm:text-base font-semibold text-slate-800">"${org.worksheetDef}"</p>
+        </div>
+
+        ${inputUI}
+
+        <div>
+          <button onclick="toggleWtHint()" class="text-xs font-bold text-amber-700 hover:text-amber-800 flex items-center gap-1.5">
+            <span>💡</span> ${wtHintVisible ? 'Hide Visual Hint' : 'Need a Visual Hint?'}
+          </button>
+          ${wtHintVisible ? `<div class="mt-2 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium">${org.visualClue}</div>` : ''}
+        </div>
+      </div>
+    `;
+  } else {
+    // Answered! Reveal clear Step-by-Step Explanation
+    const bannerClass = existing.correct
+      ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
+      : 'bg-rose-50 border-rose-300 text-rose-900';
+
+    qArea.innerHTML = `
+      <div class="space-y-4 animate-pop">
+        <div class="p-4 rounded-2xl border-2 ${bannerClass} flex items-center justify-between gap-3">
+          <div>
+            <div class="font-extrabold text-base flex items-center gap-2">
+              <span>${existing.correct ? '🎉 Spot On, Aiden!' : '🔎 Not Quite — Let’s Walk Through It!'}</span>
+            </div>
+            <div class="text-xs mt-1 font-medium">
+              Your answer: <strong>${escapeHtml(existing.userAnswer)}</strong>
+              ${!existing.correct ? ` • Correct answer: <strong>${org.name}</strong>` : ''}
+            </div>
+          </div>
+          ${!existing.correct ? `<button onclick="retryWalkthroughItem()" class="px-3 py-1.5 rounded-xl bg-white border border-rose-200 text-rose-700 text-xs font-bold hover:bg-rose-100 shrink-0">Try Again</button>` : ''}
+        </div>
+
+        <!-- Step-by-Step Breakdown -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3 shadow-sm">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Step-by-Step Explanation</div>
+
+          <div class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <div class="text-sm text-slate-700"><strong class="text-slate-900">Spot the Visual Clue:</strong> ${org.visualClue}</div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <div class="text-sm text-slate-700"><strong class="text-slate-900">Match the Worksheet Key:</strong> ${org.name} — <em>"${org.worksheetDef}"</em></div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <div class="text-sm text-slate-700"><strong class="text-slate-900">Why It Matters & Memory Hook:</strong> ${org.deepExplain} <span class="inline-block mt-1 px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 text-xs font-bold">🧠 ${org.memoryHook}</span></div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+}
+
+/* ============================================================================
+   7. TAB 3: FLASHCARDS & SPEED VOCAB MATCH DRILL
+============================================================================ */
+let cardSubMode = 'cards';
+let cardFilter = 'all';
+let cardDeck = [...ORGANELLES];
+let cardIndex = 0;
+let cardFlipped = false;
+let cardFrontIsName = true;
+
+function setFlashcardSubMode(m) {
+  cardSubMode = m;
+  document.getElementById('fc-cards-view').classList.toggle('hidden', m !== 'cards');
+  document.getElementById('fc-filter-bar').classList.toggle('hidden', m !== 'cards');
+  document.getElementById('fc-drill-view').classList.toggle('hidden', m !== 'drill');
+
+  document.getElementById('fc-sub-cards').className = m === 'cards'
+    ? 'px-4 py-2 rounded-xl text-sm font-bold bg-emerald-600 text-white shadow-sm transition'
+    : 'px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:text-slate-900 transition';
+  document.getElementById('fc-sub-drill').className = m === 'drill'
+    ? 'px-4 py-2 rounded-xl text-sm font-bold bg-amber-500 text-white shadow-sm transition'
+    : 'px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:text-slate-900 transition';
+
+  if (m === 'drill' && drillPairs.length === 0) startNewDrillRound();
+}
+
+function setCardFilter(f) {
+  cardFilter = f;
+  document.querySelectorAll('.cf-btn').forEach(b => {
+    const active = b.dataset.cf === f;
+    b.className = active
+      ? 'cf-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white'
+      : 'cf-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50';
+  });
+  rebuildCardDeck();
+  renderFlashcards();
+}
+
+function rebuildCardDeck() {
+  if (cardFilter === 'all') cardDeck = [...ORGANELLES];
+  else if (cardFilter === 'unmastered') cardDeck = ORGANELLES.filter(o => !state.masteredCards.includes(o.id));
+  else cardDeck = ORGANELLES.filter(o => o.zone === cardFilter);
+  cardIndex = 0;
+  cardFlipped = false;
+}
+
+function shuffleCards() {
+  for (let i = cardDeck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cardDeck[i], cardDeck[j]] = [cardDeck[j], cardDeck[i]];
+  }
+  cardIndex = 0;
+  cardFlipped = false;
+  renderFlashcards();
+}
+
+function toggleCardFrontSide() {
+  cardFrontIsName = !cardFrontIsName;
+  cardFlipped = false;
+  document.getElementById('fc-side-toggle').textContent = cardFrontIsName ? 'Front: Organelle Name' : 'Front: Function Clue';
+  renderFlashcards();
+}
+
+function flipCard() {
+  if (cardDeck.length === 0) return;
+  cardFlipped = !cardFlipped;
+  document.getElementById('fc-inner').classList.toggle('flipped', cardFlipped);
+}
+
+function nextCard() {
+  if (cardDeck.length === 0) return;
+  cardIndex = (cardIndex + 1) % cardDeck.length;
+  cardFlipped = false;
+  renderFlashcards();
+}
+
+function prevCard() {
+  if (cardDeck.length === 0) return;
+  cardIndex = (cardIndex - 1 + cardDeck.length) % cardDeck.length;
+  cardFlipped = false;
+  renderFlashcards();
+}
+
+function markCardMastery(mastered) {
+  if (cardDeck.length === 0) return;
+  const id = cardDeck[cardIndex].id;
+  if (mastered && !state.masteredCards.includes(id)) {
+    state.masteredCards.push(id);
+  } else if (!mastered) {
+    state.masteredCards = state.masteredCards.filter(x => x !== id);
+  }
+  saveState();
+  if (cardFilter === 'unmastered') {
+    rebuildCardDeck();
+    renderFlashcards();
+  } else {
+    nextCard();
+  }
+}
+
+function renderFlashcards() {
+  const inner = document.getElementById('fc-inner');
+  inner.classList.toggle('flipped', cardFlipped);
+
+  if (cardDeck.length === 0) {
+    document.getElementById('fc-counter').textContent = '0 cards left!';
+    document.getElementById('fc-front').innerHTML = `
+      <div class="text-5xl mb-3">🌟</div>
+      <h3 class="text-2xl font-bold text-emerald-700">You Mastered Every Card Here!</h3>
+      <p class="text-slate-600 text-sm mt-2">Switch back to "All (14)" or try the Speed Vocab Match Drill!</p>
+      <button onclick="event.stopPropagation(); setCardFilter('all')" class="mt-4 px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-bold">Show All 14 Cards</button>
+    `;
+    document.getElementById('fc-back').innerHTML = '';
+    return;
+  }
+
+  const org = cardDeck[cardIndex];
+  const z = ZONES[org.zone];
+  const isMastered = state.masteredCards.includes(org.id);
+
+  document.getElementById('fc-counter').textContent = `Card ${cardIndex + 1} of ${cardDeck.length}`;
+
+  const nameFace = `
+    <div class="absolute top-5 left-5">
+      <span class="px-2.5 py-1 rounded-full text-xs font-bold border ${z.badgeClass}">${z.icon} ${z.name}</span>
+    </div>
+    ${isMastered ? '<div class="absolute top-5 right-5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">✅ Mastered</div>' : ''}
+    <div class="text-6xl mb-4">${org.emoji}</div>
+    <h3 class="text-2xl sm:text-3xl font-bold text-slate-900">${org.name}</h3>
+    <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mt-5">Tap to flip for function & memory hook ↻</p>
+  `;
+
+  const defFace = `
+    <div class="absolute top-5 left-5">
+      <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-white/80 text-slate-700 border border-slate-200">Worksheet Definition</span>
+    </div>
+    <div class="text-lg sm:text-xl font-bold text-slate-900 leading-snug max-w-lg">"${org.worksheetDef}"</div>
+    <div class="mt-4 p-3 rounded-2xl bg-white/85 border border-indigo-200 text-xs sm:text-sm text-indigo-950 max-w-lg">
+      <strong>🏙️ Analogy:</strong> ${org.analogy}
+    </div>
+    <div class="mt-2.5 px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">
+      🧠 ${org.memoryHook}
+    </div>
+  `;
+
+  document.getElementById('fc-front').innerHTML = cardFrontIsName ? nameFace : defFace;
+  document.getElementById('fc-back').innerHTML = cardFrontIsName ? defFace : nameFace;
+}
+
+// Keyboard shortcuts for flashcards
+document.addEventListener('keydown', (e) => {
+  if (state.activeTab !== 'flashcards' || cardSubMode !== 'cards') return;
+  if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+  if (e.code === 'Space') { e.preventDefault(); flipCard(); }
+  if (e.code === 'ArrowRight') nextCard();
+  if (e.code === 'ArrowLeft') prevCard();
+});
+
+/* --- Speed Vocab Match Drill --- */
+let drillPairs = [];
+let drillRightOrder = [];
+let drillSelectedLeft = null;
+let drillMatched = [];
+let drillStreak = 0;
+let drillRoundNum = 0;
+
+function startNewDrillRound() {
+  drillRoundNum++;
+  drillMatched = [];
+  drillSelectedLeft = null;
+  const shuffled = [...ORGANELLES].sort(() => Math.random() - 0.5);
+  drillPairs = shuffled.slice(0, 5);
+  drillRightOrder = [...drillPairs].sort(() => Math.random() - 0.5);
+  document.getElementById('drill-round').textContent = drillRoundNum;
+  document.getElementById('drill-feedback').classList.add('hidden');
+  renderDrill();
+}
+
+function selectDrillLeft(id) {
+  if (drillMatched.includes(id)) return;
+  drillSelectedLeft = id;
+  renderDrill();
+}
+
+function selectDrillRight(id) {
+  if (!drillSelectedLeft || drillMatched.includes(id)) return;
+  const fb = document.getElementById('drill-feedback');
+  fb.classList.remove('hidden');
+
+  if (drillSelectedLeft === id) {
+    drillMatched.push(id);
+    drillStreak++;
+    drillSelectedLeft = null;
+    document.getElementById('drill-streak').textContent = drillStreak;
+    fb.className = 'mb-4 p-3 rounded-2xl text-sm font-bold text-center bg-emerald-100 text-emerald-800 border border-emerald-200';
+    fb.textContent = drillMatched.length === drillPairs.length
+      ? '🎉 Round Complete! Awesome matching! Click "New Round" for 5 more!'
+      : `✅ Nice! ${ORGANELLE_MAP[id].name} matched!`;
+  } else {
+    drillStreak = 0;
+    document.getElementById('drill-streak').textContent = drillStreak;
+    fb.className = 'mb-4 p-3 rounded-2xl text-sm font-bold text-center bg-rose-100 text-rose-800 border border-rose-200';
+    fb.textContent = `❌ Oops! That function belongs to a different organelle. Try matching ${ORGANELLE_MAP[drillSelectedLeft].name} again!`;
+  }
+  renderDrill();
+}
+
+function renderDrill() {
+  document.getElementById('drill-left').innerHTML = drillPairs.map(o => {
+    const matched = drillMatched.includes(o.id);
+    const sel = drillSelectedLeft === o.id;
+    return `
+      <button onclick="selectDrillLeft('${o.id}')" ${matched ? 'disabled' : ''}
+        class="w-full p-3.5 rounded-2xl border-2 text-left font-bold text-sm transition flex items-center justify-between ${
+          matched ? 'bg-emerald-50 border-emerald-300 text-emerald-700 opacity-70'
+          : sel ? 'bg-indigo-600 border-indigo-600 text-white shadow-md scale-[1.01]'
+          : 'bg-white border-slate-200 hover:border-indigo-400 text-slate-800'
+        }">
+        <span class="flex items-center gap-2.5"><span class="text-xl">${o.emoji}</span> ${o.name}</span>
+        ${matched ? '<span>✅</span>' : ''}
+      </button>
+    `;
+  }).join('');
+
+  document.getElementById('drill-right').innerHTML = drillRightOrder.map(o => {
+    const matched = drillMatched.includes(o.id);
+    return `
+      <button onclick="selectDrillRight('${o.id}')" ${matched ? 'disabled' : ''}
+        class="w-full p-3.5 rounded-2xl border-2 text-left text-xs sm:text-sm font-semibold transition ${
+          matched ? 'bg-emerald-50 border-emerald-300 text-emerald-800 opacity-70'
+          : drillSelectedLeft ? 'bg-amber-50/40 border-amber-300 hover:bg-amber-100 text-slate-800 cursor-pointer'
+          : 'bg-slate-50 border-slate-200 text-slate-600'
+        }">
+        "${o.worksheetDef}"
+      </button>
+    `;
+  }).join('');
+}
+
+/* ============================================================================
+   8. TAB 4: INTERACTIVE PRACTICE QUIZZES BY TOPIC
+============================================================================ */
+const TOPIC_QUIZZES = [
+  {
+    id: 'borders',
+    title: 'Borders & Structure Quiz',
+    icon: '🛡️',
+    color: 'from-emerald-500 to-teal-600',
+    desc: 'Cell Wall, Cell Membrane, and Cytoplasm — protection, shape, and traffic control.',
+    questions: [
+      {
+        q: "Which organelle is the plant cell's outer cover that protects it and gives it shape?",
+        options: ['Cell Membrane', 'Cell Wall', 'Cytoplasm', 'Vacuole'],
+        answer: 1,
+        explain: "The Cell Wall is the rigid outermost cover of a plant cell. It protects the cell and gives it a firm shape."
+      },
+      {
+        q: "Found right inside the cell wall, which part controls what materials go in and out of the cell?",
+        options: ['Cell Membrane', 'Nucleus', 'Rough ER', 'Cell Wall'],
+        answer: 0,
+        explain: "The Cell Membrane sits just inside the cell wall and acts like a gatekeeper controlling what enters and leaves."
+      },
+      {
+        q: "What is the thick liquid that fills spaces inside the cell to help retain its form?",
+        options: ['Vacuole', 'Nucleolus', 'Cytoplasm', 'Golgi Vesicles'],
+        answer: 2,
+        explain: "Cytoplasm is the thick, jelly-like liquid that fills the cell and keeps all organelles cushioned and in form."
+      },
+      {
+        q: "A molecule of water needs to enter a plant cell. Which TWO layers must it cross first, in order from outside to inside?",
+        options: ['Cell Membrane, then Cell Wall', 'Cytoplasm, then Cell Wall', 'Cell Wall, then Cell Membrane', 'Vacuole, then Cytoplasm'],
+        answer: 2,
+        explain: "The Cell Wall is on the very outside, and the Cell Membrane is found right inside the Cell Wall."
+      },
+      {
+        q: "Why do plants stand upright without bones, while animal cells are soft and flexible?",
+        options: ['Plants have a rigid Cell Wall', 'Plants have Cytoplasm', 'Plants have a Cell Membrane', 'Plants have Ribosomes'],
+        answer: 0,
+        explain: "Plant cells have a sturdy outer Cell Wall that provides rigid structural support and shape."
+      }
+    ]
+  },
+  {
+    id: 'command',
+    title: 'Command & Protein Factory Quiz',
+    icon: '🧠',
+    color: 'from-indigo-500 to-violet-600',
+    desc: 'Nucleus, Nucleolus, Ribosomes, Rough ER, Smooth ER, and Golgi Apparatus.',
+    questions: [
+      {
+        q: "Which organelle gives instructions for different activities in the cell?",
+        options: ['Golgi Apparatus', 'Nucleus', 'Mitochondria', 'Smooth ER'],
+        answer: 1,
+        explain: "The Nucleus is the control center that stores instructions (DNA) and directs all cell activities."
+      },
+      {
+        q: "According to your worksheet, what is the 'brain' of the nucleus?",
+        options: ['Ribosomes', 'Rough ER', 'Nucleolus', 'Cytoplasm'],
+        answer: 2,
+        explain: "The Nucleolus sits right inside the nucleus and is called the 'brain' of the nucleus."
+      },
+      {
+        q: "Where does protein synthesis take place?",
+        options: ['Ribosomes', 'Smooth ER', 'Vacuole', 'Druse Crystal'],
+        answer: 0,
+        explain: "Ribosomes are tiny dot-like organelles where protein synthesis (building proteins) takes place."
+      },
+      {
+        q: "How is Smooth ER different from Rough ER?",
+        options: [
+          'Smooth ER has millions of ribosomes and makes proteins',
+          'Smooth ER has NO ribosomes and helps synthesize lipids',
+          'Smooth ER stores water and waste',
+          'Smooth ER is the powerhouse of the cell'
+        ],
+        answer: 1,
+        explain: "Rough ER has millions of ribosomes for protein production/quality control, whereas Smooth ER has NO ribosomes and synthesizes lipids."
+      },
+      {
+        q: "Which organelle is a series of flattened sacs that help sort proteins?",
+        options: ['Chloroplast', 'Cell Membrane', 'Golgi Apparatus', 'Nucleolus'],
+        answer: 2,
+        explain: "The Golgi Apparatus looks like stacked flattened sacs and acts like a post office sorting proteins."
+      },
+      {
+        q: "Which organelle helps in the production AND quality control of proteins and is covered with millions of ribosomes?",
+        options: ['Rough Endoplasmic Reticulum (ER)', 'Smooth Endoplasmic Reticulum (ER)', 'Golgi Vesicles', 'Mitochondria'],
+        answer: 0,
+        explain: "Rough ER is studded with millions of ribosomes and specializes in producing and quality-checking proteins."
+      }
+    ]
+  },
+  {
+    id: 'energy',
+    title: 'Energy Power Plants Quiz',
+    icon: '⚡',
+    color: 'from-amber-500 to-orange-500',
+    desc: 'Mitochondria & Chloroplast — photosynthesis, sugar, and cellular power!',
+    questions: [
+      {
+        q: "Which organelle is famously called the 'powerhouse' of the cell?",
+        options: ['Chloroplast', 'Nucleus', 'Mitochondria', 'Vacuole'],
+        answer: 2,
+        explain: "Mitochondria are called the 'powerhouse' of the cell because they generate usable energy for the cell."
+      },
+      {
+        q: "Through photosynthesis, which organelle makes sugar for the plant cell?",
+        options: ['Mitochondria', 'Chloroplast', 'Golgi Apparatus', 'Smooth ER'],
+        answer: 1,
+        explain: "Chloroplasts use sunlight in photosynthesis to manufacture sugar food for the plant cell."
+      },
+      {
+        q: "How do Chloroplasts and Mitochondria work together as a team in a plant?",
+        options: [
+          'Chloroplasts make sugar from sunlight, and Mitochondria power the cell using energy from that sugar',
+          'Both store excess calcium oxalate',
+          'Mitochondria do photosynthesis and Chloroplasts sort proteins',
+          'They both form the outer cell wall'
+        ],
+        answer: 0,
+        explain: "Chloroplasts are solar kitchens that make sugar; Mitochondria are power plants that turn food/sugar into usable cell energy."
+      },
+      {
+        q: "If a scientist looks at a green leaf cell under a microscope and sees green oval pods making sugar in sunlight, what are they seeing?",
+        options: ['Druse Crystals', 'Ribosomes', 'Chloroplasts', 'Cell Walls'],
+        answer: 2,
+        explain: "Chloroplasts contain green chlorophyll and perform photosynthesis to make sugar."
+      }
+    ]
+  },
+  {
+    id: 'storage',
+    title: 'Storage & Plant Specials Quiz',
+    icon: '💎',
+    color: 'from-cyan-500 to-sky-600',
+    desc: 'Vacuole, Golgi Vesicles, and Druse Crystal — plant storage champions.',
+    questions: [
+      {
+        q: "Which organelle stores waste, water, and nutrients, and most plants only have ONE of it?",
+        options: ['Ribosomes', 'Vacuole', 'Mitochondria', 'Golgi Apparatus'],
+        answer: 1,
+        explain: "Most plant cells have ONE large central Vacuole that stores water, waste, and nutrients."
+      },
+      {
+        q: "What does the spiky star-shaped Druse Crystal store in plants?",
+        options: ['Starch', 'Lipids', 'Excess calcium (calcium oxalate)', 'Proteins'],
+        answer: 2,
+        explain: "Druse Crystals store excess calcium—specifically calcium oxalate—inside plant cells."
+      },
+      {
+        q: "According to Aiden's plant cell worksheet, what is the function of Golgi Vesicles?",
+        options: [
+          'Serves as starch storage for plants',
+          'Controls what enters and exits the cell',
+          'Makes sugar through photosynthesis',
+          'Acts as the brain of the nucleus'
+        ],
+        answer: 0,
+        explain: "Your worksheet key specifically defines Golgi Vesicles as: 'It serves as starch storage for plants.'"
+      },
+      {
+        q: "When you forget to water a houseplant and its leaves droop and wilt, which storage organelle has lost water?",
+        options: ['Nucleolus', 'Vacuole', 'Rough ER', 'Druse Crystal'],
+        answer: 1,
+        explain: "The giant central Vacuole stores water and keeps the plant firm. When it runs low on water, the plant wilts!"
+      }
+    ]
+  },
+  {
+    id: 'visual',
+    title: 'Visual "Spot It on the Cell" Quiz',
+    icon: '👁️',
+    color: 'from-rose-500 to-pink-600',
+    desc: 'Identify 6 highlighted organelles directly on the plant cell diagram with no labels!',
+    questions: [
+      {
+        targetId: 'druse-crystal',
+        q: "Look at the glowing highlighted part with the '?' pin. What organelle is this?",
+        options: ['Druse Crystal', 'Nucleolus', 'Golgi Apparatus', 'Ribosomes'],
+        answer: 0,
+        explain: "That spiky star-shaped crystal sitting inside the vacuole is the Druse Crystal, which stores excess calcium (calcium oxalate)."
+      },
+      {
+        targetId: 'golgi-apparatus',
+        q: "Look at the glowing stack of flattened curved sacs at the bottom. What is it?",
+        options: ['Smooth ER', 'Rough ER', 'Golgi Apparatus', 'Mitochondria'],
+        answer: 2,
+        explain: "That stack of flattened sacs at the bottom-center is the Golgi Apparatus, which helps sort proteins."
+      },
+      {
+        targetId: 'chloroplast',
+        q: "Identify the highlighted green oval organelles containing stacked green discs:",
+        options: ['Mitochondria', 'Chloroplast', 'Vacuole', 'Golgi Vesicles'],
+        answer: 1,
+        explain: "Those green oval organelles are Chloroplasts—they make sugar through photosynthesis!"
+      },
+      {
+        targetId: 'rough-er',
+        q: "Identify the highlighted folded ribbons next to the nucleus covered in tiny dots:",
+        options: ['Smooth ER', 'Rough Endoplasmic Reticulum (ER)', 'Golgi Apparatus', 'Cell Membrane'],
+        answer: 1,
+        explain: "The dots on those folded membranes are ribosomes—making it the Rough ER, which produces and quality-controls proteins."
+      },
+      {
+        targetId: 'vacuole',
+        q: "Identify the giant highlighted blue sac on the right side of the plant cell:",
+        options: ['Cytoplasm', 'Nucleus', 'Vacuole', 'Cell Wall'],
+        answer: 2,
+        explain: "That huge single sac is the Vacuole! Most plants have one big vacuole to store water, waste, and nutrients."
+      },
+      {
+        targetId: 'nucleolus',
+        q: "Look carefully! The '?' pin is pointing to the SMALL sphere INSIDE the large purple circle:",
+        options: ['Nucleus', 'Nucleolus', 'Ribosomes', 'Golgi Vesicles'],
+        answer: 1,
+        explain: "The smaller inner sphere right inside the Nucleus is the Nucleolus—the 'brain' of the nucleus!"
+      }
+    ]
+  }
+];
+
+let activeQuiz = null;
+let activeQuizIndex = 0;
+let activeQuizScore = 0;
+let activeQuizAnswered = false;
+let activeQuizSelected = null;
+
+function renderTopicQuizMenu() {
+  document.getElementById('topic-quiz-menu').classList.remove('hidden');
+  document.getElementById('topic-quiz-runner').classList.add('hidden');
+
+  document.getElementById('topic-cards-grid').innerHTML = TOPIC_QUIZZES.map(q => {
+    const rec = state.topicScores[q.id];
+    const bestStr = rec ? `${rec.best}/${rec.total} (${Math.round(rec.best / rec.total * 100)}%)` : 'Not attempted yet';
+    return `
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition">
+        <div>
+          <div class="p-5 bg-gradient-to-r ${q.color} text-white flex items-center justify-between">
+            <span class="text-3xl">${q.icon}</span>
+            <span class="text-xs font-extrabold bg-white/20 px-3 py-1 rounded-full">${q.questions.length} Questions</span>
+          </div>
+          <div class="p-5 space-y-2">
+            <h3 class="text-lg font-bold text-slate-900">${q.title}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">${q.desc}</p>
+            <div class="pt-2 text-xs font-bold ${rec && rec.best === rec.total ? 'text-emerald-600' : 'text-slate-500'}">
+              Best Score: ${bestStr} ${rec && rec.best === rec.total ? '⭐' : ''}
+            </div>
+          </div>
+        </div>
+        <div class="px-5 pb-5">
+          <button onclick="startTopicQuiz('${q.id}')" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-sm font-bold transition">
+            ${rec ? 'Retake Quiz →' : 'Start Quiz →'}
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function startTopicQuiz(quizId) {
+  activeQuiz = TOPIC_QUIZZES.find(q => q.id === quizId);
+  activeQuizIndex = 0;
+  activeQuizScore = 0;
+  activeQuizAnswered = false;
+  activeQuizSelected = null;
+  document.getElementById('topic-quiz-menu').classList.add('hidden');
+  document.getElementById('topic-quiz-runner').classList.remove('hidden');
+  renderActiveTopicQuestion();
+}
+
+function answerTopicQuestion(optIdx) {
+  if (activeQuizAnswered) return;
+  activeQuizAnswered = true;
+  activeQuizSelected = optIdx;
+  const q = activeQuiz.questions[activeQuizIndex];
+  if (optIdx === q.answer) activeQuizScore++;
+  renderActiveTopicQuestion();
+}
+
+function nextTopicQuestion() {
+  if (activeQuizIndex < activeQuiz.questions.length - 1) {
+    activeQuizIndex++;
+    activeQuizAnswered = false;
+    activeQuizSelected = null;
+    renderActiveTopicQuestion();
+  } else {
+    // Save best score
+    const prev = state.topicScores[activeQuiz.id];
+    if (!prev || activeQuizScore > prev.best) {
+      state.topicScores[activeQuiz.id] = { best: activeQuizScore, total: activeQuiz.questions.length };
+      saveState();
+    }
+    renderTopicQuizFinish();
+  }
+}
+
+function renderActiveTopicQuestion() {
+  const q = activeQuiz.questions[activeQuizIndex];
+  const pct = Math.round(((activeQuizIndex) / activeQuiz.questions.length) * 100);
+
+  document.getElementById('topic-quiz-runner').innerHTML = `
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden animate-pop">
+      <div class="px-6 py-4 bg-gradient-to-r ${activeQuiz.color} text-white flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">${activeQuiz.icon}</span>
+          <div>
+            <div class="font-bold text-base">${activeQuiz.title}</div>
+            <div class="text-xs text-white/85">Question ${activeQuizIndex + 1} of ${activeQuiz.questions.length}</div>
+          </div>
+        </div>
+        <button onclick="renderTopicQuizMenu()" class="px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-xs font-bold">✕ Exit</button>
+      </div>
+
+      <div class="w-full h-1.5 bg-slate-100">
+        <div class="h-full bg-emerald-500 transition-all" style="width: ${pct}%"></div>
+      </div>
+
+      <div class="p-6 space-y-5">
+        ${q.targetId ? `
+          <div class="max-w-md mx-auto bg-slate-50 rounded-2xl p-3 border border-slate-200">
+            ${buildPlantCellSVG({ mode: 'quiz', targetId: q.targetId, showLabels: false })}
+          </div>
+        ` : ''}
+
+        <h3 class="text-lg sm:text-xl font-bold text-slate-900">${q.q}</h3>
+
+        <div class="space-y-2.5">
+          ${q.options.map((opt, idx) => {
+            let cls = 'bg-white border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-800';
+            if (activeQuizAnswered) {
+              if (idx === q.answer) cls = 'bg-emerald-50 border-emerald-500 text-emerald-900';
+              else if (idx === activeQuizSelected) cls = 'bg-rose-50 border-rose-400 text-rose-900';
+              else cls = 'bg-slate-50 border-slate-200 text-slate-400';
+            }
+            return `
+              <button onclick="answerTopicQuestion(${idx})" ${activeQuizAnswered ? 'disabled' : ''}
+                class="w-full p-4 rounded-2xl border-2 text-left text-sm font-bold transition flex items-center justify-between gap-3 ${cls}">
+                <span><span class="inline-block w-6 font-extrabold opacity-60">${String.fromCharCode(65 + idx)}.</span> ${opt}</span>
+                ${activeQuizAnswered && idx === q.answer ? '<span class="text-emerald-600 font-extrabold">✓ Correct</span>' : ''}
+                ${activeQuizAnswered && idx === activeQuizSelected && idx !== q.answer ? '<span class="text-rose-600 font-extrabold">✗ Your pick</span>' : ''}
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        ${activeQuizAnswered ? `
+          <div class="p-4 rounded-2xl ${activeQuizSelected === q.answer ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : 'bg-amber-50 border border-amber-200 text-amber-950'} text-sm animate-pop">
+            <strong>${activeQuizSelected === q.answer ? '🎉 Great job! ' : '💡 Explanation: '}</strong>${q.explain}
+          </div>
+          <div class="flex justify-end">
+            <button onclick="nextTopicQuestion()" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition">
+              ${activeQuizIndex === activeQuiz.questions.length - 1 ? 'See Quiz Results →' : 'Next Question →'}
+            </button>
+          </div>
+        ` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function renderTopicQuizFinish() {
+  const total = activeQuiz.questions.length;
+  const pct = Math.round((activeQuizScore / total) * 100);
+  const emoji = pct === 100 ? '🏆' : pct >= 80 ? '🌟' : '💪';
+
+  document.getElementById('topic-quiz-runner').innerHTML = `
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-8 text-center space-y-5 animate-pop">
+      <div class="text-6xl">${emoji}</div>
+      <div>
+        <h3 class="text-2xl font-bold text-slate-900">${activeQuiz.title} Complete!</h3>
+        <p class="text-slate-600 text-sm mt-1">You scored <strong class="text-emerald-600 text-lg">${activeQuizScore} / ${total} (${pct}%)</strong></p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-3 pt-2">
+        <button onclick="startTopicQuiz('${activeQuiz.id}')" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">↺ Try Again</button>
+        <button onclick="renderTopicQuizMenu()" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition">All Topic Quizzes</button>
+      </div>
+    </div>
+  `;
+}
+
+/* ============================================================================
+   9. TAB 5: FULL 20-QUESTION FINAL PRACTICE EXAM
+============================================================================ */
+const FINAL_EXAM_QUESTIONS = [
+  {
+    zone: 'borders',
+    q: "Which organelle is the plant cell's outer cover that protects it and gives shape to the cell?",
+    options: ['Cell Membrane', 'Cell Wall', 'Cytoplasm', 'Vacuole'],
+    answer: 1,
+    explain: "The Cell Wall is the sturdy outermost cover of a plant cell, giving it protection and shape."
+  },
+  {
+    zone: 'borders',
+    q: "Found inside the cell wall, which organelle controls what materials go in and out of the cell?",
+    options: ['Cell Membrane', 'Nucleus', 'Golgi Apparatus', 'Smooth ER'],
+    answer: 0,
+    explain: "The Cell Membrane sits right inside the cell wall and acts as a gatekeeper controlling what enters and leaves."
+  },
+  {
+    zone: 'borders',
+    q: "Which part is a thick liquid that fills spaces in the cell to help retain its form?",
+    options: ['Vacuole', 'Cytoplasm', 'Chloroplast', 'Golgi Vesicles'],
+    answer: 1,
+    explain: "Cytoplasm is the thick liquid filling the cell so organelles stay supported and the cell keeps its form."
+  },
+  {
+    zone: 'command',
+    q: "Which organelle gives instructions for different activities in the cell?",
+    options: ['Mitochondria', 'Nucleus', 'Rough ER', 'Ribosomes'],
+    answer: 1,
+    explain: "The Nucleus is the control center that gives instructions for different activities throughout the cell."
+  },
+  {
+    zone: 'command',
+    q: "What is the 'brain' of the nucleus called?",
+    options: ['Nucleolus', 'Ribosomes', 'Cytoplasm', 'Druse Crystal'],
+    answer: 0,
+    explain: "The Nucleolus is the smaller dense sphere inside the nucleus—called the 'brain' of the nucleus."
+  },
+  {
+    zone: 'command',
+    q: "Where does protein synthesis take place?",
+    options: ['Smooth ER', 'Vacuole', 'Ribosomes', 'Chloroplast'],
+    answer: 2,
+    explain: "Ribosomes are the tiny dot-like organelles where protein synthesis (making proteins) happens."
+  },
+  {
+    zone: 'command',
+    q: "This ER helps in the production and quality control of proteins and has millions of ribosomes:",
+    options: ['Smooth Endoplasmic Reticulum (ER)', 'Rough Endoplasmic Reticulum (ER)', 'Golgi Apparatus', 'Golgi Vesicles'],
+    answer: 1,
+    explain: "Rough ER gets its bumpy 'rough' look from millions of ribosomes and handles protein production and quality control."
+  },
+  {
+    zone: 'command',
+    q: "This ER has NO ribosomes and helps in the production and synthesis of lipids:",
+    options: ['Rough Endoplasmic Reticulum (ER)', 'Golgi Apparatus', 'Smooth Endoplasmic Reticulum (ER)', 'Mitochondria'],
+    answer: 2,
+    explain: "Smooth ER has no ribosomes attached and specializes in producing and synthesizing lipids."
+  },
+  {
+    zone: 'command',
+    q: "Which organelle is a series of flattened sacs that help sort proteins?",
+    options: ['Golgi Apparatus', 'Cell Membrane', 'Vacuole', 'Chloroplast'],
+    answer: 0,
+    explain: "The Golgi Apparatus is a stack of flattened sacs that sorts and packages proteins."
+  },
+  {
+    zone: 'energy',
+    q: "Which organelle is also called the 'powerhouse' of the cell?",
+    options: ['Nucleus', 'Chloroplast', 'Mitochondria', 'Cell Wall'],
+    answer: 2,
+    explain: "Mitochondria are known as the 'powerhouse' of the cell because they release energy for the cell to run."
+  },
+  {
+    zone: 'energy',
+    q: "Through photosynthesis, which organelle makes sugar for the cell?",
+    options: ['Mitochondria', 'Chloroplast', 'Vacuole', 'Ribosomes'],
+    answer: 1,
+    explain: "Chloroplasts use sunlight during photosynthesis to make sugar food for the plant cell."
+  },
+  {
+    zone: 'storage',
+    q: "Which organelle stores waste, water, and nutrients, and most plants only have ONE of this part?",
+    options: ['Vacuole', 'Golgi Vesicles', 'Druse Crystal', 'Cytoplasm'],
+    answer: 0,
+    explain: "Most plants have ONE large central Vacuole storing water, waste, and nutrients."
+  },
+  {
+    zone: 'storage',
+    q: "Based on your plant cell worksheet, which organelle serves as starch storage for plants?",
+    options: ['Druse Crystal', 'Golgi Vesicles', 'Ribosomes', 'Nucleolus'],
+    answer: 1,
+    explain: "Your worksheet key defines Golgi Vesicles as: 'It serves as starch storage for plants.'"
+  },
+  {
+    zone: 'storage',
+    q: "Which organelle stores excess calcium, called calcium oxalate, in plants?",
+    options: ['Vacuole', 'Cell Wall', 'Druse Crystal', 'Smooth ER'],
+    answer: 2,
+    explain: "The spiky star-shaped Druse Crystal stores excess calcium (calcium oxalate) in plants."
+  },
+  {
+    zone: 'energy',
+    targetId: 'mitochondria',
+    q: "DIAGRAM CHECK: Look at the highlighted orange bean-shaped organelles with wavy inner folds. What are they?",
+    options: ['Chloroplasts', 'Mitochondria', 'Golgi Apparatus', 'Ribosomes'],
+    answer: 1,
+    explain: "The oval bean-shaped organelles with wavy folded inner membranes are Mitochondria—the powerhouse of the cell."
+  },
+  {
+    zone: 'storage',
+    targetId: 'druse-crystal',
+    q: "DIAGRAM CHECK: What is the highlighted spiky star-shaped structure sitting inside the vacuole?",
+    options: ['Nucleolus', 'Ribosomes', 'Druse Crystal', 'Golgi Vesicles'],
+    answer: 2,
+    explain: "That star-shaped crystal inside the vacuole is the Druse Crystal, storing excess calcium oxalate."
+  },
+  {
+    zone: 'command',
+    targetId: 'ribosomes',
+    q: "DIAGRAM CHECK: What is the highlighted cluster of tiny dots where protein synthesis happens?",
+    options: ['Golgi Vesicles', 'Ribosomes', 'Smooth ER', 'Nucleolus'],
+    answer: 1,
+    explain: "Those tiny pepper-like dots are Ribosomes, the sites of protein synthesis."
+  },
+  {
+    zone: 'borders',
+    targetId: 'cell-membrane',
+    q: "DIAGRAM CHECK: Look carefully at the '?' pin pointing to the layer JUST INSIDE the outer wall. What is it?",
+    options: ['Cell Wall', 'Cell Membrane', 'Cytoplasm', 'Vacuole'],
+    answer: 1,
+    explain: "The thin boundary tucked right inside the thick outer Cell Wall is the Cell Membrane."
+  },
+  {
+    zone: 'command',
+    q: "ANALOGY CHALLENGE: If a plant cell were a big factory, which pair correctly matches the 'Assembly Line with Robot Workers' and the 'Shipping/Sorting Department'?",
+    options: [
+      'Rough ER (assembly line) & Golgi Apparatus (sorting department)',
+      'Cell Wall (assembly line) & Vacuole (sorting department)',
+      'Smooth ER (assembly line) & Chloroplast (sorting department)',
+      'Cytoplasm (assembly line) & Druse Crystal (sorting department)'
+    ],
+    answer: 0,
+    explain: "Rough ER (with millions of ribosomes) builds and quality-checks proteins, and the Golgi Apparatus sorts them like a shipping center!"
+  },
+  {
+    zone: 'energy',
+    q: "COMPARE & CONTRAST: Which statement about a Plant Cell is 100% TRUE?",
+    options: [
+      'Smooth ER has millions of ribosomes, while Rough ER has none.',
+      'Chloroplasts make sugar via photosynthesis, and Mitochondria are the powerhouse of the cell.',
+      'The Cell Membrane is on the very outside of the Cell Wall.',
+      'Plants have dozens of Druse Crystals instead of Cytoplasm.'
+    ],
+    answer: 1,
+    explain: "Chloroplasts perform photosynthesis to make sugar, and Mitochondria serve as the powerhouse of the cell!"
+  }
+];
+
+let examUserAnswers = {};
+
+function updateExamIntroStats() {
+  const badge = document.getElementById('exam-best-badge');
+  if (badge) {
+    badge.textContent = state.examBest ? `${state.examBest.score}/${state.examBest.total} (${state.examBest.pct}%)` : 'Not Taken';
+  }
+}
+
+function startFinalExam() {
+  examUserAnswers = {};
+  document.getElementById('exam-intro').classList.add('hidden');
+  document.getElementById('exam-results').classList.add('hidden');
+  document.getElementById('exam-active').classList.remove('hidden');
+  renderExamQuestions();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function selectExamOption(qIdx, optIdx) {
+  examUserAnswers[qIdx] = optIdx;
+  const answered = Object.keys(examUserAnswers).length;
+  document.getElementById('exam-answered-count').textContent = answered;
+  document.getElementById('exam-progress-bar').style.width = `${(answered / FINAL_EXAM_QUESTIONS.length) * 100}%`;
+
+  // Update visual selection for this question without re-rendering whole page
+  const container = document.getElementById(`exam-q-${qIdx}`);
+  if (container) {
+    container.querySelectorAll('.exam-opt-btn').forEach((btn, i) => {
+      const sel = i === optIdx;
+      btn.className = sel
+        ? 'exam-opt-btn w-full p-3.5 rounded-xl border-2 text-left text-sm font-bold transition bg-indigo-50 border-indigo-600 text-indigo-950'
+        : 'exam-opt-btn w-full p-3.5 rounded-xl border-2 text-left text-sm font-semibold transition bg-white border-slate-200 hover:border-indigo-300 text-slate-700';
+    });
+  }
+}
+
+function renderExamQuestions() {
+  document.getElementById('exam-answered-count').textContent = '0';
+  document.getElementById('exam-progress-bar').style.width = '0%';
+
+  document.getElementById('exam-questions-list').innerHTML = FINAL_EXAM_QUESTIONS.map((q, idx) => {
+    const z = ZONES[q.zone];
+    return `
+      <div id="exam-q-${idx}" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Question ${idx + 1} of ${FINAL_EXAM_QUESTIONS.length}</span>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${z.badgeClass}">${z.icon} ${z.name}</span>
+        </div>
+
+        ${q.targetId ? `
+          <div class="max-w-md mx-auto bg-slate-50 rounded-2xl p-3 border border-slate-200">
+            ${buildPlantCellSVG({ mode: 'quiz', targetId: q.targetId, showLabels: false })}
+          </div>
+        ` : ''}
+
+        <h3 class="text-base sm:text-lg font-bold text-slate-900">${q.q}</h3>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${q.options.map((opt, optIdx) => `
+            <button onclick="selectExamOption(${idx}, ${optIdx})"
+              class="exam-opt-btn w-full p-3.5 rounded-xl border-2 text-left text-sm font-semibold transition bg-white border-slate-200 hover:border-indigo-300 text-slate-700">
+              <span class="inline-block w-5 font-extrabold text-slate-400">${String.fromCharCode(65 + optIdx)}.</span> ${opt}
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function submitFinalExam() {
+  const answered = Object.keys(examUserAnswers).length;
+  if (answered < FINAL_EXAM_QUESTIONS.length) {
+    const missing = FINAL_EXAM_QUESTIONS.length - answered;
+    document.getElementById('exam-warn-text').textContent = `You still have ${missing} unanswered question${missing > 1 ? 's' : ''}. Want to go back and answer them first, or grade your exam now?`;
+    const m = document.getElementById('exam-warn-modal');
+    m.classList.remove('hidden');
+    m.classList.add('flex');
+    return;
+  }
+  gradeFinalExam();
+}
+
+function closeExamWarnModal() {
+  const m = document.getElementById('exam-warn-modal');
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+}
+
+function forceGradeExam() {
+  closeExamWarnModal();
+  gradeFinalExam();
+}
+
+function gradeFinalExam() {
+  let score = 0;
+  const zoneStats = {
+    borders: { right: 0, total: 0 },
+    command: { right: 0, total: 0 },
+    energy: { right: 0, total: 0 },
+    storage: { right: 0, total: 0 }
+  };
+
+  FINAL_EXAM_QUESTIONS.forEach((q, idx) => {
+    zoneStats[q.zone].total++;
+    if (examUserAnswers[idx] === q.answer) {
+      score++;
+      zoneStats[q.zone].right++;
+    }
+  });
+
+  const total = FINAL_EXAM_QUESTIONS.length;
+  const pct = Math.round((score / total) * 100);
+  const letter = pct >= 90 ? 'A' : pct >= 80 ? 'B' : pct >= 70 ? 'C' : pct >= 60 ? 'D' : 'Keep Practicing!';
+  const msg = pct >= 90 ? "Outstanding work, Aiden! You're totally test-ready!"
+    : pct >= 80 ? "Awesome job, Aiden! Review the few missed ones below and you'll ace it!"
+    : pct >= 70 ? "Solid progress! Study the missed explanations below and try one more round!"
+    : "Great practice run! Read each explanation carefully, hit the flashcards, and retake to watch your score jump!";
+
+  if (!state.examBest || pct >= state.examBest.pct) {
+    state.examBest = { score, total, pct };
+  }
+  state.examHistory.push({ score, total, pct, date: new Date().toLocaleDateString() });
+  saveState();
+
+  document.getElementById('exam-active').classList.add('hidden');
+  const resEl = document.getElementById('exam-results');
+  resEl.classList.remove('hidden');
+
+  resEl.innerHTML = `
+    <!-- Report Card Hero -->
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden animate-pop">
+      <div class="p-7 sm:p-9 bg-gradient-to-br ${pct >= 80 ? 'from-emerald-600 to-teal-700' : 'from-indigo-600 to-violet-700'} text-white text-center">
+        <div class="text-5xl mb-2">${pct >= 90 ? '🏆' : pct >= 80 ? '🌟' : '📘'}</div>
+        <div class="text-xs font-extrabold uppercase tracking-wider text-white/80">Aiden's Final Practice Exam Score</div>
+        <div class="text-5xl sm:text-6xl font-extrabold mt-1">${pct}%</div>
+        <div class="text-lg font-bold mt-1">${score} out of ${total} Correct • Grade: ${letter}</div>
+        <p class="text-sm text-white/90 max-w-xl mx-auto mt-2">${msg}</p>
+      </div>
+
+      <!-- Zone Breakdown -->
+      <div class="p-6 space-y-5">
+        <h3 class="text-lg font-bold text-slate-900">Performance by Cell Zone</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          ${Object.entries(zoneStats).map(([zKey, st]) => {
+            const z = ZONES[zKey];
+            const zp = Math.round((st.right / st.total) * 100);
+            return `
+              <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50">
+                <div class="text-xs font-bold text-slate-500">${z.icon} ${z.name}</div>
+                <div class="text-2xl font-extrabold mt-1 ${zp >= 80 ? 'text-emerald-600' : 'text-amber-600'}">${st.right}/${st.total}</div>
+                <div class="w-full h-2 bg-slate-200 rounded-full mt-2 overflow-hidden">
+                  <div class="h-full ${zp >= 80 ? 'bg-emerald-500' : 'bg-amber-500'} rounded-full" style="width: ${zp}%"></div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button onclick="startFinalExam()" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition">↺ Retake Final Exam</button>
+          <button onclick="switchTab('flashcards')" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">🗂️ Review Flashcards</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full Answer Key & Explanations -->
+    <div class="space-y-3">
+      <h3 class="text-xl font-bold text-slate-900 px-1">Full Question-by-Question Review</h3>
+      ${FINAL_EXAM_QUESTIONS.map((q, idx) => {
+        const userPick = examUserAnswers[idx];
+        const isCorrect = userPick === q.answer;
+        return `
+          <div class="bg-white rounded-2xl border-2 ${isCorrect ? 'border-emerald-200' : 'border-rose-200'} p-5 space-y-2.5 shadow-sm">
+            <div class="flex items-start justify-between gap-3">
+              <div class="font-bold text-slate-900 text-sm sm:text-base">
+                <span class="text-slate-400 mr-1">#${idx + 1}.</span> ${q.q}
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-extrabold shrink-0 ${isCorrect ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+                ${isCorrect ? '✓ Correct' : '✗ Missed'}
+              </span>
+            </div>
+            <div class="text-xs sm:text-sm space-y-1">
+              <div><strong class="text-slate-500">Your Answer:</strong> <span class="font-bold ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}">${userPick !== undefined ? q.options[userPick] : 'No answer selected'}</span></div>
+              ${!isCorrect ? `<div><strong class="text-slate-500">Correct Answer:</strong> <span class="font-bold text-emerald-700">${q.options[q.answer]}</span></div>` : ''}
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs sm:text-sm text-slate-700">
+              <strong>💡 Explanation:</strong> ${q.explain}
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ============================================================================
+   10. UTILITIES & INITIALIZATION
+============================================================================ */
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
+}
+
+function renderAll() {
+  updateDashboardStats();
+  renderExplorer();
+  renderEncyclopedia();
+  rebuildCardDeck();
+  renderFlashcards();
+  renderTopicQuizMenu();
+  updateExamIntroStats();
+}
+
+// Boot up!
+renderAll();
+switchTab(state.activeTab || 'explore');
+</script>
+</body>
+</html>
