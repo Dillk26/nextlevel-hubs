@@ -463,7 +463,7 @@ async function build() {
     const questions = final.map(({ origin, ...q }) => q);
     const infos = job.sections.map((s) => sectionInfo(s.name));
     const html = buildPage({
-      brand: loadBrand(),
+      brand: loadBrand(process.env.BRAND_FILE), // set by the test builder (cloud/) for each company; Next Level without it
       assignment: {
         id: job.assignmentId,
         title: job.title || `${names.join(' + ')} homework`,

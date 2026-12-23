@@ -1,25 +1,25 @@
 #!/usr/bin/env node
-// The builder's front door (a Cloud Run service). It does two things:
+// The builder's front door (a Cloud Run service). It does three things:
 //
-//   POST /repos/<owner>/<repo>/dispatches    starts a build. It takes the same request, key header and answer as the
-//                                            GitHub call the Google scripts make today, so a script only needs
-//                                            this address instead of https://api.github.com and a different key.
-//   GET  /hw/<slug>/  and  /drafts/<slug>/   shows a finished page from the private bucket.
+//   POST /repos/<owner>/<repo>/dispatches   starts a build. It takes the same request, key header and answer as the
+//                                           GitHub call the Google scripts make today. The key says which company
+//                                           it is for.
+//   GET  /settings                          tells a company's script its name, colors and approver. Needs its key too.
+//   GET  /<company>/hw/<slug>/              shows a finished page from the private bucket.
+//   GET  /<company>/drafts/<slug>/
 import http from 'node:http';
 import crypto from 'node:crypto';
 import zlib from 'node:zlib';
-import { google, readObject, writeObject } from './google.mjs';
+import { google, readObject, writeObject, deleteObject } from './google.mjs';
+import { companyByKey, limitReached, pagesThisMonth, usageFolder } from './companies.mjs';
 import { LANES, SLUG } from './lanes.mjs';
 
-const { PROJECT, REGION, JOB, BUILD_KEY, PORT = 8080 } = process.env;
+const { PROJECT, REGION, JOB, PORT = 8080 } = process.env;
 const FOLDERS = new Set([...LANES.values()].map((lane) => lane.folder));
 const MAX_REQUEST = 1024 * 1024;
 
-const digest = (s) => crypto.createHash('sha256').update(s).digest();
-function hasKey(req) {
-  const sent = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
-  return Boolean(BUILD_KEY) && crypto.timingSafeEqual(digest(sent), digest(BUILD_KEY));
-}
+const senderOf = (req) => companyByKey(String(req.headers.authorization || '').replace(/^Bearer\s+/i, ''));
+const WRONG_KEY = 'Wrong or missing builder key (BUILDER_KEY in the script settings).';
 
 async function readBody(req) {
   const chunks = [];
@@ -32,13 +32,25 @@ async function readBody(req) {
   return Buffer.concat(chunks).toString('utf8');
 }
 
-function sendJson(res, status, message) {
+function sendJson(res, status, body) {
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
-  res.end(JSON.stringify({ message }));
+  res.end(JSON.stringify(typeof body === 'string' ? { message: body } : body));
+}
+
+async function showSettings(req, res) {
+  const company = await senderOf(req);
+  if (!company) return sendJson(res, 401, WRONG_KEY);
+  const { logoOnLight, icon, ...brand } = company.brand || {}; // the script keeps a copy, and images are too big for that
+  return sendJson(res, 200, {
+    brand: company.brand && brand,
+    approver: company.approver,
+    pages: { used: await pagesThisMonth(company), limit: company.pagesPerMonth },
+  });
 }
 
 async function startBuild(req, res) {
-  if (!hasKey(req)) return sendJson(res, 401, 'Wrong or missing builder key (GITHUB_TOKEN in the script settings).');
+  const company = await senderOf(req);
+  if (!company) return sendJson(res, 401, WRONG_KEY);
   let body;
   try {
     body = JSON.parse(await readBody(req)) || {};
@@ -47,21 +59,36 @@ async function startBuild(req, res) {
   }
   const payload = body.client_payload || {};
   const job = payload.job || payload;
-  if (!LANES.has(body.event_type)) return sendJson(res, 422, `Unknown request type "${body.event_type}".`);
+  const lane = LANES.get(body.event_type);
+  if (!lane) return sendJson(res, 422, `Unknown request type "${body.event_type}".`);
   if (!SLUG.test(String(job.slug || ''))) return sendJson(res, 422, 'The request has no usable page name (slug).');
 
-  // The request holds a student's first name and private codes, so it waits in the private bucket. The job only gets its id.
   const id = `${new Date().toISOString().replace(/\D/g, '').slice(0, 14)}-${crypto.randomBytes(4).toString('hex')}`;
-  await writeObject(`jobs/${id}.json`, JSON.stringify({ event_type: body.event_type, job }), 'application/json');
-  // Tried once only: a second try after an unclear answer could start, and charge for, the same build twice.
-  const run = await google(`https://run.googleapis.com/v2/projects/${PROJECT}/locations/${REGION}/jobs/${JOB}:run`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ overrides: { containerOverrides: [{ env: [{ name: 'BUILD_ID', value: id }] }] } }),
-  }, 1);
-  if (!run.ok) throw new Error(`Google Cloud did not start the build: HTTP ${run.status} ${(await run.text()).slice(0, 300)}`);
-  console.log(`started build ${id} (${body.event_type})`);
-  res.writeHead(204).end();
+  const usage = lane.free ? null : `${usageFolder(company)}${id}.json`;
+  try {
+    if (usage) {
+      // Counted before it's checked, so requests that arrive together can't slip past the limit.
+      await writeObject(usage, `${JSON.stringify({ company: company.id, type: body.event_type })}\n`, 'application/json');
+      if (company.pagesPerMonth !== null && await pagesThisMonth(company) > company.pagesPerMonth) {
+        await deleteObject(usage);
+        return sendJson(res, 429, limitReached(company));
+      }
+    }
+    // The request holds a student's first name and private codes, so it waits in the private bucket. The job only gets its id.
+    await writeObject(`jobs/${id}.json`, JSON.stringify({ event_type: body.event_type, company: company.id, usage, job }), 'application/json');
+    // Tried once only: a second try after an unclear answer could start, and charge for, the same build twice.
+    const run = await google(`https://run.googleapis.com/v2/projects/${PROJECT}/locations/${REGION}/jobs/${JOB}:run`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ overrides: { containerOverrides: [{ env: [{ name: 'BUILD_ID', value: id }] }] } }),
+    }, 1);
+    if (!run.ok) throw new Error(`Google Cloud did not start the build: HTTP ${run.status} ${(await run.text()).slice(0, 300)}`);
+  } catch (err) {
+    if (usage) await deleteObject(usage).catch(() => {}); // no page, so it doesn't count
+    throw err;
+  }
+  console.log(`started build ${id} (${company.id}, ${body.event_type})`);
+  return res.writeHead(204).end();
 }
 
 function sendPage(req, res, status, html, cache) {
@@ -85,25 +112,26 @@ const RUNNING = plainPage('Study hub builder', 'The builder is running.');
 
 async function showPage(req, res, pathname) {
   if (pathname === '/') return sendPage(req, res, 200, RUNNING, 'no-store');
-  const [, folder, slug] = pathname.match(/^\/([a-z]+)\/([^/]+)(?:\/(?:index\.html)?)?$/) || [];
-  const page = FOLDERS.has(folder) && SLUG.test(slug) ? await readObject(`${folder}/${slug}/index.html`) : null;
+  const [, company, folder, slug] = pathname.match(/^\/([a-z0-9-]+)\/([a-z]+)\/([^/]+)(?:\/(?:index\.html)?)?$/) || [];
+  const page = FOLDERS.has(folder) && SLUG.test(slug) ? await readObject(`companies/${company}/${folder}/${slug}/index.html`) : null;
   // The address works with or without its last slash. No redirect, so it can't loop behind another site's rewrite.
   if (!page) return sendPage(req, res, 404, NOT_FOUND, 'no-store');
   return sendPage(req, res, 200, page, 'public, max-age=60, s-maxage=300');
 }
 
 const server = http.createServer(async (req, res) => {
-  const reading = req.method === 'GET' || req.method === 'HEAD';
+  const pathname = req.url.split('?')[0];
+  const visitor = (req.method === 'GET' || req.method === 'HEAD') && pathname !== '/settings';
   try {
-    const pathname = req.url.split('?')[0];
-    if (reading) await showPage(req, res, pathname);
+    if (visitor) await showPage(req, res, pathname);
+    else if (req.method === 'GET') await showSettings(req, res);
     else if (req.method === 'POST' && /^\/repos\/[^/]+\/[^/]+\/dispatches$/.test(pathname)) await startBuild(req, res);
     else sendJson(res, 405, 'Not supported.');
   } catch (err) {
     console.error(`${req.method} failed: ${err.message}`);
     if (res.headersSent) res.end();
-    else if (reading) sendPage(req, res, 503, UNAVAILABLE, 'no-store'); // visitors never see the technical reason
-    else sendJson(res, 502, err.message); // only a caller with the key gets this far; the script emails it to you
+    else if (visitor) sendPage(req, res, 503, UNAVAILABLE, 'no-store'); // visitors never see the technical reason
+    else sendJson(res, 502, err.message); // the script emails it to you
   }
 });
 server.listen(PORT, () => console.log(`front door listening on ${PORT}`));

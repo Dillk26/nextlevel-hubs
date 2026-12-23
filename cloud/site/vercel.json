@@ -1,7 +1,7 @@
 {
   "headers": [{ "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }],
   "rewrites": [
-    { "source": "/hw/(.*)", "destination": "BUILDER_ADDRESS/hw/$1" },
-    { "source": "/drafts/(.*)", "destination": "BUILDER_ADDRESS/drafts/$1" }
+    { "source": "/hw/(.*)", "destination": "PAGES_ADDRESS/hw/$1" },
+    { "source": "/drafts/(.*)", "destination": "PAGES_ADDRESS/drafts/$1" }
   ]
 }

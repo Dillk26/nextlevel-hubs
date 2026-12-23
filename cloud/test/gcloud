@@ -1,0 +1,38 @@
+#!/usr/bin/env node
+// Stands in for Google's command line tool while cloud/company.mjs is tested. Files are in FAKE_BUCKET, as in fakes.mjs,
+// and secrets in FAKE_SECRETS. Something missing gets the same words as from the real tool.
+const fs = require('node:fs');
+const path = require('node:path');
+
+const { FAKE_BUCKET, FAKE_SECRETS, FAKE_DOOR } = process.env;
+const args = process.argv.slice(2);
+const is = (command) => `${args.join(' ')} `.startsWith(`${command} `);
+const last = args.at(-1);
+const typed = () => fs.readFileSync(0);
+function fail(message) {
+  console.error(`ERROR: (gcloud) ${message}`);
+  process.exit(1);
+}
+
+// The files a gs:// address stands for. A * is any part of one folder or file name.
+function files(url) {
+  const [, name] = url.match(/^gs:\/\/test-project-study-hubs\/(.+)$/);
+  const pattern = new RegExp(`^${name.replaceAll('.', '\\.').replaceAll('*', '[^/]*')}$`);
+  const found = fs.readdirSync(FAKE_BUCKET).filter((file) => pattern.test(decodeURIComponent(file)));
+  if (!found.length) fail(`The following URLs matched no objects or files:\n-${url}`);
+  return found.map((file) => path.join(FAKE_BUCKET, file));
+}
+const secret = (name, version = '') => path.join(FAKE_SECRETS, name + version);
+
+if (is('config get-value project')) console.log('test-project');
+else if (is('run services describe')) console.log(FAKE_DOOR);
+else if (is('storage cat')) files(last).forEach((file) => process.stdout.write(fs.readFileSync(file)));
+else if (is('storage rm')) files(last).forEach((file) => fs.unlinkSync(file));
+else if (is('storage cp -')) fs.writeFileSync(path.join(FAKE_BUCKET, encodeURIComponent(last.replace('gs://test-project-study-hubs/', ''))), typed());
+else if (is('secrets describe') || is('secrets versions access')) {
+  const file = is('secrets describe') ? secret(last) : secret(last, '.value');
+  if (!fs.existsSync(file)) fail(`NOT_FOUND: Secret [projects/1/secrets/${last}] not found or has no versions.`);
+  process.stdout.write(fs.readFileSync(file));
+} else if (is('secrets create')) fs.writeFileSync(secret(args[2]), 'state: ENABLED');
+else if (is('secrets versions add') && fs.existsSync(secret(args[3]))) fs.writeFileSync(secret(args[3], '.value'), typed());
+else fail(`unexpected command: ${args.join(' ')}`);

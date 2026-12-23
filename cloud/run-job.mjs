@@ -1,27 +1,34 @@
 #!/usr/bin/env node
 // One build (a Cloud Run job). Takes the request the front door saved, runs the same builder program the live site
-// uses, puts the finished page in the bucket and reports back to the Google Sheet's script.
+// uses with the company's name, logo and colors, puts the finished page in the bucket and reports back to the Google
+// Sheet's script.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { readObject, writeObject, deleteObject } from './google.mjs';
+import { readCompany } from './companies.mjs';
 import { LANES } from './lanes.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const RESULT_FILE = path.join(ROOT, '.build_result.json');
-const SITE = (process.env.SITE_BASE || process.env.FRONT_URL || '').replace(/\/+$/, '');
 const LIMIT_MINUTES = Number(process.env.BUILD_LIMIT_MINUTES || 55); // the Cloud Run job itself stops at 60
 const requestFile = `jobs/${process.env.BUILD_ID}.json`;
 
 // Runs the builder. Returns why it was stopped ('' if it ended by itself) and whether it already reported its own
 // failure: the study hub builder does that, and a second report would send a second email.
-function runBuilder(program, job) {
-  const eventFile = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'build-')), 'event.json');
-  fs.writeFileSync(eventFile, JSON.stringify({ client_payload: { job } }));
+function runBuilder(program, job, brand) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'build-'));
+  const settings = { GITHUB_EVENT_PATH: path.join(dir, 'event.json') };
+  fs.writeFileSync(settings.GITHUB_EVENT_PATH, JSON.stringify({ client_payload: { job } }));
+  if (brand) {
+    // Only this part of the settings may appear on a page. The approver's email and the page limit stay out.
+    settings.BRAND_FILE = path.join(dir, 'brand.json');
+    fs.writeFileSync(settings.BRAND_FILE, JSON.stringify(brand));
+  }
   fs.rmSync(RESULT_FILE, { force: true });
   return new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, [program], { cwd: ROOT, env: { ...process.env, GITHUB_EVENT_PATH: eventFile }, stdio: ['ignore', 'pipe', 'pipe'] });
+    const child = spawn(process.execPath, [program], { cwd: ROOT, env: { ...process.env, ...settings }, stdio: ['ignore', 'pipe', 'pipe'] });
     let output = '';
     let stopped = '';
     const stop = (why) => { stopped ||= why; child.kill('SIGKILL'); };
@@ -64,27 +71,34 @@ async function report(url, result) {
 
 const saved = await readObject(requestFile);
 if (!saved) throw new Error(`There is no saved request ${requestFile}.`);
-const { event_type: type, job } = JSON.parse(saved);
+const { event_type: type, company: companyId, usage, job } = JSON.parse(saved);
 const { folder, program } = LANES.get(type);
-Object.assign(job, { siteBase: SITE, customDomain: SITE, outputPrefix: folder }); // page links use this site's address
 
 let result;
 let reported = false;
 const failed = (error) => ({ action: 'buildResult', ok: false, error, sheetName: job.sheetName, row: job.row, token: job.token, assignmentId: job.assignmentId });
 try {
-  const run = await runBuilder(program, job);
+  const company = await readCompany(companyId);
+  const site = company.address || `${process.env.FRONT_URL}/${companyId}`;
+  Object.assign(job, { siteBase: site, customDomain: site, outputPrefix: folder }); // page links use the company's address
+  const run = await runBuilder(program, job, company.brand);
   reported = run.reported;
   try { result = JSON.parse(fs.readFileSync(RESULT_FILE, 'utf8')); } catch { /* it never got that far */ }
   if (run.stopped || !result) result = failed(run.stopped || 'The builder stopped before it finished. See the build\'s log in Google Cloud.');
   if (result.ok) {
     const page = path.join(folder, job.slug, 'index.html');
-    await writeObject(page, fs.readFileSync(path.join(ROOT, page)), 'text/html; charset=utf-8');
+    await writeObject(`companies/${companyId}/${page}`, fs.readFileSync(path.join(ROOT, page)), 'text/html; charset=utf-8');
     console.log(`page saved: ${result.liveUrl}`);
   }
 } catch (err) {
   result = failed(err.message);
 }
 if (!result.ok) console.error(`BUILD FAILED: ${result.error}`);
+if (usage) {
+  // A page that was made keeps its place in the month's count, now with what it cost. A failed one gives it back.
+  const record = `${JSON.stringify({ company: companyId, type, costUsd: result.costUsd, seconds: Math.round(result.durationSec) })}\n`;
+  await (result.ok ? writeObject(usage, record, 'application/json') : deleteObject(usage)).catch((err) => console.error(err.message));
+}
 if (!reported) reported = !job.webAppUrl || await report(job.webAppUrl, result);
 
 // A finished request is deleted. A failed one stays (the bucket removes it after 7 days) so it can be run again.

@@ -351,14 +351,24 @@ function streamGeminiNeon(apiKey, contents, thinkingLevel) {
   });
 }
 
+// Whose study hub it is: the company in BRAND_FILE (set by the test builder in cloud/), or Next Level without it.
+function companyLook() {
+  if (!process.env.BRAND_FILE) {
+    return { name: 'Next Level Education', site: 'nextleveleducate.com', colors: 'deep navy #0f172a, royal blue #1e3a8a, warm gold #f59e0b accent' };
+  }
+  const { name, website, colors } = JSON.parse(fs.readFileSync(process.env.BRAND_FILE, 'utf8'));
+  return { name, site: website.replace(/^https?:\/\//, ''), colors: `main color ${colors.primary}, second color ${colors.secondary}, ${colors.accent} accent` };
+}
+
 function buildBrandedPrompt(studentName, subjectInfo, features, extraNotes) {
+  const look = companyLook();
   return [
     `${studentName} has a ${subjectInfo}.`,
     `Use ALL attached study guides, worksheets, notes, diagrams, and photos to build a complete, interactive, single-file HTML Study Hub tailored specifically for ${studentName}.`,
     ``,
-    `NEXT LEVEL EDUCATION BRANDING:`,
-    `- Top branded header with a subtle "NEXT LEVEL EDUCATION" pill badge (deep navy #0f172a, royal blue #1e3a8a, warm gold #f59e0b accent) and "${studentName}'s Study Hub — ${subjectInfo}".`,
-    `- Crisp modern UI, mobile-first layout, and a clean footer: "Built by Next Level Education • nextleveleducate.com".`,
+    `${look.name.toUpperCase()} BRANDING:`,
+    `- Top branded header with a subtle "${look.name.toUpperCase()}" pill badge (${look.colors}) and "${studentName}'s Study Hub — ${subjectInfo}".`,
+    `- Crisp modern UI, mobile-first layout, and a clean footer: "Built by ${look.name} • ${look.site}".`,
     ``,
     `REQUIRED STUDY HUB FEATURES:`,
     `- ${features}`,

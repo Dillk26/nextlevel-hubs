@@ -1,5 +1,6 @@
 // Google Cloud access for the front door and the build job: this machine's own sign-in, and the private bucket
-// that holds the requests and the finished pages. Plain HTTPS calls, so there is nothing to install.
+// that holds the companies' settings, the requests and the finished pages. Plain HTTPS calls, so there is nothing to
+// install.
 const TOKEN_URL = 'http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token';
 const STORAGE = 'https://storage.googleapis.com';
 const BUCKET = process.env.BUCKET || '';
@@ -55,4 +56,19 @@ export async function writeObject(name, body, contentType) {
 export async function deleteObject(name) {
   const res = await google(objectUrl(name), { method: 'DELETE' });
   if (!res.ok && res.status !== 404) throw await failure('delete', name, res);
+}
+
+// How many files have a name that starts with "prefix".
+export async function countObjects(prefix) {
+  let count = 0;
+  let pageToken = '';
+  do {
+    const query = new URLSearchParams({ prefix, fields: 'items(name),nextPageToken', ...(pageToken && { pageToken }) });
+    const res = await google(`${STORAGE}/storage/v1/b/${BUCKET}/o?${query}`);
+    if (!res.ok) throw await failure('list', prefix, res);
+    const body = await res.json();
+    count += (body.items || []).length;
+    pageToken = body.nextPageToken;
+  } while (pageToken);
+  return count;
 }

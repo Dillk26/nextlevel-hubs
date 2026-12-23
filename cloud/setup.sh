@@ -9,7 +9,7 @@ REGION=us-central1
 FRONT=study-hub-front # takes the requests and shows the finished pages
 JOB=study-hub-build   # builds one page per request
 PROJECT=$(gcloud config get-value project 2>/dev/null || true)
-BUCKET="$PROJECT-study-hubs" # private storage for the requests and pages
+BUCKET="$PROJECT-study-hubs" # private storage for the companies' settings, the requests and the pages
 
 step() { printf '\n\033[1m%s\033[0m\n' "$*"; }
 stop() { printf '\n%s\n' "$*" >&2; exit 1; }
@@ -68,7 +68,6 @@ gcloud services enable run.googleapis.com artifactregistry.googleapis.com secret
 step "2/6 Your AI keys"
 ask_key gemini-api-key Gemini x-goog-api-key https://generativelanguage.googleapis.com/v1beta/models/gemini-4-neon
 ask_key claude-api-key Claude x-api-key https://api.anthropic.com/v1/models/claude-haiku-5-5
-has_secret study-hub-builder-key || save_secret study-hub-builder-key "$(openssl rand -hex 24)"
 
 step "3/6 Private storage and permissions"
 gcloud storage buckets describe "gs://$BUCKET" >/dev/null 2>&1 \
@@ -85,7 +84,6 @@ done
 may_read() { settle gcloud secrets add-iam-policy-binding "$1" --member "serviceAccount:$(account "$2")" --role roles/secretmanager.secretAccessor; }
 may_read gemini-api-key "$JOB"
 may_read claude-api-key "$JOB"
-may_read study-hub-builder-key "$FRONT"
 
 step "4/6 Packing the builder (this takes a few minutes)"
 gcloud artifacts repositories describe study-hubs --location "$REGION" >/dev/null 2>&1 \
@@ -96,47 +94,18 @@ docker build --quiet -f cloud/Dockerfile -t "$IMAGE" .
 docker push --quiet "$IMAGE"
 
 step "5/6 Starting it"
-# Anyone with a link may open a page, as today. Starting a build needs the builder key.
+# Anyone with a link may open a page, as today. Starting a build needs a company's builder key.
 settle gcloud run deploy "$FRONT" --image "$IMAGE" --region "$REGION" --service-account "$(account "$FRONT")" \
   --no-invoker-iam-check --memory 512Mi --max-instances 3 \
-  --set-env-vars "PROJECT=$PROJECT,REGION=$REGION,JOB=$JOB,BUCKET=$BUCKET" \
-  --set-secrets BUILD_KEY=study-hub-builder-key:latest --quiet
+  --set-env-vars "PROJECT=$PROJECT,REGION=$REGION,JOB=$JOB,BUCKET=$BUCKET" --quiet
 URL=$(gcloud run services describe "$FRONT" --region "$REGION" --format 'value(status.url)')
 # No automatic retries: a build that failed halfway has already used AI credits, so running it again is your choice.
 settle gcloud run jobs deploy "$JOB" --image "$IMAGE" --region "$REGION" --service-account "$(account "$JOB")" \
   --command node --args cloud/run-job.mjs --cpu 1 --memory 2Gi --max-retries 0 --task-timeout 60m \
-  --update-env-vars "BUCKET=$BUCKET,FRONT_URL=$URL" \
+  --set-env-vars "BUCKET=$BUCKET,FRONT_URL=$URL" \
   --set-secrets GEMINI_API_KEY=gemini-api-key:latest,ANTHROPIC_API_KEY=claude-api-key:latest --quiet
 settle gcloud run jobs add-iam-policy-binding "$JOB" --region "$REGION" \
   --member "serviceAccount:$(account "$FRONT")" --role roles/run.jobsExecutorWithOverrides
 
-step "6/6 Making a test page through the whole chain (no AI)"
-KEY=$(gcloud secrets versions access latest --secret study-hub-builder-key)
-number=$RANDOM$RANDOM
-request="{\"event_type\": \"check\", \"client_payload\": {\"job\": {\"slug\": \"setup-check\", \"number\": $number}}}"
-ask_for_page() {
-  local answer
-  answer=$(curl -s -w ' (code %{http_code})' --data "$request" -H @- "$URL/repos/setup/check/dispatches" <<<"Authorization: Bearer $KEY")
-  echo "The front door answered: $answer"
-  [[ $answer == *"(code 204)" ]]
-}
-settle ask_for_page
-for _ in $(seq 60); do
-  if [[ $(curl -s "$URL/hw/setup-check/") == *"Check $number"* ]]; then works=yes; break; fi
-  sleep 3
-done
-if [ -z "${works:-}" ]; then
-  gcloud logging read "resource.labels.job_name=\"$JOB\" OR resource.labels.service_name=\"$FRONT\"" --freshness 10m --limit 20 --format 'value(textPayload)' || true
-  stop "The test page didn't appear. The lines above say why; send them to Claude."
-fi
-
-step "Done. The test builder works."
-cat <<TEXT
-
-Each TEST script needs these two values (step 2 in cloud/README.md):
-
-  Builder address   $URL
-  Builder key       $KEY
-
-To see them again, run this script again and press Enter at each question.
-TEXT
+step "6/6 The first company: Next Level"
+node cloud/company.mjs next-level

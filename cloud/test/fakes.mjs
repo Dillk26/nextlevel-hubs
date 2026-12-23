@@ -3,7 +3,8 @@
 //   storage    files in FAKE_BUCKET; the first save of every page fails once, to prove that saving is tried again
 //   job start  runs cloud/run-job.mjs in its own copy of the app (each real job gets its own container), with only
 //              the settings cloud/setup.sh gives the real job
-//   Gemini     writes simple sums (the second one of each set has a wrong answer key) or a small study hub page
+//   Gemini     writes simple sums (the second one of each set has a wrong answer key) or a small study hub page with
+//              the footer it was asked for
 //   Claude     works the sums out, so it disagrees with the wrong answer keys
 // A request can ask for a problem with a word in its notes or page name: BREAK, SLOW, nosave.
 import fs from 'node:fs';
@@ -29,6 +30,13 @@ function storage(url, options) {
     fs.writeFileSync(file(name), options.body);
     return json({ name });
   }
+  if (url.pathname.endsWith('/o')) {
+    // A list comes in parts of two, so a count is only right if every part is read.
+    const names = fs.readdirSync(FAKE_BUCKET).map(decodeURIComponent).filter((name) => name.startsWith(url.searchParams.get('prefix')));
+    const from = Number(url.searchParams.get('pageToken'));
+    const items = names.slice(from, from + 2).map((name) => ({ name }));
+    return json({ ...(items.length && { items }), ...(names.length > from + 2 && { nextPageToken: String(from + 2) }) });
+  }
   const target = file(decodeURIComponent(url.pathname.split('/o/')[1]));
   if (!fs.existsSync(target)) return json({ error: 'not found' }, 404);
   if (options.method === 'DELETE') { fs.unlinkSync(target); return new Response(null, { status: 204 }); }
@@ -42,7 +50,7 @@ function startJob(options) {
   for (const dir of ['cloud', 'scripts', 'sat-act']) fs.cpSync(dir, path.join(app, dir), { recursive: true, filter: (f) => path.basename(f) !== 'node_modules' });
   fs.symlinkSync(path.resolve('sat-act/node_modules'), path.join(app, 'sat-act/node_modules'));
   const env = { [name]: value, FAKE_BUCKET, NODE_OPTIONS, PATH, BUCKET: 'pages', FRONT_URL: `http://127.0.0.1:${process.env.PORT}`, GEMINI_API_KEY: 'fake', ANTHROPIC_API_KEY: 'fake', ...(slow ? { BUILD_LIMIT_MINUTES: '0.05' } : {}) };
-  spawn(process.execPath, [path.join(app, 'cloud/run-job.mjs')], { env, stdio: 'inherit' }).on('close', () => fs.rmSync(app, { recursive: true, force: true }));
+  spawn(process.execPath, [path.join(app, 'cloud/run-job.mjs')], { env, stdio: 'inherit' });
   return json({ name: 'operations/1' });
 }
 
@@ -82,7 +90,7 @@ const sums = (n, from) => Array.from({ length: n }, (_, i) => {
 function gemini(body) {
   const prompt = body.contents[0].parts.map((p) => p.text || '').join('\n');
   if (prompt.includes('BREAK')) return 'this is not a finished page';
-  if (body.generationConfig.responseMimeType !== 'application/json') return '<!DOCTYPE html><html><head><title>Study hub</title></head><body><h1>Cells</h1></body></html>';
+  if (body.generationConfig.responseMimeType !== 'application/json') return `<!DOCTYPE html><html><head><title>Study hub</title></head><body><h1>Cells</h1><footer>${prompt.match(/clean footer: "(.+?)"/)[1]}</footer></body></html>`;
   const wanted = prompt.match(/Write (\d+) new, original/);
   const questions = wanted ? sums(Number(wanted[1]), 50) : sums(3, 10);
   return JSON.stringify({ inventory: questions.map((q) => q.id), questions });

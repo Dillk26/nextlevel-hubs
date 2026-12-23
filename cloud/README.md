@@ -1,13 +1,14 @@
 # Test builder
 
-This folder is the **test** version of the builder behind the Google Forms. It makes the same pages as the live version, with the same builder programs. Two things are different:
+This folder is the **test** version of the builder behind the Google Forms. It makes the same pages as the live version, with the same builder programs. Three things are different:
 
 - Builds run on Google Cloud instead of GitHub. A build can take up to 55 minutes.
 - Pages open at the builder's own address, or at a Vercel address, instead of github.io.
+- It works for more than one company. Each has its own name, logo, colors, approver, page limit and key.
 
 Nothing here touches the live forms, sheets, scripts or pages.
 
-A form's script sends each request to the front door (`server.mjs`), which starts a build job (`run-job.mjs`). The job saves the finished page in private storage and reports back. The script then emails you the review, as it does today.
+A form's script sends each request to the front door (`server.mjs`) with the company's key. The front door checks the page limit and starts a build job (`run-job.mjs`). The job saves the finished page in private storage and reports back. The script then emails the review to the company's approver.
 
 ## 1. Set up Google Cloud
 
@@ -19,59 +20,104 @@ A form's script sends each request to the front door (`server.mjs`), which start
    cd ~ && { [ -d nextlevel-hubs ] || git clone --depth 1 -b claude/friendly-lamport-qg7vpg https://github.com/dillk26/nextlevel-hubs.git; } && cd nextlevel-hubs && git pull && bash cloud/setup.sh
    ```
 
-It asks for the two keys, sets everything up and makes a test page to prove that the whole chain works. At the end it shows a **builder address** and a **builder key**. Keep the key private: anyone who has it can start builds that you pay for.
+It asks for the two keys and sets everything up. Then it adds the first company, Next Level: it asks which email address approves pages and how many pages a month are allowed (press Enter for no limit). Last, it makes a free sample page to prove that the whole chain works, and shows a **builder address** and Next Level's **builder key**. Keep the key private: anyone who has it can start builds that you pay for.
 
-Paste the same line again whenever you want to update the builder or see the address and key again.
+Paste the same line again whenever you want to update the builder.
 
 ## 2. Connect a test copy
 
 Do this in the test copy of the SAT/ACT Sheet and of the large study guide Sheet. Never do it in the live ones.
 
 1. In the test Sheet, open **Tools > Manage form > Edit form**. Make sure this opens the copy of the form, not the live one. Check that its file upload question is there, and click **Publish** if the top right doesn't already say "Published".
-2. Open **Extensions > Apps Script**. Find `https://api.github.com` (it appears once), replace it with the builder address and save. If the script is empty, first paste in the live version's code.
+2. Open **Extensions > Apps Script**, select all the code, replace it with the new script and save.
+   - SAT/ACT: copy everything on [this page](https://raw.githubusercontent.com/dillk26/nextlevel-hubs/claude/friendly-lamport-qg7vpg/apps-script/sat-act/Code.js).
+   - Large study guides: use the file `study-hub-script.gs` that Claude sent you. It isn't in this repository.
 3. Choose **Deploy > New deployment > Web app**, with "Execute as: Me" and "Who has access: Anyone". Copy the web app address it gives you.
-4. In **Project Settings > Script properties**, set these five:
+4. In **Project Settings > Script properties**, set these three:
 
    | Property | Value |
    |---|---|
-   | `GITHUB_TOKEN` | the builder key |
+   | `BUILDER_URL` | the builder address |
+   | `BUILDER_KEY` | the company's builder key |
    | `WEB_APP_URL` | the web app address from step 3 |
-   | `REVIEW_EMAIL` | your email address |
-   | `GITHUB_OWNER` | `dillk26` |
-   | `GITHUB_REPO` | `nextlevel-hubs` |
 
 5. In **Triggers > Add Trigger**, choose the function `onFormSubmit`, the source "From spreadsheet" and the type "On form submit".
-6. For the SAT/ACT copy, reload the Sheet and choose **SAT/ACT Homework > Check setup** in its menu bar. It lists anything you missed.
+6. Check it. In the SAT/ACT Sheet, reload the page and choose **SAT/ACT Homework > Check setup** in the menu bar. For large study guides, pick `checkSetup` at the top of the script editor and click **Run**. Both show the company, who approves its pages, its pages this month and anything you missed.
 7. Send the test form once. Use your own email address for both the tutor and the student.
 
 Good to know:
 
 - Don't run `setupSatActForm` or `setupTesterForm` in a copy, or choose "Set up form and tabs" in the SAT/ACT menu. Each of them makes another new form.
-- The Sheet still says "BUILDING ON GITHUB" while a page is being made. Only the wording is old.
 - Scripts that run under one Google account share its daily email limit, so test emails count toward the live forms' limit too.
 - **Low tier form:** leave the script in its copy switched off, because that script publishes to the live site. To test this form, replace the copy's script with the large study guide script and follow the same steps. It understands this form's questions.
 
-## 3. Give the pages a Vercel address (optional)
+## 3. Add a company
 
-Paste this in Cloud Shell after step 1:
+Have these ready: the company's name, its colors (written like `#1D3445`), a wide logo and a square icon (links or files, under 300 KB each), the email address of the person who approves its pages, and how many pages a month it may make.
+
+1. Paste this in Cloud Shell. `bright-path` stands for a short name you choose for the company.
+
+   ```bash
+   cd ~/nextlevel-hubs && node cloud/company.mjs bright-path
+   ```
+
+   It asks for the rest, makes a free sample page with the company's look and shows the company's own key. Open the sample page and check the logo and colors.
+
+2. Make its form. Do this once for SAT/ACT homework and once for study guides. Start with a new Google Sheet instead of copying another company's, so no student's details can end up with the wrong company.
+   1. In the new Sheet, open **Extensions > Apps Script** and paste in the script from step 2 above.
+   2. Add the script properties `BUILDER_URL` and `BUILDER_KEY`.
+   3. Pick `setupSatActForm` (or `setupTesterForm` for study guides) at the top of the editor and click **Run**. It makes the form with the company's name, and turns on its trigger. The log shows the form's edit link.
+   4. Open that link and add a **File upload** question named `Homework pages (photos or PDF)`. Allow 10 files of up to 100 MB. Click **Publish** if the top right doesn't already say "Published".
+   5. Deploy the web app and add `WEB_APP_URL`, as in step 2 above.
+   6. For SAT/ACT, add the tutors' email addresses to the **Approved Tutors** tab. Only they can start builds.
+   7. Check the setup and send the form once, as in step 2 above.
+
+Later:
+
+| To do this | Paste this in `~/nextlevel-hubs` |
+|---|---|
+| See every company, its pages this month and its AI cost | `node cloud/company.mjs` |
+| Change a company's settings, or see its key again | `node cloud/company.mjs bright-path` |
+| Switch its new pages off | the same line, with `0` as the page limit |
+| Replace its key (the old one stops working) | `node cloud/company.mjs bright-path --new-key` |
+
+Good to know:
+
+- At the page limit, new requests are refused, and the approver and you get an email that says so. The count starts over on the 1st of the month (UTC). Failed pages and sample pages don't count.
+- New settings apply to pages and emails made after the change. Finished pages keep their look.
+- A client's emails don't show what a page cost in AI, but the Sheet does. Keep the Sheet to yourself if they shouldn't see it.
+- Study guides show the company's name and colors, but not its logo. Homework pages show all three.
+- Emails still come from your own Google address, with the company's name as the sender.
+- The settings are kept in your private storage, not in this repository.
+
+## 4. Give a company's pages their own address (optional)
+
+Paste this in Cloud Shell, with the company's short name at the end:
 
 ```bash
-bash ~/nextlevel-hubs/cloud/deploy-site.sh
+bash ~/nextlevel-hubs/cloud/deploy-site.sh next-level
 ```
 
-It signs you in to Vercel, puts up a small site and asks you to paste that site's address. New test pages then open there. Vercel's free plan is [for non-commercial use only](https://vercel.com/docs/limits/fair-use-guidelines), so work for a paying client needs the Pro plan.
+It signs you in to Vercel, puts up a small site for that company and asks you to paste that site's address. The company's new pages then open there. Vercel's free plan is [for non-commercial use only](https://vercel.com/docs/limits/fair-use-guidelines), so work for a paying client needs the Pro plan.
 
-For a client's own address, such as `hub.theirsite.com`, add it to the project in Vercel, have the client add the DNS record Vercel shows, then run the script again and paste that address.
+For a client's own address, such as `hub.theirsite.com`, add it to the company's project in Vercel, have the client add the DNS record Vercel shows, then paste:
 
-## 4. Move the live forms over (later)
+```bash
+cd ~/nextlevel-hubs && node cloud/company.mjs bright-path --address https://hub.theirsite.com
+```
+
+It first checks that the address really shows the company's pages. With `none` instead of an address, new pages go back to the builder's own address.
+
+## 5. Move the live forms over (later)
 
 Do this only when the tests look right. The forms, the Sheets and every link already sent out stay the same.
 
-1. In the live script, copy the value of `GITHUB_TOKEN` into a new property called `GITHUB_TOKEN_OLD`, so you can go back.
-2. Set `GITHUB_TOKEN` to the builder key, replace `https://api.github.com` with the builder address and save. Leave the web app deployment as it is.
-3. Send one request through the form and check the page and the emails. If the page still opens at github.io, the form is running an older version of the script: open **Triggers**, edit the form's trigger and choose the deployment "Head".
+1. Save a copy of the live script's code, then replace it with the new script from step 2. Without `BUILDER_URL` it does exactly what the live one does, so nothing changes yet.
+2. Choose **Deploy > Manage deployments**, click the pencil, choose **New version** and click **Deploy**. The web app address stays the same.
+3. Add the script properties `BUILDER_URL` and `BUILDER_KEY`, with Next Level's key. Leave the other properties as they are.
+4. Send one request through the form and check the page and the emails. If the page still opens at github.io, the form is running an older version of the script: open **Triggers**, edit the form's trigger and choose the deployment "Head".
 
-New pages open at the new address. Pages made before keep their old links. To go back, undo step 2.
+New pages open at the new address. Pages made before keep their old links. To go back, delete `BUILDER_URL`.
 
 The low tier form can keep its current script. If you replace it one day, save a copy of its code first.
 
@@ -83,10 +129,10 @@ The low tier form can keep its current script. If you replace it one day, save a
 
 ## Testing changes to this folder
 
-This runs the real scripts and builders against stand-ins for Google Cloud, Gemini and Claude. It spends nothing and touches nothing live.
+This runs the real scripts and builders for Next Level and a made-up second company, against stand-ins for Google Cloud, Gemini and Claude. It spends nothing and touches nothing live.
 
 ```bash
-npm ci --prefix sat-act && node cloud/test/end-to-end.mjs
+npm ci --prefix sat-act && pip install pillow pillow-heif && node cloud/test/end-to-end.mjs
 ```
 
 The top of `test/end-to-end.mjs` lists the options, such as testing the container image.

@@ -29,6 +29,13 @@
  *      Edit > New version (keeps the same URL).
  *   6. Add tutors' emails to the "Approved Tutors" tab (only they can start builds).
  *   7. Run checkSetup to confirm everything is in place.
+ *
+ * WITH THE BUILDER IN cloud/ (test version; works for any company)
+ *   In step 3, add only these; the builder knows the company's name, colors and who approves pages:
+ *        BUILDER_URL   : the builder address
+ *        BUILDER_KEY   : the company's builder key
+ *        WEB_APP_URL   : from step 5
+ *   Without BUILDER_URL, everything works as described above. To go back to GitHub, delete BUILDER_URL.
  * ============================================================================
  */
 
@@ -78,7 +85,67 @@ const TRACKING = ['Status', 'Assignment ID', 'Mode', 'Page URL', 'Model', 'Cost 
 const SUBMISSION_HEADERS = ['Submitted', 'Assignment ID', 'Student', 'Tutor', 'Section', 'Score', 'Percent', 'Answered', 'Time (min)', 'Missed', 'Guessed', 'Confused', 'Student Note', 'Attempt', 'Page URL', 'Details (JSON)'];
 const BANK_HEADERS = ['Question ID', 'Status', 'Exam', 'Section', 'Domain', 'Skill', 'Difficulty', 'Type', 'Question Preview', 'Answer', 'Source Assignment', 'Writer Model', 'Checker Agreed', 'Created', 'Times Used', 'Question JSON'];
 
-const BRAND = { navy: '#1D3445', slate: '#43596B', cream: '#C5B391', creamSoft: '#F5F1E8', green: '#0F7A52', red: '#B4382A' };
+/* =============================== COMPANY =============================== */
+
+const NEXT_LEVEL = {
+  name: 'Next Level Education',
+  shortName: 'Next Level',
+  tagline: 'Personalized tutoring',
+  website: 'https://nextleveleducate.com',
+  colors: { primary: '#1D3445', secondary: '#43596B', accent: '#C5B391', accentSoft: '#F5F1E8', accentOnPrimary: '#C5B391' },
+};
+
+function builderUrl() {
+  return prop('BUILDER_URL').replace(/\/+$/, '');
+}
+
+// Gets the company's settings from the builder and keeps a copy here, so emails don't have to wait for the builder.
+// This runs with every request, so a changed setting shows up by itself.
+function loadCompany() {
+  const res = UrlFetchApp.fetch(builderUrl() + '/settings', { method: 'get', headers: { Authorization: 'Bearer ' + prop('BUILDER_KEY') }, muteHttpExceptions: true });
+  if (res.getResponseCode() !== 200) throw new Error(builderAnswer(res));
+  PropertiesService.getScriptProperties().setProperty('COMPANY', res.getContentText());
+  companyCopy = JSON.parse(res.getContentText());
+  return companyCopy;
+}
+
+let companyCopy = null; // read once per run
+function companySettings() {
+  if (companyCopy) return companyCopy;
+  if (!prop('BUILDER_URL')) companyCopy = {};
+  else if (prop('COMPANY')) companyCopy = JSON.parse(prop('COMPANY'));
+  else loadCompany(); // if this fails, no email goes out, which is better than one with another company's name
+  return companyCopy;
+}
+
+// The company's name, website and colors. Next Level's are built in here, as in the builder.
+function company() {
+  return companySettings().brand || NEXT_LEVEL;
+}
+
+// The person who approves pages.
+function reviewer() {
+  return companySettings().approver || prop('REVIEW_EMAIL');
+}
+
+// What a page costs in AI is between you and the builder, so a client company's emails leave it out. It is in the Sheet.
+function showsCost() {
+  return !companySettings().brand;
+}
+
+function builderAnswer(res) {
+  try { return JSON.parse(res.getContentText()).message; } catch (err) { return 'HTTP ' + res.getResponseCode() + ': ' + res.getContentText().slice(0, 300); }
+}
+
+const BRAND = {
+  get navy() { return company().colors.primary; },
+  get slate() { return company().colors.secondary; },
+  get cream() { return company().colors.accent; },
+  get creamSoft() { return company().colors.accentSoft; },
+  get creamOnNavy() { return company().colors.accentOnPrimary; },
+  green: '#0F7A52',
+  red: '#B4382A',
+};
 
 /* =============================== MENU & SETUP =============================== */
 
@@ -92,8 +159,9 @@ function onOpen() {
 
 function setupSatActForm() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const form = FormApp.create('Next Level SAT/ACT Homework');
-  form.setDescription('For Next Level tutors: request an interactive SAT/ACT homework page for a student. ' +
+  if (prop('BUILDER_URL')) loadCompany();
+  const form = FormApp.create(company().shortName + ' SAT/ACT Homework');
+  form.setDescription('For ' + company().shortName + ' tutors: request an interactive SAT/ACT homework page for a student. ' +
     'You will get a review email before anything is sent to the student.');
   form.setCollectEmail(true);
 
@@ -144,18 +212,29 @@ function ensureTabs() {
   ensureSheet(ss, TAB_SUBMISSIONS, SUBMISSION_HEADERS);
   ensureSheet(ss, TAB_BANK, BANK_HEADERS);
   const tutors = ensureSheet(ss, TAB_TUTORS, ['Tutor Email (only these can start builds)']);
-  const review = (prop('REVIEW_EMAIL') || Session.getActiveUser().getEmail() || '').toLowerCase();
-  if (review && tutors.getLastRow() < 2) tutors.appendRow([review]);
+  const review = (reviewer() || Session.getActiveUser().getEmail() || '').toLowerCase();
+  // Several approvers are one text with commas between them, but the tab needs one address per row.
+  if (tutors.getLastRow() < 2) review.split(',').map((email) => email.trim()).filter(Boolean).forEach((email) => tutors.appendRow([email]));
 }
 
 function checkSetup() {
   const problems = [];
-  ['GITHUB_TOKEN', 'GITHUB_OWNER', 'GITHUB_REPO', 'WEB_APP_URL', 'REVIEW_EMAIL'].forEach((k) => { if (!prop(k)) problems.push('Missing Script Property ' + k); });
+  const needed = prop('BUILDER_URL') ? ['BUILDER_KEY', 'WEB_APP_URL'] : ['GITHUB_TOKEN', 'GITHUB_OWNER', 'GITHUB_REPO', 'WEB_APP_URL', 'REVIEW_EMAIL'];
+  needed.forEach((k) => { if (!prop(k)) problems.push('Missing Script Property ' + k); });
+  let about = '';
+  if (prop('BUILDER_URL') && prop('BUILDER_KEY')) {
+    try {
+      const pages = loadCompany().pages;
+      about = '\n\nCompany: ' + company().name + '\nPages are approved by: ' + reviewer() + '\nPages this month: ' + pages.used + (pages.limit === null ? ' (no limit)' : ' of ' + pages.limit);
+    } catch (err) {
+      problems.push('The builder can\'t be used: ' + err.message);
+    }
+  }
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   [TAB_REQUESTS, TAB_SUBMISSIONS, TAB_BANK, TAB_TUTORS].forEach((t) => { if (!ss.getSheetByName(t)) problems.push('Missing tab "' + t + '" (run setupSatActForm)'); });
   if (!ScriptApp.getProjectTriggers().some((t) => t.getHandlerFunction() === 'onFormSubmit')) problems.push('No form-submit trigger (run setupSatActForm)');
   if (!getApprovedTutors().length) problems.push('The Approved Tutors tab is empty, so any form submitter can start a build');
-  const msg = problems.length ? 'Setup needs attention:\n- ' + problems.join('\n- ') : 'Setup looks complete. Emails left today: ' + MailApp.getRemainingDailyQuota();
+  const msg = (problems.length ? 'Setup needs attention:\n- ' + problems.join('\n- ') : 'Setup looks complete. Emails left today: ' + MailApp.getRemainingDailyQuota()) + about;
   Logger.log(msg);
   try { SpreadsheetApp.getUi().alert(msg); } catch (e) { /* run from the editor */ }
 }
@@ -175,6 +254,10 @@ function startRequest(sheet, row, nv, opts) {
   const cols = ensureColumns(sheet, TRACKING);
   const set = (name, value) => sheet.getRange(row, cols[name]).setValue(value);
   const stop = (status) => { set('Status', status); return status; };
+  const builder = builderUrl();
+  if (builder) {
+    try { loadCompany(); } catch (err) { /* the request below fails for the same reason and reports it */ }
+  }
 
   const tutorName = capitalize(val(F.TUTOR_NAME)) || 'Tutor';
   const tutorEmail = val(F.TUTOR_EMAIL).toLowerCase();
@@ -245,23 +328,24 @@ function startRequest(sheet, row, nv, opts) {
   };
 
   try {
-    if (!job.webAppUrl || !prop('GITHUB_TOKEN')) throw new Error('Missing WEB_APP_URL or GITHUB_TOKEN in Script Properties.');
+    const key = prop(builder ? 'BUILDER_KEY' : 'GITHUB_TOKEN');
+    if (!job.webAppUrl || !key) throw new Error('Missing WEB_APP_URL or ' + (builder ? 'BUILDER_KEY' : 'GITHUB_TOKEN') + ' in Script Properties.');
     const owner = prop('GITHUB_OWNER') || 'dillk26';
     const repo = prop('GITHUB_REPO') || 'nextlevel-hubs';
-    const res = UrlFetchApp.fetch('https://api.github.com/repos/' + owner + '/' + repo + '/dispatches', {
+    const res = UrlFetchApp.fetch((builder || 'https://api.github.com') + '/repos/' + owner + '/' + repo + '/dispatches', {
       method: 'post',
       contentType: 'application/json',
-      headers: { Authorization: 'Bearer ' + prop('GITHUB_TOKEN'), Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
+      headers: { Authorization: 'Bearer ' + key, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
       // GitHub allows at most 10 top-level keys in client_payload, so everything goes inside "job".
       payload: JSON.stringify({ event_type: DISPATCH_EVENT, client_payload: { job: job } }),
       muteHttpExceptions: true,
     });
     const code = res.getResponseCode();
-    if (code !== 204 && code !== 200) throw new Error('GitHub dispatch HTTP ' + code + ': ' + res.getContentText().slice(0, 300));
-    return stop('BUILDING ON GITHUB...');
+    if (code !== 204 && code !== 200) throw new Error(builder ? builderAnswer(res) : 'GitHub dispatch HTTP ' + code + ': ' + res.getContentText().slice(0, 300));
+    return stop(builder ? 'BUILDING...' : 'BUILDING ON GITHUB...');
   } catch (err) {
-    notifyReviewer('[SAT/ACT] Could not start the build for ' + studentName, err.stack || err.message);
-    return stop('DISPATCH ERROR: ' + err.message);
+    notifyReviewer('[SAT/ACT] Could not start the build for ' + studentName, builder ? err.message : err.stack || err.message);
+    return stop((builder ? 'NOT STARTED: ' : 'DISPATCH ERROR: ') + err.message);
   }
 }
 
@@ -444,7 +528,7 @@ function approvalCard(p) {
     'input,textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #CDD5DE;border-radius:8px;font:inherit;font-size:14px}' +
     '.btn{width:100%;margin-top:18px;padding:13px;border:0;border-radius:10px;background:' + BRAND.green + ';color:#fff;font-size:15px;font-weight:700;cursor:pointer}.btn:disabled{background:#9AA5B1}' +
     'a{color:' + BRAND.slate + ';font-weight:700}#msg{margin-top:12px;font-weight:600}</style></head><body><div class="card">' +
-    '<div class="bar">Next Level SAT/ACT Homework · Approve &amp; Send</div><div class="body">' +
+    '<div class="bar">' + escapeHtml(company().shortName) + ' SAT/ACT Homework · Approve &amp; Send</div><div class="body">' +
     '<h2>' + escapeHtml(student) + '</h2><div class="sub">' + escapeHtml(d[F.SECTION] || '') + ' · ' + escapeHtml(d['Mode'] || '') + '</div>' +
     '<span class="pill">' + escapeHtml(d['Status'] || '') + '</span><span class="pill">' + escapeHtml(String(d['Questions'] || '')) + ' questions</span><span class="pill">Checker: ' + escapeHtml(d['Checker'] || '') + '</span>' +
     '<p><a href="' + escapeHtml(d['Page URL'] || '#') + '" target="_blank">Open the homework page ↗</a></p>' +
@@ -468,12 +552,12 @@ function approveAndSend(sheetName, row, token, to, cc, note) {
   const intro = note
     ? escapeHtml(note)
     : 'Here is your new ' + escapeHtml(d[F.SECTION] || 'SAT/ACT') + ' homework from ' + escapeHtml(tutor) + '. Answer each question first, then check it to see the step-by-step explanation. When you finish, press <b>Review &amp; Submit</b> so ' + escapeHtml(tutor.split(/\s+/)[0]) + ' can see how it went.';
-  const htmlBody = emailShell('Next Level Education', student + '\u2019s ' + (d[F.SECTION] || 'SAT/ACT') + ' homework',
+  const htmlBody = emailShell(company().name, student + '\u2019s ' + (d[F.SECTION] || 'SAT/ACT') + ' homework',
     '<p style="margin:0 0 16px 0;font-size:15px;line-height:1.6;color:#334155;">' + intro + '</p>' +
     (d[F.DUE] ? '<p style="margin:0 0 16px 0;font-size:14px;color:#334155;"><b>Due:</b> ' + escapeHtml(d[F.DUE]) + '</p>' : '') +
     emailButton(d['Page URL'], 'Open my homework →', BRAND.navy) +
     '<p style="margin:16px 0 0 0;font-size:12px;color:#64748b;word-break:break-all;">Direct link: <a href="' + d['Page URL'] + '" style="color:' + BRAND.slate + ';">' + d['Page URL'] + '</a></p>');
-  MailApp.sendEmail({ to: to, cc: cc || '', subject: student + '\u2019s ' + (d[F.SECTION] || 'SAT/ACT') + ' homework from ' + tutor, htmlBody: htmlBody, name: 'Next Level Education' });
+  MailApp.sendEmail({ to: to, cc: cc || '', subject: student + '\u2019s ' + (d[F.SECTION] || 'SAT/ACT') + ' homework from ' + tutor, htmlBody: htmlBody, name: company().name });
 
   const cols = ensureColumns(ctx.sheet, TRACKING);
   ctx.sheet.getRange(ctx.row, cols['Status']).setValue('SENT TO STUDENT');
@@ -530,13 +614,13 @@ function sendReviewEmail(x) {
   const checkerNote = b.checker && b.checker.note ? '<p style="margin:0 0 12px 0;font-size:12px;color:#64748b;">' + escapeHtml(b.checker.note) + '</p>' : '';
   const missingBlock = x.missing.length ? '<p style="margin:0 0 12px 0;font-size:13px;color:' + BRAND.red + ';"><b>Missing:</b> ' + escapeHtml(x.missing.join(', ')) + ' did not make it onto the page.</p>' : '';
   const stats = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;margin-bottom:16px;font-size:13px;"><tr>' +
-    statCell('Questions', String(b.questionCount || 0)) + statCell('Cost', '$' + Number(b.costUsd || 0).toFixed(2)) + statCell('Build time', Number(b.durationSec || 0) + 's') + '</tr></table>';
+    statCell('Questions', String(b.questionCount || 0)) + (showsCost() ? statCell('Cost', '$' + Number(b.costUsd || 0).toFixed(2)) : '') + statCell('Build time', Number(b.durationSec || 0) + 's') + '</tr></table>';
   const htmlBody = emailShell('SAT/ACT Homework · ' + x.status, student + ' — ' + (d[F.SECTION] || ''),
     '<p style="margin:0 0 14px 0;font-size:14px;color:#475569;">Requested by <b>' + escapeHtml(capitalize(d[F.TUTOR_NAME])) + '</b> · ' + escapeHtml(d['Mode'] || '') + ' · ' + escapeHtml(b.modelUsed || '') + '</p>' +
     stats + missingBlock + checkerBlock + checkerNote +
     '<table role="presentation" cellpadding="0" cellspacing="0"><tr><td>' + emailButton(b.liveUrl, 'Preview homework →', BRAND.navy) + '</td><td style="padding-left:10px;">' + emailButton(x.approveUrl, 'Approve & Send', BRAND.green) + '</td></tr></table>' +
-    '<p style="margin:14px 0 0 0;font-size:12px;color:#64748b;">The page goes live about a minute after this email. Emails left today: ' + MailApp.getRemainingDailyQuota() + '</p>');
-  MailApp.sendEmail({ to: prop('REVIEW_EMAIL') || Session.getEffectiveUser().getEmail(), subject: '[SAT/ACT Review] ' + student + ' — ' + (d[F.SECTION] || '') + ' ($' + Number(b.costUsd || 0).toFixed(2) + ')', htmlBody: htmlBody, name: 'Next Level Homework Bot' });
+    (showsCost() ? '<p style="margin:14px 0 0 0;font-size:12px;color:#64748b;">' + (prop('BUILDER_URL') ? '' : 'The page goes live about a minute after this email. ') + 'Emails left today: ' + MailApp.getRemainingDailyQuota() + '</p>' : ''));
+  MailApp.sendEmail({ to: reviewer() || Session.getEffectiveUser().getEmail(), subject: '[SAT/ACT Review] ' + student + ' — ' + (d[F.SECTION] || '') + (showsCost() ? ' ($' + Number(b.costUsd || 0).toFixed(2) + ')' : ''), htmlBody: htmlBody, name: company().shortName + ' Homework Bot' });
 }
 
 function sendResultsEmail(x) {
@@ -550,7 +634,7 @@ function sendResultsEmail(x) {
   }).join('');
   const missed = x.items.filter((q) => q.correct === false).map((q) => 'Q' + q.n + ' (' + q.skill + ')');
   const unsure = x.items.filter((q) => q.guessed || q.confused).map((q) => 'Q' + q.n);
-  const htmlBody = emailShell('Next Level Education · Homework results', student + ' scored ' + x.correct + '/' + x.total + ' (' + x.pct + '%)',
+  const htmlBody = emailShell(company().name + ' · Homework results', student + ' scored ' + x.correct + '/' + x.total + ' (' + x.pct + '%)',
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;margin-bottom:16px;font-size:13px;"><tr>' +
     statCell('Score', x.correct + '/' + x.total) + statCell('Answered', x.answered + '/' + x.total) + statCell('Time', x.minutes + ' min') + '</tr></table>' +
     (missed.length ? '<p style="margin:0 0 8px 0;font-size:14px;color:#334155;"><b>Go over:</b> ' + escapeHtml(missed.join(', ')) + '</p>' : '<p style="margin:0 0 8px 0;font-size:14px;color:' + BRAND.green + ';"><b>Every answered question was correct.</b></p>') +
@@ -559,18 +643,18 @@ function sendResultsEmail(x) {
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:12px;border:1px solid #e2e8f0;border-radius:8px;margin:8px 0 14px 0;"><tr style="background:#f8fafc;"><td style="padding:6px 8px;"><b>#</b></td><td style="padding:6px 8px;"><b>Skill</b></td><td style="padding:6px 8px;"><b>Result</b></td><td style="padding:6px 8px;"><b>Answer</b></td><td style="padding:6px 8px;"><b>Time</b></td><td style="padding:6px 8px;"><b>Flags</b></td></tr>' + rows + '</table>' +
     emailButton(d['Page URL'], 'Open the homework →', BRAND.navy) +
     (x.attempt > 1 ? '<p style="margin:12px 0 0 0;font-size:12px;color:#64748b;">This was attempt ' + x.attempt + '.</p>' : ''));
-  const to = d[F.TUTOR_EMAIL] || prop('REVIEW_EMAIL');
-  MailApp.sendEmail({ to: to, cc: d[F.STUDENT_EMAIL] || '', subject: student + '\u2019s ' + (d[F.SECTION] || 'SAT/ACT') + ' homework: ' + x.correct + '/' + x.total, htmlBody: htmlBody, name: 'Next Level Education' });
+  const to = d[F.TUTOR_EMAIL] || reviewer();
+  MailApp.sendEmail({ to: to, cc: d[F.STUDENT_EMAIL] || '', subject: student + '\u2019s ' + (d[F.SECTION] || 'SAT/ACT') + ' homework: ' + x.correct + '/' + x.total, htmlBody: htmlBody, name: company().name });
 }
 
 function emailShell(kicker, title, inner) {
   return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f1f5f9;padding:24px 12px;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Helvetica,Arial,sans-serif;"><tr><td align="center">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background-color:#ffffff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">' +
     '<tr><td style="background-color:' + BRAND.navy + ';padding:20px 26px;border-bottom:3px solid ' + BRAND.cream + ';">' +
-    '<div style="font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:' + BRAND.cream + ';margin:0 0 6px 0;">' + escapeHtml(kicker) + '</div>' +
+    '<div style="font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:' + BRAND.creamOnNavy + ';margin:0 0 6px 0;">' + escapeHtml(kicker) + '</div>' +
     '<div style="font-size:20px;font-weight:700;color:#ffffff;line-height:1.3;">' + escapeHtml(title) + '</div></td></tr>' +
     '<tr><td style="padding:24px 26px;color:#334155;font-size:14px;line-height:1.5;">' + inner + '</td></tr>' +
-    '<tr><td style="background-color:#f8fafc;padding:14px 26px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;"><b style="color:' + BRAND.navy + ';">Next Level Education</b> · Personalized tutoring · <a href="https://nextleveleducate.com" style="color:' + BRAND.slate + ';text-decoration:none;">nextleveleducate.com</a></td></tr>' +
+    '<tr><td style="background-color:#f8fafc;padding:14px 26px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;"><b style="color:' + BRAND.navy + ';">' + escapeHtml(company().name) + '</b>' + (company().tagline ? ' · ' + escapeHtml(company().tagline) : '') + ' · <a href="' + escapeHtml(company().website) + '" style="color:' + BRAND.slate + ';text-decoration:none;">' + escapeHtml(company().website.replace(/^https?:\/\//, '')) + '</a></td></tr>' +
     '</table></td></tr></table>';
 }
 
@@ -582,8 +666,12 @@ function statCell(label, value) {
   return '<td style="padding:10px 12px;border-right:1px solid #e2e8f0;"><div style="font-size:11px;text-transform:uppercase;color:#64748b;font-weight:700;">' + escapeHtml(label) + '</div><div style="font-size:17px;font-weight:800;color:' + BRAND.navy + ';margin-top:2px;">' + escapeHtml(value) + '</div></td>';
 }
 
+// Problems go to the person who approves pages. With the builder they also go to this script's owner, who can fix them.
 function notifyReviewer(subject, text) {
-  const to = prop('REVIEW_EMAIL');
+  let approver = '';
+  try { approver = reviewer(); } catch (err) { /* the builder can't be reached, so this only goes to the owner */ }
+  const owner = prop('BUILDER_URL') ? Session.getEffectiveUser().getEmail() : '';
+  const to = [approver, owner].filter((email, i, all) => email && all.indexOf(email) === i).join(',');
   if (to) MailApp.sendEmail(to, subject, text);
 }
 
