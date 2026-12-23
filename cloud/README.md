@@ -53,7 +53,9 @@ Good to know:
 
 ## 3. Add a company
 
-Have these ready: the company's name, its colors (written like `#1D3445`), a wide logo and a square icon (links or files, under 300 KB each), the email address of the person who approves its pages, and how many pages a month it may make.
+Have these ready: the company's name, its colors (written like `#1D3445`), its logo (a link or a file), the email address of the person who approves its pages, and how many pages a month it may make.
+
+Any PNG, JPG, WebP or SVG logo works, in any size or shape, with light or dark letters. The tool trims it, picks a bar it can be seen on, and makes the small icon for the browser tab from it. If the company has its own square icon, you can give that too.
 
 1. Paste this in Cloud Shell. `bright-path` stands for a short name you choose for the company.
 
@@ -61,7 +63,7 @@ Have these ready: the company's name, its colors (written like `#1D3445`), a wid
    cd ~/nextlevel-hubs && node cloud/company.mjs bright-path
    ```
 
-   It asks for the rest, makes a free sample page with the company's look and shows the company's own key. Open the sample page and check the logo and colors.
+   It asks for the rest, tells you if a logo is too small or partly hard to see, makes a free sample page with the company's look and shows the company's own key. Open the sample page and check the logo and colors.
 
 2. Make its form. Do this once for SAT/ACT homework and once for study guides. Start with a new Google Sheet instead of copying another company's, so no student's details can end up with the wrong company.
    1. In the new Sheet, open **Extensions > Apps Script** and paste in the script from step 2 above.
@@ -86,7 +88,7 @@ Good to know:
 - At the page limit, new requests are refused, and the approver and you get an email that says so. The count starts over on the 1st of the month (UTC). Failed pages and sample pages don't count.
 - New settings apply to pages and emails made after the change. Finished pages keep their look.
 - A client's emails don't show what a page cost in AI, but the Sheet does. Keep the Sheet to yourself if they shouldn't see it.
-- Study guides show the company's name and colors, but not its logo. Homework pages show all three.
+- Homework pages and study guides have a bar with the logo at the top. The bar is white, the company's main color or the logo's own background color, whichever shows the logo best. Without a logo, pages show the company's name instead.
 - Emails still come from your own Google address, with the company's name as the sender.
 - The settings are kept in your private storage, not in this repository.
 
