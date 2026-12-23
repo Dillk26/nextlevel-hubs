@@ -1,13 +1,17 @@
-"""Gets an uploaded homework photo ready for the AI models.
+"""Gets an uploaded homework photo or PDF ready for the AI models.
 
-    python3 prep_images.py <input> <output.jpg>
+    python3 prep_images.py <photo> <output.jpg>
+    python3 prep_images.py <file.pdf> <output.pdf>
 
-Applies the phone's EXIF rotation, levels a page that was photographed at an angle (straighten.py),
+Photo: applies the phone's EXIF rotation, levels a page that was photographed at an angle (straighten.py),
 converts HEIC/PNG/etc. to RGB JPEG and caps the long edge at 2000 px. Prints the final size and what
 was levelled. Exit code 1 if the file can't be read as an image.
 
-Levelling needs OpenCV. Without it, or if anything goes wrong with it, the photo is sent as it was taken.
+PDF: levels the pages that are photos or crooked scans. It writes <output.pdf> only if there were any.
+
+Levelling needs OpenCV, and pypdfium2 for PDFs. Without them, or if anything goes wrong, the file is sent as it was.
 """
+import io
 import os
 import sys
 
@@ -67,11 +71,42 @@ def main(src: str, dst: str) -> None:
         print(f"{out.size[0]}x{out.size[1]} {note}")
 
 
+def level_pdf(src: str, dst: str) -> None:
+    import pypdfium2 as pdfium
+
+    old, new, notes, changed = pdfium.PdfDocument(src), pdfium.PdfDocument.new(), [], False
+    for i, page in enumerate(old):
+        width, height = page.get_size()
+        pictures = [o.get_bounds() for o in page.get_objects(filter=[pdfium.raw.FPDF_PAGEOBJ_IMAGE])]
+        out, note = None, ""
+        if any((right - left) * (top - bottom) > 0.4 * width * height for left, bottom, right, top in pictures):
+            scale = LONG_EDGE / max(width, height)
+            out, note = levelled(page.render(scale=scale).to_pil().convert("RGB"), 26 / 18)
+        if out or note.startswith("not levelled"):
+            notes.append(f"page {i + 1}: {note}")
+        if out is None:
+            new.import_pages(old, [i])
+            continue
+        changed = True
+        jpeg = io.BytesIO()
+        out.save(jpeg, "JPEG", quality=88, optimize=True)
+        picture = pdfium.PdfImage.new(new)
+        picture.load_jpeg(jpeg, inline=True)
+        size = [v / scale for v in out.size]
+        picture.set_matrix(pdfium.PdfMatrix().scale(*size))
+        sheet = new.new_page(*size)
+        sheet.insert_obj(picture)
+        sheet.gen_content()
+    if changed:
+        new.save(dst)
+    print("; ".join(notes) or "no tilted photos in this PDF")
+
+
 if __name__ == "__main__":
     if len(sys.argv) != 3:
-        sys.exit("usage: prep_images.py <input> <output.jpg>")
+        sys.exit("usage: prep_images.py <input> <output.jpg or output.pdf>")
     try:
-        main(sys.argv[1], sys.argv[2])
+        (level_pdf if sys.argv[2].endswith(".pdf") else main)(sys.argv[1], sys.argv[2])
     except Exception as exc:  # report and let the caller fall back
         print(f"error: {exc}", file=sys.stderr)
         sys.exit(1)

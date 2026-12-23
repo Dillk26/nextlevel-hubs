@@ -3,7 +3,7 @@
 // report -> emails, and the tool that adds a company. The Google scripts and both builders are the real ones.
 // Google Cloud, Gemini and Claude are stand-ins (fakes.mjs and gcloud), so nothing is spent and nothing live is touched.
 //
-//   npm ci --prefix sat-act && pip install pillow pillow-heif numpy opencv-python-headless      once
+//   npm ci --prefix sat-act && pip install pillow pillow-heif numpy opencv-python-headless pypdfium2      once
 //   node cloud/test/end-to-end.mjs                     uses this computer's Node and Python
 //   node cloud/test/end-to-end.mjs --image <name>      uses the container image instead
 //   ... --hub-script <file>                            also runs the large study guide script (it isn't in this repo)
@@ -230,9 +230,9 @@ try {
     script.post(JSON.stringify({ action: 'submitHomework', assignmentId: r['Assignment ID'], token: r['Submit Token'], attempt: 1, totalTimeSec: 60, questions: [{ n: 1, response: 'A', correctAnswer: 'B', correct: false }] }));
     check(`${who} SAT/ACT: the student and then the tutor get their emails`, same(script.mails.slice(-2).map((m) => m.to), ['sam@example.com', 'tutor@example.com']), script.mails.map((m) => [m.to, m.subject]));
   }
-  check('the iPhone photos were converted', log.split('upload 1: IMG_0001.HEIC').length === 3 && !/could not convert/.test(log));
+  check('the iPhone photos were converted', log.split('upload 1: IMG_0001.HEIC').length === 3 && !/could not prepare/.test(log));
   const levelled = await levelling;
-  check('a photo taken at an angle is levelled; a straight one and a blank one are left alone', levelled.ok, levelled.text);
+  check('a photo taken at an angle is levelled, in a PDF too; a straight one and a blank one are left alone', levelled.ok, levelled.text);
   const page = pages['next-level'];
   check('the page opens, hidden from search engines and compressed', page.status === 200 && page.headers.get('content-type') === 'text/html; charset=utf-8' && page.headers.get('x-robots-tag') === 'noindex, nofollow' && page.headers.get('content-encoding') === 'gzip', page.status);
   check('the page also opens without the last slash', (await open(row(sat, 1)['Page URL'].slice(0, -1))).status === 200);

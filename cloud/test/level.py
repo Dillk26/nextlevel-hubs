@@ -9,6 +9,8 @@ os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')  # small sums: more threads o
 
 import cv2
 import numpy as np
+import pypdfium2 as pdfium
+from PIL import Image
 
 TOOLS = Path(__file__).resolve().parents[2] / 'sat-act' / 'tools'
 sys.path.insert(0, str(TOOLS))
@@ -62,11 +64,25 @@ with tempfile.TemporaryDirectory() as folder:
         plan, note = straighten.plan(picture)
         if plan is not None:
             bad.append(f'{name}: changed ({note})')
-    # the whole step, as the builder runs it
-    cv2.imwrite(f'{folder}/in.png', cv2.cvtColor(photo([[95, 60], [1120, 130], [1030, 1500], [20, 1440]])[0], cv2.COLOR_RGB2BGR))
-    done = subprocess.run([sys.executable, TOOLS / 'prep_images.py', f'{folder}/in.png', f'{folder}/out.jpg'], capture_output=True, text=True)
-    if done.returncode or 'levelled a tilt' not in done.stdout or cv2.imread(f'{folder}/out.jpg') is None:
-        bad.append(f'prep_images.py: {done.stdout}{done.stderr}')
+
+    # the whole step, as the builder runs it: a photo, a PDF with that photo as its second page, and a PDF without photos
+    def step(source, result):
+        done = subprocess.run([sys.executable, TOOLS / 'prep_images.py', f'{folder}/{source}', f'{folder}/{result}'], capture_output=True, text=True)
+        return done.returncode, done.stdout + done.stderr, os.path.exists(f'{folder}/{result}')
+
+    tilted = Image.fromarray(photo([[95, 60], [1120, 130], [1030, 1500], [20, 1440]])[0])
+    tilted.save(f'{folder}/in.png')
+    Image.fromarray(page).save(f'{folder}/in.pdf', save_all=True, append_images=[tilted], resolution=150)
+    Image.fromarray(page).save(f'{folder}/scan.pdf', resolution=150)
+    code, said, made = step('in.png', 'out.jpg')
+    if code or not made or 'levelled a tilt' not in said:
+        bad.append(f'photo: {said}')
+    code, said, made = step('in.pdf', 'out.pdf')
+    if code or not made or said.count('levelled') != 1 or 'page 2: levelled a tilt' not in said or len(pdfium.PdfDocument(f'{folder}/out.pdf')) != 2:
+        bad.append(f'PDF with a tilted photo: {said}')
+    code, said, made = step('scan.pdf', 'scan-out.pdf')
+    if code or made:
+        bad.append(f'PDF without one: {said}')
 
 print('\n'.join(bad) or 'levelled')
 sys.exit(1 if bad else 0)

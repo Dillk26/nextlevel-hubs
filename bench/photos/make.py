@@ -1,6 +1,6 @@
 """Makes the test photos: photographs the made-up pages at known angles, as a phone would.
 
-    python3 make.py <folder>    writes <photo>.jpg for each photo below and cases.json
+    python3 make.py <folder>    writes <photo>.jpg and <photo>.pdf (the same photo on a PDF page) for each photo below, and cases.json
 
 cases.json has each photo's questions, the right drawings, and "misread" drawings: the same graphs with every value read
 straight across and straight down the photo instead of along the printed grid lines. That is the mistake to catch.
@@ -11,6 +11,7 @@ import sys
 
 import cv2
 import numpy as np
+from PIL import Image
 
 import pages
 import sim
@@ -57,6 +58,7 @@ def main(folder):
         name = how.pop('page')
         picture, cam = sim.photo_of(cv2.imread(f'{here}/pages/{name}.png'), light=.3, blur=.9, noise=4, **how)
         cv2.imwrite(f'{folder}/{photo}.jpg', picture, [cv2.IMWRITE_JPEG_QUALITY, 90])
+        Image.open(f'{folder}/{photo}.jpg').save(f'{folder}/{photo}.pdf', resolution=180)
         figures = sorted({f for q in pages.questions(name) for f in q['figures']})
         wrong = {f: misread(f, cam) for f in figures}
         draw = lambda f, data: pages.FIGURES[f][0](data)

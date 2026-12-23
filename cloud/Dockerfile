@@ -6,7 +6,7 @@ COPY sat-act/package.json sat-act/package-lock.json ./
 RUN npm ci --no-audit --no-fund
 
 FROM python:3.13-slim-bookworm
-RUN pip install --no-cache-dir --root-user-action=ignore pillow pillow-heif numpy opencv-python-headless
+RUN pip install --no-cache-dir --root-user-action=ignore pillow pillow-heif numpy opencv-python-headless pypdfium2
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
 ENV NODE_ENV=production
 WORKDIR /app

@@ -138,7 +138,7 @@ The low tier form can keep its current script. If you replace it one day, save a
 This runs the real scripts and builders for Next Level and a made-up second company, against stand-ins for Google Cloud, Gemini and Claude. It spends nothing and touches nothing live.
 
 ```bash
-npm ci --prefix sat-act && pip install pillow pillow-heif numpy opencv-python-headless && node cloud/test/end-to-end.mjs
+npm ci --prefix sat-act && pip install pillow pillow-heif numpy opencv-python-headless pypdfium2 && node cloud/test/end-to-end.mjs
 ```
 
 The top of `test/end-to-end.mjs` lists the options, such as testing the container image.

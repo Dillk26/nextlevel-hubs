@@ -79,7 +79,8 @@ function notesLine(job, forNew = false) {
 }
 
 // A photo taken at an angle tilts a graph's grid lines; reading straight across the picture then gives a wrong value.
-// Photos are levelled first (tools/straighten.py); this covers what is left, and photos inside a PDF.
+// Levelling the photo first (tools/straighten.py) is what prevents that. This reminder was in every test too, but on its
+// own it doesn't: bench/photos/README.md.
 const ALONG_THE_GRID = 'A page may have been photographed at an angle or lie curved, so read a graph along its printed grid lines and tick marks, never straight across the picture.';
 
 // job.sections: the request's sections ([{ name }]); the older job.sectionName still works.

@@ -10,10 +10,13 @@ import { buildPage, loadBrand } from '../sat-act/build-page.mjs';
 const { job } = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8')).client_payload;
 for (const key of ['GEMINI_API_KEY', 'ANTHROPIC_API_KEY']) if (!process.env[key]) throw new Error(`${key} did not reach the build job.`);
 
-// The same photo tool the homework builder runs on uploads.
+// The same photo tool the homework builder runs on uploads, with an iPhone photo and with a PDF that has a photo in it.
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sample-'));
-execFileSync('python3', ['-c', "import sys, pillow_heif; from PIL import Image; pillow_heif.register_heif_opener(); Image.new('RGB', (64, 48)).save(sys.argv[1], 'HEIF')", `${dir}/photo.heic`]);
-execFileSync('python3', ['sat-act/tools/prep_images.py', `${dir}/photo.heic`, `${dir}/photo.jpg`]);
+execFileSync('python3', ['-c', "import sys, pillow_heif; from PIL import Image; pillow_heif.register_heif_opener(); photo = Image.new('RGB', (64, 48)); photo.save(sys.argv[1] + '/photo.heic', 'HEIF'); photo.save(sys.argv[1] + '/photo.pdf')", dir]);
+for (const [from, to] of [['photo.heic', 'level.jpg'], ['photo.pdf', 'level.pdf']]) {
+  const said = execFileSync('python3', ['sat-act/tools/prep_images.py', `${dir}/${from}`, `${dir}/${to}`], { encoding: 'utf8' });
+  if (said.includes('not levelled')) throw new Error(`Photos can't be levelled here: ${said.trim()}`);
+}
 
 const questions = [
   {

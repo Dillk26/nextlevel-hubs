@@ -42,7 +42,7 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           python3 -m pip install --quiet --disable-pip-version-check pillow pillow-heif || echo "Image tools unavailable; photos will be sent as uploaded"
-          python3 -m pip install --quiet --disable-pip-version-check numpy opencv-python-headless || echo "OpenCV unavailable; photos taken at an angle won't be levelled"
+          python3 -m pip install --quiet --disable-pip-version-check numpy opencv-python-headless pypdfium2 || echo "Levelling tools unavailable; photos taken at an angle will be sent as they are"
 
       - name: Write the questions and build the page
         env:

@@ -145,20 +145,19 @@ async function fetchUploads(job) {
     const ext = String(body.name || '').split('.').pop().toLowerCase();
     const mimeType = (body.mimeType && body.mimeType !== 'application/octet-stream') ? body.mimeType : (MIME_BY_EXT[ext] || 'application/octet-stream');
     const file = { n: i + 1, name: body.name || `upload-${i + 1}`, mimeType, buffer };
-    if (mimeType.startsWith('image/')) {
-      // Rotate, convert (HEIC -> JPEG) and size-cap photos; Claude needs JPEG/PNG, and both models read them better upright.
-      const src = path.join(dir, `in-${i + 1}.${ext || 'img'}`);
-      const dst = path.join(dir, `out-${i + 1}.jpg`);
-      fs.writeFileSync(src, buffer);
-      try {
-        const did = execFileSync('python3', [path.join(here, 'tools', 'prep_images.py'), src, dst], { stdio: ['ignore', 'pipe', 'pipe'] });
-        file.jpeg = fs.readFileSync(dst);
-        log(`  photo ${file.n}: ${String(did).trim()}`);
-      } catch (err) {
-        log(`  could not convert ${file.name} (${String(err.stderr || err.message).trim().slice(0, 120)}); sending the original`);
-      }
-    } else if (mimeType !== 'application/pdf') {
-      throw new Error(`Unsupported upload type for ${file.name}: ${mimeType}. Upload photos or PDFs.`);
+    const isPdf = mimeType === 'application/pdf';
+    if (!isPdf && !mimeType.startsWith('image/')) throw new Error(`Unsupported upload type for ${file.name}: ${mimeType}. Upload photos or PDFs.`);
+    // Photos: rotate, level, convert (HEIC -> JPEG) and size-cap; Claude needs JPEG/PNG. PDFs: level the pages that are photos.
+    const src = path.join(dir, `in-${i + 1}.${isPdf ? 'pdf' : ext || 'img'}`);
+    const dst = path.join(dir, `out-${i + 1}.${isPdf ? 'pdf' : 'jpg'}`);
+    fs.writeFileSync(src, buffer);
+    try {
+      const did = execFileSync('python3', [path.join(here, 'tools', 'prep_images.py'), src, dst], { stdio: ['ignore', 'pipe', 'pipe'] });
+      if (!isPdf) file.jpeg = fs.readFileSync(dst);
+      else if (fs.existsSync(dst)) file.buffer = fs.readFileSync(dst);
+      log(`  upload ${file.n}: ${String(did).trim()}`);
+    } catch (err) {
+      log(`  could not prepare ${file.name} (${String(err.stderr || err.message).trim().slice(0, 120)}); sending the original`);
     }
     log(`  upload ${file.n}: ${file.name} (${mimeType}, ${(buffer.length / 1024).toFixed(0)} KB)`);
     files.push(file);
