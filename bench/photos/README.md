@@ -34,6 +34,6 @@ A page photographed 2 to 5 degrees from the side looks fine to a person, but bot
 | Tank, tilted 5° | new | 3 of 3 | right | $0.25 | 104 s |
 | Cooling, on a curled page | new | 3 of 3 | right | $0.27 | 112 s |
 
-Run 2 was stopped by hand. Its fifth build (live, tank) got stuck for 27 minutes, so its cost isn't known: at most about $1 for the one request it was probably waiting on. The 5-minute limit was added after that.
+Run 2 was stopped by hand. Its fifth build (live, tank) got stuck for 27 minutes, so its cost isn't known. The same page normally costs about 25 to 36 cents, but a request has no firm maximum: Gemini's thinking doesn't count toward the output limit, and the most expensive one so far cost $1.15. The 5-minute limit was added after that, and the test version of the builder now gives up on a request after 10 quiet minutes.
 
 **Not tested with real AI:** photos inside a PDF. They go through the same straightening step, and that step is covered by the free checks in `cloud/test`.

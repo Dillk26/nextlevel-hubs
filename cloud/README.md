@@ -1,12 +1,18 @@
 # Test builder
 
-This folder is the **test** version of the builder behind the Google Forms. It makes the same pages as the live version, with the same builder programs. Three things are different:
+This folder is the **test** version of the builder behind the Google Forms. It makes the same pages as the live version, with the same builder programs. These things are different:
 
 - Builds run on Google Cloud instead of GitHub. A build can take up to 55 minutes.
+- If Gemini sends nothing for 10 minutes, the builder asks once more. If that gets stuck too, the build stops and you get an email. (On GitHub, a stuck request holds up the page until the build's own time limit.)
 - Pages open at the builder's own address, or at a Vercel address, instead of github.io.
 - It works for more than one company. Each has its own name, logo, colors, approver, page limit and key.
 
-Homework pages also have two small fixes that the live version doesn't have yet. Words in italics show as italics, not with stars around them. When several questions share a passage, each one shows every graph and table the passage mentions, as long as the AI drew it for at least one of them.
+Homework pages also have fixes that the live version doesn't have yet:
+
+- **Photos are straightened before the AI sees them,** also inside a PDF. When a page is photographed at a slight angle, the AI misreads its graphs ([the test](../bench/photos/README.md)). It uses no AI, so it's free, and takes about 3 seconds per photo.
+- **The answer check reads graphs from the page itself,** and compares every redrawn graph and table with it. It used to go by the first AI's drawing, so it repeated that AI's mistakes.
+- **Words in italics show as italics,** not with stars around them.
+- **When several questions share a passage, each one shows every graph and table the passage mentions,** as long as the AI drew it for at least one of them.
 
 Nothing here touches the live forms, sheets, scripts or pages.
 

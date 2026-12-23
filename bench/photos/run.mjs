@@ -29,7 +29,7 @@ const request = JSON.parse(fs.readFileSync(path.join(here, 'run-request.json'), 
 const cases = JSON.parse(fs.readFileSync(path.join(shots, 'cases.json'), 'utf8'));
 const CHECKER = 'claude-haiku-5-5';
 const LIMIT = 5; // minutes; a normal builder run takes about 2
-const RESERVE = 1; // dollars; one Gemini request of the greatest length costs $0.99
+const RESERVE = 1; // dollars; more than Gemini can write in LIMIT minutes (at the fastest speed seen, 86 cents)
 fs.mkdirSync(out, { recursive: true });
 
 let spent = 0;

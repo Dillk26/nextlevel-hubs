@@ -20,6 +20,8 @@ const GEMINI_THINKING_LEVEL = 'HIGH';
 const PRICE_INPUT_PER_M = 3.00;   // $3.00 / 1M input tokens
 const PRICE_OUTPUT_PER_M = 15.00; // $15.00 / 1M output + thinking tokens
 const MAX_CONTINUATIONS = 2;
+// Gemini has thought for about 6 minutes before its first word. Ten quiet minutes mean the request is stuck.
+const QUIET_MINUTES = Number(process.env.GEMINI_QUIET_MINUTES || 10);
 
 async function main() {
   const startTime = Date.now();
@@ -168,7 +170,12 @@ async function generateCompleteHtmlWithGemini(apiKey, promptText, fileParts) {
       console.log(`  -> Output truncated (attempt ${attempt}/${MAX_CONTINUATIONS}). Requesting seamless continuation...`);
     }
 
-    const res = await streamGeminiNeon(apiKey, contents, thinkingLevel);
+    const ask = () => streamGeminiNeon(apiKey, contents, thinkingLevel);
+    const res = await ask().catch((err) => {
+      if (!err.lost) throw err;
+      console.log(`  -> Gemini didn't answer (${err.message}); asking once more`); // Google may charge for a lost request too
+      return ask().catch((again) => { throw again.lost ? new Error(`Gemini didn't answer, twice (${again.message}).`) : again; });
+    });
     totalInputTokens += res.inputTokens;
     totalOutputAndThinkTokens += res.outputAndThinkTokens;
     combinedText += res.text;
@@ -246,6 +253,7 @@ async function uploadToGeminiFilesApi(apiKey, buffer, mimeType, displayName) {
  */
 function streamGeminiNeon(apiKey, contents, thinkingLevel) {
   return new Promise((resolve, reject) => {
+    const lost = (err) => reject(Object.assign(err, { lost: true })); // no answer, or only part of one
     const endpoint = `/v1beta/models/${GEMINI_MODEL}:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey)}`;
     const bodyStr = JSON.stringify({
       contents,
@@ -340,12 +348,15 @@ function streamGeminiNeon(apiKey, contents, thinkingLevel) {
           });
         });
 
-        res.on('error', (err) => reject(err));
+        res.on('error', lost);
       }
     );
 
-    req.setTimeout(0);
-    req.on('error', (err) => reject(err));
+    req.setTimeout(QUIET_MINUTES * 60000, () => {
+      lost(new Error(`nothing came back for ${QUIET_MINUTES} minutes`));
+      req.destroy();
+    });
+    req.on('error', lost);
     req.write(bodyStr);
     req.end();
   });

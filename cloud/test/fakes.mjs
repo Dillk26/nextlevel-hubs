@@ -8,7 +8,8 @@
 //              drawn for only one of them
 //   Claude     works the sums out, so it disagrees with the wrong answer keys; compared with the uploaded page, it finds
 //              the graph drawn wrong. It refuses a request that hands it the writer's drawings along with the page
-// A request can ask for a problem with a word in its notes or page name: BREAK, SLOW, nosave.
+// A request can ask for a problem with a word in its notes or page name: BREAK, SLOW, nosave, and for Gemini STUCK (it
+// doesn't answer the first time) and SILENT (it never answers; both with a quiet limit of half a second).
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -47,11 +48,11 @@ function storage(url, options) {
 
 function startJob(options) {
   const { name, value } = JSON.parse(options.body).overrides.containerOverrides[0].env[0];
-  const slow = fs.readFileSync(file(`jobs/${value}.json`), 'utf8').includes('SLOW');
+  const request = fs.readFileSync(file(`jobs/${value}.json`), 'utf8');
   const app = fs.mkdtempSync(path.join(os.tmpdir(), 'app-'));
   for (const dir of ['cloud', 'scripts', 'sat-act']) fs.cpSync(dir, path.join(app, dir), { recursive: true, filter: (f) => path.basename(f) !== 'node_modules' });
   fs.symlinkSync(path.resolve('sat-act/node_modules'), path.join(app, 'sat-act/node_modules'));
-  const env = { [name]: value, FAKE_BUCKET, NODE_OPTIONS, PATH, BUCKET: 'pages', FRONT_URL: `http://127.0.0.1:${process.env.PORT}`, GEMINI_API_KEY: 'fake', ANTHROPIC_API_KEY: 'fake', ...(slow ? { BUILD_LIMIT_MINUTES: '0.05' } : {}) };
+  const env = { [name]: value, FAKE_BUCKET, NODE_OPTIONS, PATH, BUCKET: 'pages', FRONT_URL: `http://127.0.0.1:${process.env.PORT}`, GEMINI_API_KEY: 'fake', ANTHROPIC_API_KEY: 'fake', ...(request.includes('SLOW') && { BUILD_LIMIT_MINUTES: '0.05' }), ...(/STUCK|SILENT/.test(request) && { GEMINI_QUIET_MINUTES: '0.01' }) };
   spawn(process.execPath, [path.join(app, 'cloud/run-job.mjs')], { env, stdio: 'inherit' });
   return json({ name: 'operations/1' });
 }
@@ -114,16 +115,21 @@ function gemini(body) {
   return JSON.stringify({ inventory: questions.map((q) => q.id), questions });
 }
 
+let stuck = false;
 const realRequest = https.request;
 https.request = (options, onResponse) => {
   if (options.hostname !== 'generativelanguage.googleapis.com') return realRequest(options, onResponse);
   const chunks = [];
+  let quiet;
   return Object.assign(new EventEmitter(), {
-    setTimeout() {},
+    setTimeout(ms, act) { quiet = setTimeout(act, ms); },
+    destroy() {},
     write: (chunk) => chunks.push(Buffer.from(chunk)),
     end() {
       const body = Buffer.concat(chunks).toString('utf8');
       if (body.includes('SLOW')) return void setInterval(() => {}, 1000); // never answers
+      if (body.includes('SILENT') || (body.includes('STUCK') && !stuck)) return void (stuck = true);
+      clearTimeout(quiet);
       const res = Object.assign(new PassThrough(), { statusCode: 200 });
       onResponse(res);
       res.end(`data: ${JSON.stringify({ candidates: [{ content: { parts: [{ text: gemini(JSON.parse(body)) }] }, finishReason: 'STOP' }], usageMetadata: { promptTokenCount: 1000, totalTokenCount: 5000 } })}\n\n`);

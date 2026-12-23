@@ -213,6 +213,8 @@ try {
   await direct(next.key, 'build-study-hub', 'slow-hub', { extraNotes: 'SLOW' });
   await direct(next.key, 'build-study-hub', 'nosave-hub', {});
   await direct(next.key, 'build-sat-act-hw', 'broken-homework', { assignmentId: 'hw_1', submitToken: 's', modes: ['generate'], sections: [{ name: 'SAT Math', domains: [] }], count: 5, aiNotes: 'BREAK' });
+  await direct(next.key, 'build-study-hub', 'stuck-hub', { extraNotes: 'STUCK' });
+  for (const [token, aiNotes] of [['stuck-homework', 'STUCK'], ['silent-homework', 'SILENT']]) await direct(next.key, 'build-sat-act-hw', token, { assignmentId: token, submitToken: 's', modes: ['generate'], sections: [{ name: 'SAT Math', domains: [] }], count: 5, aiNotes });
 
   // ---- SAT/ACT pages and emails
   const row = (script, n) => Object.fromEntries(script.sheet.rows[0].map((h, i) => [h, script.sheet.rows[n][i] ?? '']));
@@ -262,7 +264,7 @@ try {
   }
 
   // ---- What the job reported
-  await until(() => reports.length >= (guides.length ? 5 : 6));
+  await until(() => reports.length >= (guides.length ? 8 : 9));
   await wait(2000); // long enough for a second report to show up, if there were one
   const reportOf = (token) => reports.filter((r) => r.token === token);
   const only = (token) => (reportOf(token).length === 1 ? reportOf(token)[0] : {});
@@ -270,11 +272,13 @@ try {
   check('study hub: the page opens', /<h1>Cells/.test((await open(`${door}/next-level/drafts/good-hub/`)).text));
   check('unfinished study hub: reported once as failed', /truncated/.test(only('broken-hub').error), reportOf('broken-hub'));
   check('failed homework: reported once as failed', only('broken-homework').ok === false && /invalid JSON/.test(only('broken-homework').error), reportOf('broken-homework'));
+  check('Gemini gets stuck once: asked once more, and both kinds of page are built', only('stuck-hub').ok === true && only('stuck-homework').ok === true, [reportOf('stuck-hub'), reportOf('stuck-homework')]);
+  check('Gemini never answers: asked twice, then reported once as failed', only('silent-homework').ok === false && /Gemini didn't answer, twice/.test(only('silent-homework').error) && log.split('asking once more').length === 4, reportOf('silent-homework'));
   check('build that never ends: stopped and reported once', /took longer than/.test(only('slow-hub').error), reportOf('slow-hub'));
   check('page that can’t be saved: reported once as failed', /Could not save companies\/next-level\/drafts\/nosave-hub/.test(only('nosave-hub').error), reportOf('nosave-hub'));
   check('failed pages are not shown', (await open(`${door}/next-level/drafts/broken-hub/`)).status === 404);
-  check('finished requests are deleted, the 4 failed ones kept', waiting() === 4, waiting());
-  check('failed pages don’t count', pagesOf('next-level') === (guides.length ? 3 : 2) && pagesOf('bright-path') === 2, [pagesOf('next-level'), pagesOf('bright-path')]);
+  check('finished requests are deleted, the 5 failed ones kept', waiting() === 5, waiting());
+  check('failed pages don’t count', pagesOf('next-level') === (guides.length ? 5 : 4) && pagesOf('bright-path') === 2, [pagesOf('next-level'), pagesOf('bright-path')]);
 
   // ---- The list of companies
   const list = await company([]);

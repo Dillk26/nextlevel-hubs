@@ -1,5 +1,6 @@
 // Model calls for the SAT/ACT builder.
-// Gemini: REST + SSE streaming over node:https (no time limit; same approach as scripts/build_hub.js).
+// Gemini: REST + SSE streaming over node:https (Node's own fetch gives up while Gemini is still thinking; same approach
+// as scripts/build_hub.js).
 // Claude: official Anthropic SDK, streaming.
 import https from 'node:https';
 import Anthropic from '@anthropic-ai/sdk';
@@ -23,6 +24,9 @@ export function costOf(model, inputTokens, outputTokens) {
 }
 
 const MAX_OUTPUT = 64000;
+
+// Gemini has thought for about 6 minutes before its first word. Ten quiet minutes mean the request is stuck.
+const QUIET_MINUTES = Number(process.env.GEMINI_QUIET_MINUTES || 10);
 
 // ---------------------------------------------------------------- Gemini
 
@@ -50,6 +54,7 @@ function geminiStreamOnce(model, body) {
   return new Promise((resolve, reject) => {
     const bodyStr = JSON.stringify(body);
     const t0 = Date.now();
+    const lost = (err) => reject(Object.assign(err, { lost: true })); // no answer, or only part of one
     const req = https.request(
       {
         hostname: 'generativelanguage.googleapis.com',
@@ -98,21 +103,30 @@ function geminiStreamOnce(model, body) {
           const out = usage.totalTokenCount ? Math.max(0, usage.totalTokenCount - prompt) : (usage.candidatesTokenCount || 0) + (usage.thoughtsTokenCount || 0);
           resolve({ text: chunks.join(''), stop: finish || 'STOP', inputTokens: prompt, outputTokens: out, seconds: (Date.now() - t0) / 1000 });
         });
-        res.on('error', reject);
+        res.on('error', lost);
       },
     );
-    req.setTimeout(0);
-    req.on('error', reject);
+    req.setTimeout(QUIET_MINUTES * 60000, () => {
+      lost(new Error(`nothing came back for ${QUIET_MINUTES} minutes`));
+      req.destroy();
+    });
+    req.on('error', lost);
     req.write(bodyStr);
     req.end();
   });
 }
 
 async function geminiStream(model, body, log) {
+  let asked = 1;
   for (let attempt = 1; ; attempt++) {
     try {
       return await geminiStreamOnce(model, body);
     } catch (err) {
+      if (err.lost) { // Google may charge for a lost request too, so it's sent only once more
+        if (asked++ === 2) throw new Error(`Gemini didn't answer, twice (${err.message}).`);
+        log(`  Gemini didn't answer (${err.message}); asking once more`);
+        continue;
+      }
       if (![429, 500, 502, 503, 504].includes(err.status) || attempt >= 5) throw err;
       const wait = Math.min(90, 10 * 2 ** (attempt - 1));
       log(`  Gemini HTTP ${err.status}; retrying in ${wait}s`);
