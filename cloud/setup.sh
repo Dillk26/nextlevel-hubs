@@ -34,6 +34,14 @@ save_secret() {
   printf %s "$2" | gcloud secrets versions add "$1" --data-file=- >/dev/null 2>&1 || stop "Could not save $1 in Secret Manager."
 }
 
+# Homework photos reach Gemini as uploaded files, and Google refuses those from some new keys. Asking to start an upload
+# is free and shows it right away. Prints Google's answer; 200 is good.
+try_upload() {
+  curl -s -o /dev/null -w '%{http_code}' -H @- -H 'Content-Type: application/json' -H 'X-Goog-Upload-Protocol: resumable' \
+    -H 'X-Goog-Upload-Command: start' -H 'X-Goog-Upload-Header-Content-Length: 1' -H 'X-Goog-Upload-Header-Content-Type: text/plain' \
+    -d '{"file": {"display_name": "setup"}}' https://generativelanguage.googleapis.com/upload/v1beta/files <<<"x-goog-api-key: $1" || true
+}
+
 # Asks for a key without showing it, tries it with a free call, and saves it. A key saved earlier can stay.
 ask_key() {
   local name=$1 label=$2 header=$3 address=$4 key code
@@ -48,8 +56,13 @@ ask_key() {
       continue
     fi
     code=$(curl -s -o /dev/null -w '%{http_code}' -H 'anthropic-version: 2023-06-01' -H @- "$address" <<<"$header: $key" || true)
+    if [ "$code" != 200 ]; then
+      echo "That key didn't work (code $code). Check that you copied all of it and try again."
+      continue
+    fi
+    if [ "$label" = Gemini ]; then code=$(try_upload "$key"); fi
     if [ "$code" = 200 ]; then break; fi
-    echo "That key didn't work (code $code). Check that you copied all of it and try again."
+    echo "The key works, but Google doesn't let it send files (code $code), and homework photos need that. If the key is new, wait 5 minutes and paste it again. If that doesn't help, tell Claude."
   done
   save_secret "$name" "$key"
 }

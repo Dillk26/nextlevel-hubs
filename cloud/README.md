@@ -12,8 +12,10 @@ A form's script sends each request to the front door (`server.mjs`) with the com
 
 ## 1. Set up Google Cloud
 
-1. Sign in at [console.cloud.google.com](https://console.cloud.google.com), create a project and link a billing account to it. Google asks for a card.
-2. Have a Gemini key and a Claude key ready. Make new ones just for testing, so you can switch them off without affecting the live forms.
+1. Sign in at [console.cloud.google.com](https://console.cloud.google.com), create a project just for testing, such as `study-hubs-test`, and link a billing account to it. Google asks for a card.
+2. Make two keys just for testing, both called `tester`, so you can switch them off without affecting the live forms.
+   - Gemini: the key has to belong to the new project, because Google's limits are shared by a whole project. In [AI Studio](https://aistudio.google.com), open **Dashboard > Projects**, choose **Import projects** and pick the new project. Then create the key in it on the **API Keys** page, and set a monthly spend cap for it on the **Spend** page.
+   - Claude: create it on the [API keys page](https://platform.claude.com/settings/keys) of your Claude account.
 3. Pick your project at the top of the page, open Cloud Shell (the `>_` button at the top right) and paste this line. If Google asks you to authorize Cloud Shell, allow it.
 
    ```bash
