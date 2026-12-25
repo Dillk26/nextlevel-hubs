@@ -12,7 +12,6 @@ const MIME_BY_EXT = { pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jp
 // Photos and PDFs, and text files if the builder takes them. Anything else stops the build, before it has cost anything:
 // a page made without one of the files would look finished.
 export async function fetchUploads(job, { text = false, log = console.log } = {}) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'uploads-'));
   const files = [];
   for (let i = 0; i < job.fileIds.length; i++) {
     const fileId = job.fileIds[i];
@@ -24,19 +23,21 @@ export async function fetchUploads(job, { text = false, log = console.log } = {}
     const ext = String(body.name || '').split('.').pop().toLowerCase();
     const mimeType = (body.mimeType && body.mimeType !== 'application/octet-stream') ? body.mimeType : (MIME_BY_EXT[ext] || 'application/octet-stream');
     const file = { n: i + 1, name: body.name || `upload-${i + 1}`, mimeType, buffer };
-    const isPdf = mimeType === 'application/pdf';
-    if (isPdf || mimeType.startsWith('image/')) prepare(file, isPdf ? 'pdf' : ext || 'img', dir, log);
-    else if (!text || mimeType !== 'text/plain') throw new Error(`The AI can't read "${file.name}". Save it as a PDF or a photo, then send the form again.`);
+    const readable = mimeType === 'application/pdf' || mimeType.startsWith('image/') || (text && mimeType === 'text/plain');
+    if (!readable) throw new Error(`The AI can't read "${file.name}". Save it as a PDF or a photo, then send the form again.`);
     log(`  upload ${file.n}: ${file.name} (${mimeType}, ${(buffer.length / 1024).toFixed(0)} KB)`);
     files.push(file);
   }
+  // Not before the last download: this takes seconds, and the first download after such a pause can fail.
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'uploads-'));
+  for (const file of files) if (file.mimeType !== 'text/plain') prepare(file, dir, log);
   return files;
 }
 
 // Photos: rotate, level, convert (HEIC -> JPEG) and size-cap; Claude needs JPEG/PNG. PDFs: level the pages that are photos.
-function prepare(file, ext, dir, log) {
-  const isPdf = ext === 'pdf';
-  const src = path.join(dir, `in-${file.n}.${ext}`);
+function prepare(file, dir, log) {
+  const isPdf = file.mimeType === 'application/pdf';
+  const src = path.join(dir, `in-${file.n}`);
   const dst = path.join(dir, `out-${file.n}.${isPdf ? 'pdf' : 'jpg'}`);
   fs.writeFileSync(src, file.buffer);
   try {

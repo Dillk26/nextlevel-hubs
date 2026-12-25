@@ -1,0 +1,53 @@
+name: Study guide thinking level test (bench)
+
+# Runs only when bench/study-guide/run-request.json changes on this side branch. It uses real AI calls, up to the budget in that
+# file. It never runs on main and never touches the live study hubs or GitHub Pages.
+on:
+  push:
+    branches: [claude/friendly-lamport-qg7vpg]
+    paths: [bench/study-guide/run-request.json]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bench-study-guide
+  cancel-in-progress: false
+
+jobs:
+  thinking-level-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install
+        run: |
+          npm ci --prefix sat-act --no-audit --no-fund
+          python3 -m pip install --quiet --disable-pip-version-check pillow pillow-heif numpy opencv-python-headless pypdfium2
+
+      - name: Run the test (up to the budget in run-request.json)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node bench/study-guide/run.mjs bench/study-guide/results/run-${{ github.run_number }}
+
+      - name: Save the results to this branch
+        if: always()
+        run: |
+          git config user.name "Next Level Bench Bot"
+          git config user.email "bot@nextleveleducate.com"
+          git add bench/study-guide/results/ || true
+          if git diff --cached --quiet; then echo "No results to save"; exit 0; fi
+          git commit -m "Bench results: study guide thinking level test (run ${{ github.run_number }})"
+          for i in 1 2 3; do
+            git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep 5
+          done
+          exit 1

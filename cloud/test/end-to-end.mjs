@@ -16,6 +16,7 @@ import http from 'node:http';
 import { spawn } from 'node:child_process';
 import { isDeepStrictEqual as same } from 'node:util';
 import { loadBrand } from '../../sat-act/build-page.mjs';
+import { fetchUploads } from '../../sat-act/lib/uploads.mjs';
 import { LANES } from '../lanes.mjs';
 import { loadScript } from './google-script.mjs';
 
@@ -342,6 +343,13 @@ try {
 
   const { rewrites } = JSON.parse(fs.readFileSync(path.join(ROOT, 'cloud/site/vercel.json'), 'utf8'));
   check('its Vercel site passes on every kind of page', [...LANES.values()].every(({ folder }) => rewrites.some((r) => r.source === `/${folder}/(.*)` && r.destination === `PAGES_ADDRESS/${folder}/$1`)), rewrites);
+
+  // ---- Getting a photo ready takes seconds, and the first download after such a pause can fail
+  const steps = [];
+  const sheet = await serve((req, res) => res.end(JSON.stringify({ ok: true, name: 'photo.heic', mimeType: 'image/heic', base64: HEIC.toString('base64') })));
+  await fetchUploads({ webAppUrl: sheet.address, fileIds: ['1', '2'] }, { log: (line) => steps.push(line) });
+  sheet.close();
+  check('every upload is fetched before the first photo is prepared', steps.length === 4 && steps.slice(0, 2).every((line) => line.endsWith(' KB)')), steps);
 
   // ---- Nothing private on the web
   const isPage = (file) => file.endsWith('/index.html');
