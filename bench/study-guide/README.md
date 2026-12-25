@@ -4,17 +4,19 @@ The study guide builder uses Claude Opus 5.6 at the thinking level `medium`. The
 
 **The request is made up.** `packet.mjs` holds a chemistry final for a student called Sam: 8 units, 64 questions, a lab graph with 5 more, two graded quizzes with 10 more, three pages of class notes, and 60 vocabulary words. `make.mjs` turned it into 20 pages (`packet/`): a printed PDF of 12 pages, and 8 pictures that look like tilted phone photos. Every question has one right answer. The answers stay in `packet.mjs`; the AI never sees them. `node packet.mjs` prints them.
 
-**The spending limit holds.** Every Claude request goes through `meter.mjs`. It works out what the longest possible answer would cost and lowers that length, or refuses the request, before the limit could be passed. An answer that gets lost on the way counts at its highest possible price.
+**The spending limit holds.** Every Claude request goes through `meter.mjs`, which works out what the longest possible answer would cost. A request that doesn't fit into what's left waits until the others are done. If it still doesn't fit, its answer gets a shorter limit, or the request is refused. An answer that gets lost on the way counts at its highest possible price.
 
 ## Starting a run
 
 A run costs real money. It starts when `run-request.json` is pushed to the test branch:
 
 ```json
-{ "levels": ["medium"], "budgetUsd": 5 }
+{ "levels": ["medium"], "budgetUsd": 10 }
 ```
 
-One guide is made for each thinking level in the list. The results land in `results/run-<number>/`: each guide, its log, and cost, time and thinking tokens. `first.html` is the guide before Claude saw pictures of it and improved it (`scripts/guide/guide.mjs`).
+One guide is made for each thinking level in the list, and each gets an equal share of the budget. The results land in `results/run-<number>/`: each guide, its log, and cost, time and thinking tokens.
+
+If a guide stops halfway, its finished steps are kept in `results/steps/`. The next run goes on from there instead of paying for them again, as long as nothing in `scripts/guide/` was changed.
 
 ## How a guide is judged
 
@@ -24,11 +26,23 @@ Decided before the run:
 2. Right answers: to the 79 questions in the packet, and to the questions the AI made up itself.
 3. What's covered: all 8 units, all 60 words, the lab graph, the 5 quiz mistakes, the class notes and the tutor's notes.
 4. Whether everything works in a browser, on a phone too.
-5. Price and time, and whether the second look (`first.html` compared with `guide.html`) is worth what it costs.
+5. Price and time.
 
 One guide is a small sample. A clear difference means something; a small one can be chance.
 
 ## Results
+
+### Run 2: 20 pages don't fit into one answer
+
+This run used the 20 pages and the new design instructions, at medium. It didn't produce a page. Claude's first answer reached the most it can write at once, 128,000 tokens (54,182 of them were thinking), after 17 minutes, and the page wasn't finished. When the builder asked for the rest, the Claude account ran out of credit. The first answer cost $2.85, the second at most about $0.90.
+
+Since then, a guide is made in steps ([`scripts/guide/guide.mjs`](../../scripts/guide/guide.mjs)):
+
+1. **The plan.** Claude reads the uploads and writes down the units, the lessons, the file's questions with their answers, and the words. This is the only step that sees the uploads.
+2. **At the same time: the screens, the drawings and new questions.** Several requests share the drawings, a few units each. The checking of answers, the progress and the controls of the drawings are ready-made (`page.js`), so Claude doesn't write them again for each guide.
+3. **A second look.** The builder opens everything in a browser, on a laptop and a phone. Claude gets the pictures and a list of what doesn't work or is hard to read, and corrects it.
+
+So the length of one answer is no longer the limit, and a build that stops doesn't have to start over. A finished run with real AI is still to come. With stand-in answers instead of AI, the 20 pages take 16 requests. Going by what Claude wrote in runs 1 and 2, a guide for 20 pages should cost about $7 to $8, perhaps up to $9.50, and take 15 to 20 minutes.
 
 ### Run 1: high or medium thinking? Medium stays
 

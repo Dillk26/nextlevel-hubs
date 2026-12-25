@@ -1,0 +1,37 @@
+name: Builder image test
+
+# Packs the test builder as cloud/setup.sh does, and makes pages with it for made-up requests. Google Cloud, Gemini and
+# Claude are stand-ins, so there are no keys, no AI calls and no costs. It runs on this side branch only, when something
+# changes that goes into the image itself.
+on:
+  push:
+    branches: [claude/friendly-lamport-qg7vpg]
+    paths: [cloud/Dockerfile, sat-act/package-lock.json, .github/workflows/test-builder-image.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Pack the builder
+        run: |
+          docker build --quiet -f cloud/Dockerfile -t study-hub-builder .
+          docker image ls study-hub-builder
+
+      - name: Make pages with it
+        run: |
+          npm ci --prefix sat-act --no-audit --no-fund
+          python3 -m pip install --quiet --disable-pip-version-check pillow pillow-heif numpy opencv-python-headless pypdfium2
+          node cloud/test/end-to-end.mjs --image study-hub-builder

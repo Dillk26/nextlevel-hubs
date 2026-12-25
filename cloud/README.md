@@ -19,8 +19,9 @@ To change the AI or the thinking level of the two study forms, edit [`lanes.mjs`
 The pages also have fixes that the live version doesn't have yet:
 
 - **Photos are straightened before the AI sees them,** also inside a PDF. When a page is photographed at a slight angle, the AI misreads its graphs ([the test](../bench/photos/README.md)). It uses no AI, so it's free, and takes about 3 seconds per photo.
-- **Study guides can be about twice as long.** Gemini's limit is what cut off a long final. If a page is still longer than one of Claude's answers, the builder has it finish the page.
-- **Study pages that are cut off or have broken code don't reach you.** The builder checks that the page is complete and that a browser can read all of its code. If a bracket is missing, for example, Claude corrects it first. If that fails, you get an email with the reason instead of the page. It doesn't click through the page or judge what it says, so still look at each one before you approve it.
+- **Study guides are made in steps, so 20 pages of uploads fit.** Claude first plans the guide, then makes the screens, the drawings and new questions at the same time. In the live version, Gemini writes the whole page in one answer, and its limit is what cut off a long final.
+- **Claude looks at the study guide before you do.** The builder opens every screen and drawing in a browser, on a laptop and a phone. Claude gets the pictures and a list of what doesn't work or is hard to read, and corrects it.
+- **Study pages that are cut off or have broken code don't reach you.** This goes for subject tutoring, too. If something can't be corrected, you get an email with the reason instead of the page. Nobody but you checks what the page says, so still look at each one before you approve it.
 - **A file the AI can't read stops the request before it costs anything,** and the email says which file. Word files, for example, have to be saved as a PDF. The live version leaves them out without telling you.
 - **SAT/ACT: the answer check reads graphs from the page itself,** and compares every redrawn graph and table with it. It used to go by the first AI's drawing, so it repeated that AI's mistakes.
 - **SAT/ACT: words in italics show as italics,** not with stars around them.
@@ -149,9 +150,10 @@ The low tier form can keep its current script. If you replace it one day, save a
 
 ## If something goes wrong
 
-- When a build fails, the script emails you the reason. Send the form again to retry.
+- When a build fails, the script emails you the reason. Send the form again to retry. A study guide goes on from the steps that were finished, instead of paying for them again, if you send the same form with the same files within 7 days.
+- "The Claude account has no credit left": add credit in the [Claude Console](https://platform.claude.com/settings/billing). You can also switch on auto-reload there.
 - Each build's log is in Google Cloud under [Cloud Run > Jobs](https://console.cloud.google.com/run/jobs) > `study-hub-build`.
-- The request of a failed build is kept in private storage for 7 days, then deleted.
+- The request of a failed build, and the finished steps of a study guide, are kept in private storage for 7 days, then deleted.
 
 ## Testing changes to this folder
 
