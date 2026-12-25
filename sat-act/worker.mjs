@@ -19,11 +19,10 @@
 // fixed template -> one page per assignment.
 import fs from 'node:fs';
 import path from 'node:path';
-import os from 'node:os';
-import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { buildPage, loadBrand, checkQuestions, positionLetter } from './build-page.mjs';
 import { callGemini, callClaude, geminiUploadFile, costOf, providerOf } from './lib/models.mjs';
+import { claudeFileBlocks, fetchUploads } from './lib/uploads.mjs';
 import * as P from './lib/prompts.mjs';
 import { sectionInfo } from './lib/taxonomy.mjs';
 import { drawingsOf, shareFigures } from './lib/figures.mjs';
@@ -130,41 +129,6 @@ function walkthroughFocus(walk, name) {
 
 // ---------------------------------------------------------------- uploads (walkthrough)
 
-const MIME_BY_EXT = { pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', gif: 'image/gif', heic: 'image/heic', heif: 'image/heif' };
-
-async function fetchUploads(job) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'satact-'));
-  const files = [];
-  for (let i = 0; i < job.fileIds.length; i++) {
-    const fileId = job.fileIds[i];
-    const url = `${job.webAppUrl}?action=getFile&sheet=${encodeURIComponent(job.sheetName)}&row=${encodeURIComponent(job.row)}&token=${encodeURIComponent(job.token)}&fileId=${encodeURIComponent(fileId)}`;
-    const res = await fetch(url, { redirect: 'follow' });
-    const body = await res.json().catch(() => ({}));
-    if (!body.ok) throw new Error(`Could not fetch uploaded file ${i + 1}: ${body.error || `HTTP ${res.status}`}`);
-    const buffer = Buffer.from(body.base64, 'base64');
-    const ext = String(body.name || '').split('.').pop().toLowerCase();
-    const mimeType = (body.mimeType && body.mimeType !== 'application/octet-stream') ? body.mimeType : (MIME_BY_EXT[ext] || 'application/octet-stream');
-    const file = { n: i + 1, name: body.name || `upload-${i + 1}`, mimeType, buffer };
-    const isPdf = mimeType === 'application/pdf';
-    if (!isPdf && !mimeType.startsWith('image/')) throw new Error(`Unsupported upload type for ${file.name}: ${mimeType}. Upload photos or PDFs.`);
-    // Photos: rotate, level, convert (HEIC -> JPEG) and size-cap; Claude needs JPEG/PNG. PDFs: level the pages that are photos.
-    const src = path.join(dir, `in-${i + 1}.${isPdf ? 'pdf' : ext || 'img'}`);
-    const dst = path.join(dir, `out-${i + 1}.${isPdf ? 'pdf' : 'jpg'}`);
-    fs.writeFileSync(src, buffer);
-    try {
-      const did = execFileSync('python3', [path.join(here, 'tools', 'prep_images.py'), src, dst], { stdio: ['ignore', 'pipe', 'pipe'] });
-      if (!isPdf) file.jpeg = fs.readFileSync(dst);
-      else if (fs.existsSync(dst)) file.buffer = fs.readFileSync(dst);
-      log(`  upload ${file.n}: ${String(did).trim()}`);
-    } catch (err) {
-      log(`  could not prepare ${file.name} (${String(err.stderr || err.message).trim().slice(0, 120)}); sending the original`);
-    }
-    log(`  upload ${file.n}: ${file.name} (${mimeType}, ${(buffer.length / 1024).toFixed(0)} KB)`);
-    files.push(file);
-  }
-  return files;
-}
-
 async function geminiFileParts(files) {
   const total = files.reduce((s, f) => s + (f.jpeg || f.buffer).length, 0);
   const parts = [];
@@ -176,16 +140,6 @@ async function geminiFileParts(files) {
     else parts.push({ fileData: { mimeType, fileUri: await geminiUploadFile(data, mimeType, f.name) } });
   }
   return parts;
-}
-
-function claudeFileBlocks(files) {
-  const blocks = [];
-  for (const f of files) {
-    if (f.mimeType === 'application/pdf') blocks.push({ type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: f.buffer.toString('base64') } });
-    else if (f.jpeg) blocks.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: f.jpeg.toString('base64') } });
-    else if (['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(f.mimeType) && f.buffer.length < 5e6) blocks.push({ type: 'image', source: { type: 'base64', media_type: f.mimeType, data: f.buffer.toString('base64') } });
-  }
-  return blocks;
 }
 
 // ---------------------------------------------------------------- writer
@@ -443,7 +397,7 @@ async function build() {
 
     // 1. Walkthrough: every question on the uploaded pages, tagged with the request section it belongs to.
     if (job.modes.includes('walkthrough')) {
-      if (!opt('fake')) files = await fetchUploads(job);
+      if (!opt('fake')) files = await fetchUploads(job, { log });
       const w = await writeQuestions('walkthrough', job, files, usage);
       inventory = w.inventory;
       missing.push(...w.missing);

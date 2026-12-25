@@ -2,7 +2,7 @@
 //
 //   companies/<id>/settings.json                   name, logo, colors, address, who approves pages, pages per month
 //   companies/<id>/usage/<year-month>/<build>.json one small file per page made that month: the page count
-//   companies/<id>/hw/ and companies/<id>/drafts/  the finished pages
+//   companies/<id>/hw/, drafts/ and subjects/      the finished pages
 //   keys/<SHA-256 of a builder key>                the company the key belongs to, so no usable key is stored here
 import crypto from 'node:crypto';
 import { countObjects, readObject } from './google.mjs';

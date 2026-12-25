@@ -3,13 +3,18 @@
 //   storage    files in FAKE_BUCKET; the first save of every page fails once, to prove that saving is tried again
 //   job start  runs cloud/run-job.mjs in its own copy of the app (each real job gets its own container), with only
 //              the settings cloud/setup.sh gives the real job
-//   Gemini     writes simple sums (the second one of each set has a wrong answer key) or a small study hub page with
-//              the footer it was asked for; the uploaded sums share a passage with a graph and a table, and each is
-//              drawn for only one of them
+//   Gemini     writes simple sums (the second one of each set has a wrong answer key) or a small study page with the
+//              footer it was asked for; the uploaded sums share a passage with a graph and a table, and each is drawn for
+//              only one of them
 //   Claude     works the sums out, so it disagrees with the wrong answer keys; compared with the uploaded page, it finds
-//              the graph drawn wrong. It refuses a request that hands it the writer's drawings along with the page
-// A request can ask for a problem with a word in its notes or page name: BREAK, SLOW, nosave, and for Gemini STUCK (it
-// doesn't answer the first time) and SILENT (it never answers; both with a quiet limit of half a second).
+//              the graph drawn wrong. It refuses a request that hands it the writer's drawings along with the page.
+//              It also writes study pages and corrects their code, and answers with an error if a request breaks one of
+//              its rules
+// A request can ask for a problem with a word in its notes or page name: BREAK (no page comes back), TYPO (its code has a
+// mistake), HOPELESS (a mistake that can't be corrected), SLOW, nosave; for Gemini STUCK (it doesn't answer the first
+// time) and SILENT (it never answers; both with a quiet limit of half a second); for Claude LOST (the first answer stops
+// halfway), REFUSE (the safety filter stops it) and LONG (another model takes over halfway, and then the page is longer
+// than one answer).
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -57,8 +62,29 @@ function startJob(options) {
   return json({ name: 'operations/1' });
 }
 
-function claude(options) {
-  const { content } = JSON.parse(options.body).messages[0];
+// Claude's answer comes in pieces. cut: the connection is lost before the end.
+function answer({ model, blocks, stop = 'end_turn', usage, cut }) {
+  const events = [{ type: 'message_start', message: { id: 'msg_1', type: 'message', role: 'assistant', model, content: [], stop_reason: null, stop_sequence: null, usage } }];
+  for (const [index, { text, signature, ...block }] of blocks.entries()) {
+    events.push({ type: 'content_block_start', index, content_block: { ...block, ...(text && { text: '' }), ...(signature && { signature: '' }) } });
+    if (text) events.push({ type: 'content_block_delta', index, delta: { type: 'text_delta', text } });
+    if (signature) events.push({ type: 'content_block_delta', index, delta: { type: 'signature_delta', signature } });
+    events.push({ type: 'content_block_stop', index });
+  }
+  events.push({ type: 'message_delta', delta: { stop_reason: stop, stop_sequence: null }, usage }, { type: 'message_stop' });
+  const sent = events.slice(0, cut ? -2 : undefined).map((e) => `event: ${e.type}\ndata: ${JSON.stringify(e)}\n\n`);
+  const body = new ReadableStream({
+    pull(stream) {
+      if (sent.length) stream.enqueue(new TextEncoder().encode(sent.shift()));
+      else if (cut) stream.error(new TypeError('terminated'));
+      else stream.close();
+    },
+  });
+  return new Response(body, { headers: { 'Content-Type': 'text/event-stream' } });
+}
+
+// The answer checker
+function claudeChecks({ messages: [{ content }] }) {
   const text = content.map((c) => c.text || '').join('\n');
   const pages = content.some((c) => c.type === 'image');
   let reply;
@@ -73,16 +99,49 @@ function claude(options) {
       return { id: q.id, answer: 'ABCD'[q.choices.indexOf(String(a + b))], confidence: 'high', problem: '' };
     }) };
   }
-  const usage = { input_tokens: 500, output_tokens: 100 };
-  const events = [
-    { type: 'message_start', message: { id: 'msg_1', type: 'message', role: 'assistant', model: 'claude-haiku-5-5', content: [], stop_reason: null, stop_sequence: null, usage } },
-    { type: 'content_block_start', index: 0, content_block: { type: 'text', text: '' } },
-    { type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text: JSON.stringify(reply) } },
-    { type: 'content_block_stop', index: 0 },
-    { type: 'message_delta', delta: { stop_reason: 'end_turn', stop_sequence: null }, usage },
-    { type: 'message_stop' },
-  ];
-  return new Response(events.map((e) => `event: ${e.type}\ndata: ${JSON.stringify(e)}\n\n`).join(''), { headers: { 'Content-Type': 'text/event-stream' } });
+  return answer({ model: 'claude-haiku-5-5', blocks: [{ type: 'text', text: JSON.stringify(reply) }], usage: { input_tokens: 500, output_tokens: 100 } });
+}
+
+// The study page writer, and the correction of a page's code
+let lost = false;
+function claudeWrites(body, headers) {
+  const { model, stream, max_tokens: room, messages, output_config: { effort, format }, fallbacks, ...rest } = body;
+  const standIn = 'claude-opus-4-8';
+  const usage = { input_tokens: 10000, output_tokens: 20000 }; // $0.44, or $0.55 for the stand-in
+  const words = typeof messages[0].content === 'string' ? messages[0].content : messages[0].content.map((c) => c.text || '').join('\n');
+  const photos = messages.flatMap((m) => m.content).filter((c) => c.type === 'image').map((c) => c.source.media_type);
+  const wrong = Object.keys(rest).length ? `not allowed here: ${Object.keys(rest)}`
+    : headers.get('anthropic-beta') !== 'server-side-fallback-2026-07-01' || fallbacks !== 'default' ? 'no stand-in asked for'
+    : !stream || room !== (format ? 64000 : 128000) || effort !== 'medium' ? 'wrong length or thinking level'
+    : photos.some((type) => type !== 'image/jpeg') ? 'unreadable photo'
+    : messages.at(-1).role !== 'user' ? 'the last message has to be the user\'s' : '';
+  if (wrong) return json({ type: 'error', error: { type: 'invalid_request_error', message: wrong } }, 400);
+  if (format) {
+    const edits = words.includes('HOPELESS') ? [{ find: 'something else', replace: '' }] : [{ find: 'const', replace: 'let' }, { find: "'cell' }", replace: "'cell' }]" }];
+    return answer({ model, blocks: [{ type: 'text', text: JSON.stringify({ edits }) }], usage });
+  }
+  if (words.includes('REFUSE')) return answer({ model, blocks: [], stop: 'refusal', usage });
+  const page = studyPage(words);
+  if (!words.includes('LONG')) {
+    const cut = words.includes('LOST') && !lost;
+    lost = true;
+    return answer({ model, blocks: [{ type: 'thinking', thinking: '', signature: 's1' }, { type: 'text', text: cut ? page.slice(0, 90) : page }], usage, cut });
+  }
+  // The start of the page by the first model, a bit more by the stand-in, and the rest in a second answer
+  const [first, second, third] = [page.slice(0, 40), page.slice(40, 90), page.slice(90)];
+  const change = { type: 'fallback', from: { model }, to: { model: standIn }, trigger: { type: 'refusal' } };
+  if (messages.length === 1) {
+    const iterations = [{ type: 'message', model, input_tokens: 10000, output_tokens: 5000 }, { type: 'fallback_message', model: standIn, ...usage }];
+    return answer({ model, blocks: [{ type: 'thinking', thinking: '', signature: 's1' }, { type: 'text', text: first }, change, { type: 'thinking', thinking: '', signature: 's2' }, { type: 'text', text: second }], stop: 'max_tokens', usage: { ...usage, iterations } });
+  }
+  const before = messages[1].content.map((c) => c.signature || c.text || c.type);
+  if (before.join('|') !== [first, 'fallback', 's2', second].join('|')) return json({ type: 'error', error: { type: 'invalid_request_error', message: `the earlier answer was changed: ${before}` } }, 400);
+  return answer({ model, blocks: [{ type: 'text', text: third }], usage });
+}
+
+function claude(options) {
+  const body = JSON.parse(options.body);
+  return body.model.includes('haiku') ? claudeChecks(body) : claudeWrites(body, new Headers(options.headers));
 }
 
 globalThis.fetch = async (input, options = {}) => {
@@ -106,10 +165,16 @@ const onOnePassage = ([first, second, third]) => {
     .map((q) => ({ ...q, stem: `A class counted marbles in jars (see Figure 1 and Table 1).\n\n${q.stem}` }));
 };
 
+// The page the prompt asks for. With TYPO or HOPELESS in the notes, a bracket is missing from its code.
+function studyPage(prompt) {
+  if (prompt.includes('BREAK')) return 'this is not a finished page';
+  const mistake = prompt.match(/TYPO|HOPELESS/);
+  return `<!DOCTYPE html><html><head><title>Study page</title></head><body><h1>Cells</h1><script>const cards = [{ q: 'cell' }${mistake ? ` /* ${mistake} */` : ']'};</script><footer>${prompt.match(/clean footer: "(.+?)"/)[1]}</footer></body></html>`;
+}
+
 function gemini(body) {
   const prompt = body.contents[0].parts.map((p) => p.text || '').join('\n');
-  if (prompt.includes('BREAK')) return 'this is not a finished page';
-  if (body.generationConfig.responseMimeType !== 'application/json') return `<!DOCTYPE html><html><head><title>Study hub</title></head><body><h1>Cells</h1><footer>${prompt.match(/clean footer: "(.+?)"/)[1]}</footer></body></html>`;
+  if (prompt.includes('BREAK') || body.generationConfig.responseMimeType !== 'application/json') return studyPage(prompt);
   const wanted = prompt.match(/Write (\d+) new, original/);
   const questions = wanted ? sums(Number(wanted[1]), 50) : onOnePassage(sums(3, 10));
   return JSON.stringify({ inventory: questions.map((q) => q.id), questions });

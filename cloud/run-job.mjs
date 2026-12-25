@@ -72,7 +72,7 @@ async function report(url, result) {
 const saved = await readObject(requestFile);
 if (!saved) throw new Error(`There is no saved request ${requestFile}.`);
 const { event_type: type, company: companyId, usage, job } = JSON.parse(saved);
-const { folder, program } = LANES.get(type);
+const { folder, program, ai } = LANES.get(type);
 
 let result;
 let reported = false;
@@ -80,7 +80,7 @@ const failed = (error) => ({ action: 'buildResult', ok: false, error, sheetName:
 try {
   const company = await readCompany(companyId);
   const site = company.address || `${process.env.FRONT_URL}/${companyId}`;
-  Object.assign(job, { siteBase: site, customDomain: site, outputPrefix: folder }); // page links use the company's address
+  Object.assign(job, { siteBase: site, customDomain: site, outputPrefix: folder, ...ai }); // page links use the company's address
   const run = await runBuilder(program, job, company.brand);
   reported = run.reported;
   try { result = JSON.parse(fs.readFileSync(RESULT_FILE, 'utf8')); } catch { /* it never got that far */ }

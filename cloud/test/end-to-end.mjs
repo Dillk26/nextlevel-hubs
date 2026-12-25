@@ -6,7 +6,7 @@
 //   npm ci --prefix sat-act && pip install pillow pillow-heif numpy opencv-python-headless pypdfium2      once
 //   node cloud/test/end-to-end.mjs                     uses this computer's Node and Python
 //   node cloud/test/end-to-end.mjs --image <name>      uses the container image instead
-//   ... --hub-script <file>                            also runs the large study guide script (it isn't in this repo)
+//   ... --hub-script <file>                            also runs the script of the study forms (it isn't in this repo)
 //
 // It names the temp folder it worked in at the end, so you can open the pages it made.
 import fs from 'node:fs';
@@ -16,6 +16,7 @@ import http from 'node:http';
 import { spawn } from 'node:child_process';
 import { isDeepStrictEqual as same } from 'node:util';
 import { loadBrand } from '../../sat-act/build-page.mjs';
+import { LANES } from '../lanes.mjs';
 import { loadScript } from './google-script.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
@@ -57,7 +58,8 @@ const google = await serve(async (req, res) => {
   for await (const c of req) chunks.push(c);
   const body = Buffer.concat(chunks).toString('utf8');
   let text = '{"ok":true}';
-  if (name === 'direct') reports.push(JSON.parse(body));
+  if (name === 'direct' && req.method === 'GET') text = JSON.stringify({ ok: true, name: 'Unit 2.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', base64: 'QUJD' });
+  else if (name === 'direct') reports.push(JSON.parse(body));
   else text = req.method === 'POST' ? scripts[name].post(body) : scripts[name].get(Object.fromEntries(url.searchParams));
   res.writeHead(302, { Location: `/reply?n=${replies.push(text) - 1}` }).end();
 });
@@ -104,7 +106,8 @@ function company(args, answers = []) {
 }
 
 const post = (key, body) => fetch(`${door}/repos/dillk26/nextlevel-hubs/dispatches`, { method: 'POST', headers: { Authorization: `Bearer ${key}` }, body: typeof body === 'string' ? body : JSON.stringify(body) });
-const direct = (key, type, slug, extra) => post(key, { event_type: type, client_payload: { job: { sheetName: 'Form Responses 1', row: 2, token: slug, webAppUrl: `${google.address}/direct/exec`, slug, ...extra } } });
+const sent = [];
+const direct = (key, type, slug, extra) => sent.push(slug) && post(key, { event_type: type, client_payload: { job: { sheetName: 'Form Responses 1', row: 2, token: slug, webAppUrl: `${google.address}/direct/exec`, slug, ...extra } } });
 const open = async (address) => { const res = await fetch(address); return { status: res.status, headers: res.headers, text: await res.text() }; };
 const dataOf = (html) => JSON.parse(html.match(/id="homework-data">(.*?)<\/script>/s)[1]);
 const brandOf = (html) => dataOf(html).brand;
@@ -161,7 +164,7 @@ try {
   // ---- The same scripts for both companies; only their properties differ
   const files = { [PHOTO]: { name: 'IMG_0001.HEIC', type: 'image/heif', bytes: HEIC } };
   const photo = `https://drive.google.com/open?id=${PHOTO}`;
-  const load = (file, who, key, sheet) => (scripts[who] = loadScript(fs.readFileSync(path.resolve(ROOT, file), 'utf8'), { ...sheet, files, properties: { BUILDER_URL: `${door}/`, BUILDER_KEY: key, WEB_APP_URL: `${google.address}/${who}/exec` } }));
+  const load = (file, who, key, sheet, more) => (scripts[who] = loadScript(fs.readFileSync(path.resolve(ROOT, file), 'utf8'), { ...sheet, files, properties: { BUILDER_URL: `${door}/`, BUILDER_KEY: key, WEB_APP_URL: `${google.address}/${who}/exec`, ...more } }));
   const satSheet = { tab: 'Requests', headers: ['Timestamp', 'Email Address', 'Tutor Name', 'Tutor Email', 'Student First Name', 'Student Email', 'Test Section', 'Homework Type', 'Topics', 'Difficulty', 'Number of Questions', 'Homework pages (photos or PDF)'] };
   const satRequest = { 'Email Address': 'tutor@example.com', 'Tutor Name': 'Alex', 'Tutor Email': 'tutor@example.com', 'Student First Name': 'sam', 'Student Email': 'sam@example.com', 'Test Section': 'SAT Math', 'Homework Type': 'Walk through uploaded homework (photos or PDF), New practice questions written by AI', Topics: '', Difficulty: 'Mixed', 'Number of Questions': '5', 'Homework pages (photos or PDF)': photo };
   const sat = load('apps-script/sat-act/Code.js', 'sat', next.key, satSheet);
@@ -181,22 +184,31 @@ try {
     check(`${who} SAT/ACT: the script starts the build`, script.sheet.last().Status === 'BUILDING...', script.sheet.last().Status);
   }
 
-  // ---- Large study guides: the real script if given, and the builder on its own either way
+  // ---- Study guides and subject tutoring: the real script if given, and the builder on its own either way
   const guides = [];
   if (opt('hub-script')) {
-    // the low tier form's questions, which this script can run too
     const sheet = { tab: 'Form Responses 1', headers: ['Timestamp', 'Tutor Name', 'Student First Name', 'Subject, Unit & Test Date', 'What should the Study Hub include?', 'Extra Notes / Prompt (Optional)', 'Upload Study Materials (Photos / PDFs)', 'Hub Status', 'Live Study Hub URL'] };
-    guides.push(['Next Level', load(opt('hub-script'), 'guide', next.key, sheet)], ['Bright Path', load(opt('hub-script'), 'brightGuide', bright.key, sheet)]);
-    check('Bright Path study guide: checkSetup shows the company, who approves and the pages', setupOf(guides[1][1]) === `Setup looks complete.\n\n${about.replace('0 of 2', '1 of 2')}`, guides[1][1].notes);
-    const freshGuide = load(opt('hub-script'), 'freshGuide', bright.key, sheet);
-    freshGuide.call('setupTesterForm');
-    check('Bright Path study guide: a new form has its name, and never names Next Level', freshGuide.forms.length === 1 && freshGuide.forms[0][0] === 'Bright Path <Tutoring> Study Hub' && freshGuide.forms[0].includes('Tutor Name') && !namesNextLevel(freshGuide.forms), freshGuide.forms);
-    for (const [who, guide] of guides) {
-      guide.submit({ 'Tutor Name': 'Alex', 'Student First Name': 'Sam', 'Subject, Unit & Test Date': 'Biology Unit 2', 'What should the Study Hub include?': 'Practice tests', 'Upload Study Materials (Photos / PDFs)': photo });
-      check(`${who} study guide: the script starts the build`, guide.sheet.last()['Hub Status'] === 'BUILDING...', guide.sheet.last()['Hub Status']);
+    guides.push(
+      ['Next Level study guide', 'next-level', load(opt('hub-script'), 'guide', next.key, sheet), 'drafts', 'claude-opus-5-6 (medium)'],
+      ['Bright Path study guide', 'bright-path', load(opt('hub-script'), 'brightGuide', bright.key, sheet), 'drafts', 'claude-opus-5-6 (medium)'],
+      ['Next Level subject tutoring', 'next-level', load(opt('hub-script'), 'subject', next.key, sheet, { FORM: 'Subject' }), 'subjects', 'gemini-4-neon (HIGH)'],
+    );
+    check('Bright Path study guide: checkSetup shows the form, the company, who approves and the pages', setupOf(guides[1][2]) === `Setup looks complete.\n\nForm: study guides\n${about.replace('0 of 2', '1 of 2')}`, guides[1][2].notes);
+    check('Next Level subject tutoring: checkSetup shows the form', setupOf(guides[2][2]).includes('\n\nForm: subject tutoring\nCompany: Next Level Education\n'), guides[2][2].notes);
+    for (const [FORM, title] of [['', 'Bright Path <Tutoring> Study Guides'], ['subject', 'Bright Path <Tutoring> Subject Tutoring']]) {
+      const { forms, call } = load(opt('hub-script'), 'freshGuide', bright.key, sheet, { FORM });
+      call('setupTesterForm');
+      check(`a new form is called "${title}", and never names Next Level`, forms.length === 1 && forms[0][0] === title && forms[0].includes('Tutor Name') && !namesNextLevel(forms), forms);
     }
-  } else await direct(bright.key, 'build-study-hub', 'bright-hub', { studentName: 'Sam', subjectInfo: 'Cells' });
-  await direct(next.key, 'build-study-hub', 'good-hub', { studentName: 'Sam', subjectInfo: 'Cells' });
+    for (const [who, , guide] of guides) {
+      guide.submit({ 'Tutor Name': 'Alex', 'Student First Name': 'Sam', 'Subject, Unit & Test Date': 'Biology Unit 2', 'What should the Study Hub include?': 'Practice tests', 'Upload Study Materials (Photos / PDFs)': photo });
+      const { 'Hub Status': status, 'AI Model': model } = guide.sheet.last();
+      check(`${who}: the script starts the build`, status === 'BUILDING...' && !model, [status, model]);
+    }
+  } else await direct(bright.key, 'build-study-hub', 'bright-guide', { studentName: 'Sam', subjectInfo: 'Cells' });
+  const cells = { studentName: 'Sam', subjectInfo: 'Cells', provider: 'gemini' }; // the form's own AI counts, not this one
+  await direct(next.key, 'build-study-hub', 'good-guide', cells);
+  await direct(next.key, 'build-subject-hub', 'good-hub', cells);
 
   // ---- Bright Path has now asked for the 2 pages it may make this month
   const month = (n) => new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth() + n)).toLocaleString('en-US', { month: 'long', timeZone: 'UTC' });
@@ -209,12 +221,12 @@ try {
   check('one page too many: not counted', pagesOf('bright-path') === 2, pagesOf('bright-path'));
 
   // ---- Things that go wrong, all at once
-  await direct(next.key, 'build-study-hub', 'broken-hub', { extraNotes: 'BREAK' });
-  await direct(next.key, 'build-study-hub', 'slow-hub', { extraNotes: 'SLOW' });
-  await direct(next.key, 'build-study-hub', 'nosave-hub', {});
-  await direct(next.key, 'build-sat-act-hw', 'broken-homework', { assignmentId: 'hw_1', submitToken: 's', modes: ['generate'], sections: [{ name: 'SAT Math', domains: [] }], count: 5, aiNotes: 'BREAK' });
-  await direct(next.key, 'build-study-hub', 'stuck-hub', { extraNotes: 'STUCK' });
-  for (const [token, aiNotes] of [['stuck-homework', 'STUCK'], ['silent-homework', 'SILENT']]) await direct(next.key, 'build-sat-act-hw', token, { assignmentId: token, submitToken: 's', modes: ['generate'], sections: [{ name: 'SAT Math', domains: [] }], count: 5, aiNotes });
+  for (const [slug, extra] of Object.entries({
+    'long-guide': { extraNotes: 'LONG' }, 'typo-guide': { extraNotes: 'TYPO' }, 'lost-guide': { extraNotes: 'LOST' },
+    'hopeless-guide': { extraNotes: 'HOPELESS' }, 'refused-guide': { extraNotes: 'REFUSE' }, 'word-guide': { fileIds: ['1'] }, 'nosave-guide': {},
+  })) await direct(next.key, 'build-study-hub', slug, extra);
+  for (const [slug, extraNotes] of [['typo-hub', 'TYPO'], ['broken-hub', 'BREAK'], ['slow-hub', 'SLOW'], ['stuck-hub', 'STUCK']]) await direct(next.key, 'build-subject-hub', slug, { extraNotes });
+  for (const [slug, aiNotes] of [['broken-homework', 'BREAK'], ['stuck-homework', 'STUCK'], ['silent-homework', 'SILENT']]) await direct(next.key, 'build-sat-act-hw', slug, { assignmentId: slug, submitToken: 's', modes: ['generate'], sections: [{ name: 'SAT Math', domains: [] }], count: 5, aiNotes });
 
   // ---- SAT/ACT pages and emails
   const row = (script, n) => Object.fromEntries(script.sheet.rows[0].map((h, i) => [h, script.sheet.rows[n][i] ?? '']));
@@ -232,7 +244,6 @@ try {
     script.post(JSON.stringify({ action: 'submitHomework', assignmentId: r['Assignment ID'], token: r['Submit Token'], attempt: 1, totalTimeSec: 60, questions: [{ n: 1, response: 'A', correctAnswer: 'B', correct: false }] }));
     check(`${who} SAT/ACT: the student and then the tutor get their emails`, same(script.mails.slice(-2).map((m) => m.to), ['sam@example.com', 'tutor@example.com']), script.mails.map((m) => [m.to, m.subject]));
   }
-  check('the iPhone photos were converted', log.split('upload 1: IMG_0001.HEIC').length === 3 && !/could not prepare/.test(log));
   const levelled = await levelling;
   check('a photo taken at an angle is levelled, in a PDF too; a straight one and a blank one are left alone', levelled.ok, levelled.text);
   const page = pages['next-level'];
@@ -247,38 +258,54 @@ try {
   const showsCost = (script) => /\$\d/.test(JSON.stringify(script.mails));
   check('the AI cost is in Next Level’s emails, but not in a client’s; its Sheet has it', showsCost(sat) && !showsCost(brightSat) && Number(row(brightSat, 1)['Cost ($)']) > 0, row(brightSat, 1)['Cost ($)']);
 
-  // ---- Study guide pages and emails
-  for (const [who, guide] of guides) {
+  // ---- Study guide and subject tutoring pages and emails
+  for (const [who, id, guide, folder, model] of guides) {
     await until(() => guide.sheet.last()['Hub Status'] !== 'BUILDING...');
     const g = guide.sheet.last();
-    const id = who === 'Next Level' ? 'next-level' : 'bright-path';
-    check(`${who} study guide: ready, one review email`, g['Hub Status'] === 'READY FOR REVIEW' && guide.mails.length === 1, [g['Hub Status'], guide.mails.map((m) => m.subject)]);
+    check(`${who}: ready, one review email`, g['Hub Status'] === 'READY FOR REVIEW' && guide.mails.length === 1, [g['Hub Status'], guide.mails.map((m) => m.subject)]);
+    check(`${who}: written by the form's own AI`, g['AI Model'] === model, g['AI Model']);
     const text = (await open(g['Live Study Hub URL'])).text;
-    check(`${who} study guide: the page opens at its link, with the company’s name`, g['Live Study Hub URL'].startsWith(`${door}/${id}/drafts/`) && text.includes(who === 'Next Level' ? 'Built by Next Level Education • nextleveleducate.com' : 'Built by Bright Path <Tutoring> • brightpath.example'), text);
-    check(`${who} study guide: ${id === 'next-level' ? 'no logo bar, as on the live site' : 'the company’s logo is above the page'}`, text.includes('data:image/png') === (id !== 'next-level') && (id === 'next-level' || (text.includes(picture) && text.includes('background:#0B5D4E;border-bottom:3px solid #F2A33A'))), text.slice(0, 600));
-    check(`${who} study guide: the link has a first name and a random code, nothing else`, /\/drafts\/sam-[0-9a-f]{10}\/$/.test(g['Live Study Hub URL']), g['Live Study Hub URL']);
+    check(`${who}: the page opens at its link, with the company’s name`, g['Live Study Hub URL'].startsWith(`${door}/${id}/${folder}/`) && text.includes(id === 'next-level' ? 'Built by Next Level Education • nextleveleducate.com' : 'Built by Bright Path <Tutoring> • brightpath.example'), text);
+    check(`${who}: ${id === 'next-level' ? 'no logo bar, as on the live site' : 'the company’s logo is above the page'}`, text.includes('data:image/png') === (id !== 'next-level') && (id === 'next-level' || (text.includes(picture) && text.includes('background:#0B5D4E;border-bottom:3px solid #F2A33A'))), text.slice(0, 600));
+    check(`${who}: the link has a first name and a random code, nothing else`, /\/sam-[0-9a-f]{10}\/$/.test(g['Live Study Hub URL']), g['Live Study Hub URL']);
     guide.call('approveAndSendRow', 'Form Responses 1', 2, g['Approval Token'], 'family@example.com', '');
     const card = guide.get({ sheet: 'Form Responses 1', row: '2', token: g['Approval Token'] });
-    if (id === 'bright-path') check('Bright Path study guide: the AI cost is only in the Sheet', !showsCost(guide) && !/\$\d/.test(card) && /^\$\d/.test(g['Est. Cost ($)']), g['Est. Cost ($)']);
-    if (id === 'bright-path') check('Bright Path study guide: its emails never name Next Level', same(guide.mails.map((m) => m.name), ['Bright Path <Tutoring> Study Hubs', 'Bright Path <Tutoring>']) && !namesNextLevel(guide.mails) && !namesNextLevel(card), guide.mails);
+    if (id === 'bright-path') check(`${who}: the AI cost is only in the Sheet`, !showsCost(guide) && !/\$\d/.test(card) && /^\$\d/.test(g['Est. Cost ($)']), g['Est. Cost ($)']);
+    if (id === 'bright-path') check(`${who}: its emails never name Next Level`, same(guide.mails.map((m) => m.name), ['Bright Path <Tutoring> Study Hubs', 'Bright Path <Tutoring>']) && !namesNextLevel(guide.mails) && !namesNextLevel(card), guide.mails);
   }
 
+  check('the iPhone photos were converted, for both AIs', log.split('upload 1: IMG_0001.HEIC').length === 3 + guides.length && !/could not prepare/.test(log));
+
   // ---- What the job reported
-  await until(() => reports.length >= (guides.length ? 8 : 9));
+  await until(() => reports.length >= sent.length);
   await wait(2000); // long enough for a second report to show up, if there were one
   const reportOf = (token) => reports.filter((r) => r.token === token);
   const only = (token) => (reportOf(token).length === 1 ? reportOf(token)[0] : {});
-  check('study hub: built and reported once', only('good-hub').ok === true && only('good-hub').liveUrl === `${door}/next-level/drafts/good-hub/`, reportOf('good-hub'));
-  check('study hub: the page opens', /<h1>Cells/.test((await open(`${door}/next-level/drafts/good-hub/`)).text));
-  check('unfinished study hub: reported once as failed', /truncated/.test(only('broken-hub').error), reportOf('broken-hub'));
+  const made = async (token, folder, model, cost) => {
+    const { ok, liveUrl, modelUsed, costUsd } = only(token);
+    return ok === true && liveUrl === `${door}/next-level/${folder}/${token}/` && modelUsed === model && Number(costUsd.toFixed(3)) === cost && /<h1>Cells.*const cards = \[\{ q: 'cell' \}\];.*<\/html>$/.test((await open(liveUrl)).text);
+  };
+  const [claude, gemini] = ['claude-opus-5-6 (medium)', 'gemini-4-neon (HIGH)'];
+  check('study guide: written by Claude, whatever the request says, and reported once', await made('good-guide', 'drafts', claude, 0.44), reportOf('good-guide'));
+  check('subject tutoring: written by Gemini and reported once', await made('good-hub', 'subjects', gemini, 0.063), reportOf('good-hub'));
+  check('study guide longer than one answer, and finished by a stand-in: joined without a gap, and every model’s work is in the cost', await made('long-guide', 'drafts', claude, 1.13), reportOf('long-guide'));
+  check('connection to Claude lost halfway: asked once more', await made('lost-guide', 'drafts', claude, 0.44), reportOf('lost-guide'));
+  for (const [token, folder, model, cost] of [['typo-guide', 'drafts', claude, 0.88], ['typo-hub', 'subjects', gemini, 0.503]]) {
+    const { costUsd, liveUrl } = only(token);
+    check(`${token}: the mistake in its code is corrected, and nothing else is changed`, Number(costUsd?.toFixed(3)) === cost && only(token).modelUsed === model && liveUrl.includes(`/${folder}/`) && (await open(liveUrl)).text.includes("<h1>Cells</h1><script>let cards = [{ q: 'cell' }] /* TYPO */;</script><footer>"), reportOf(token));
+  }
+  check('study guide with a mistake that can’t be corrected: not used, and reported once with the place', /mistake that would stop it from working.*in line 1: const cards/.test(only('hopeless-guide').error), reportOf('hopeless-guide'));
+  check('study guide stopped by Claude’s safety filter: reported once, in plain words', /safety filter stopped this page/.test(only('refused-guide').error), reportOf('refused-guide'));
+  check('a Word file: refused before any AI is used, with what to do', only('word-guide').error === 'The AI can\'t read "Unit 2.docx". Save it as a PDF or a photo, then send the form again.', reportOf('word-guide'));
+  check('no page came back: reported once as failed', /didn't write a page. It answered: "this is not a finished page/.test(only('broken-hub').error), reportOf('broken-hub'));
   check('failed homework: reported once as failed', only('broken-homework').ok === false && /invalid JSON/.test(only('broken-homework').error), reportOf('broken-homework'));
   check('Gemini gets stuck once: asked once more, and both kinds of page are built', only('stuck-hub').ok === true && only('stuck-homework').ok === true, [reportOf('stuck-hub'), reportOf('stuck-homework')]);
-  check('Gemini never answers: asked twice, then reported once as failed', only('silent-homework').ok === false && /Gemini didn't answer, twice/.test(only('silent-homework').error) && log.split('asking once more').length === 4, reportOf('silent-homework'));
+  check('Gemini never answers: asked twice, then reported once as failed', only('silent-homework').ok === false && /Gemini didn't answer, twice/.test(only('silent-homework').error) && log.split('asking once more').length === 5, reportOf('silent-homework'));
   check('build that never ends: stopped and reported once', /took longer than/.test(only('slow-hub').error), reportOf('slow-hub'));
-  check('page that can’t be saved: reported once as failed', /Could not save companies\/next-level\/drafts\/nosave-hub/.test(only('nosave-hub').error), reportOf('nosave-hub'));
-  check('failed pages are not shown', (await open(`${door}/next-level/drafts/broken-hub/`)).status === 404);
-  check('finished requests are deleted, the 5 failed ones kept', waiting() === 5, waiting());
-  check('failed pages don’t count', pagesOf('next-level') === (guides.length ? 5 : 4) && pagesOf('bright-path') === 2, [pagesOf('next-level'), pagesOf('bright-path')]);
+  check('page that can’t be saved: reported once as failed', /Could not save companies\/next-level\/drafts\/nosave-guide/.test(only('nosave-guide').error), reportOf('nosave-guide'));
+  check('failed pages are not shown', (await open(`${door}/next-level/subjects/broken-hub/`)).status === 404);
+  check('finished requests are deleted, the 8 failed ones kept', waiting() === 8, waiting());
+  check('failed pages don’t count', pagesOf('next-level') === (guides.length ? 11 : 9) && pagesOf('bright-path') === 2, [pagesOf('next-level'), pagesOf('bright-path')]);
 
   // ---- The list of companies
   const list = await company([]);
@@ -312,6 +339,9 @@ try {
   await direct(renewed.key, 'build-study-hub', 'moved-hub', { studentName: 'Sam', subjectInfo: 'Cells' });
   await until(() => reportOf('moved-hub').length);
   check('new pages open at the company’s own address', moved.ok && only('moved-hub').liveUrl === `${site.address}/drafts/moved-hub/` && /<h1>Cells/.test((await open(only('moved-hub').liveUrl)).text), [moved.text, reportOf('moved-hub')]);
+
+  const { rewrites } = JSON.parse(fs.readFileSync(path.join(ROOT, 'cloud/site/vercel.json'), 'utf8'));
+  check('its Vercel site passes on every kind of page', [...LANES.values()].every(({ folder }) => rewrites.some((r) => r.source === `/${folder}/(.*)` && r.destination === `PAGES_ADDRESS/${folder}/$1`)), rewrites);
 
   // ---- Nothing private on the web
   const isPage = (file) => file.endsWith('/index.html');

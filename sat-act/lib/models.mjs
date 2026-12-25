@@ -10,7 +10,10 @@ import { jsonSchemaOutputFormat } from '@anthropic-ai/sdk/helpers/json-schema';
 export const PRICES = {
   'gemini-4-neon': { in: 3.0, out: 15.0 },
   'gemini-4-carbon': { in: 4.0, out: 20.0 },
+  'claude-opus-5-6': { in: 4.0, out: 20.0 },
   'claude-opus-5-5': { in: 4.0, out: 20.0 },
+  'claude-opus-5': { in: 5.0, out: 25.0 }, // this one and the next can stand in when a safety filter stops a newer one
+  'claude-opus-4-8': { in: 5.0, out: 25.0 },
   'claude-sonnet-5-5': { in: 2.0, out: 10.0 },
   'claude-haiku-5-5': { in: 0.1, out: 0.5 },
 };
@@ -199,31 +202,43 @@ function anthropic() {
 }
 
 // messages: Claude conversation (earlier assistant turns must be passed back as returned, thinking
-// blocks included). Writers on Opus/Sonnet/Fable get server-side refusal fallbacks; Haiku (the
-// checker) does not support them.
-export async function callClaude({ model, effort = 'high', system, messages, schema }) {
+// blocks included). Without a schema, the answer is plain text. Writers on Opus/Sonnet/Fable get server-side refusal
+// fallbacks; Haiku (the checker) does not support them.
+export async function callClaude({ model, effort = 'high', system, messages, schema, maxTokens = MAX_OUTPUT, onText }) {
   const t0 = Date.now();
   const params = {
     model,
-    max_tokens: MAX_OUTPUT,
+    max_tokens: maxTokens,
     system,
     messages,
-    output_config: { effort, format: jsonSchemaOutputFormat(schema) },
+    output_config: { effort, ...(schema && { format: jsonSchemaOutputFormat(schema) }) },
   };
   const withFallback = /^claude-(opus|sonnet|fable)/.test(model);
   const stream = withFallback
     ? anthropic().beta.messages.stream({ ...params, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' })
     : anthropic().messages.stream(params);
-  const msg = await stream.finalMessage();
+  if (onText) stream.on('text', (_, all) => onText(all));
+  const msg = await stream.finalMessage().catch((err) => {
+    // Without a status, the answer stopped halfway or nothing came for 5 minutes (the library's own limit).
+    if (err instanceof Anthropic.AnthropicError && err.status === undefined) err.lost = true;
+    throw err;
+  });
   const u = msg.usage || {};
+  const inputOf = (part) => (part.input_tokens || 0) + (part.cache_creation_input_tokens || 0) + (part.cache_read_input_tokens || 0);
+  // One part per model that worked on the answer. With a stand-in, the totals leave out what the first model wrote.
+  const parts = u.iterations?.length ? u.iterations : [{ ...u, model: msg.model }];
+  // If a stand-in took over halfway, the first model's thinking may not go back to Claude; its text has to.
+  const takeover = msg.content.findLastIndex((b) => b.type === 'fallback');
   return {
     text: msg.content.filter((b) => b.type === 'text').map((b) => b.text).join(''),
-    assistantContent: msg.content,
+    assistantContent: msg.content.filter((b, i) => i >= takeover || ['text', 'fallback'].includes(b.type)),
     stop: msg.stop_reason,
     ok: msg.stop_reason === 'end_turn',
     model: msg.model || model,
-    inputTokens: (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0),
+    inputTokens: inputOf(u),
     outputTokens: u.output_tokens || 0,
+    thinkingTokens: u.output_tokens_details?.thinking_tokens || 0,
+    costUsd: parts.reduce((sum, part) => sum + costOf(PRICES[part.model] ? part.model : model, inputOf(part), part.output_tokens || 0), 0),
     seconds: (Date.now() - t0) / 1000,
   };
 }

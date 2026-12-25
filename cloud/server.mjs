@@ -5,8 +5,9 @@
 //                                           GitHub call the Google scripts make today. The key says which company
 //                                           it is for.
 //   GET  /settings                          tells a company's script its name, colors and approver. Needs its key too.
-//   GET  /<company>/hw/<slug>/              shows a finished page from the private bucket.
-//   GET  /<company>/drafts/<slug>/
+//   GET  /<company>/hw/<slug>/              shows a finished page from the private bucket: SAT/ACT homework,
+//   GET  /<company>/drafts/<slug>/          a study guide
+//   GET  /<company>/subjects/<slug>/        or a subject tutoring page.
 import http from 'node:http';
 import crypto from 'node:crypto';
 import zlib from 'node:zlib';
