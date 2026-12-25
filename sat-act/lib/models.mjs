@@ -225,6 +225,7 @@ export async function callClaude({ model, effort = 'high', system, messages, sch
     : anthropic().messages.stream(params);
   if (onText) stream.on('text', (_, all) => onText(all));
   const msg = await stream.finalMessage().catch((err) => {
+    if (err.status === 402 || /credit balance is too low/i.test(err.message)) throw new Error('The Claude account has no credit left. Add some in the Claude Console under Billing, then send the form again.');
     // Without a status, the answer stopped halfway or nothing came for 5 minutes (the library's own limit).
     if (err instanceof Anthropic.AnthropicError && err.status === undefined) err.lost = true;
     throw err;

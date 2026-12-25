@@ -58,17 +58,17 @@ export async function deleteObject(name) {
   if (!res.ok && res.status !== 404) throw await failure('delete', name, res);
 }
 
-// How many files have a name that starts with "prefix".
-export async function countObjects(prefix) {
-  let count = 0;
+// The names of all files that start with "prefix".
+export async function listObjects(prefix) {
+  const names = [];
   let pageToken = '';
   do {
     const query = new URLSearchParams({ prefix, fields: 'items(name),nextPageToken', ...(pageToken && { pageToken }) });
     const res = await google(`${STORAGE}/storage/v1/b/${BUCKET}/o?${query}`);
     if (!res.ok) throw await failure('list', prefix, res);
     const body = await res.json();
-    count += (body.items || []).length;
+    names.push(...(body.items || []).map(({ name }) => name));
     pageToken = body.nextPageToken;
   } while (pageToken);
-  return count;
+  return names;
 }

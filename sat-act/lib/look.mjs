@@ -3,6 +3,8 @@
 //
 // It finds its way by the attributes the page was asked to have: data-view (main menu), data-unit (opens a lesson) and
 // data-start (starts a quiz, a game or the exam). Without data-view, the buttons in <nav> are the main menu.
+//
+// lookAtDrawings does the same for the drawings of a study guide (scripts/guide), one by one.
 import fs from 'node:fs';
 import { chromium } from 'playwright-core';
 
@@ -15,26 +17,41 @@ const SIZES = {
   phone: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
 };
 const LIMIT_MINUTES = 5;
-const MOST_SCREENS = 24;
 const MOST_FAULTS = 60;
 
 export const canLook = Boolean(BROWSER);
 
-// errors: what doesn't work. faults: what looks wrong. pictures: JPEG, laptop screens one by one, phone screens five in a row.
-export async function lookAt(html, { pictures = true } = {}) {
-  const env = Object.fromEntries(['PATH', 'HOME'].filter((name) => process.env[name]).map((name) => [name, process.env[name]])); // not the builder's keys
-  const proxy = process.env.HTTPS_PROXY && { server: process.env.HTTPS_PROXY };
-  const browser = await chromium.launch({ executablePath: BROWSER, env, proxy });
-  let timer;
-  const tooLong = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(`looking at the page took over ${LIMIT_MINUTES} minutes`)), LIMIT_MINUTES * 60000); });
-  try {
+// Runs work(browser), and closes the browser after it. One at a time: the test builder is a small computer.
+let last = Promise.resolve();
+function withBrowser(work) {
+  const run = async () => {
+    const env = Object.fromEntries(['PATH', 'HOME'].filter((name) => process.env[name]).map((name) => [name, process.env[name]])); // not the builder's keys
+    const proxy = process.env.HTTPS_PROXY && { server: process.env.HTTPS_PROXY };
+    const browser = await chromium.launch({ executablePath: BROWSER, env, proxy });
+    let timer;
+    const tooLong = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(`looking at the page took over ${LIMIT_MINUTES} minutes`)), LIMIT_MINUTES * 60000); });
+    try {
+      return await Promise.race([work(browser), tooLong]);
+    } finally {
+      clearTimeout(timer);
+      await browser.close();
+    }
+  };
+  last = last.catch(() => {}).then(run);
+  return last;
+}
+
+// errors: what doesn't work. faults: what looks wrong. pictures: JPEG, laptop screens one by one, phone screens five in a
+// row. most: how many screens it goes to.
+export function lookAt(html, { pictures = true, most = 24 } = {}) {
+  return withBrowser(async (browser) => {
     const shots = { laptop: [], phone: [] };
-    const look = (size) => walk(browser, html, size, async (page, name) => {
+    const look = (size) => walk(browser, html, size, most, async (page, name) => {
       if (pictures) shots[size].push({ name, jpeg: await picture(page, size === 'phone' ? 1500 : 2300) });
       return page.evaluate(faultsHere, size);
     });
-    const press = () => walk(browser, html, 'laptop', (page) => page.evaluate(pressEverything));
-    const [laptop, phone, pressed] = await Promise.race([Promise.all([look('laptop'), look('phone'), press()]), tooLong]);
+    const press = () => walk(browser, html, 'laptop', most, (page) => page.evaluate(pressEverything));
+    const [laptop, phone, pressed] = await Promise.all([look('laptop'), look('phone'), press()]);
     const once = (where, { found }) => {
       const first = new Map(); // a fault that is on every screen is told once
       for (const { name, wrong } of found) for (const fault of wrong) if (!first.has(fault)) first.set(fault, `${where}, ${name}: ${fault}`);
@@ -46,37 +63,32 @@ export async function lookAt(html, { pictures = true } = {}) {
       faults: [...once('laptop', laptop), ...once('phone', phone)].slice(0, MOST_FAULTS),
       pictures: pictures ? [...shots.laptop.map(({ name, jpeg }) => ({ title: `Laptop: ${name}`, jpeg })), ...await inRows(browser, shots.phone)] : [],
     };
-  } finally {
-    clearTimeout(timer);
-    await browser.close();
-  }
+  });
 }
 
-// Goes to every screen once and calls visit(page, name) there, which returns a list of what is wrong.
-async function walk(browser, html, size, visit) {
-  const context = await browser.newContext({ ...SIZES[size], reducedMotion: 'reduce', serviceWorkers: 'block' });
+// Opens the page in a window of its own, and waits until its fonts are there and its own code has started.
+async function open(browser, html, options, onError) {
+  const context = await browser.newContext({ ...options, reducedMotion: 'reduce', serviceWorkers: 'block' });
   const page = await context.newPage();
   page.setDefaultTimeout(8000);
-  const [found, errors] = [[], new Set()];
-  let at = 'the first screen';
-  page.on('pageerror', (err) => errors.add(`the code stops on "${at}": ${err.message}`));
+  page.on('pageerror', (err) => onError(err.message));
   page.on('dialog', (dialog) => dialog.dismiss().catch(() => {}));
   await page.route('**/*', (route) => {
     const url = route.request().url();
     if (url === ADDRESS) return route.fulfill({ contentType: 'text/html; charset=utf-8', body: html });
     return FROM_ELSEWHERE.test(url) ? route.continue() : route.abort();
   });
-  await page.addInitScript(() => {
-    window.buttonsOf = (kind) => {
-      if (kind !== 'view') return [...document.querySelectorAll(`[data-${kind}]`)].filter((e) => e.checkVisibility()).map((e) => [e.dataset[kind], e]);
-      const marked = [...document.querySelectorAll('[data-view]')].filter((e) => e.matches('button, a, [role="tab"]'));
-      if (marked.length) return marked.map((e) => [e.dataset.view, e]);
-      return [...document.querySelectorAll('nav button, nav a, [role="tab"]')].map((e) => [e.textContent.trim().replace(/\s+/g, ' '), e]);
-    };
-  });
+  await page.addInitScript(`Object.assign(window, { buttonsOf: ${buttonsOf}, drawingFaults: ${drawingFaults} })`);
   await page.goto(ADDRESS, { waitUntil: 'load', timeout: 45000 });
-  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => Promise.race([Promise.all([document.fonts.ready, typeof hub === 'object' && hub.ready]), new Promise((r) => { setTimeout(r, 4000); })]));
+  return page;
+}
 
+// Goes to every screen once and calls visit(page, name) there, which returns a list of what is wrong.
+async function walk(browser, html, size, most, visit) {
+  const [found, errors] = [[], new Set()];
+  let at = 'the first screen';
+  const page = await open(browser, html, SIZES[size], (message) => errors.add(`the code stops on "${at}": ${message}`));
   const names = (kind) => page.evaluate((k) => [...new Set(buttonsOf(k).map(([name]) => name))], kind);
   const go = async (kind, name) => {
     at = name;
@@ -90,24 +102,26 @@ async function walk(browser, html, size, visit) {
     await page.waitForTimeout(300);
   };
 
-  // Where to go: the whole main menu, then the lessons, then what can be started. When there are too many, every part of
-  // the menu still gets its first few.
+  // Where to go: the whole main menu, then the first of each kind of thing that can be opened (a lesson, a quiz, the
+  // cards, the exam), then the second of each, and so on. "quiz 2" and "quiz-gases" are the same kind as "quiz 1".
   const views = await names('view');
   const stops = views.length ? views.map((view) => ({ view })) : [{}];
-  const known = new Set();
+  const [known, more] = [new Set(), []];
   for (const kind of ['unit', 'start']) {
-    const lists = [];
     for (const view of views) {
       await go('view', view);
-      const fresh = (await names(kind)).filter((name) => !known.has(kind + name));
-      fresh.forEach((name) => known.add(kind + name));
-      lists.push(fresh.map((name) => ({ view, kind, name })));
+      for (const name of await names(kind)) {
+        if (known.has(kind + name)) continue;
+        known.add(kind + name);
+        const like = `${kind} ${name.match(/^\p{L}*/u)[0].toLowerCase()}`;
+        more.push({ view, kind, name, like, before: more.filter((stop) => stop.like === like).length });
+      }
     }
-    for (let i = 0; i < Math.max(0, ...lists.map((list) => list.length)); i++) stops.push(...lists.filter((list) => list[i]).map((list) => list[i]));
   }
+  stops.push(...more.sort((a, b) => a.before - b.before));
 
   const shown = { view: new Set(), unit: new Set(), start: new Set() };
-  const visits = stops.slice(0, MOST_SCREENS);
+  const visits = stops.slice(0, most);
   for (const { view, kind, name } of visits) {
     if (view) await go('view', view);
     if (kind) await go(kind, name);
@@ -123,7 +137,7 @@ async function walk(browser, html, size, visit) {
     const pressed = visits.filter((stop) => (stop.kind ?? 'view') === kind).length;
     if (pressed > 1 && texts.size === 1) errors.add(`none of the ${pressed} buttons with data-${kind} changes what is shown`);
   }
-  await context.close();
+  await page.context().close();
   return { found, errors: [...errors] };
 }
 
@@ -144,7 +158,43 @@ async function inRows(browser, shots) {
   return rows;
 }
 
+// Tries the drawings of a study guide (scripts/guide) one by one, in every state their controls allow. ids: stops ("3.2")
+// and questions ("q12"). found: for each id its errors (what doesn't work) and faults (what looks wrong). pictures: several
+// drawings on each, every stop at its start and changed, every question without and with its solution.
+export function lookAtDrawings(html, ids, { pictures = true } = {}) {
+  return withBrowser(async (browser) => {
+    const loading = [];
+    const page = await open(browser, html, { viewport: { width: 1700, height: 900 } }, (message) => loading.push(message));
+    const [found, views] = [new Map(), []];
+    for (const id of ids) {
+      const seen = await page.evaluate(tryDrawing, id);
+      if (!seen.views.length) seen.errors.push(...loading.filter((message) => { const [, name = 'shared'] = message.match(/^the script (.+?): /) || []; return name === 'shared' || name.split(' ').includes(id); }));
+      found.set(id, { errors: seen.errors, faults: seen.faults });
+      views.push(seen.views);
+    }
+    const sheets = [];
+    if (pictures) {
+      for (const [kind, columns, width, most] of [['a stop', 2, 600, 3], ['a question', 4, 400, 10]]) {
+        const same = views.filter((pair) => pair[0]?.kind === kind);
+        for (let i = 0; i < same.length; i += most) {
+          const some = same.slice(i, i + most);
+          const clip = await page.evaluate(showTogether, { views: some.flat(), columns, width });
+          sheets.push({ title: `Drawings ${some.map(([{ id }]) => id).join(', ')}`, jpeg: await page.screenshot({ type: 'jpeg', quality: 78, fullPage: true, clip }) });
+        }
+      }
+    }
+    return { found, pictures: sheets };
+  });
+}
+
 // The rest runs inside the page.
+
+function buttonsOf(kind) {
+  if (kind !== 'view') return [...document.querySelectorAll(`[data-${kind}]`)].filter((e) => e.checkVisibility()).map((e) => [e.dataset[kind], e]);
+  const marked = [...document.querySelectorAll('[data-view]')].filter((e) => e.matches('button, a, [role="tab"]'));
+  if (marked.length) return marked.map((e) => [e.dataset.view, e]);
+  return [...document.querySelectorAll('nav button, nav a, [role="tab"]')].map((e) => [e.textContent.trim().replace(/\s+/g, ' '), e]);
+}
 
 function whatItShows() {
   const main = document.querySelector('main') || document.body;
@@ -219,7 +269,27 @@ function faultsHere(size) {
     if (zooms.length) out.add(`${zooms.length} answer boxes have text smaller than 16 pixels, so an iPhone zooms in when one is tapped`);
   }
 
-  // Labels in drawings. The box of a text has empty room around the letters, a lot of it in some fonts: ink() leaves that out.
+  for (const svg of document.body.querySelectorAll('svg')) {
+    const { width } = svg.getBoundingClientRect();
+    if (width < 90 || !seen(svg)) continue;
+    if (svg.closest('.drawing, .figure')) { // from a study guide. These are checked one by one (lookAtDrawings), so here only their size counts
+      const least = svg.viewBox.baseVal.width * (phone ? 0.5 : 0.65);
+      if (width < least) out.add(`a drawing is only ${Math.round(width)} pixels wide, so its labels are hard to read. It needs ${Math.round(least)} or more`);
+      continue;
+    }
+    const { wrong, tiny } = drawingFaults(svg, phone ? 10 : 11);
+    [...wrong, tiny].filter(Boolean).forEach((fault) => out.add(fault));
+  }
+  return [...out];
+}
+
+// What is wrong with the labels in one drawing. tiny: labels that are less than "smallest" pixels tall.
+function drawingFaults(svg, smallest) {
+  const wrong = new Set();
+  const style = (e) => getComputedStyle(e);
+  const seen = (e) => e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) && e.getBoundingClientRect().width > 1;
+  const quote = (text) => `"${text.trim().replace(/\s+/g, ' ').slice(0, 45)}"`;
+  // The box of a text has empty room around the letters, a lot of it in some fonts. This leaves that out.
   const pen = document.createElement('canvas').getContext('2d');
   const ink = (e, m) => {
     const box = e.getBoundingClientRect();
@@ -231,27 +301,130 @@ function faultsHere(size) {
     const [left, right] = plain ? [box.left - t.actualBoundingBoxLeft * m.a, box.left + t.actualBoundingBoxRight * m.a] : [box.left, box.right];
     return new DOMRect(left, base - t.actualBoundingBoxAscent * m.a, right - left, (t.actualBoundingBoxAscent + t.actualBoundingBoxDescent) * m.a);
   };
-  for (const svg of document.body.querySelectorAll('svg')) {
-    const frame = svg.getBoundingClientRect();
-    if (frame.width < 90 || !seen(svg)) continue;
-    const labels = [...svg.querySelectorAll('text')].filter((e) => e.textContent.trim() && seen(e)).map((e) => ({ e, m: e.getScreenCTM() })).filter(({ m }) => m && Math.abs(m.b) < 0.01).map(({ e, m }) => ({ e, name: quote(e.textContent), box: ink(e, m), size: parseFloat(style(e).fontSize) * m.a }));
-    const rects = [...svg.querySelectorAll('rect')].map((rect) => ({ rect, b: rect.getBoundingClientRect() })).filter(({ b }) => b.width > 24 && b.width < frame.width * 0.7);
-    labels.forEach(({ e, name, box }, i) => {
-      const boxes = rects.filter(({ rect }) => rect.parentNode.contains(e)).map(({ b }) => b); // not a cloud behind it
-      if (box.left < frame.left - 2 || box.right > frame.right + 2 || box.top < frame.top - 3 || box.bottom > frame.bottom + 3) out.add(`the label ${name} runs out of its drawing`);
-      const [x, y] = [(box.left + box.right) / 2, (box.top + box.bottom) / 2];
-      const [around] = boxes.filter((b) => b.left < x && b.right > x && b.top < y && b.bottom > y).sort((a, b) => a.width - b.width);
-      if (around && box.width > around.width + 1 && box.width < around.width * 2) out.add(`the label ${name} is wider than its box`);
-      for (const other of labels.slice(i + 1)) {
-        const across = Math.min(box.right, other.box.right) - Math.max(box.left, other.box.left);
-        const down = Math.min(box.bottom, other.box.bottom) - Math.max(box.top, other.box.top);
-        if (across > 3 && down > 0.4 * Math.min(box.height, other.box.height) && name !== other.name) out.add(`the labels ${name} and ${other.name} overlap`);
-      }
-    });
-    const tiny = labels.filter((l) => l.size < (phone ? 10 : 11));
-    if (tiny.length) out.add(`${tiny.length} labels in a drawing are only ${Math.min(...tiny.map((l) => l.size)).toFixed(0)} pixels tall, such as ${tiny[0].name}`);
+  const frame = svg.getBoundingClientRect();
+  const labels = [...svg.querySelectorAll('text')].filter((e) => e.textContent.trim() && seen(e)).map((e) => ({ e, m: e.getScreenCTM() })).filter(({ m }) => m && Math.abs(m.b) < 0.01).map(({ e, m }) => ({ e, name: quote(e.textContent), box: ink(e, m), size: parseFloat(style(e).fontSize) * m.a }));
+  const rects = [...svg.querySelectorAll('rect')].map((rect) => ({ rect, b: rect.getBoundingClientRect() })).filter(({ b }) => b.width > 24 && b.width < frame.width * 0.7);
+  labels.forEach(({ e, name, box }, i) => {
+    const boxes = rects.filter(({ rect }) => rect.parentNode.contains(e)).map(({ b }) => b); // not a cloud behind it
+    if (box.left < frame.left - 2 || box.right > frame.right + 2 || box.top < frame.top - 3 || box.bottom > frame.bottom + 3) wrong.add(`the label ${name} runs out of its drawing`);
+    const [x, y] = [(box.left + box.right) / 2, (box.top + box.bottom) / 2];
+    const [around] = boxes.filter((b) => b.left < x && b.right > x && b.top < y && b.bottom > y).sort((a, b) => a.width - b.width);
+    if (around && box.width > around.width + 1 && box.width < around.width * 2) wrong.add(`the label ${name} is wider than its box`);
+    for (const other of labels.slice(i + 1)) {
+      const across = Math.min(box.right, other.box.right) - Math.max(box.left, other.box.left);
+      const down = Math.min(box.bottom, other.box.bottom) - Math.max(box.top, other.box.top);
+      if (across > 3 && down > 0.4 * Math.min(box.height, other.box.height) && name !== other.name && /[\p{L}\p{N}]/u.test(name + other.name)) wrong.add(`the labels ${name} and ${other.name} overlap`);
+    }
+  });
+  const small = labels.filter((l) => l.size < smallest);
+  return { wrong: [...wrong], tiny: small.length ? `${small.length} labels in a drawing are only ${Math.min(...small.map((l) => l.size)).toFixed(0)} pixels tall, such as ${small[0].name}` : '' };
+}
+
+// Everything a student can do with one drawing of a study guide. views: { id, kind, title, svg, paint }
+function tryDrawing(id) {
+  const [errors, faults] = [new Map(), new Map()]; // what is wrong, and where it was seen first
+  const note = (list, what, how) => { if (!list.has(what)) list.set(what, how); };
+  const plain = (text) => String(text ?? '').replace(/<[^>]*>/g, '').trim();
+  const attempt = (how, run) => { try { return run(); } catch (err) { note(errors, err.message, how); return undefined; } };
+  const [scene, picture] = [hub.scenes.get(id), hub.pictures.get(id)];
+  if (!scene && !picture) return { errors: ['it is missing'], faults: [], views: [] };
+  const question = [...GUIDE.questions, ...GUIDE.practice, ...GUIDE.exam].find((q) => q.id === id);
+  const [w, h] = scene ? [600, 400] : picture.size;
+  const paint = hub.paint(scene ? parseInt(id, 10) : question.unit);
+  const box = document.createElement('div');
+  box.style.cssText = `width:${w}px;${paint}`;
+  box.className = 'drawing';
+  document.body.replaceChildren(box);
+  const draw = (how, run) => {
+    const shapes = [attempt(how, run)].flat(3).filter(Boolean).join('');
+    const odd = shapes.match(/\S*(NaN|undefined|Infinity|\[object \w+\])/);
+    if (odd) note(errors, `it draws "${odd[0].slice(-60)}"`, how);
+    box.innerHTML = pen.svg(w, h, shapes);
+    if (!shapes) return '';
+    const { wrong, tiny } = drawingFaults(box.firstChild, scene ? 17 : 15);
+    [...wrong, tiny].filter(Boolean).forEach((what) => note(faults, what, how));
+    return box.innerHTML;
+  };
+  const view = (title, svg) => ({ id, kind: scene ? 'a stop' : 'a question', title: `${id} ${title}`, svg, paint });
+  const told = (list) => [...list].slice(0, 5).map(([what, how]) => (how ? `${what} (${how})` : what));
+  const answer = (views) => ({ errors: told(errors), faults: told(faults), views });
+
+  if (picture) {
+    const tight = (text) => plain(text).replace(/\s/g, '');
+    const open = draw('before it is solved', () => picture.draw(false, question, []));
+    const labels = [...box.querySelectorAll('text')].map((e) => tight(e.textContent));
+    for (const { number, unit } of question.parts) {
+      const goal = tight(`${number}${[].concat(unit ?? [])[0]}`);
+      if (number && unit && labels.includes(goal) && !tight(question.ask + JSON.stringify(question.table || '')).includes(goal)) note(faults, `it already shows the answer ${number} ${[].concat(unit)[0]}`, 'before it is solved');
+    }
+    return answer([view('open', open), view('solved', draw('with its solution', () => picture.draw(true, question, [])))]);
   }
-  return [...out];
+
+  // A scene: first as it is, then after each thing a student can do, then sliders at both ends together with the rest
+  const { start = {}, controls = [], tap, move, won } = scene;
+  const after = (s, { how, run }) => { const next = structuredClone(s); attempt(how, () => run(next)); return next; };
+  const show = (s, how) => {
+    const before = JSON.stringify(s);
+    const svg = draw(how, () => scene.draw(s));
+    if (JSON.stringify(s) !== before) note(errors, 'draw() changes s', how);
+    if (move) attempt(how, () => { move(box, s, 0); move(box, s, 0.7); });
+    return svg;
+  };
+  const values = ({ from, to, step }, many) => {
+    const [size, all] = step ? [step, Math.floor((to - from) / step + 1e-9)] : [(to - from) / 40, 40];
+    const count = Math.max(1, Math.min(all, many));
+    return Array.from({ length: count + 1 }, (_, i) => Number((from + Math.round((i * all) / count) * size).toFixed(6)));
+  };
+  const actions = (c, many) => {
+    const name = plain(c.name);
+    if (c.press) return [{ how: `after "${plain(c.press)}"`, run: (s) => c.does(s) }];
+    if (c.pick) return c.pick.map((option) => { const [value, text] = Array.isArray(option) ? option : [option, option]; return { how: `${name} ${plain(text)}`.trim(), run: (s) => { s[c.set] = value; } }; });
+    if (c.to !== undefined) return values(c, many).map((value) => ({ slider: true, how: `${name} ${plain(attempt(name, () => (c.show ? c.show(value, start) : value)))}`, run: (s) => { s[c.set] = value; } }));
+    return [{ how: `${name} switched`, run: (s) => { s[c.set] = !s[c.set]; } }];
+  };
+  const first = show(start, 'at the start');
+  const parts = [...new Set([...box.querySelectorAll('[data-tap]')].map((e) => e.dataset.tap))];
+  if (parts.length && !tap) note(errors, 'parts of it can be tapped, but it has no tap()');
+  if (!controls.length && !parts.length && !errors.size) note(faults, 'there is nothing to play with');
+  const taps = tap ? parts.map((part) => ({ how: `after a tap on "${part}"`, run: (s) => tap(s, part) })) : [];
+
+  let changed;
+  const later = [];
+  for (const [i, group] of [...controls.map((c) => actions(c, 4)), taps].entries()) {
+    const seen = group.map((action) => { const s = after(start, action); later.push({ s, action }); return show(s, action.how); });
+    changed ||= seen.findLast((svg) => svg && svg !== first);
+    if (controls[i] && !controls[i].press && !errors.size && seen.every((svg) => svg === first)) note(faults, `"${plain(controls[i].name)}" changes nothing in the drawing`);
+  }
+  const ends = controls.filter((c) => c.to !== undefined).flatMap((c) => actions(c, 1));
+  const both = later.filter(({ action }) => !action.slider).flatMap(({ s, action }) => ends.map((end) => [after(s, end), `${action.how}, ${end.how}`]));
+  both.slice(0, 40).forEach(([s, how]) => show(s, how));
+
+  // Can the challenge be done? Tries what the controls can do, one after the other.
+  let done;
+  if (!won) note(errors, 'it has no won(), so its challenge can never be done');
+  else if (attempt('won', () => won(structuredClone(start)))) note(faults, 'its challenge is already done at the start');
+  else {
+    const [all, queue, known, until] = [[...controls.flatMap((c) => actions(c, 60)), ...taps], [start], new Set([JSON.stringify(start)]), performance.now() + 2000];
+    while (queue.length && !done && known.size < 4000 && performance.now() < until) {
+      const s = queue.shift();
+      for (const action of all) {
+        const next = after(s, action), key = JSON.stringify(next);
+        if (known.has(key)) continue;
+        known.add(key);
+        if (attempt('won', () => won(next))) { done = next; break; }
+        queue.push(next);
+      }
+    }
+    if (!done && !queue.length && !errors.size) note(faults, 'its challenge can\'t be done with the controls');
+  }
+  return answer([view('at the start', first), done ? view('when the challenge is done', show(done, 'when the challenge is done')) : view('changed', changed || first)]);
+}
+
+// Several drawings side by side, for one picture of them
+function showTogether({ views, columns, width }) {
+  document.body.innerHTML = `<div style="display:grid;grid-template-columns:repeat(${columns},${width}px);gap:14px;padding:14px;width:max-content;align-items:start;background:#fff">${views.map(({ title, svg, paint }) => `<div style="${paint}"><b style="display:block;font:700 17px sans-serif;color:#111;margin-bottom:4px">${title}</b><div class="drawing" style="background:var(--soft);border-radius:12px;overflow:hidden">${svg}</div></div>`).join('')}</div>`;
+  const { x, y, width: w, height: h } = document.body.firstChild.getBoundingClientRect();
+  return { x, y, width: w, height: h };
 }
 
 // Presses up to 60 buttons, one after the other, with something typed in every box. Returns the mistakes that caused.

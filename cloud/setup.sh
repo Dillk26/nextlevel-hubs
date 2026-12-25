@@ -120,7 +120,7 @@ settle gcloud run deploy "$FRONT" --image "$IMAGE" --region "$REGION" --service-
 URL=$(gcloud run services describe "$FRONT" --region "$REGION" --format 'value(status.url)')
 # No automatic retries: a build that failed halfway has already used AI credits, so running it again is your choice.
 settle gcloud run jobs deploy "$JOB" --image "$IMAGE" --region "$REGION" --service-account "$(account "$JOB")" \
-  --command node --args cloud/run-job.mjs --cpu 1 --memory 2Gi --max-retries 0 --task-timeout 60m \
+  --command node --args cloud/run-job.mjs --cpu 1 --memory 4Gi --max-retries 0 --task-timeout 60m \
   --set-env-vars "BUCKET=$BUCKET,FRONT_URL=$URL" \
   --set-secrets GEMINI_API_KEY=gemini-api-key:latest,ANTHROPIC_API_KEY=claude-api-key:latest --quiet
 settle gcloud run jobs add-iam-policy-binding "$JOB" --region "$REGION" \

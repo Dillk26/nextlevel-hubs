@@ -1,0 +1,15 @@
+/* The least a study guide needs, before its own design. guide.mjs puts it at the very top of the page. */
+:where(button, input, select, textarea) { font: inherit; color: inherit; }
+:where(input, select, textarea) { font-size: 16px; }
+:where(button, summary, [data-tap]) { cursor: pointer; }
+[hidden] { display: none !important; }
+.drawing svg, .figure svg { display: block; width: 100%; height: auto; }
+.drawing text, .figure text { font-family: var(--text); font-weight: 700; }
+.drawing .display, .figure .display { font-family: var(--display); }
+.drawing [data-tap] { touch-action: manipulation; }
+:where(.controls, .actions, .tiles) { display: flex; flex-wrap: wrap; gap: 10px; }
+:where(.control) { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+:where(.slider) { flex: 1 1 220px; }
+:where(.slider input) { width: 100%; }
+:where(.tile) { display: flex; align-items: center; gap: 10px; text-align: left; }
+.steps { scroll-margin: 110px; }

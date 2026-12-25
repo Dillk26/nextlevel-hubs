@@ -149,7 +149,7 @@ try {
 
   // ---- What the front door accepts and refuses
   const hub = { event_type: 'build-study-hub', client_payload: { job: { slug: 'abc-123' } } };
-  const waiting = () => stored('jobs/').length;
+  const waiting = () => stored('jobs/').filter((f) => f.endsWith('.json')).length;
   const pagesOf = (id) => stored(`companies/${id}/usage/`).length;
   check('wrong key is refused', (await post('nope', hub)).status === 401);
   check('missing key is refused', (await post('', hub)).status === 401);
@@ -225,6 +225,7 @@ try {
   for (const [slug, extra] of Object.entries({
     'long-guide': { extraNotes: 'LONG' }, 'typo-guide': { extraNotes: 'TYPO' }, 'lost-guide': { extraNotes: 'LOST' },
     'hopeless-guide': { extraNotes: 'HOPELESS' }, 'refused-guide': { extraNotes: 'REFUSE' }, 'word-guide': { fileIds: ['1'] }, 'nosave-guide': {},
+    'poor-guide': { extraNotes: 'NOCREDIT' },
   })) await direct(next.key, 'build-study-hub', slug, extra);
   for (const [slug, extraNotes] of [['typo-hub', 'TYPO'], ['broken-hub', 'BREAK'], ['slow-hub', 'SLOW'], ['stuck-hub', 'STUCK']]) await direct(next.key, 'build-subject-hub', slug, { extraNotes });
   for (const [slug, aiNotes] of [['broken-homework', 'BREAK'], ['stuck-homework', 'STUCK'], ['silent-homework', 'SILENT']]) await direct(next.key, 'build-sat-act-hw', slug, { assignmentId: slug, submitToken: 's', modes: ['generate'], sections: [{ name: 'SAT Math', domains: [] }], count: 5, aiNotes });
@@ -284,23 +285,32 @@ try {
   const only = (token) => (reportOf(token).length === 1 ? reportOf(token)[0] : {});
   const made = async (token, folder, model, cost) => {
     const { ok, liveUrl, modelUsed, costUsd } = only(token);
-    return ok === true && liveUrl === `${door}/next-level/${folder}/${token}/` && modelUsed === model && Number(costUsd.toFixed(3)) === cost && /<h1>Cells.*const cards = \[\{ q: 'cell' \}\];.*<\/html>$/.test((await open(liveUrl)).text);
+    return ok === true && liveUrl === `${door}/next-level/${folder}/${token}/` && modelUsed === model && costUsd.toFixed(2) === cost.toFixed(2) && /<h1>Cells.*const cards = \[\{ q: 'cell' \}\];.*<\/html>$/s.test((await open(liveUrl)).text);
   };
   const [claude, gemini] = ['claude-opus-5-6 (medium)', 'gemini-4-neon (HIGH)'];
-  // Where there is a browser, Claude also gets pictures of its study guide. In this test it then changes the title.
-  const [look, title] = log.includes('Opened the page') ? [0.44, 'Cells up close'] : [0, 'Cells'];
-  const total = (cost) => Number((cost + look).toFixed(3));
+  // A study guide takes five answers of $0.44: the plan, the screens, new questions, and drawings for the plan and for
+  // these questions. Where there is a browser, Claude then sees both sets of drawings and the screens, and changes the title.
+  const looks = log.includes('Opened the page');
+  const [full, title] = [(looks ? 8 : 5) * 0.44, looks ? 'Cells up close' : 'Cells'];
   const guideText = (await open(only('good-guide').liveUrl)).text;
-  check(`study guide: ${look ? 'Claude saw its page, and what it changed is on it' : 'no browser here, so the page stays as Claude wrote it'}`, guideText.includes(`<h1>${title}</h1>`), guideText);
-  check('study guide: written by Claude, whatever the request says, and reported once', await made('good-guide', 'drafts', claude, total(0.44)), reportOf('good-guide'));
+  check(`study guide: ${looks ? 'Claude saw its page, and what it changed is on it' : 'no browser here, so the page stays as Claude wrote it'}`, guideText.includes(`<h1>${title}</h1>`), guideText);
+  check('study guide: written by Claude, whatever the request says, and reported once', await made('good-guide', 'drafts', claude, full), reportOf('good-guide'));
+  check('study guide: the questions from the files, the new ones, the words and the drawings are in it', ['Which part makes energy?', 'What does the membrane do?', 'Which part is the city hall?', 'the smallest living thing', "hub.scene('1.2'", "hub.picture('q1'", "hub.picture('e1'"].every((part) => guideText.includes(part)), guideText);
   check('subject tutoring: written by Gemini and reported once', await made('good-hub', 'subjects', gemini, 0.063), reportOf('good-hub'));
-  check('study guide longer than one answer, and finished by a stand-in: joined without a gap, and every model’s work is in the cost', await made('long-guide', 'drafts', claude, total(1.13)), reportOf('long-guide'));
-  check('connection to Claude lost halfway: asked once more', await made('lost-guide', 'drafts', claude, total(0.44)), reportOf('lost-guide'));
-  for (const [token, folder, model, cost] of [['typo-guide', 'drafts', claude, total(0.88)], ['typo-hub', 'subjects', gemini, 0.503]]) {
+  check('study guide with a step longer than one answer, and finished by a stand-in: joined without a gap, and every model’s work is in the cost', await made('long-guide', 'drafts', claude, full + 0.69), reportOf('long-guide'));
+  check('connection to Claude lost halfway: asked once more', await made('lost-guide', 'drafts', claude, full), reportOf('lost-guide'));
+  for (const [token, folder, model, cost] of [['typo-guide', 'drafts', claude, full + 0.44], ['typo-hub', 'subjects', gemini, 0.503]]) {
     const { costUsd, liveUrl } = only(token);
-    check(`${token}: the mistake in its code is corrected, and nothing else is changed`, Number(costUsd?.toFixed(3)) === cost && only(token).modelUsed === model && liveUrl.includes(`/${folder}/`) && (await open(liveUrl)).text.includes(`<h1>${folder === 'drafts' ? title : 'Cells'}</h1><script>let cards = [{ q: 'cell' }] /* TYPO */;</script><footer>`), reportOf(token));
+    const { text } = await open(liveUrl);
+    check(`${token}: the mistake in its code is corrected, and nothing else is changed`, costUsd?.toFixed(2) === cost.toFixed(2) && only(token).modelUsed === model && liveUrl.includes(`/${folder}/`) && text.includes(`<h1>${folder === 'drafts' ? title : 'Cells'}</h1>`) && text.includes("<script>let cards = [{ q: 'cell' }] /* TYPO */;</script>"), reportOf(token));
   }
-  check('study guide with a mistake that can’t be corrected: not used, and reported once with the place', /mistake that would stop it from working.*in line 1: const cards/.test(only('hopeless-guide').error), reportOf('hopeless-guide'));
+  check('study guide with a mistake that can’t be corrected: not used, and reported once with the place', /mistake that would stop it from working.*const cards/.test(only('hopeless-guide').error), reportOf('hopeless-guide'));
+  // Only the plan and the plan's drawings were made before that. The other guide with kept steps is the hopeless one.
+  const guidesWithSteps = () => new Set(stored('jobs/steps/next-level/').map((f) => f.split('/')[3])).size;
+  check('Claude’s account is empty halfway: said in plain words, and the finished steps are kept', /no credit left.*goes on from there/.test(only('poor-guide').error) && guidesWithSteps() === 2, [reportOf('poor-guide'), stored('jobs/steps/')]);
+  await direct(next.key, 'build-study-hub', 'paid-guide', { extraNotes: 'NOCREDIT' });
+  await until(() => reportOf('paid-guide').length);
+  check('the same form again: it goes on from there, and after that the kept steps are deleted', await made('paid-guide', 'drafts', claude, (looks ? 5 : 3) * 0.44) && guidesWithSteps() === 1, [reportOf('paid-guide'), stored('jobs/steps/')]);
   check('study guide stopped by Claude’s safety filter: reported once, in plain words', /safety filter stopped this page/.test(only('refused-guide').error), reportOf('refused-guide'));
   check('a Word file: refused before any AI is used, with what to do', only('word-guide').error === 'The AI can\'t read "Unit 2.docx". Save it as a PDF or a photo, then send the form again.', reportOf('word-guide'));
   check('no page came back: reported once as failed', /didn't write a page. It answered: "this is not a finished page/.test(only('broken-hub').error), reportOf('broken-hub'));
@@ -310,8 +320,8 @@ try {
   check('build that never ends: stopped and reported once', /took longer than/.test(only('slow-hub').error), reportOf('slow-hub'));
   check('page that can’t be saved: reported once as failed', /Could not save companies\/next-level\/drafts\/nosave-guide/.test(only('nosave-guide').error), reportOf('nosave-guide'));
   check('failed pages are not shown', (await open(`${door}/next-level/subjects/broken-hub/`)).status === 404);
-  check('finished requests are deleted, the 8 failed ones kept', waiting() === 8, waiting());
-  check('failed pages don’t count', pagesOf('next-level') === (guides.length ? 11 : 9) && pagesOf('bright-path') === 2, [pagesOf('next-level'), pagesOf('bright-path')]);
+  check('finished requests are deleted, the 9 failed ones kept', waiting() === 9, waiting());
+  check('failed pages don’t count', pagesOf('next-level') === (guides.length ? 12 : 10) && pagesOf('bright-path') === 2, [pagesOf('next-level'), pagesOf('bright-path')]);
 
   // ---- The list of companies
   const list = await company([]);

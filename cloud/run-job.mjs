@@ -6,20 +6,21 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
-import { readObject, writeObject, deleteObject } from './google.mjs';
+import { deleteObject, listObjects, readObject, writeObject } from './google.mjs';
 import { readCompany } from './companies.mjs';
 import { LANES } from './lanes.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const RESULT_FILE = path.join(ROOT, '.build_result.json');
 const LIMIT_MINUTES = Number(process.env.BUILD_LIMIT_MINUTES || 55); // the Cloud Run job itself stops at 60
+const STEPS = fs.mkdtempSync(path.join(os.tmpdir(), 'steps-'));
 const requestFile = `jobs/${process.env.BUILD_ID}.json`;
 
 // Runs the builder. Returns why it was stopped ('' if it ended by itself) and whether it already reported its own
 // failure: the study hub builder does that, and a second report would send a second email.
 function runBuilder(program, job, brand) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'build-'));
-  const settings = { GITHUB_EVENT_PATH: path.join(dir, 'event.json') };
+  const settings = { GITHUB_EVENT_PATH: path.join(dir, 'event.json'), KEEP_DIR: STEPS };
   fs.writeFileSync(settings.GITHUB_EVENT_PATH, JSON.stringify({ client_payload: { job } }));
   if (brand) {
     // Only this part of the settings may appear on a page. The approver's email and the page limit stay out.
@@ -46,6 +47,27 @@ function runBuilder(program, job, brand) {
       resolve({ stopped, reported: /Callback response: 2\d\d/.test(output) });
     });
   });
+}
+
+// Claude makes study guides in steps, and the builder keeps the finished ones in STEPS until the guide is done. If it
+// stops halfway, they go to the bucket. When the same form is sent again, the builder finds them and goes on from there.
+// The bucket deletes them after 7 days. "folder" is the company's place for them; fetchSteps returns what was in it.
+async function fetchSteps(folder) {
+  const names = await listObjects(folder);
+  await Promise.all(names.map(async (name) => {
+    const file = path.join(STEPS, name.slice(folder.length));
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, await readObject(name));
+  }));
+  return names;
+}
+async function saveSteps(folder, before) {
+  const files = fs.readdirSync(STEPS, { recursive: true }).filter((file) => fs.statSync(path.join(STEPS, file)).isFile());
+  const now = files.map((file) => folder + file);
+  await Promise.all([
+    ...files.filter((file) => !before.includes(folder + file)).map((file) => writeObject(folder + file, fs.readFileSync(path.join(STEPS, file)), 'text/plain; charset=utf-8')),
+    ...before.filter((name) => !now.includes(name)).map((name) => deleteObject(name)),
+  ]);
 }
 
 // Sends the result to the Sheet's script, which records it and emails the review. Tried again if Google doesn't answer.
@@ -81,8 +103,11 @@ try {
   const company = await readCompany(companyId);
   const site = company.address || `${process.env.FRONT_URL}/${companyId}`;
   Object.assign(job, { siteBase: site, customDomain: site, outputPrefix: folder, ...ai }); // page links use the company's address
+  const [stepsFolder, noSteps] = [`jobs/steps/${companyId}/`, (err) => console.error(`the finished steps: ${err.message}`)];
+  const steps = ai?.provider === 'claude' && await fetchSteps(stepsFolder).catch(noSteps);
   const run = await runBuilder(program, job, company.brand);
   reported = run.reported;
+  if (steps) await saveSteps(stepsFolder, steps).catch(noSteps);
   try { result = JSON.parse(fs.readFileSync(RESULT_FILE, 'utf8')); } catch { /* it never got that far */ }
   if (run.stopped || !result) result = failed(run.stopped || 'The builder stopped before it finished. See the build\'s log in Google Cloud.');
   if (result.ok) {

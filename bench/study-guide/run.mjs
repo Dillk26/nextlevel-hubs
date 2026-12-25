@@ -5,7 +5,11 @@
 //
 // run-request.json says what to run:
 //   levels      thinking levels, one guide each, in this order: "low" | "medium" | "high" | "xhigh" | "max"
-//   budgetUsd   the limit for all of them together; meter.mjs holds it
+//   budgetUsd   the limit for all of them together; meter.mjs holds it. Each gets an equal share, and what the ones
+//               before it left over
+//
+// If a guide stops halfway, its finished steps stay in the results folder's neighbor "steps", so the next run goes on from
+// there, as long as nothing in scripts/guide was changed.
 import fs from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
@@ -18,8 +22,7 @@ import { startMeter } from './meter.mjs';
 const here = import.meta.dirname;
 const out = path.resolve(process.argv[2]);
 const { levels, budgetUsd } = JSON.parse(fs.readFileSync(process.env.RUN_REQUEST || path.join(here, 'run-request.json'), 'utf8'));
-const KEPT_FOR_NEXT = 2.3; // dollars; enough for an answer of 110,000 tokens, about twice a long guide
-const LIMIT = 50; // minutes per guide; the longest answers take Claude about 40
+const LIMIT = 45; // minutes per guide
 const UPLOADS = ['review.pdf', 'notes-1.jpg', 'notes-2.jpg', 'notes-3.jpg', 'vocabulary-1.jpg', 'vocabulary-2.jpg', 'lab.jpg', 'quiz-1.jpg', 'quiz-2.jpg'];
 const log = (text) => console.log(`[${new Date().toISOString().slice(11, 19)}] ${text}`);
 const noKey = (text) => text.split(process.env.ANTHROPIC_API_KEY.trim()).join('(key)'); // the results are public
@@ -44,13 +47,12 @@ const meter = await startMeter(log);
 const results = [];
 for (const [i, effort] of levels.entries()) {
   log(`--- ${effort}`);
-  meter.limitUsd = budgetUsd - (levels.length - 1 - i) * KEPT_FOR_NEXT;
+  meter.limitUsd = (budgetUsd * (i + 1)) / levels.length;
   error = undefined;
   const [spent, calls] = [meter.spentUsd, meter.calls.length];
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'guide-'));
   const job = { ...form, provider: 'claude', effort, slug: 'guide', outputPrefix: '', fileIds: UPLOADS, webAppUrl: `http://127.0.0.1:${sheet.address().port}/`, sheetName: 'Test', row: 2, token: 'test' };
-  const first = path.join(dir, 'first.html'); // the guide before Claude looked at it
-  const env = { PATH: process.env.PATH, HOME: os.homedir(), ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY, ANTHROPIC_BASE_URL: meter.address, CLIENT_PAYLOAD: JSON.stringify(job), KEEP_FIRST: first };
+  const env = { PATH: process.env.PATH, HOME: os.homedir(), ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY, ANTHROPIC_BASE_URL: meter.address, CLIENT_PAYLOAD: JSON.stringify(job), KEEP_DIR: path.join(out, '../steps') };
   const started = Date.now();
   let text = '';
   const child = spawn(process.execPath, [path.join(here, '../../scripts/build_hub.js')], { cwd: dir, env, timeout: LIMIT * 60000 });
@@ -68,7 +70,6 @@ for (const [i, effort] of levels.entries()) {
   fs.mkdirSync(folder, { recursive: true });
   fs.writeFileSync(path.join(folder, 'log.txt'), noKey(text));
   if (ok) fs.copyFileSync(page, path.join(folder, 'guide.html'));
-  if (fs.existsSync(first)) fs.copyFileSync(first, path.join(folder, 'first.html'));
   results.push({
     effort,
     ok,

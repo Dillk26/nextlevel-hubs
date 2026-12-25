@@ -5,7 +5,7 @@
 //   companies/<id>/hw/, drafts/ and subjects/      the finished pages
 //   keys/<SHA-256 of a builder key>                the company the key belongs to, so no usable key is stored here
 import crypto from 'node:crypto';
-import { countObjects, readObject } from './google.mjs';
+import { listObjects, readObject } from './google.mjs';
 
 export async function readCompany(id) {
   const settings = await readObject(`companies/${id}/settings.json`);
@@ -24,7 +24,7 @@ export const companyName = (company) => company.brand?.name || 'Next Level Educa
 
 // Months are counted in UTC.
 export const usageFolder = (company) => `companies/${company.id}/usage/${new Date().toISOString().slice(0, 7)}/`;
-export const pagesThisMonth = (company) => countObjects(usageFolder(company));
+export const pagesThisMonth = async (company) => (await listObjects(usageFolder(company))).length;
 
 // Why a company can't have another page, for the approver's email.
 export function limitReached(company) {

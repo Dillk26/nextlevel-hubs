@@ -8,13 +8,13 @@
 //              only one of them
 //   Claude     works the sums out, so it disagrees with the wrong answer keys; compared with the uploaded page, it finds
 //              the graph drawn wrong. It refuses a request that hands it the writer's drawings along with the page.
-//              It also writes study pages, corrects their code, changes a title when it's shown pictures of its page, and
-//              answers with an error if a request breaks one of its rules
+//              It also makes study guides, step by step (fake-guide.mjs), corrects the code of pages, changes a title when
+//              it's shown pictures of its page, and answers with an error if a request breaks one of its rules
 // A request can ask for a problem with a word in its notes or page name: BREAK (no page comes back), TYPO (its code has a
 // mistake), HOPELESS (a mistake that can't be corrected), SLOW, nosave; for Gemini STUCK (it doesn't answer the first
 // time) and SILENT (it never answers; both with a quiet limit of half a second); for Claude LOST (the first answer stops
-// halfway), REFUSE (the safety filter stops it) and LONG (another model takes over halfway, and then the page is longer
-// than one answer).
+// halfway), REFUSE (the safety filter stops it), LONG (another model takes over halfway, and then the page is longer than
+// one answer) and NOCREDIT (the account is empty after the first step, until the form is sent again).
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -22,6 +22,7 @@ import https from 'node:https';
 import { spawn } from 'node:child_process';
 import { EventEmitter } from 'node:events';
 import { PassThrough } from 'node:stream';
+import { answers, stepOf } from './fake-guide.mjs';
 
 const { FAKE_BUCKET, NODE_OPTIONS, PATH } = process.env;
 const file = (name) => path.join(FAKE_BUCKET, encodeURIComponent(name));
@@ -102,44 +103,48 @@ function claudeChecks({ messages: [{ content }] }) {
   return answer({ model: 'claude-haiku-5-5', blocks: [{ type: 'text', text: JSON.stringify(reply) }], usage: { input_tokens: 500, output_tokens: 100 } });
 }
 
-// The study page writer, the look at its own page, and the correction of a page's code
+// The study guide writer (fake-guide.mjs has the guide), and the correction of any page's code. It refuses what the real
+// one would refuse.
+const LONGEST = { plan: 128000, 'drawings, second look': 48000, 'screens, second look': 40000 };
 let lost = false;
 function claudeWrites(body, headers) {
   const { model, stream, max_tokens: room, messages, output_config: { effort, format }, fallbacks, ...rest } = body;
   const standIn = 'claude-opus-4-8';
   const usage = { input_tokens: 10000, output_tokens: 20000 }; // $0.44, or $0.55 for the stand-in
   const words = typeof messages[0].content === 'string' ? messages[0].content : messages[0].content.map((c) => c.text || '').join('\n');
-  const looks = words.includes('Your file:');
+  const step = stepOf(words);
   const photos = messages.flatMap((m) => m.content).filter((c) => c.type === 'image').map((c) => c.source.media_type);
   const wrong = Object.keys(rest).length ? `not allowed here: ${Object.keys(rest)}`
     : headers.get('anthropic-beta') !== 'server-side-fallback-2026-07-01' || fallbacks !== 'default' ? 'no stand-in asked for'
-    : !stream || room !== (looks ? 40000 : format ? 64000 : 128000) || effort !== 'medium' ? 'wrong length or thinking level'
+    : !step ? 'an unknown step'
+    : !stream || room !== (LONGEST[step] || 64000) || effort !== 'medium' ? 'wrong length or thinking level'
+    : Boolean(format) !== ['correction', 'screens, second look'].includes(step) ? 'edits come as a list, everything else as text'
     : photos.some((type) => type !== 'image/jpeg') ? 'unreadable photo'
     : messages.at(-1).role !== 'user' ? 'the last message has to be the user\'s' : '';
-  if (wrong) return json({ type: 'error', error: { type: 'invalid_request_error', message: wrong } }, 400);
-  if (looks) return answer({ model, blocks: [{ type: 'text', text: JSON.stringify({ edits: [{ find: '<h1>Cells', through: '</h1>', replace: '<h1>Cells up close</h1>' }] }) }], usage });
-  if (format) {
-    const edits = words.includes('HOPELESS') ? [{ find: 'something else', replace: '' }] : [{ find: 'const', replace: 'let' }, { find: "'cell' }", replace: "'cell' }]" }];
-    return answer({ model, blocks: [{ type: 'text', text: JSON.stringify({ edits }) }], usage });
-  }
+  const refuse = (message) => json({ type: 'error', error: { type: 'invalid_request_error', message } }, 400);
+  if (wrong) return refuse(wrong);
+  if (words.includes('NOCREDIT') && step !== 'plan' && !sentAgain('NOCREDIT')) return refuse('Your credit balance is too low to access the Anthropic API.');
   if (words.includes('REFUSE')) return answer({ model, blocks: [], stop: 'refusal', usage });
-  const page = studyPage(words);
-  if (!words.includes('LONG')) {
-    const cut = words.includes('LOST') && !lost;
+  const text = answers[step](words);
+  const thought = { type: 'thinking', thinking: '', signature: 's1' };
+  if (step === 'plan' && words.includes('LOST') && !lost) {
     lost = true;
-    return answer({ model, blocks: [{ type: 'thinking', thinking: '', signature: 's1' }, { type: 'text', text: cut ? page.slice(0, 90) : page }], usage, cut });
+    return answer({ model, blocks: [thought, { type: 'text', text: text.slice(0, 90) }], usage, cut: true });
   }
+  if (step !== 'screens' || !words.includes('LONG')) return answer({ model, blocks: [thought, { type: 'text', text }], usage });
   // The start of the page by the first model, a bit more by the stand-in, and the rest in a second answer
-  const [first, second, third] = [page.slice(0, 40), page.slice(40, 90), page.slice(90)];
+  const [first, second, third] = [text.slice(0, 40), text.slice(40, 90), text.slice(90)];
   const change = { type: 'fallback', from: { model }, to: { model: standIn }, trigger: { type: 'refusal' } };
   if (messages.length === 1) {
     const iterations = [{ type: 'message', model, input_tokens: 10000, output_tokens: 5000 }, { type: 'fallback_message', model: standIn, ...usage }];
-    return answer({ model, blocks: [{ type: 'thinking', thinking: '', signature: 's1' }, { type: 'text', text: first }, change, { type: 'thinking', thinking: '', signature: 's2' }, { type: 'text', text: second }], stop: 'max_tokens', usage: { ...usage, iterations } });
+    return answer({ model, blocks: [thought, { type: 'text', text: first }, change, { type: 'thinking', thinking: '', signature: 's2' }, { type: 'text', text: second }], stop: 'max_tokens', usage: { ...usage, iterations } });
   }
   const before = messages[1].content.map((c) => c.signature || c.text || c.type);
-  if (before.join('|') !== [first, 'fallback', 's2', second].join('|')) return json({ type: 'error', error: { type: 'invalid_request_error', message: `the earlier answer was changed: ${before}` } }, 400);
+  if (before.join('|') !== [first, 'fallback', 's2', second].join('|')) return refuse(`the earlier answer was changed: ${before}`);
   return answer({ model, blocks: [{ type: 'text', text: third }], usage });
 }
+// The request of a failed build stays in the bucket, so there are two when the form is sent again.
+const sentAgain = (word) => fs.readdirSync(FAKE_BUCKET).filter((name) => /^jobs%2F[^%]+\.json$/.test(name) && fs.readFileSync(path.join(FAKE_BUCKET, name), 'utf8').includes(word)).length > 1;
 
 function claude(options) {
   const body = JSON.parse(options.body);
@@ -167,11 +172,10 @@ const onOnePassage = ([first, second, third]) => {
     .map((q) => ({ ...q, stem: `A class counted marbles in jars (see Figure 1 and Table 1).\n\n${q.stem}` }));
 };
 
-// The page the prompt asks for. With TYPO or HOPELESS in the notes, a bracket is missing from its code.
+// The page the prompt asks for. With TYPO in the notes, a bracket is missing from its code.
 function studyPage(prompt) {
   if (prompt.includes('BREAK')) return 'this is not a finished page';
-  const mistake = prompt.match(/TYPO|HOPELESS/);
-  return `<!DOCTYPE html><html><head><title>Study page</title></head><body><h1>Cells</h1><script>const cards = [{ q: 'cell' }${mistake ? ` /* ${mistake} */` : ']'};</script><footer>${prompt.match(/(?:clean footer:|last line of the page is) "(.+?)"/)[1]}</footer></body></html>`;
+  return `<!DOCTYPE html><html><head><title>Study page</title></head><body><h1>Cells</h1><script>const cards = [{ q: 'cell' }${prompt.includes('TYPO') ? ' /* TYPO */' : ']'};</script><footer>${prompt.match(/clean footer: "(.+?)"/)[1]}</footer></body></html>`;
 }
 
 function gemini(body) {

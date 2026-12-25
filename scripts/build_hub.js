@@ -5,14 +5,13 @@
  * Runs inside GitHub Actions (no 6-min Apps Script timeout, no 5-min undici timeout), or in the test builder in cloud/:
  *   1. Privately fetches uploaded Drive photos/PDFs from TesterCode.js Web App, and gets the photos ready for the AI
  *   2. Has the page written by the request's AI (job.provider):
- *        gemini   Gemini 4 Neon, HIGH thinking. Files go through the Files API (avoids the 20 MB inline limit)
- *        claude   Claude Opus 5.6. job.effort is its thinking level: low, medium, high, xhigh or max. It makes study
- *                 guides and gets its own instructions and style examples (guide/)
- *   3. Asks the AI to go on if the page is longer than one answer
- *   4. Blocks pages that were cut off or whose code can't run (Claude first tries to correct the code, if there's a key)
- *   5. Claude only: opens the page in a browser, shows Claude every screen and lets it improve them
- *   6. Saves HTML to drafts/<slug>/index.html for GitHub Pages
- *   7. Posts exact tokens, $ cost & build time back to Google Sheets + triggers Review Email
+ *        gemini   Gemini 4 Neon, HIGH thinking. Files go through the Files API (avoids the 20 MB inline limit). It goes
+ *                 on if the page is longer than one answer
+ *        claude   Claude Opus 5.6, which makes study guides in several steps (guide/guide.mjs). job.effort is its
+ *                 thinking level: low, medium, high, xhigh or max
+ *   3. Blocks pages that were cut off or whose code can't run (Claude first tries to correct the code, if there's a key)
+ *   4. Saves HTML to drafts/<slug>/index.html for GitHub Pages
+ *   5. Posts exact tokens, $ cost & build time back to Google Sheets + triggers Review Email
  */
 
 const fs = require('fs');
@@ -31,11 +30,6 @@ const MAX_CONTINUATIONS = 2;
 const QUIET_MINUTES = Number(process.env.GEMINI_QUIET_MINUTES || 10);
 
 const CLAUDE_MODEL = 'claude-opus-5-6';
-const CLAUDE_MAX_OUTPUT = 128000; // tokens in one answer, thinking included. A long page is about half of that.
-const CLAUDE_CONTINUATIONS = 1;
-
-// Browsers give buttons and answer boxes a small font of their own. This gives them the page's, unless the page says otherwise.
-const BUTTON_TEXT = '<style>:where(button,input,select,textarea){font:inherit}</style>';
 
 const CONTINUE = 'Your HTML was cut off mid-file. Continue seamlessly from the EXACT next character right after the end of your previous output (do NOT repeat anything already written, do NOT add markdown fences) until the closing </script>, </body>, and </html> tags.';
 
@@ -75,22 +69,13 @@ async function main() {
     const files = await fetchUploads({ webAppUrl, sheetName, row, token, fileIds }, { text: true });
 
     console.log(`[2/4] Streaming ${provider}...`);
-    const guide = provider === 'claude' && await import('./guide/guide.mjs');
-    const aiResult = guide
-      ? await generateCompleteHtmlWithClaude(guide.styleExamples(), files, guide.brief({ studentName, subjectInfo, features, extraNotes, company: companyLook() }), effort)
+    const result = provider === 'claude'
+      ? await (await import('./guide/guide.mjs')).makeGuide({ files, studentName, subjectInfo, features, extraNotes, company: companyLook(), model: CLAUDE_MODEL, effort, extractPage, correct: correctScripts })
       : await generateCompleteHtmlWithGemini(buildBrandedPrompt(studentName, subjectInfo, features, extraNotes), files);
+    const { modelUsed, inputTokens, outputAndThinkTokens } = result;
 
-    let page = await correctScripts(extractPage(aiResult.text));
-    let costUsd = aiResult.costUsd + page.costUsd;
-    let { inputTokens, outputAndThinkTokens } = aiResult;
-    if (guide) {
-      const html = page.html.replace(/<head\b[^>]*>/i, (tag) => tag + BUTTON_TEXT);
-      if (process.env.KEEP_FIRST) fs.writeFileSync(process.env.KEEP_FIRST, html); // to compare with, in bench/study-guide
-      page = await guide.polish(html, { studentName, subjectInfo, model: CLAUDE_MODEL, effort, correct: correctScripts });
-      costUsd += page.costUsd;
-      inputTokens += page.inputTokens;
-      outputAndThinkTokens += page.outputAndThinkTokens;
-    }
+    const page = await correctScripts(result.html);
+    const costUsd = result.costUsd + page.costUsd;
     const cleanHtml = addLogoBar(page.html);
 
     console.log(
@@ -118,7 +103,7 @@ async function main() {
       token,
       webAppUrl,
       liveUrl,
-      modelUsed: aiResult.modelUsed,
+      modelUsed,
       inputTokens,
       outputAndThinkTokens,
       costUsd,
@@ -150,44 +135,6 @@ async function askTwice(who, ask) {
     console.log(`  -> ${who} didn't answer (${err.message}); asking once more`);
     return ask().catch((again) => { throw again.lost ? new Error(`${who} didn't answer, twice (${again.message}).`) : again; });
   });
-}
-
-/**
- * Generates HTML with Claude and lets it go on if the page is longer than one answer. Its earlier answer goes back
- * exactly as it came: Claude refuses a conversation that was changed.
- */
-async function generateCompleteHtmlWithClaude(examples, files, promptText, effort) {
-  const { callClaude } = await import('../sat-act/lib/models.mjs');
-  const { claudeFileBlock } = await import('../sat-act/lib/uploads.mjs');
-  const uploads = files.flatMap((file) => {
-    const block = claudeFileBlock(file);
-    if (!block) throw new Error(`Claude can't read "${file.name}". Save it as a PDF or a JPG photo, then send the form again.`);
-    return [{ type: 'text', text: `File ${file.n}: ${file.name}` }, block];
-  });
-  const messages = [{ role: 'user', content: [...examples, ...uploads, { type: 'text', text: promptText }] }];
-  const total = { text: '', inputTokens: 0, outputAndThinkTokens: 0, costUsd: 0 };
-
-  for (let attempt = 0; ; attempt++) {
-    let shown = 0;
-    const onText = (all) => {
-      if (all.length < shown + 20000) return;
-      shown = all.length;
-      console.log(`  ...${shown} characters so far`);
-    };
-    const res = await askTwice('Claude', () => callClaude({ model: CLAUDE_MODEL, effort, messages, maxTokens: CLAUDE_MAX_OUTPUT, onText }));
-    total.text += res.text;
-    total.inputTokens += res.inputTokens;
-    total.outputAndThinkTokens += res.outputTokens;
-    total.costUsd += res.costUsd;
-    total.modelUsed = `${res.model} (${effort})`;
-    console.log(`  -> Claude finished (reason: ${res.stop}, ${total.text.length} chars, ${res.thinkingTokens} of ${res.outputTokens} tokens were thinking, ${Math.round(res.seconds)}s)`);
-
-    if (res.stop === 'refusal') throw new Error("Claude's safety filter stopped this page. Check the notes and the uploaded files, then send the form again.");
-    if (!res.text) throw new Error(`Claude thought about this page but didn't write it (${res.stop}). Send the form again, or ask for less in one page.`);
-    if (res.stop !== 'max_tokens' || attempt === CLAUDE_CONTINUATIONS) return total;
-    console.log('  -> The page is longer than one answer; asking Claude to go on');
-    messages.push({ role: 'assistant', content: res.assistantContent }, { role: 'user', content: CONTINUE });
-  }
 }
 
 /**
@@ -231,7 +178,7 @@ async function generateCompleteHtmlWithGemini(promptText, files) {
   }
 
   return {
-    text: combinedText,
+    html: extractPage(combinedText),
     inputTokens: totalInputTokens,
     outputAndThinkTokens: totalOutputAndThinkTokens,
     costUsd: (totalInputTokens / 1_000_000) * PRICE_INPUT_PER_M + (totalOutputAndThinkTokens / 1_000_000) * PRICE_OUTPUT_PER_M,
@@ -421,7 +368,7 @@ function addLogoBar(html) {
   return withBar === html ? html.replace(/<\/html>\s*$/i, () => `${script}</html>`) : withBar;
 }
 
-// Gemini's instructions. Claude's are in guide/brief.md.
+// Gemini's instructions. Claude's are in guide/.
 function buildBrandedPrompt(studentName, subjectInfo, features, extraNotes) {
   const look = companyLook();
   const title = `"${studentName}'s Study Hub — ${subjectInfo}"`;
