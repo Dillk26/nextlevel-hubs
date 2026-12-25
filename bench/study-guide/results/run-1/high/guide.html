@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sam's Study Hub — Chemistry Fall Final</title>
+<style>
+:root{--navy:#0f172a;--royal:#1e3a8a;--gold:#f59e0b;--bg:#f3f6fc;--card:#fff;--line:#d5deec;--ink:#162036;--mut:#4d5c77;--ok:#15803d;--okb:#e9f7ee;--bad:#b91c1c;--badb:#fdeeee;--mid:#9a4a05;--midb:#fff5e0;--tint:#eaf0fc}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
+h1,h2,h3{line-height:1.22;color:var(--navy);margin:0;text-wrap:balance}
+p{margin:.5em 0}
+header{background:var(--navy);color:#fff;border-bottom:4px solid var(--gold);padding:18px 16px 16px}
+.wrap{max-width:860px;margin:0 auto}
+.pill{display:inline-block;border:1px solid var(--gold);color:#fcd58a;background:rgba(30,58,138,.55);border-radius:99px;font-size:11.5px;font-weight:700;letter-spacing:.09em;padding:3px 12px;margin-bottom:9px}
+header h1{color:#fff;font-size:clamp(20px,4.6vw,29px);font-weight:750}
+nav{position:sticky;top:0;z-index:5;background:var(--royal);box-shadow:0 2px 8px rgba(15,23,42,.18)}
+nav .wrap{display:grid;grid-template-columns:repeat(6,1fr)}
+nav button{background:none;border:0;border-bottom:3px solid transparent;color:#dbe6ff;font:inherit;font-size:13px;font-weight:650;padding:12px 2px 9px;cursor:pointer;min-height:46px}
+nav button[aria-current=page]{color:#fff;border-bottom-color:var(--gold);background:rgba(15,23,42,.28)}
+nav .lg{display:none}
+main{max-width:860px;margin:0 auto;padding:20px 14px 40px}
+main>h2{font-size:25px;margin-bottom:4px}
+.lead{color:var(--mut);margin:.2em 0 1em;max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+.card>h3{font-size:18.5px;margin-bottom:6px}
+.next{background:var(--navy);color:#e6ecfa;border-color:var(--navy)}
+.next h3{color:#fff;font-size:20px}
+.btn{font:inherit;font-weight:650;font-size:15px;border-radius:10px;border:1px solid var(--royal);background:var(--royal);color:#fff;padding:9px 15px;cursor:pointer;min-height:44px}
+.btn:hover{background:#27499f}
+.btn.s{background:#fff;color:var(--royal)}
+.btn.s:hover{background:var(--tint)}
+.btn.g{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.btn.g:hover{background:#fbb03a}
+.btn.d{background:#fff;color:var(--bad);border-color:#e3b4b4}
+.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:12px}
+.row.sp{justify-content:space-between}
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+.grid .card{margin:0;display:flex;flex-direction:column}
+.grid .card .row{margin-top:auto;padding-top:12px}
+.mut{color:var(--mut);font-size:14.5px}
+.bar{height:8px;border-radius:9px;background:#dfe7f5;overflow:hidden;margin:8px 0 3px}
+.bar i{display:block;height:100%;background:var(--royal);border-radius:9px}
+.bar.go i{background:var(--gold)}
+.tblw{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:650;font-size:13.5px}
+.route{list-style:none;margin:0;padding:0;counter-reset:r}
+.route li{counter-increment:r;display:grid;grid-template-columns:34px 1fr;gap:4px 10px;padding:13px 0;border-bottom:1px solid var(--line)}
+.route li:last-child{border:0}
+.route li::before{content:counter(r);width:30px;height:30px;border-radius:50%;background:var(--tint);color:var(--royal);font-weight:750;display:grid;place-items:center;font-size:15px}
+.route li.done::before{content:"✓";background:var(--ok);color:#fff}
+.route b{color:var(--navy)}
+.route .row{margin-top:8px}
+.rule{background:var(--midb);border:1px solid #f3d598;border-radius:10px;padding:10px 13px;margin:11px 0}
+.ex{background:var(--tint);border-radius:10px;padding:10px 13px;margin:11px 0}
+.ex p{margin:.3em 0}
+.dg{display:block;width:100%;max-width:470px;height:auto;margin:12px auto}
+.dg text{font-size:12px;fill:var(--navy);font-family:inherit}
+.widget{border:2px solid var(--royal);border-radius:12px;padding:13px;margin:13px 0;background:#fbfcff}
+.widget h4{margin:0 0 6px;font-size:16px;color:var(--royal)}
+.rg{display:block;margin:9px 0;font-size:15px}
+.rg input[type=range]{width:100%;accent-color:var(--royal);height:30px;margin:0}
+select,.in{font:inherit;border:1.5px solid #9fb0cd;border-radius:9px;padding:9px 11px;background:#fff;color:var(--ink);min-height:44px}
+.in{width:100%;max-width:360px}
+.in:disabled{background:#f1f4fa;color:var(--ink);opacity:1}
+.in.b{width:54px;text-align:center;padding:8px 4px}
+.out{background:var(--navy);color:#eaf0ff;border-radius:9px;padding:10px 13px;margin-top:9px;font-size:15px}
+.out b{color:#fcd58a}
+.sfd{font-size:32px;font-weight:700;letter-spacing:3px;font-variant-numeric:tabular-nums;margin:8px 0}
+.sfd .y{color:var(--royal);border-bottom:4px solid var(--gold)}
+.sfd .n{color:#8b98b0}
+.src{font-size:13.5px;color:var(--mut);margin:0 0 5px;font-weight:600}
+.qt{font-size:18px!important;font-weight:650;margin-bottom:11px!important;line-height:1.42}
+.fl{font-weight:650;margin:13px 0 6px;font-size:15px}
+.ch{display:block;width:100%;text-align:left;font:inherit;background:#fff;color:var(--ink);border:1.5px solid #b9c6dd;border-radius:10px;padding:10px 13px;margin:7px 0;cursor:pointer;min-height:46px}
+.ch:hover:enabled{border-color:var(--royal);background:var(--tint)}
+.ch.on{border-color:var(--royal);background:var(--tint);box-shadow:inset 4px 0 0 var(--royal)}
+.ch.r{border-color:var(--ok);background:var(--okb);box-shadow:inset 4px 0 0 var(--ok)}
+.ch.x{border-color:var(--bad);background:var(--badb);box-shadow:inset 4px 0 0 var(--bad)}
+.ch:disabled{cursor:default;color:var(--ink)}
+.eq{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:18px}
+.eq span{white-space:nowrap}
+.tip{font-size:13.5px;color:var(--mut);margin:5px 0 0}
+.fb{border-radius:10px;padding:11px 14px;margin-top:13px;border:1px solid}
+.fb.ok{background:var(--okb);border-color:#a9d8b9}.fb.mid{background:var(--midb);border-color:#f0cd86}.fb.bad{background:var(--badb);border-color:#eebcbc}
+.fb strong{display:block}
+.fb.ok strong{color:var(--ok)}.fb.mid strong{color:var(--mid)}.fb.bad strong{color:var(--bad)}
+.fb p{margin:.25em 0}
+.steps{margin:12px 0 0;padding:0 0 0 26px}
+.steps li{padding:4px 0 4px 3px}
+.steps li::marker{font-weight:750;color:var(--royal)}
+.final{background:var(--navy);color:#fff;border-radius:9px;padding:9px 13px;margin-top:10px}
+.final b{color:#fcd58a}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.dots button{font:inherit;font-size:14px;font-weight:650;width:37px;height:37px;border-radius:9px;border:1.5px solid #b9c6dd;background:#fff;color:var(--ink);cursor:pointer;padding:0}
+.dots .ok{background:var(--okb);border-color:var(--ok);color:var(--ok)}
+.dots .mid{background:var(--midb);border-color:#d08a1d;color:var(--mid)}
+.dots .bad{background:var(--badb);border-color:var(--bad);color:var(--bad)}
+.dots .ans{background:var(--tint);border-color:var(--royal);color:var(--royal)}
+.dots .cur{outline:3px solid var(--gold);outline-offset:1px}
+.score{font-size:46px;font-weight:780;color:var(--navy);line-height:1.1;font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:10px;background:#fff;margin:8px 0}
+summary{cursor:pointer;padding:11px 13px;font-size:15px}
+details .card{border:0;margin:0;padding-top:4px}
+.mk{font-weight:750;margin-right:5px}.mk.ok{color:var(--ok)}.mk.mid{color:var(--mid)}.mk.bad{color:var(--bad)}
+.flash{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;width:100%;min-height:230px;font:inherit;border-radius:16px;border:2px solid var(--royal);background:#fff;color:var(--ink);padding:22px 18px;cursor:pointer}
+.flash.bk{background:var(--navy);color:#eef3ff;border-color:var(--gold)}
+.flash .big{font-size:28px;font-weight:750}
+.flash small{margin-top:14px;opacity:.75;font-size:13.5px}
+.flash.bk .big{font-size:20px;font-weight:600;line-height:1.4}
+.sam{border-left:0;background:#f4f1e6;border-radius:9px;padding:8px 13px;margin:0 0 11px;font-size:15px}
+.jump{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 16px}
+.jump button{font:inherit;font-size:14px;border:1px solid #b9c6dd;background:#fff;color:var(--royal);border-radius:99px;padding:6px 13px;cursor:pointer;min-height:38px}
+section.les{scroll-margin-top:62px}
+footer{background:var(--navy);color:#c4cfe6;text-align:center;padding:22px 16px;font-size:14.5px}
+footer a{color:#fcd58a}
+footer .btn{margin-top:12px;background:transparent;color:#dbe6ff;border-color:#4a5d8a;font-size:14px}
+ul.pl{margin:.4em 0;padding-left:21px}ul.pl li{margin:3px 0}
+@media(min-width:680px){nav .sm{display:none}nav .lg{display:inline}nav button{font-size:15px}.grid{grid-template-columns:1fr 1fr}.card{padding:20px}main{padding-top:26px}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s}.flash{transition:background .2s}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<span class="pill">NEXT LEVEL EDUCATION</span>
+<h1>Sam's Study Hub — Chemistry Fall Final (Units 1-5 + 30 vocab)</h1>
+</div></header>
+<nav aria-label="Main"><div class="wrap" id="nav"></div></nav>
+<main id="app"></main>
+<footer>
+<div>Built by Next Level Education • <a href="https://nextleveleducate.com" target="_blank" rel="noopener">nextleveleducate.com</a></div>
+<button class="btn" data-a="reset" id="resetBtn">Reset Progress</button>
+</footer>
+
+<script>
+"use strict";
+/* ---------- helpers ---------- */
+const SUP="⁰¹²³⁴⁵⁶⁷⁸⁹",SUB="₀₁₂₃₄₅₆₇₈₉";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const plain=s=>[...String(s)].map(c=>{let i=SUP.indexOf(c);if(i>=0)return i;i=SUB.indexOf(c);if(i>=0)return i;return c==="⁻"?"-":c==="⁺"?"+":c}).join("");
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h};
+const rngOf=seed=>{let a=hash(seed);return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}};
+const shuf=(arr,r=Math.random)=>{const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=x=>String(Math.round(x*100)/100);
+const pct=(a,b)=>b?Math.round(100*a/b):0;
+
+/* ---------- reading typed answers ---------- */
+function readNum(str){
+  const s=plain(str).trim().replace(/[−–]/g,"-").replace(/(\d),(?=\d{3})/g,"$1").replace(/^.*[=≈]\s*/,"");
+  const m=s.match(/^([+-]?)\s*(\d+\.?\d*|\.\d+)\s*(?:(?:[x×*·]\s*10\s*\^?\s*\(?\s*([+-]?\d+)\)?)|e([+-]?\d+))?/i);
+  if(!m)return null;
+  const ex=+(m[3]||m[4]||0);
+  return{val:(m[1]==="-"?-1:1)*parseFloat(m[2])*Math.pow(10,ex),man:m[2],ex,unit:s.slice(m[0].length).trim()};
+}
+function sfr(man){
+  const dot=man.includes("."),d=man.replace(".","").replace(/^0+/,"");
+  if(dot)return[Math.max(d.length,1),Math.max(d.length,1)];
+  return[Math.max(d.replace(/0+$/,"").length,1),Math.max(d.length,1)];
+}
+const ACC={"g/mL":["g/ml","g/cm3","g/cc"],"g/cm³":["g/cm3","g/ml","g/cc"],"cm³":["cm3","ml","cc"],"cm²":["cm2"],cm:["cm"],m:["m"],g:["g"],mol:["mol"],L:["l"],atm:["atm"],K:["k"],"%":["%"],u:["u","amu"],"g/mol":["g/mol"],"°C":["°c","c"],"°C/min":["°c/min","c/min"],min:["min"],molecules:["molecules","molecule","co2molecules","o2molecules"]};
+function normU(s){
+  s=plain(s).replace(/\s+per\s+/gi,"/").replace(/percent/gi,"%").replace(/degrees?/gi,"°").replace(/celsius/gi,"C").replace(/atmospheres?/gi,"atm").replace(/grams?/gi,"g").replace(/millilit(er|re)s?/gi,"mL").replace(/cubic centimet(er|re)s?/gi,"cm3").replace(/centimet(er|re)s?/gi,"cm").replace(/lit(er|re)s?/gi,"L").replace(/met(er|re)s?/gi,"m").replace(/kelvins?/gi,"K").replace(/moles?\b/gi,"mol").replace(/minutes?|mins\b/gi,"min").replace(/°\s+/g,"°").replace(/\s+of\s+.*$/i,"").replace(/([^\/\s])\s+[A-Z(][A-Za-z0-9()]*$/,"$1");
+  return s.toLowerCase().replace(/[\s^().·*]/g,"");
+}
+
+/* ---------- field builders ---------- */
+const M=(...c)=>({t:"m",c,a:0});                 // first choice is the right one, order is shuffled on screen
+const MF=(a,...c)=>({t:"m",c,a,fx:1});           // keep the printed order
+const N=(a,u,x,o={})=>{const p=readNum(a);return Object.assign({t:"n",a,u,x:x==null?p.val:x,n:sfr(p.man)[1]},o)};
+const C=(a,lab)=>({t:"c",a,lab});
+const F=(show,o={})=>Object.assign({t:"f",show},o);
+const T=(show,alts=[],o={})=>Object.assign({t:"w",show,alts},o);
+const E=show=>({t:"e",show});
+const B=(...p)=>({t:"b",p});
+const L=(l,f)=>Object.assign({},f,{l});
+const Q=(q,f,e,h,x)=>Object.assign({q,f:Array.isArray(f)?f:[f],e,h},x||{});
+
+/* ---------- grading ---------- */
+const blank=(f,v)=>f.t==="m"?(v==null||v===""):f.t==="b"?!/\d/.test(v||""):!String(v==null?"":v).trim();
+function gNum(f,str){
+  const p=readNum(str);
+  if(!p)return{s:0,m:["Start with the number, then the unit. Example: 5.25 L."]};
+  const[lo,hi]=sfr(p.man),k=Math.min(Math.max(f.n,lo),hi);
+  const dot=p.man.includes("."),digs=p.man.replace(".","").replace(/^0+/,"").length;
+  const ulp=Math.pow(10,(dot?-(p.man.length-p.man.indexOf(".")-1):digs-k)+p.ex);
+  const df=Math.abs(p.val-f.x),rel=df/Math.abs(f.x||1);
+  const exact=df<=ulp/2*(1+1e-6)+Math.abs(f.x)*1e-9&&rel<=.05&&(k>1||rel<=.005);
+  const near=!exact&&rel<=.005&&!f.i;
+  if(!exact&&(!near||f.s)){
+    const w=(f.w||[]).find(z=>Math.abs(p.val-z[0])<=Math.abs(z[0])*.006);
+    return{s:0,m:[w?w[1]:"The number is not right yet."]};
+  }
+  const m=[],slip=[];let s=1;
+  if(near){if(f.m)m.push("Your last digit is a little off the key because of rounding along the way. Keep extra digits until the end.");else{s=.5;m.push("Very close. The last digit is off, so check your rounding.")}}
+  if(!f.i&&!(f.n>=lo&&f.n<=hi)){
+    if(f.s===2)return{s:0,m:["Count again: the answer needs "+f.n+" significant figures."]};
+    s=.5;slip.push("s");m.push("Right value, wrong significant figures. This answer needs "+f.n+", and yours has "+(lo===hi?lo:hi)+".");
+  }
+  const nu=normU(p.unit);
+  if(!nu){s=.5;slip.push("u");m.push("The unit is missing. Write "+f.u+" after the number.")}
+  else if(!ACC[f.u].includes(nu)){s=.5;slip.push("u");m.push("The number is right, but the unit should be "+f.u+".")}
+  return{s,m,slip};
+}
+function gField(f,v){
+  if(blank(f,v))return{s:0,m:["Left blank."]};
+  if(f.t==="m")return{s:+v===f.a?1:0,m:[]};
+  if(f.t==="n")return gNum(f,v);
+  if(f.t==="c"){const p=readNum(v);if(!p)return{s:0,m:["Type a number."]};const ok=p.val===f.a;const w=!ok&&(f.w||[]).find(z=>z[0]===p.val);return{s:ok?1:0,m:w?[w[1]]:[]}}
+  if(f.t==="f"){
+    const g=plain(v).replace(/[\s_^]/g,""),a=plain(f.show);
+    if(g===a)return{s:1,m:[]};
+    if(g.toLowerCase()===a.toLowerCase())return{s:.5,m:["The atoms are right, but capital letters matter in formulas."]};
+    const w=(f.w||[]).find(z=>z[0]===g);return{s:0,m:w?[w[1]]:[]};
+  }
+  if(f.t==="w"){
+    const n=s=>plain(s).toLowerCase().replace(/[\s\-.]/g,""),g=n(v);
+    if([f.show,...f.alts].some(a=>n(a)===g))return{s:1,m:[]};
+    const w=(f.w||[]).find(z=>n(z[0])===g);return{s:0,m:w?[w[1]]:[]};
+  }
+  if(f.t==="e"){const n=s=>plain(s).toLowerCase().replace(/[\s^]/g,"");return{s:n(v)===n(f.show)?1:0,m:[]}}
+  if(f.t==="b"){
+    const a=f.p.filter(Array.isArray).map(z=>z[1]),b=v.split(",");while(b.length<a.length)b.push("");
+    const g=b.map(z=>z.trim()===""?1:+z);
+    if(a.every((z,i)=>z===g[i]))return{s:1,m:[]};
+    const r=g[0]/a[0];
+    if(r>0&&a.every((z,i)=>Math.abs(g[i]-z*r)<1e-9))return{s:.5,m:["It is balanced, but use the smallest whole numbers."]};
+    return{s:0,m:["Count each element on both sides again."]};
+  }
+}
+function grade(q,v){const r=q.f.map((f,i)=>gField(f,(v||[])[i]));return{s:r.reduce((a,b)=>a+b.s,0)/r.length,f:r}}
+function balT(f){let o="",prev=false;for(const z of f.p){if(!z){o+=" → ";prev=false}else{o+=(prev?" + ":"")+(z[1]>1?z[1]+" ":"")+z[0];prev=true}}return o}
+function ansT(f){return f.t==="m"?f.c[f.a]:f.t==="n"?f.a+(f.u==="%"?"%":" "+f.u):f.t==="c"?f.a+" "+f.lab:f.t==="b"?balT(f):f.show}
+
+/* ---------- SVG kit ---------- */
+const svg=(w,h,b,l)=>`<svg class="dg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${l}">${b}</svg>`;
+const tx=(x,y,s,a="middle",st="")=>`<text x="${x}" y="${y}" text-anchor="${a}" style="${st}">${s}</text>`;
+const ci=(x,y,r,f,o="")=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`;
+const ln=(a,b,c,d,s="#0f172a",w=2,o="")=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${s}" stroke-width="${w}" ${o}/>`;
+const re=(x,y,w,h,f,o="")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const arr=(a,b,c,d,s="#1e3a8a")=>{const t=Math.atan2(d-b,c-a),p=(k)=>`${c-9*Math.cos(t+k)},${d-9*Math.sin(t+k)}`;return ln(a,b,c-5*Math.cos(t),d-5*Math.sin(t),s,2.5)+`<polygon points="${c},${d} ${p(.45)} ${p(-.45)}" fill="${s}"/>`};
+const NV="#0f172a",RY="#1e3a8a",GD="#f59e0b",LB="#bcd2f7",WH="#ffffff",BD=`stroke="#9fb0cd" stroke-width="1.5"`;
+
+const G={
+matter(){let b="";[["Element","one kind of atom"],["Compound","atoms bonded"],["Mixture","not bonded"]].forEach((t,i)=>{const x=5+i*113;b+=re(x,5,104,88,WH,`rx="9" ${BD}`)+tx(x+52,110,t[0],"middle","font-weight:700")+tx(x+52,125,t[1],"middle","font-size:11px")});
+[[25,25],[60,30],[92,24],[35,60],[68,68],[94,55]].forEach(p=>b+=ci(p[0],p[1],9,RY));
+[[140,28],[185,34],[150,68],[195,72]].forEach(p=>b+=ci(p[0],p[1],10,RY)+ci(p[0]+14,p[1]+4,7,GD));
+[[250,25],[312,40],[268,70]].forEach(p=>b+=ci(p[0],p[1],9,RY));[[280,30],[245,50],[318,75]].forEach(p=>b+=ci(p[0],p[1],7,GD));b+=ci(287,56,8,NV)+ci(300,60,8,NV);
+return svg(340,130,b,"Particle pictures of an element, a compound and a mixture")},
+targets(){let b="";const S=[["accurate and","precise",[[56,50],[60,54],[53,55]]],["precise, but","not accurate",[[190,28],[194,32],[188,34]]],["not accurate,","not precise",[[256,30],[309,46],[275,84]]]];
+S.forEach((s,i)=>{const x=57+i*113;b+=ci(x,53,42,"#dfe8f9",BD)+ci(x,53,27,WH,BD)+ci(x,53,12,LB,BD);s[2].forEach(p=>b+=ci(p[0],p[1],4.5,GD,`stroke="${NV}"`));b+=tx(x,112,s[0])+tx(x,126,s[1])});
+return svg(340,132,b,"Three targets comparing accuracy and precision")},
+cyl(){const c=(x,lev,lab,rock)=>re(x,15,56,130,WH,`rx="5" stroke="${NV}" stroke-width="2"`)+re(x+1.5,lev,53,143.5-lev,LB)+[35,55,75,95,115].map(y=>ln(x,y,x+12,y,NV,1)).join("")+(rock?`<polygon points="${x+16},140 ${x+22},120 ${x+36},116 ${x+45},130 ${x+42},141" fill="#64748b"/>`:"")+tx(x+28,163,lab,"middle","font-weight:700");
+return svg(340,172,c(45,90,"20.0 mL")+arr(125,80,175,80)+tx(150,68,"add rock")+c(200,62,"28.0 mL",1)+tx(270,72,"rise =","start")+tx(270,88,"8.0 mL","start","font-weight:700"),"Water rises from 20.0 mL to 28.0 mL when a rock is added")},
+ladder(){const u=["km","m","cm","mm"],f=["× 1000","× 100","× 10"];let b="";u.forEach((s,i)=>{const x=8+i*88;b+=re(x,45,50,38,i?LB:GD,`rx="8"`)+tx(x+25,69,s,"middle","font-weight:700;font-size:15px");if(i<3){b+=arr(x+53,57,x+85,57)+tx(x+69,38,f[i])+arr(x+85,72,x+53,72,"#64748b")+tx(x+69,100,f[i].replace("×","÷"),"middle","fill:#4d5c77")}});return svg(330,110,b,"Metric ladder from kilometers to millimeters")},
+iso(){let b=ln(30,60,310,60,NV,3);b+=ci(50,60,13,RY)+ci(290,60,8,RY)+tx(50,90,"mass 35")+tx(50,105,"75% of atoms")+tx(290,90,"mass 37")+tx(290,105,"25% of atoms");b+=`<polygon points="110,56 102,38 118,38" fill="${GD}"/>`+tx(110,30,"average 35.5","middle","font-weight:700");return svg(340,112,b,"The average mass sits closer to the common isotope")},
+orb(){const o=[["1s",1,2],["2s",1,2],["2p",3,6],["3s",1,2],["3p",3,2]];let x=6,b="";o.forEach(([n,k,e])=>{const w=k*28;for(let i=0;i<k;i++){let up,dn;if(k===1){up=e>0;dn=e>1}else{up=e>i;dn=e>i+3}b+=re(x+i*28,20,28,34,WH,`stroke="${NV}" stroke-width="1.5"`)+tx(x+14+i*28,43,(up?"↑":"")+(dn?"↓":""),"middle",`font-size:18px;fill:${n[0]==="3"?"#b45309":RY}`)}b+=tx(x+w/2,72,n+SUP[e],"middle","font-weight:700;font-size:14px");x+=w+14});return svg(320,96,b+tx(160,92,"Silicon, 14 electrons. Shell 3 holds 4 valence electrons."),"Orbital boxes for silicon")},
+trend(){const d=[["Li",128,"Be",96,"B",84,"C",76,"N",71,"O",66,"F",57],["Na",166,"Mg",141,"Al",121,"Si",111,"P",107,"S",105,"Cl",102],["K",203,"Ca",176,"Ga",122,"Ge",120,"As",119,"Se",120,"Br",120]];let b="";d.forEach((r,j)=>{for(let i=0;i<7;i++){const x=26+i*47,y=52+j*46;b+=ci(x,y,r[i*2+1]/203*22,j===2&&i===0?GD:LB,`stroke="${RY}"`)+tx(x,y+4,r[i*2],"middle","font-size:11px;font-weight:700")}});b+=arr(320,15,20,15,"#b45309")+tx(170,11,"atoms get bigger this way, and down","middle","font-size:11px")+arr(20,184,320,184)+tx(170,199,"electronegativity and ionization energy rise this way, and up","middle","font-size:11px");return svg(340,206,b,"Atom sizes across three rows of the periodic table")},
+cross(){const s="font-size:26px;font-weight:700";return svg(330,120,tx(50,45,"Mg²⁺","middle",s)+tx(130,45,"N³⁻","middle",s)+arr(68,52,142,92,"#b45309")+arr(140,52,66,92,"#b45309")+tx(48,108,"Mg₃","middle",s)+tx(148,108,"N₂","middle",s)+arr(180,75,215,75)+tx(268,84,"Mg₃N₂","middle",s),"Charges cross down to become subscripts")},
+shapes(){const at=(x,y,s,c,r=13,tc=WH)=>ci(x,y,r,c,`stroke="${NV}"`)+tx(x,y+4,s,"middle",`fill:${tc};font-weight:700`);const bd=(x,y,l)=>l.map(p=>ln(x,y,p[0],p[1],"#64748b",3)).join("")+l.map(p=>at(p[0],p[1],p[2],p[3]||WH,p[3]?12:10,p[3]?WH:NV)).join("");const lp=(x,y)=>ci(x-4,y,2.6,GD)+ci(x+4,y,2.6,GD);const la=(x,y,a,b)=>tx(x,y,a,"middle","font-weight:700")+tx(x,y+14,b);
+let b=bd(55,45,[[20,45,"O","#b91c1c"],[90,45,"O","#b91c1c"]])+at(55,45,"C",NV)+la(55,92,"linear","CO₂");
+b+=bd(170,38,[[145,64,"H"],[195,64,"H"]])+at(170,38,"O","#b91c1c")+lp(163,19)+lp(178,19)+la(170,92,"bent","H₂O");
+b+=bd(285,42,[[285,13,"F",RY],[258,60,"F",RY],[312,60,"F",RY]])+at(285,42,"B",NV)+la(285,92,"trigonal planar","BF₃");
+b+=bd(95,148,[[63,168,"H"],[95,181,"H"],[127,168,"H"]])+at(95,148,"N",RY)+lp(95,129)+la(95,208,"trigonal pyramidal","NH₃, one lone pair");
+b+=bd(240,155,[[240,124,"H"],[210,170,"H"],[232,184,"H"],[270,170,"H"]])+at(240,155,"C",NV)+la(240,208,"tetrahedral","CH₄, no lone pairs");
+return svg(340,228,b,"Five molecular shapes")},
+moles(){const bx=(x,y,w,s,c,t=NV)=>re(x,y,w,34,c,`rx="8"`)+tx(x+w/2,y+22,s,"middle",`font-weight:700;fill:${t}`);return svg(340,190,bx(125,78,90,"MOLES",RY,WH)+bx(8,12,76,"grams",GD)+bx(254,12,80,"particles",GD)+bx(120,150,100,"liters at STP",GD)+arr(88,34,128,74)+tx(116,42,"÷ molar mass","start","font-size:11px")+arr(252,34,212,74)+tx(262,66,"÷ 6.02 × 10²³","start","font-size:10.5px")+arr(170,147,170,115)+tx(178,136,"÷ 22.4 L","start","font-size:11px")+tx(8,72,"Going in: divide.","start","font-size:11px")+tx(8,87,"Going out: multiply.","start","font-size:11px"),"Mole map: divide to reach moles, multiply to leave")},
+road(){const n=[["grams","A"],["moles","A"],["moles","B"],["grams","B"]],o=[["÷ molar","mass of A"],["× mole","ratio B/A"],["× molar","mass of B"]];let b="";n.forEach((t,i)=>{const x=4+i*90;b+=re(x,12,60,46,i===1||i===2?RY:GD,`rx="9"`);const c=i===1||i===2?"fill:#fff;font-weight:700":"font-weight:700";b+=tx(x+30,32,t[0],"middle",c)+tx(x+30,48,t[1],"middle",c);if(i<3)b+=arr(x+62,35,x+88,35,"#b45309")+tx(x+75,77,o[i][0],"middle","font-size:11px")+tx(x+75,91,o[i][1],"middle","font-size:11px")});return svg(340,98,b,"Stoichiometry road map: grams to moles to moles to grams")},
+ceil(){return svg(340,190,ln(20,160,320,160)+re(45,40,80,120,LB,`stroke="${RY}" stroke-width="2"`)+re(205,68,80,92,GD,`stroke="${NV}" stroke-width="2"`)+ln(20,40,320,40,"#b91c1c",2,`stroke-dasharray="6 5"`)+tx(170,18,"ceiling set by the LIMITING REACTANT","middle","fill:#b91c1c;font-weight:700")+tx(170,32,"(before the lab, from the starting amounts)","middle","font-size:11px")+tx(85,104,"theoretical","middle","font-weight:700")+tx(245,118,"actual","middle","font-weight:700")+tx(85,177,"most you could make")+tx(245,177,"what you collected"),"Theoretical yield is the ceiling. Actual yield is lower.")},
+kelv(){const b=(x,h,c,t,l)=>re(x,130-h,42,h,c)+tx(x+21,124-h,t,"middle","font-weight:700")+tx(x+21,147,l);return svg(340,172,ln(10,130,330,130)+b(30,40,LB,"20 °C","start")+b(90,80,LB,"40 °C","end")+b(205,87.9,GD,"293 K","start")+b(265,93.9,GD,"313 K","end")+tx(81,166,"Celsius looks doubled")+tx(256,166,"real rise is about 7%"),"20 to 40 Celsius looks like doubling but kelvins only rise from 293 to 313")},
+laws(){const ax=(x,a,b,t)=>ln(x,15,x,95)+ln(x,95,x+88,95)+tx(x+4,12,a,"start","font-weight:700")+tx(x+86,109,b,"end","font-weight:700")+tx(x+44,126,t,"middle","font-size:11px");let p="";for(let i=0;i<=20;i++){const u=1+i*.35;p+=(i?"L":"M")+(12+u*10)+" "+(95-76/u)}return svg(340,132,ax(12,"P","V","opposite ways")+`<path d="${p}" fill="none" stroke="${GD}" stroke-width="4"/>`+ax(126,"V","T (K)","same way")+ln(126,95,206,25,GD,4)+ax(240,"P","T (K)","same way")+ln(240,95,320,25,GD,4),"Graphs: pressure against volume curves down; volume and pressure rise with kelvin temperature")}
+};
+function curve(c,mark){
+  const X0=40,Y0=10,X1=352,Y1=206,[a,b,s]=c.x,[d,e,t]=c.y,X=v=>X0+(v-a)/(b-a)*(X1-X0),Y=v=>Y1-(v-d)/(e-d)*(Y1-Y0);let g="";
+  for(let v=a;v<=b;v++)g+=ln(X(v),Y0,X(v),Y1,v%s?"#e8edf6":"#c6d1e4",1);
+  for(let v=a;v<=b;v+=s)g+=tx(X(v),221,v,"middle","font-size:11px");
+  for(let v=d;v<=e;v+=t)g+=ln(X0,Y(v),X1,Y(v),"#c6d1e4",1)+tx(35,Y(v)+4,String(v).replace("-","−"),"end","font-size:11px");
+  g+=`<polyline points="${c.p.map(p=>X(p[0])+","+Y(p[1])).join(" ")}" fill="none" stroke="${RY}" stroke-width="3.5"/>`;
+  if(mark!=null)g+=ln(X(mark),Y0,X(mark),Y1,GD,2)+ci(X(mark),Y(tempAt(c,mark)),6,GD,`stroke="${NV}" stroke-width="2"`);
+  g+=tx(196,238,"Time (minutes)")+`<text x="11" y="108" text-anchor="middle" transform="rotate(-90 11 108)">Temperature (°C)</text>`;
+  return svg(360,244,g,"Heating curve");
+}
+const segAt=(c,t)=>{let i=0;while(i<c.p.length-2&&t>=c.p[i+1][0])i++;return i};
+const tempAt=(c,t)=>{const i=segAt(c,t),[x,y]=c.p[i],[z,w]=c.p[i+1];return y+(w-y)*(t-x)/(z-x)};
+const LABC={p:[[0,-15],[3,15],[8,15],[14,75],[24,75],[27,105]],x:[0,28,2],y:[-30,120,15]};
+const WATC={p:[[0,-20],[1,0],[4,0],[9,100],[17,100],[18,120]],x:[0,18,2],y:[-20,120,20]};
+const TSTC={p:[[0,-40],[2,-20],[6,-20],[10,40],[18,40],[20,80]],x:[0,20,2],y:[-40,80,20]};
+const EXMC={p:[[0,-10],[2,10],[5,10],[9,50],[15,50],[17,70]],x:[0,18,2],y:[-20,80,10]};
+
+/* ---------- walkthrough: every question on Sam's sheets ---------- */
+const RV={
+u1:[
+Q("How many significant figures are in 0.00450 m?",C(3,"significant figures"),["Zeros at the front only hold the decimal place. Skip 0.00.","Start at the first digit that is not zero: 4. Then count 4, 5, 0.","The last 0 counts because it sits at the end, after a decimal point.","That makes 3 significant figures."],"Start counting at the first digit that is not zero. Is the last zero after a decimal point?"),
+Q("Round 28.4635 g to three significant figures.",N("28.5","g",28.4635,{s:2,w:[[28.4,"Look at the digit after the 4. It is 6, so the 4 rounds up."]]}),["The first three significant figures are 2, 8 and 4.","The next digit is 6. It is 5 or more, so round the 4 up to 5.","Keep the unit: 28.5 g."],"Find the third digit, then look at the one right after it."),
+Q("A 35.0 mL sample of a liquid has a mass of 27.6 g. What is its density?",N("0.789","g/mL",27.6/35,{w:[[35/27.6,"That is volume ÷ mass. Density is mass ÷ volume."]]}),["Density = mass ÷ volume.","27.6 g ÷ 35.0 mL = 0.78857 g/mL.","Both numbers have 3 significant figures, so the answer gets 3.","The zero before the decimal does not count: 0.789 g/mL."],"Mass goes on top. Then look at how many significant figures 27.6 and 35.0 have."),
+Q("Convert 0.0825 km to centimeters.",N("8250","cm",8250,{n:3,w:[[82.5,"82.5 is the number of meters. One more step: meters to centimeters."]]}),["1 km = 1000 m, so 0.0825 km × 1000 = 82.5 m.","1 m = 100 cm, so 82.5 m × 100 = 8250 cm.","0.0825 has 3 significant figures. Writing 8.25 × 10³ cm shows all 3 clearly."],"Go through meters: km → m → cm."),
+Q("Which one is a chemical change?",MF(1,"ice melting","iron rusting","sugar dissolving in water","rubbing alcohol evaporating"),["Ask: is there a new substance at the end?","Melting, dissolving and evaporating leave the same substance in a new form. Those are physical.","Rusting joins iron with oxygen to make iron oxide, a new substance.","So iron rusting is the chemical change."],"Look for the one that makes a new substance."),
+Q("A metal cube is 2.00 cm on each side and has a mass of 71.7 g. Find its density and identify it: aluminum 2.70 g/cm³, iron 7.87 g/cm³, copper 8.96 g/cm³, lead 11.3 g/cm³.",[L("Density",N("8.96","g/cm³",71.7/8,{w:[[35.85,"You divided by the side length. First find the volume: side × side × side."],[17.925,"You used side × side. A cube needs three sides multiplied."],[11.95,"2.00 × 3 is 6, but a cube's volume is 2.00 × 2.00 × 2.00."]]})),L("Metal",MF(2,"aluminum","iron","copper","lead"))],["Volume of a cube = side³ = 2.00 × 2.00 × 2.00 = 8.00 cm³.","Density = 71.7 g ÷ 8.00 cm³ = 8.9625 g/cm³.","Round to 3 significant figures: 8.96 g/cm³.","That matches copper."],"Find the volume of the cube first.")],
+u2:[
+Q("How many neutrons are in an atom of iron-56 (atomic number 26)?",{...C(30,"neutrons"),w:[[26,"26 is the number of protons."],[82,"You added. Subtract the protons from the mass number."]]},["56 is the mass number: protons + neutrons.","26 is the atomic number: protons.","Neutrons = 56 − 26 = 30."],"Mass number = protons + neutrons."),
+Q("Element X has two isotopes: X-63 (62.93 u, 69.15%) and X-65 (64.93 u, 30.85%). What is its average atomic mass?",N("63.55","u",62.93*.6915+64.93*.3085,{w:[[63.93,"That is the plain average. X-63 is more common, so it must count for more."],[6354.7,"Turn the percents into decimals first: 69.15% = 0.6915."]]}),["Turn the percents into decimals: 0.6915 and 0.3085.","62.93 u × 0.6915 = 43.516 u.","64.93 u × 0.3085 = 20.031 u.","Add them: 43.516 + 20.031 = 63.547 u.","The data has 4 significant figures, so the answer is 63.55 u. It is closer to 62.93 because X-63 is more common."],"Multiply each mass by its percent as a decimal, then add."),
+Q("Write the full electron configuration of sulfur (atomic number 16).",E("1s²2s²2p⁶3s²3p⁴"),["A neutral sulfur atom has 16 electrons.","Fill in order: 1s holds 2, 2s holds 2, 2p holds 6. That is 10.","3s holds 2 more, making 12.","The last 4 go into 3p. Check: 2 + 2 + 6 + 2 + 4 = 16."],"Fill 1s, 2s, 2p, 3s, 3p until you have used 16 electrons."),
+Q("How many valence electrons does an atom of phosphorus have?",{...C(5,"valence electrons"),w:[[3,"The 3p electrons are only part of it. Add the two in 3s."],[15,"15 is all of its electrons. Count only the outer shell."]]},["Phosphorus has 15 electrons: 1s²2s²2p⁶3s²3p³.","The outer shell is shell 3.","3s² and 3p³ give 2 + 3 = 5. It is also in group 15, which means 5."],"Count every electron in the highest shell, both s and p."),
+Q("Which atom has the largest radius: Na, Mg, Cl or K?",MF(3,"Na","Mg","Cl","K"),["Na, Mg and Cl are all in period 3. Size shrinks across, so Na is the biggest of those.","K is just below Na in group 1. Size grows down a group.","K has one more shell than Na, so K is the largest."],"Radius gets larger down a group and smaller across a period."),
+Q("Put F, N and O in order from lowest to highest electronegativity.",M("N, O, F","F, O, N","O, N, F","N, F, O"),["All three are in period 2, in the order N, O, F.","Electronegativity increases from left to right.","So the order is N < O < F. Fluorine is the highest of all elements."],"They sit side by side in period 2. Which way does electronegativity rise?"),
+Q("How many electrons does a Ca²⁺ ion have?",{...C(18,"electrons"),w:[[22,"A positive charge means electrons were lost, not gained."],[20,"20 is the neutral atom. The 2+ charge means two are gone."]]},["Calcium has atomic number 20, so a neutral atom has 20 electrons.","A 2+ charge means it lost 2 electrons.","20 − 2 = 18 electrons."],"Calcium is element 20. What does a positive charge tell you?")],
+u3:[
+Q("Write the formula of aluminum sulfate.",F("Al₂(SO₄)₃",{w:[["AlSO4","Check the charges: Al is 3+ and sulfate is 2−. They have to cancel."],["Al2SO43","You need parentheses around SO₄ to show three whole sulfate ions."],["Al3(SO4)2","The numbers are swapped. Each charge becomes the other ion's subscript."]]}),["Aluminum is Al³⁺. Sulfate is SO₄²⁻.","Find where the charges cancel: 2 × (3+) = 6+ and 3 × (2−) = 6−.","So you need 2 Al and 3 SO₄.","Put parentheses around the whole sulfate: Al₂(SO₄)₃."],"Al is 3+ and SO₄ is 2−. Cross the charges."),
+Q("Name Fe₂O₃.",T("iron(III) oxide",["iron III oxide"],{w:[["iron oxide","Iron can have more than one charge. Add a Roman numeral."],["iron(II) oxide","The Roman numeral is iron's charge, not its subscript."],["diiron trioxide","Greek prefixes are for two nonmetals. Iron is a metal."]]}),["Three oxides at 2− each make 6−.","The two irons must total 6+, so each iron is 3+.","Iron can have more than one charge, so show it with a Roman numeral.","The name is iron(III) oxide."],"Use the oxygen charge (2−) to work out the charge on each iron."),
+Q("Name N₂O₄.",T("dinitrogen tetroxide",["dinitrogen tetraoxide"],{w:[["nitrogen tetroxide","There are two nitrogens, so the first word needs a prefix too."],["nitrogen oxide","Two nonmetals need prefixes to show how many atoms."]]}),["Nitrogen and oxygen are both nonmetals, so use Greek prefixes.","2 nitrogens: dinitrogen.","4 oxygens: tetra + oxide = tetroxide.","The name is dinitrogen tetroxide."],"Two nonmetals: use prefixes such as di- and tetra-."),
+Q("Write the formula of ammonium phosphate.",F("(NH₄)₃PO₄",{w:[["NH4PO4","Ammonium is 1+ and phosphate is 3−. You need three ammoniums."],["NH43PO4","Put parentheses around NH₄ to show three whole ions."],["NH4(PO4)3","The 3 belongs to ammonium."]]}),["Ammonium is NH₄⁺. Phosphate is PO₄³⁻.","It takes three 1+ charges to cancel one 3−.","Put parentheses around NH₄, then the 3: (NH₄)₃PO₄."],"Ammonium is 1+ and phosphate is 3−."),
+Q("What is the molecular shape of NH₃?",M("trigonal pyramidal","trigonal planar","tetrahedral","bent"),["Nitrogen has 5 valence electrons. Three make bonds to H, leaving one lone pair.","That is 3 bonds + 1 lone pair, or 4 groups around N.","The lone pair pushes the three bonds down into a pyramid.","The shape is trigonal pyramidal. Without the lone pair it would be flat (trigonal planar)."],"Count the bonds and the lone pairs on nitrogen."),
+Q("Electronegativity: H 2.20, Cl 3.16. What type of bond joins H and Cl?",M("polar covalent","nonpolar covalent","ionic"),["Subtract: 3.16 − 2.20 = 0.96.","0.96 is between 0.5 and 1.7.","That makes the bond polar covalent. Chlorine pulls the shared electrons closer."],"Subtract, then use the cutoffs 0.5 and 1.7."),
+Q("How many atoms in total are in one formula unit of Ca(NO₃)₂?",{...C(9,"atoms"),w:[[6,"The 2 outside applies to both N and O₃ inside the parentheses."],[5,"Do not forget the 2 outside the parentheses."],[8,"Do not forget the calcium."]]},["Ca: 1 atom.","The 2 outside the parentheses doubles everything inside.","N: 1 × 2 = 2. O: 3 × 2 = 6.","Total: 1 + 2 + 6 = 9 atoms."],"The 2 multiplies everything inside the parentheses.")],
+u4:[
+Q("Balance the equation. Write 1 if the coefficient is 1.",B(["C₃H₈",1],["O₂",5],0,["CO₂",3],["H₂O",4]),["Carbon: 3 on the left, so 3 CO₂.","Hydrogen: 8 on the left, so 4 H₂O.","Oxygen on the right: 3 × 2 + 4 × 1 = 10. That needs 5 O₂.","C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. Check: C 3 = 3, H 8 = 8, O 10 = 10."],"Do carbon first, then hydrogen, and leave oxygen for last."),
+Q("What type of reaction is 2 KClO₃ → 2 KCl + 3 O₂?",M("decomposition","synthesis","single replacement","combustion"),["There is one reactant: KClO₃.","It breaks into two products.","One substance breaking into simpler ones is decomposition."],"Count the reactants and the products."),
+Q("Find the molar mass of Ca(OH)₂. (Ca 40.08, O 16.00, H 1.01)",N("74.10","g/mol",74.1,{w:[[57.09,"The 2 outside doubles both O and H."],[73.09,"There are two H atoms, not one."],[58.1,"There are two O atoms, not one."]]}),["Ca: 1 × 40.08 = 40.08.","O: 2 × 16.00 = 32.00. H: 2 × 1.01 = 2.02.","Add: 40.08 + 32.00 + 2.02 = 74.10 g/mol.","When you add, keep the same decimal places as the least precise number. All of these have two, so keep the last zero."],"The 2 outside the parentheses gives you two O and two H."),
+Q("How many moles are in 45.0 g of H₂O (18.02 g/mol)?",N("2.50","mol",45/18.02,{w:[[810.9,"You multiplied. Grams to moles is divide."],[.40044,"You flipped it. Put the grams on top."]]}),["Grams to moles: divide by the molar mass.","45.0 g ÷ 18.02 g/mol = 2.4972 mol.","45.0 has 3 significant figures, so round to 2.50 mol. Keep that zero."],"Grams ÷ (grams per mole) = moles."),
+Q("How many molecules are in 0.350 mol of CO₂?",N("2.11×10²³","molecules",.35*6.02e23,{w:[[.35/6.02e23,"You divided. Going from moles to particles, multiply."]]}),["1 mole = 6.02 × 10²³ particles.","0.350 mol × 6.02 × 10²³ = 2.107 × 10²³.","Round to 3 significant figures: 2.11 × 10²³ molecules."],"Moles × 6.02 × 10²³. You can type 2.5 x 10^23 or 2.5e23."),
+Q("N₂ + 3 H₂ → 2 NH₃. How many grams of NH₃ (17.04 g/mol) form from 42.0 g of N₂ (28.02 g/mol) and plenty of H₂?",N("51.1","g",42/28.02*2*17.04,{m:1,w:[[25.54,"You skipped the mole ratio. One N₂ makes two NH₃."],[84,"You doubled grams. Change to moles before using the ratio."]]}),["Grams to moles: 42.0 g ÷ 28.02 g/mol = 1.4989 mol N₂.","Mole ratio: 1.4989 mol N₂ × (2 NH₃ / 1 N₂) = 2.9979 mol NH₃.","Moles to grams: 2.9979 mol × 17.04 g/mol = 51.08 g.","Round to 3 significant figures: 51.1 g NH₃."],"Grams → moles → mole ratio → moles → grams."),
+Q("Same reaction, N₂ + 3 H₂ → 2 NH₃: 28.0 g of N₂ (28.02 g/mol) is mixed with 5.00 g of H₂ (2.02 g/mol). Which reactant is limiting, and how many grams of NH₃ (17.04 g/mol) can form?",[L("Limiting reactant",M("H₂","N₂")),L("Grams of NH₃",N("28.1","g",5/2.02*2/3*17.04,{m:1,w:[[34.06,"That is what the N₂ could make. H₂ runs out first, so use H₂."],[42.18,"You skipped the mole ratio. Three H₂ make two NH₃."]]}))],["Change both to moles. N₂: 28.0 ÷ 28.02 = 0.9993 mol. H₂: 5.00 ÷ 2.02 = 2.4752 mol.","See how much NH₃ each one could make.","N₂: 0.9993 × 2/1 = 1.9986 mol NH₃.","H₂: 2.4752 × 2/3 = 1.6502 mol NH₃. This is less, so H₂ is limiting.","Use the smaller amount: 1.6502 mol × 17.04 g/mol = 28.12 g.","Round to 3 significant figures: 28.1 g NH₃. This is the theoretical yield."],"Find how much NH₃ each reactant could make. The smaller answer wins."),
+Q("In the last problem (28.0 g of N₂ and 5.00 g of H₂), 21.5 g of NH₃ is collected. What is the percent yield?",N("76.5","%",21.5/(5/2.02*2/3*17.04)*100,{m:1,w:[[130.8,"You flipped it. Actual goes on top. A yield over 100% is a warning sign."],[63.1,"You used the amount N₂ could make. The theoretical yield comes from the limiting reactant, H₂."],[.765,"Multiply by 100 to make it a percent."]]}),["Actual yield: 21.5 g. That is what was collected.","Theoretical yield: 28.1 g. That came from the limiting reactant, H₂.","Percent yield = actual ÷ theoretical × 100 = 21.5 ÷ 28.12 × 100 = 76.46%.","Round to 3 significant figures: 76.5%."],"Actual ÷ theoretical × 100. The theoretical yield is the answer to the last problem.")],
+u5:[
+Q("A gas fills 3.50 L at 1.20 atm. What is its volume at 0.800 atm and the same temperature?",N("5.25","L",5.25,{w:[[2.333,"The pressure dropped, so the volume must get bigger. Check which pressure you divided by."]]}),["Temperature is constant, so P₁V₁ = P₂V₂.","V₂ = P₁V₁ ÷ P₂ = (1.20 atm × 3.50 L) ÷ 0.800 atm.","4.20 ÷ 0.800 = 5.25 L.","Check: pressure went down, so volume went up. That makes sense."],"Same temperature means P₁V₁ = P₂V₂."),
+Q("A gas fills 2.00 L at 27 °C. What is its volume at 127 °C and the same pressure?",N("2.67","L",2*400/300,{w:[[9.407,"You used Celsius. Add 273 to both temperatures first."],[1.5,"The gas got hotter, so it must get bigger. Flip the temperatures."]]}),["Kelvins first: 27 + 273 = 300 K and 127 + 273 = 400 K.","Pressure is constant, so V₁/T₁ = V₂/T₂.","V₂ = 2.00 L × 400 K ÷ 300 K = 2.6667 L.","Round to 3 significant figures: 2.67 L."],"Change both temperatures to kelvins before anything else."),
+Q("How many moles of gas are in a 5.00 L tank at 2.00 atm and 300. K?",N("0.406","mol",10/(.0821*300),{w:[[2.463,"You flipped it. PV goes on top, RT on the bottom."]]}),["You know P, V and T for one moment, so use PV = nRT.","n = PV ÷ RT = (2.00 × 5.00) ÷ (0.0821 × 300.).","10.0 ÷ 24.63 = 0.40601 mol.","Round to 3 significant figures: 0.406 mol."],"Solve PV = nRT for n: n = PV ÷ RT."),
+Q("What is the volume of 0.750 mol of gas at STP?",N("16.8","L",16.8,{w:[[29.87,"You divided 22.4 by the moles. Multiply instead."],[.0335,"You divided. Moles to liters is multiply."]]}),["At STP, 1 mole of any gas fills 22.4 L.","0.750 mol × 22.4 L/mol = 16.8 L.","Check: less than one mole should fill less than 22.4 L. It does."],"One mole fills 22.4 L at STP.")]
+};
+const lg=()=>curve(LABC);
+const LAB=[
+Q("What is the melting point of Z?",N("15","°C",15,{i:1,w:[[75,"75 °C is the second flat part, where Z boils."],[-15,"That is where the heating started."]]}),["Z starts as a solid, so the first flat part is melting.","The line is flat from minute 3 to minute 8 at 15 °C.","The melting point is 15 °C."],"Look for the first flat part of the line.",{g:lg}),
+Q("Between which minutes was Z boiling?",M("minute 14 to minute 24","minute 3 to minute 8","minute 8 to minute 14","minute 24 to minute 27"),["Boiling is the second flat part of the curve.","The line is flat at 75 °C from minute 14 to minute 24.","After minute 24 the temperature climbs again because Z is all gas."],"Boiling is the second flat part.",{g:lg}),
+Q("In what state was Z at minute 10?",M("liquid","solid","gas","solid and liquid together"),["Melting ended at minute 8 and boiling starts at minute 14.","Minute 10 is on the slope between them.","So Z is all liquid, at 35 °C."],"Minute 10 is between the two flat parts.",{g:lg}),
+Q("How many minutes did it take to melt all of Z?",N("5","min",5,{i:1,w:[[8,"Melting ended at minute 8, but it did not start at 0."],[10,"That is how long boiling took."],[3,"Melting started at minute 3. How long did it last?"]]}),["Melting started at minute 3 and ended at minute 8.","8 − 3 = 5 min."],"Subtract the start of the first flat part from its end.",{g:lg}),
+Q("How fast did the temperature of the liquid rise, in °C per minute?",N("10","°C/min",10,{i:1,w:[[5.357,"Use only the liquid part: minute 8 to minute 14."],[.1,"Flip it: degrees on top, minutes on the bottom."]]}),["The liquid part runs from minute 8 (15 °C) to minute 14 (75 °C).","Temperature change: 75 − 15 = 60 °C. Time: 14 − 8 = 6 min.","60 °C ÷ 6 min = 10 °C/min."],"Rise ÷ run on the slope between the flat parts.",{g:lg})
+];
+const QUIZ=[
+Q("Convert −23 °C to kelvins.",N("250","K",250,{s:1,w:[[296,"You added 23 instead of −23."],[-296,"Add 273, do not subtract it."]]}),["K = °C + 273.","−23 + 273 = 250 K."],"Add 273.",{sam:{v:"250 K",ok:1,why:"You had this one. The same step, adding 273, is the one that was missing in question 2."}}),
+Q("A balloon holds 4.00 L at 20 °C. What is its volume at 40 °C and the same pressure?",N("4.27","L",4*313/293,{w:[[8,"This is the quiz answer. 40 is twice 20 only in Celsius. Change to kelvins first."],[3.744,"The balloon got warmer, so it must get bigger. Flip the temperatures."]]}),["Kelvins first: 20 + 273 = 293 K and 40 + 273 = 313 K.","Pressure is constant, so V₁/T₁ = V₂/T₂.","V₂ = 4.00 L × 313 ÷ 293 = 4.273 L.","Round to 3 significant figures: 4.27 L."],"What do gas laws need before you can use a temperature?",{sam:{v:"8.00 L",ok:0,why:"You doubled the volume because 40 is double 20. In kelvins it goes from 293 to 313, a rise of only about 7%."},g:()=>G.kelv()}),
+Q("How many moles are in 22.0 g of CO₂ (44.01 g/mol)?",N("0.500","mol",22/44.01,{w:[[2,"This is the quiz answer. It is 44.01 ÷ 22.0. Put the grams you have on top."],[968.2,"You multiplied. Grams to moles is divide."]]}),["Grams to moles: divide by the molar mass.","22.0 g ÷ 44.01 g/mol = 0.49989 mol.","Round to 3 significant figures: 0.500 mol. Keep both zeros.","Check: 22.0 g is about half of 44.01 g, so it is about half a mole."],"One mole weighs 44.01 g. Do you have more or less than that?",{sam:{v:"2.00 mol",ok:0,why:"You divided 44.01 by 22.0. The grams you have go on top, and the molar mass goes on the bottom."}}),
+Q("At constant temperature, are pressure and volume directly or inversely related?",M("inversely","directly"),["P₁V₁ = P₂V₂ keeps the product the same.","If the volume goes down, the pressure must go up.","Opposite directions means inversely related."],"Squeeze a gas into a smaller space. What happens to the pressure?",{sam:{v:"inversely",ok:1,why:"Right. This is the only pair that goes opposite ways. V with T and P with T both go the same way."}}),
+Q("A gas in a rigid tank is at 2.00 atm and 300 K. What is its pressure at 450 K?",N("3.00","atm",3,{w:[[1.333,"This is the quiz answer. It multiplies by 300/450, which makes a hotter gas push less. Flip it."]]}),["A rigid tank means the volume is constant.","Pressure and temperature go up together: P₁/T₁ = P₂/T₂.","P₂ = 2.00 atm × 450 K ÷ 300 K = 3.00 atm.","Check: hotter gas in the same space pushes harder, so the answer must be more than 2.00 atm."],"The tank cannot stretch. If it gets hotter, does the pressure rise or fall?",{sam:{v:"1.33 atm",ok:0,why:"You used 300/450, as if pressure and temperature went opposite ways. They go the same way. This rule is not printed on the review sheet, so learn it: P₁/T₁ = P₂/T₂."}})
+];
+
+/* ---------- practice tests ---------- */
+const PT={
+u1:[
+Q("How many significant figures are in 0.0306 g?",C(3,"significant figures"),["Skip the zeros in front: 0.0.","Count 3, 0, 6. The zero between two digits counts.","3 significant figures."]),
+Q("How many significant figures are in 50.20 mL?",C(4,"significant figures"),["The zero between 5 and 2 counts.","The last zero is after a decimal point, so it counts too.","5, 0, 2, 0 makes 4."]),
+Q("Round 0.067482 L to three significant figures.",N("0.0675","L",.067482,{s:2}),["The first three significant figures are 6, 7, 4.","The next digit is 8, so the 4 rounds up to 5.","0.0675 L."]),
+Q("A liquid has a mass of 54.6 g and a volume of 21.0 mL. What is its density?",N("2.60","g/mL",2.6,{w:[[.3846,"That is volume ÷ mass. Flip it."]]}),["Density = mass ÷ volume.","54.6 g ÷ 21.0 mL = 2.6 g/mL exactly.","You need 3 significant figures, so write 2.60 g/mL."]),
+Q("A liquid has a density of 0.785 g/mL. What is the mass of 40.0 mL of it?",N("31.4","g",31.4,{w:[[50.96,"You divided. Mass = density × volume."]]}),["Mass = density × volume.","0.785 g/mL × 40.0 mL = 31.4 g. The mL cancels."]),
+Q("Convert 2.45 kg to grams.",N("2450","g",2450,{n:3}),["1 kg = 1000 g.","2.45 × 1000 = 2450 g."]),
+Q("Convert 375 mL to liters.",N("0.375","L",.375),["1000 mL = 1 L, so divide by 1000.","375 ÷ 1000 = 0.375 L."]),
+Q("Which one is a chemical change?",M("milk turning sour","glass breaking","salt dissolving in water","water boiling"),["Sour milk contains a new substance, lactic acid.","Breaking, dissolving and boiling keep the same substance."]),
+Q("A sample has a true mass of 5.00 g. Sam's lab group reads 4.51 g, 4.52 g and 4.51 g. The readings are",M("precise but not accurate","accurate but not precise","both accurate and precise","neither accurate nor precise"),["The readings are very close to each other, so they are precise.","They are about 0.5 g away from the true mass, so they are not accurate."]),
+Q("A 32.4 g rock raises the water in a cylinder from 25.0 mL to 37.0 mL. What is the rock's density?",N("2.70","g/mL",2.7,{w:[[.8757,"You divided by 37.0. Use the rise in volume: 37.0 − 25.0."],[1.296,"You divided by 25.0. Use the rise in volume: 37.0 − 25.0."]]}),["Volume of the rock = 37.0 − 25.0 = 12.0 mL.","Density = 32.4 g ÷ 12.0 mL = 2.70 g/mL."])],
+u2:[
+Q("How many neutrons are in an atom of chlorine-37 (atomic number 17)?",C(20,"neutrons"),["Neutrons = mass number − atomic number.","37 − 17 = 20."]),
+Q("How many electrons does an S²⁻ ion have? (Sulfur is atomic number 16.)",{...C(18,"electrons"),w:[[14,"A negative charge means electrons were gained."]]},["A neutral S atom has 16 electrons.","A 2− charge means it gained 2.","16 + 2 = 18."]),
+Q("An element has isotopes of 34.97 u (75.78%) and 36.97 u (24.22%). What is its average atomic mass?",N("35.45","u",34.97*.7578+36.97*.2422,{w:[[35.97,"That is the plain average. Weight each mass by its percent."]]}),["34.97 × 0.7578 = 26.500 u.","36.97 × 0.2422 = 8.954 u.","Add: 35.454 u. With 4 significant figures: 35.45 u. This is chlorine."]),
+Q("Write the full electron configuration of magnesium (atomic number 12).",E("1s²2s²2p⁶3s²"),["12 electrons to place.","1s², 2s², 2p⁶ uses 10. The last 2 go in 3s.","1s²2s²2p⁶3s²."]),
+Q("Which element has the configuration 1s²2s²2p⁵?",M("fluorine","oxygen","neon","chlorine"),["Add the electrons: 2 + 2 + 5 = 9.","Element 9 is fluorine."]),
+Q("How many valence electrons does an oxygen atom have?",C(6,"valence electrons"),["Oxygen: 1s²2s²2p⁴.","Shell 2 holds 2 + 4 = 6."]),
+Q("Which atom is the smallest: Na, Al, Cl or K?",M("Cl","Na","Al","K"),["K has the most shells, so it is the biggest.","Na, Al and Cl are in period 3, where atoms shrink from left to right.","Cl is farthest right, so it is the smallest."]),
+Q("Which element has the highest electronegativity: S, Cl, Br or I?",M("Cl","S","Br","I"),["Electronegativity rises going up a group: I < Br < Cl.","It rises across a period: S < Cl.","Cl is highest."]),
+Q("Carbon-12 and carbon-14 have different numbers of",M("neutrons","protons","electrons","valence electrons"),["Both are carbon, so both have 6 protons.","The mass numbers differ, so the neutrons differ: 6 and 8."]),
+Q("A particle has 20 protons, 20 neutrons and 18 electrons. What is it?",M("Ca²⁺","Ca²⁻","Ar","K⁺"),["20 protons means calcium.","Two fewer electrons than protons gives a 2+ charge.","Ca²⁺."])],
+u3:[
+Q("Write the formula of calcium chloride.",F("CaCl₂"),["Ca²⁺ and Cl⁻.","Two chlorides cancel one 2+.","CaCl₂."]),
+Q("Write the formula of magnesium nitrate.",F("Mg(NO₃)₂",{w:[["MgNO32","Use parentheses around NO₃."],["MgNO3","Mg is 2+ and nitrate is 1−, so you need two nitrates."]]}),["Mg²⁺ and NO₃⁻.","Two nitrates are needed.","Parentheses keep each nitrate whole: Mg(NO₃)₂."]),
+Q("Name CuO.",T("copper(II) oxide",["copper II oxide"],{w:[["copper oxide","Copper can have more than one charge. Add a Roman numeral."],["copper(I) oxide","The numeral is the charge. One oxide is 2−, so copper is 2+."]]}),["Oxide is 2−, so copper must be 2+.","Copper can be 1+ or 2+, so it needs a numeral.","copper(II) oxide."]),
+Q("Name PCl₅.",T("phosphorus pentachloride"),["Two nonmetals: use prefixes.","One phosphorus: no prefix on the first word.","5 chlorines: pentachloride."]),
+Q("Write the formula of sulfur hexafluoride.",F("SF₆"),["Hexa- means 6.","One S and six F: SF₆."]),
+Q("What is the molecular shape of CH₄?",M("tetrahedral","trigonal pyramidal","trigonal planar","linear"),["Carbon makes 4 bonds and has no lone pairs.","Four bonds spread out into a tetrahedral shape."]),
+Q("What is the molecular shape of H₂O?",M("bent","linear","trigonal pyramidal","tetrahedral"),["Oxygen has 2 bonds and 2 lone pairs.","The lone pairs push the bonds down, so the molecule is bent."]),
+Q("Electronegativity: Na 0.93, Cl 3.16. What type of bond is this?",M("ionic","polar covalent","nonpolar covalent"),["3.16 − 0.93 = 2.23.","Above 1.7 is ionic."]),
+Q("Electronegativity: C 2.55, H 2.20. What type of bond is this?",M("nonpolar covalent","polar covalent","ionic"),["2.55 − 2.20 = 0.35.","Below 0.5 is nonpolar covalent."]),
+Q("How many atoms in total are in one formula unit of (NH₄)₂SO₄?",C(15,"atoms"),["The 2 outside doubles N and H₄: 2 N and 8 H.","Then 1 S and 4 O.","2 + 8 + 1 + 4 = 15."])],
+u4:[
+Q("Balance the equation. Write 1 if the coefficient is 1.",B(["Al",4],["O₂",3],0,["Al₂O₃",2]),["Oxygen comes in 2s and 3s, so aim for 6: 3 O₂ and 2 Al₂O₃.","2 Al₂O₃ has 4 Al, so 4 Al on the left.","4 Al + 3 O₂ → 2 Al₂O₃."]),
+Q("Balance the equation. Write 1 if the coefficient is 1.",B(["Fe₂O₃",1],["CO",3],0,["Fe",2],["CO₂",3]),["Iron: 2 on the left, so 2 Fe.","Each CO picks up one O. Fe₂O₃ gives 3, so use 3 CO and 3 CO₂.","Check oxygen: 3 + 3 = 6 and 3 × 2 = 6."]),
+Q("What type of reaction is Zn + 2 HCl → ZnCl₂ + H₂?",M("single replacement","double replacement","synthesis","decomposition"),["One element (Zn) reacts with one compound (HCl).","Zn takes hydrogen's place. That is single replacement."]),
+Q("Find the molar mass of Na₂CO₃. (Na 22.99, C 12.01, O 16.00)",N("105.99","g/mol",105.99),["Na: 2 × 22.99 = 45.98.","C: 12.01. O: 3 × 16.00 = 48.00.","45.98 + 12.01 + 48.00 = 105.99 g/mol."]),
+Q("How many moles are in 36.0 g of NaOH (40.00 g/mol)?",N("0.900","mol",.9,{w:[[1.111,"You flipped it. The grams you have go on top."],[1440,"You multiplied. Grams to moles is divide."]]}),["Grams to moles: divide.","36.0 ÷ 40.00 = 0.9 mol.","3 significant figures: 0.900 mol."]),
+Q("How many molecules are in 1.50 mol of O₂?",N("9.03×10²³","molecules",1.5*6.02e23),["Moles to particles: multiply.","1.50 × 6.02 × 10²³ = 9.03 × 10²³ molecules."]),
+Q("2 H₂ + O₂ → 2 H₂O. How many grams of H₂O (18.02 g/mol) form from 8.08 g of H₂ (2.02 g/mol) and plenty of O₂?",N("72.1","g",72.08,{m:1}),["8.08 ÷ 2.02 = 4.00 mol H₂.","The ratio is 2 to 2, so 4.00 mol H₂O.","4.00 × 18.02 = 72.08 g, which rounds to 72.1 g."]),
+Q("2 Mg + O₂ → 2 MgO. You have 3.0 mol of Mg and 2.0 mol of O₂. Which is limiting?",M("Mg","O₂","Neither, they run out together"),["Mg could make 3.0 × 2/2 = 3.0 mol MgO.","O₂ could make 2.0 × 2/1 = 4.0 mol MgO.","Mg makes less, so Mg is limiting. It is limiting even though you have more moles of it."]),
+Q("The theoretical yield is 40.0 g. A student collects 34.0 g. What is the percent yield?",N("85.0","%",85,{w:[[117.65,"You flipped it. Actual goes on top."]]}),["Percent yield = actual ÷ theoretical × 100.","34.0 ÷ 40.0 × 100 = 85.0%."]),
+Q("2 Al + 3 Cl₂ → 2 AlCl₃. How many moles of AlCl₃ form from 4.50 mol of Cl₂ and plenty of Al?",N("3.00","mol",3,{w:[[6.75,"The ratio is upside down. Use 2 AlCl₃ over 3 Cl₂."]]}),["Mole ratio: 2 AlCl₃ for every 3 Cl₂.","4.50 × 2/3 = 3.00 mol."])],
+u5:[
+Q("Convert 77 °C to kelvins.",N("350","K",350,{s:1}),["K = °C + 273.","77 + 273 = 350 K."]),
+Q("A gas fills 6.00 L at 1.50 atm. What is its volume at 2.25 atm and the same temperature?",N("4.00","L",4,{w:[[9,"Pressure went up, so volume must go down."]]}),["P₁V₁ = P₂V₂.","V₂ = 1.50 × 6.00 ÷ 2.25 = 4.00 L."]),
+Q("A gas fills 3.00 L at 27 °C. What is its volume at 77 °C and the same pressure?",N("3.50","L",3.5,{w:[[8.556,"You used Celsius. Add 273 first."],[2.571,"Hotter gas gets bigger. Flip the temperatures."]]}),["27 °C = 300 K and 77 °C = 350 K.","V₂ = 3.00 × 350 ÷ 300 = 3.50 L."]),
+Q("A rigid tank holds gas at 1.50 atm and 250. K. What is its pressure at 400. K?",N("2.40","atm",2.4,{w:[[.9375,"You flipped the temperatures. Hotter gas pushes harder."]]}),["Rigid means constant volume: P₁/T₁ = P₂/T₂.","P₂ = 1.50 × 400. ÷ 250. = 2.40 atm.","It got hotter, so the pressure went up."]),
+Q("How many moles of gas are in an 8.21 L tank at 3.00 atm and 300. K?",N("1.00","mol",1),["n = PV ÷ RT.","(3.00 × 8.21) ÷ (0.0821 × 300.) = 24.63 ÷ 24.63 = 1.00 mol."]),
+Q("What is the pressure of 0.500 mol of gas in a 10.0 L tank at 290. K?",N("1.19","atm",.5*.0821*290/10),["P = nRT ÷ V.","0.500 × 0.0821 × 290. = 11.9045.","11.9045 ÷ 10.0 = 1.190 atm, which is 1.19 atm."]),
+Q("What is the volume of 2.25 mol of gas at STP?",N("50.4","L",50.4),["1 mole fills 22.4 L at STP.","2.25 × 22.4 = 50.4 L."]),
+Q("How many moles of gas fill 5.60 L at STP?",N("0.250","mol",.25,{w:[[125.44,"You multiplied. Liters to moles is divide."],[4,"You flipped it. 5.60 L is less than 22.4 L, so it is less than 1 mole."]]}),["Liters to moles at STP: divide by 22.4.","5.60 ÷ 22.4 = 0.250 mol."]),
+Q("A sealed metal can is heated. What happens to the gas pressure inside?",M("It goes up","It goes down","It stays the same","It drops to zero"),["The can cannot stretch, so the volume is constant.","Hotter particles hit the walls harder and more often.","Pressure goes up."]),
+Q("A gas is squeezed to half its volume at the same temperature. Its pressure",M("doubles","is cut in half","stays the same","becomes four times as big"),["P and V are inversely related.","Half the volume gives twice the pressure."])],
+lim:[
+Q("Which problem is a limiting reactant problem?",M("You are given amounts of both reactants and asked how much product can form.","You are given what was collected and the theoretical yield.","You are given one reactant and told there is plenty of the other.","You are asked for a molar mass."),["Two starting amounts means one of them may run out first.","That is the sign of a limiting reactant problem.","Collected and theoretical amounts mean percent yield."]),
+Q("The most product that could form is 12.0 g. The lab group collects 9.00 g. What is the percent yield?",N("75.0","%",75,{w:[[133.3,"You flipped it. What was collected goes on top."]]}),["Actual: 9.00 g. Theoretical: 12.0 g.","9.00 ÷ 12.0 × 100 = 75.0%."]),
+Q("A sandwich needs 2 slices of bread and 1 slice of cheese. You have 10 slices of bread and 4 slices of cheese.",[L("What runs out first?",M("cheese","bread")),L("How many sandwiches can you make?",C(4,"sandwiches"))],["Bread could make 10 ÷ 2 = 5 sandwiches.","Cheese could make 4 ÷ 1 = 4 sandwiches.","Cheese makes fewer, so cheese is limiting and you get 4."]),
+Q("2 H₂ + O₂ → 2 H₂O. You mix 6.00 mol of H₂ with 2.50 mol of O₂.",[L("Limiting reactant",M("O₂","H₂")),L("Moles of H₂O that can form",N("5.00","mol",5,{w:[[6,"That is what H₂ could make. O₂ runs out first."]]}))],["H₂ could make 6.00 × 2/2 = 6.00 mol H₂O.","O₂ could make 2.50 × 2/1 = 5.00 mol H₂O.","O₂ makes less, so it is limiting. The most you can get is 5.00 mol."]),
+Q("N₂ + 3 H₂ → 2 NH₃. You mix 14.0 g of N₂ (28.02 g/mol) with 4.00 g of H₂ (2.02 g/mol).",[L("Limiting reactant",M("N₂","H₂")),L("Grams of NH₃ (17.04 g/mol) that can form",N("17.0","g",14/28.02*2*17.04,{m:1,w:[[22.495,"That is what H₂ could make. Use the smaller amount."]]}))],["N₂: 14.0 ÷ 28.02 = 0.4996 mol, which makes × 2 = 0.9993 mol NH₃.","H₂: 4.00 ÷ 2.02 = 1.9802 mol, which makes × 2/3 = 1.3201 mol NH₃.","N₂ makes less, so N₂ is limiting. This time the reactant with more grams runs out first.","0.9993 × 17.04 = 17.03 g, which rounds to 17.0 g."]),
+Q("The theoretical yield of NH₃ is 17.0 g. The lab collects 14.5 g. What is the percent yield?",N("85.3","%",14.5/17*100,{m:1,w:[[117.2,"You flipped it. Actual goes on top."]]}),["Actual ÷ theoretical × 100.","14.5 ÷ 17.0 × 100 = 85.29%.","3 significant figures: 85.3%."]),
+Q("Which statement is always true?",M("The limiting reactant is the one that would make the least product.","The limiting reactant is the one with fewer grams.","The limiting reactant is the one with fewer moles.","The percent yield tells you which reactant is limiting."),["Grams and moles alone can fool you because the mole ratio matters.","The test that always works: find the product each reactant could make. The smaller one is limiting."]),
+Q("2 Al + 3 Cl₂ → 2 AlCl₃. You mix 2.00 mol of Al with 2.40 mol of Cl₂. Then 1.20 mol of AlCl₃ is collected.",[L("Limiting reactant",M("Cl₂","Al")),L("Theoretical yield in moles",N("1.60","mol",1.6,{w:[[2,"That is what Al could make. Cl₂ runs out first."]]})),L("Percent yield",N("75.0","%",75,{w:[[60,"You used the amount Al could make. Use the limiting reactant's 1.60 mol."],[133.3,"Actual goes on top."]]}))],["Al could make 2.00 × 2/2 = 2.00 mol AlCl₃.","Cl₂ could make 2.40 × 2/3 = 1.60 mol AlCl₃. Less, so Cl₂ is limiting.","Theoretical yield: 1.60 mol.","Percent yield: 1.20 ÷ 1.60 × 100 = 75.0%."])],
+sig:[
+Q("How many significant figures are in 100.0 mL?",C(4,"significant figures"),["There is a decimal point, so the zeros at the end count.","1, 0, 0, 0 makes 4."]),
+Q("How many significant figures are in 0.0070 g?",C(2,"significant figures"),["Skip the zeros in front.","Count 7 and the last 0. That is 2."]),
+Q("A rectangle is 4.0 cm by 2.15 cm. What is its area?",N("8.6","cm²",8.6),["4.0 × 2.15 = 8.6.","4.0 has 2 significant figures, so the answer gets 2.","cm × cm = cm², so 8.6 cm²."]),
+Q("Add 12.11 g + 3.2 g.",N("15.3","g",15.31),["12.11 + 3.2 = 15.31.","For adding, use decimal places. 3.2 has one, so the answer gets one.","15.3 g."]),
+Q("A 9.30 g sample has a volume of 4.0 mL. Which answer earns full points?",M("2.3 g/mL","2.325 g/mL","2.33 g/mL","2.3"),["9.30 ÷ 4.0 = 2.325.","4.0 has 2 significant figures, so round to 2.3.","Then add the unit: g/mL."]),
+Q("A student writes: 0.500 mol × 18.02 g/mol = 9.01. What will the teacher take points off for?",M("The unit g is missing","It should have 4 significant figures","It should have 2 significant figures","Nothing, it is perfect"),["0.500 has 3 significant figures, and so does 9.01. That part is fine.","mol cancels and leaves grams. The answer must say 9.01 g."]),
+Q("Which one shows 1500 m with exactly 3 significant figures?",M("1.50 × 10³ m","1.5 × 10³ m","1.500 × 10³ m","1500 m"),["In scientific notation, every digit in front counts.","1.50 has 3 significant figures.","1500 with no decimal point leaves the zeros unclear."]),
+Q("The theoretical yield is 11.50 g and 8.6 g is collected. What is the percent yield?",N("75","%",8.6/11.5*100),["8.6 ÷ 11.50 × 100 = 74.78%.","8.6 has only 2 significant figures.","Round to 75%."])],
+lab:[
+Q("What is the melting point of this substance?",N("-20","°C",-20,{i:1,w:[[40,"That is the boiling point."],[20,"Check the sign on the axis."]]}),["The first flat part is melting.","It sits at −20 °C."],0,{g:()=>curve(TSTC)}),
+Q("What is its boiling point?",N("40","°C",40,{i:1}),["The second flat part is boiling.","It sits at 40 °C."],0,{g:()=>curve(TSTC)}),
+Q("What is in the container at minute 4?",M("solid and liquid together","only solid","only liquid","liquid and gas together"),["Minute 4 is on the first flat part, from minute 2 to minute 6.","The substance is melting, so solid and liquid are both there."],0,{g:()=>curve(TSTC)}),
+Q("How many minutes did boiling take?",N("8","min",8,{i:1}),["Boiling runs from minute 10 to minute 18.","18 − 10 = 8 min."],0,{g:()=>curve(TSTC)}),
+Q("How fast did the temperature of the liquid rise?",N("15","°C/min",15,{i:1}),["The liquid warms from −20 °C at minute 6 to 40 °C at minute 10.","40 − (−20) = 60 °C in 4 min.","60 ÷ 4 = 15 °C/min."],0,{g:()=>curve(TSTC)}),
+Q("Why does the line go flat while a substance melts?",M("The energy goes into pulling particles apart, not into raising the temperature.","The heater turns off.","The particles stop moving.","The substance loses mass."),["Heat keeps coming in at a steady rate.","During melting it is used to break the solid's structure.","The temperature rises again only when all the solid is gone."])]
+};
+
+/* ---------- full practice final ---------- */
+const FX={
+u1:[
+Q("How many significant figures are in 0.02040 kg?",C(4,"significant figures"),["Skip the zeros in front.","Count 2, 0, 4, 0. The middle zero and the last zero both count.","4 significant figures."]),
+Q("A liquid has a mass of 62.5 g and a volume of 25.0 mL. What is its density?",N("2.50","g/mL",2.5,{w:[[.4,"Flip it: mass ÷ volume."]]}),["62.5 g ÷ 25.0 mL = 2.5 g/mL.","3 significant figures: 2.50 g/mL."]),
+Q("Convert 3.6 m to centimeters.",N("360","cm",360,{n:2}),["1 m = 100 cm.","3.6 × 100 = 360 cm. As 3.6 × 10² cm it clearly shows 2 significant figures."]),
+Q("A metal cube is 3.00 cm on each side and has a mass of 72.9 g. Find its density and identify it: aluminum 2.70 g/cm³, iron 7.87 g/cm³, copper 8.96 g/cm³, lead 11.3 g/cm³.",[L("Density",N("2.70","g/cm³",2.7,{w:[[24.3,"Cube the side: 3.00 × 3.00 × 3.00."],[8.1,"A cube needs three sides multiplied, not two."]]})),L("Metal",MF(0,"aluminum","iron","copper","lead"))],["Volume = 3.00³ = 27.0 cm³.","Density = 72.9 ÷ 27.0 = 2.70 g/cm³.","That matches aluminum."]),
+Q("Which one is a physical change?",M("dry ice turning into a gas","wood burning","silver tarnishing","bread baking"),["Dry ice is solid CO₂. As a gas it is still CO₂.","Burning, tarnishing and baking make new substances."]),
+Q("Lead has a density of 11.3 g/cm³. What is the volume of a 56.5 g piece?",N("5.00","cm³",5,{w:[[638.45,"You multiplied. Volume = mass ÷ density."],[.2,"You flipped it. Mass goes on top."]]}),["Volume = mass ÷ density.","56.5 g ÷ 11.3 g/cm³ = 5.00 cm³."])],
+lab:[
+Q("The graph shows a solid being heated at a steady rate. What is its boiling point?",N("50","°C",50,{i:1}),["Boiling is the second flat part.","It sits at 50 °C."],0,{g:()=>curve(EXMC)}),
+Q("In what state is the substance at minute 7?",M("liquid","solid","gas","solid and liquid together"),["Melting ends at minute 5. Boiling starts at minute 9.","Minute 7 is between them, so it is all liquid."],0,{g:()=>curve(EXMC)})],
+u2:[
+Q("How many neutrons are in an atom of silver-107 (atomic number 47)?",C(60,"neutrons"),["107 − 47 = 60."]),
+Q("An element has isotopes of 68.93 u (60.11%) and 70.92 u (39.89%). What is its average atomic mass?",N("69.72","u",68.93*.6011+70.92*.3989,{w:[[69.925,"That is the plain average. Weight each mass by its percent."]]}),["68.93 × 0.6011 = 41.434 u.","70.92 × 0.3989 = 28.290 u.","Add: 69.724 u, which rounds to 69.72 u."]),
+Q("Write the full electron configuration of chlorine (atomic number 17).",E("1s²2s²2p⁶3s²3p⁵"),["17 electrons.","1s²2s²2p⁶3s² uses 12.","The last 5 go in 3p."]),
+Q("Put O, S and Se in order from smallest to largest radius.",M("O, S, Se","Se, S, O","S, O, Se","O, Se, S"),["They are all in group 16.","Each step down adds a shell, so atoms get larger.","O < S < Se."]),
+Q("How many electrons does an Al³⁺ ion have?",{...C(10,"electrons"),w:[[16,"Positive means electrons were lost."],[13,"That is the neutral atom."]]},["Aluminum is element 13.","A 3+ charge means it lost 3 electrons.","13 − 3 = 10."]),
+Q("Which atom has the lowest ionization energy: Li, Na, K or Rb?",M("Rb","Li","Na","K"),["Ionization energy drops going down a group.","The outer electron is farther away and easier to remove.","Rb is lowest of the four."])],
+u3:[
+Q("Write the formula of iron(III) chloride.",F("FeCl₃"),["Iron(III) is Fe³⁺. Chloride is Cl⁻.","Three chlorides cancel 3+: FeCl₃."]),
+Q("Name N₂O₅.",T("dinitrogen pentoxide",["dinitrogen pentaoxide"]),["Two nonmetals: use prefixes.","2 nitrogens and 5 oxygens: dinitrogen pentoxide."]),
+Q("Name PbO₂.",T("lead(IV) oxide",["lead IV oxide"],{w:[["lead(II) oxide","Two oxides make 4−, so lead is 4+."],["lead oxide","Lead can have more than one charge. Add a Roman numeral."],["lead dioxide","Lead is a metal. Use a Roman numeral, not a prefix."]]}),["Two oxides make 4−.","So lead is 4+: lead(IV) oxide."]),
+Q("Write the formula of ammonium sulfide.",F("(NH₄)₂S"),["Ammonium is NH₄⁺. Sulfide is S²⁻.","Two ammoniums cancel 2−: (NH₄)₂S."]),
+Q("What is the molecular shape of CO₂?",M("linear","bent","trigonal planar","tetrahedral"),["Carbon has two double bonds and no lone pairs.","The two sides push as far apart as they can, so the shape is linear."]),
+Q("Electronegativity: C 2.55, O 3.44. What type of bond is this?",M("polar covalent","nonpolar covalent","ionic"),["3.44 − 2.55 = 0.89.","Between 0.5 and 1.7 is polar covalent."])],
+u4:[
+Q("Balance the equation using the smallest whole numbers.",B(["C₂H₆",2],["O₂",7],0,["CO₂",4],["H₂O",6]),["Start with 1 C₂H₆: 2 CO₂ and 3 H₂O. That needs 7 O atoms, or 3.5 O₂.","Double everything to clear the half.","2 C₂H₆ + 7 O₂ → 4 CO₂ + 6 H₂O. Check oxygen: 14 = 8 + 6."]),
+Q("What type of reaction is AgNO₃ + NaCl → AgCl + NaNO₃?",M("double replacement","single replacement","synthesis","combustion"),["Two compounds react.","Ag and Na trade partners. That is double replacement."]),
+Q("How many moles are in 14.6 g of NaCl (58.44 g/mol)?",N("0.250","mol",14.6/58.44,{w:[[4.0027,"You flipped it. Grams go on top."],[853.2,"You multiplied. Grams to moles is divide."]]}),["14.6 ÷ 58.44 = 0.24983 mol.","3 significant figures: 0.250 mol."]),
+Q("2 H₂ + O₂ → 2 H₂O. How many grams of H₂O (18.02 g/mol) form from 48.0 g of O₂ (32.00 g/mol) and plenty of H₂?",N("54.1","g",54.06,{m:1,w:[[27.03,"You skipped the ratio. One O₂ makes two H₂O."]]}),["48.0 ÷ 32.00 = 1.50 mol O₂.","1.50 × 2/1 = 3.00 mol H₂O.","3.00 × 18.02 = 54.06 g, which rounds to 54.1 g."]),
+Q("2 Mg + O₂ → 2 MgO. You mix 48.6 g of Mg (24.31 g/mol) with 40.0 g of O₂ (32.00 g/mol).",[L("Limiting reactant",M("Mg","O₂")),L("Grams of MgO (40.31 g/mol) that can form",N("80.6","g",48.6/24.31*40.31,{m:1,w:[[100.775,"That is what O₂ could make. Mg runs out first."]]}))],["Mg: 48.6 ÷ 24.31 = 1.9992 mol, which makes 1.9992 mol MgO.","O₂: 40.0 ÷ 32.00 = 1.25 mol, which makes × 2 = 2.50 mol MgO.","Mg makes less, so Mg is limiting.","1.9992 × 40.31 = 80.59 g, which rounds to 80.6 g."]),
+Q("In the last problem (48.6 g of Mg and 40.0 g of O₂), 72.5 g of MgO is collected. What is the percent yield?",N("90.0","%",72.5/(48.6/24.31*40.31)*100,{m:1,w:[[111.2,"You flipped it. Actual goes on top."],[71.94,"You used the amount O₂ could make. Use the limiting reactant."]]}),["Theoretical yield: 80.6 g, from Mg.","72.5 ÷ 80.59 × 100 = 89.96%.","3 significant figures: 90.0%."])],
+u5:[
+Q("Convert −73 °C to kelvins.",N("200","K",200,{s:1}),["K = °C + 273.","−73 + 273 = 200 K."]),
+Q("A gas at 1.80 atm is squeezed from 2.50 L to 1.50 L at the same temperature. What is its new pressure?",N("3.00","atm",3,{w:[[1.08,"Volume went down, so pressure must go up."]]}),["P₁V₁ = P₂V₂.","P₂ = 1.80 × 2.50 ÷ 1.50 = 3.00 atm."]),
+Q("A balloon holds 5.00 L at −23 °C. What is its volume at 27 °C and the same pressure?",N("6.00","L",6,{w:[[4.167,"Warmer gas gets bigger. Flip the temperatures."]]}),["−23 °C = 250 K and 27 °C = 300 K.","V₂ = 5.00 × 300 ÷ 250 = 6.00 L."]),
+Q("What volume does 0.250 mol of gas fill at 1.10 atm and 295 K?",N("5.50","L",.25*.0821*295/1.1),["V = nRT ÷ P.","0.250 × 0.0821 × 295 = 6.0549.","6.0549 ÷ 1.10 = 5.504 L, which rounds to 5.50 L."]),
+Q("A rigid tank of gas is at 1.20 atm and 27 °C. What is its pressure at 127 °C?",N("1.60","atm",1.6,{w:[[.9,"Hotter gas pushes harder. Flip the temperatures."],[5.644,"You used Celsius. Add 273 first."]]}),["27 °C = 300 K and 127 °C = 400 K.","Constant volume: P₁/T₁ = P₂/T₂.","P₂ = 1.20 × 400 ÷ 300 = 1.60 atm."]),
+Q("What is the mass of 11.2 L of O₂ gas (32.00 g/mol) at STP?",N("16.0","g",16),["Liters to moles: 11.2 ÷ 22.4 = 0.500 mol.","Moles to grams: 0.500 × 32.00 = 16.0 g."])]
+};
+
+/* ---------- vocabulary and formula cards: [word, meaning, example, group] ---------- */
+const VOC=[
+["matter","Anything that has mass and takes up space.","Air, water and your desk all count.",1],
+["element","A pure substance made of only one kind of atom.","Copper, oxygen, gold.",1],
+["compound","A pure substance made of two or more kinds of atoms bonded in a fixed ratio.","Water is always H₂O.",1],
+["mixture","Two or more substances together but not chemically bonded. It can be separated by physical means.","Salt water, trail mix, air.",1],
+["density","The mass in each unit of volume.","Copper: 8.96 g/cm³.",2],
+["accuracy","How close a measurement is to the true value.","Reading 5.01 g when the true mass is 5.00 g.",2],
+["precision","How close repeated measurements are to each other.","4.51 g, 4.52 g, 4.51 g.",2],
+["atomic number","The number of protons in the nucleus of an atom.","Every iron atom has 26.",3],
+["mass number","The total of protons plus neutrons in one atom.","56 in iron-56.",3],
+["isotope","An atom of the same element with a different number of neutrons.","Carbon-12 and carbon-14.",3],
+["valence electron","An electron in the outermost shell of an atom.","Phosphorus has 5.",3],
+["ion","An atom or group of atoms with a charge because it gained or lost electrons.","Ca²⁺ and SO₄²⁻.",4],
+["cation","A particle with a positive charge, formed by losing electrons.","Na⁺. The t looks like a plus sign.",4],
+["anion","A particle with a negative charge, formed by gaining electrons.","Cl⁻.",4],
+["electronegativity","How strongly an atom pulls the shared electrons in a bond toward itself.","Fluorine is the highest, at 3.98.",4],
+["ionization energy","The energy needed to remove an electron from an atom.","Low for potassium, high for neon.",4],
+["ionic bond","The attraction between oppositely charged particles after electrons are transferred.","Na⁺ and Cl⁻ in table salt.",5],
+["covalent bond","A bond formed when two atoms share electrons.","H and O in water.",5],
+["polar molecule","A molecule with a slightly positive end and a slightly negative end.","Water.",5],
+["reactant","A starting substance in a chemical reaction, written left of the arrow.","N₂ and H₂ when making NH₃.",6],
+["product","A substance made by a chemical reaction, written right of the arrow.","NH₃ in N₂ + 3 H₂ → 2 NH₃.",6],
+["coefficient","The number in front of a formula that balances an equation.","The 3 in 3 H₂.",6],
+["mole","An amount equal to 6.02 × 10²³ particles.","18.02 g of water.",6],
+["molar mass","The mass of 6.02 × 10²³ particles of a substance, in g/mol.","CO₂ is 44.01 g/mol.",6],
+["limiting reactant","The starting substance that runs out first and sets how much can be made.","Cheese, if you have bread for 5 sandwiches but cheese for 4.",7],
+["theoretical yield","The most product that could form, found by calculation.","It comes from the limiting reactant.",7],
+["percent yield","Actual amount collected ÷ the calculated maximum × 100.","21.5 g out of 28.1 g is 76.5%.",7],
+["pressure","Force on each unit of area. In a gas it comes from particles hitting the walls.","Measured in atm.",8],
+["absolute zero","The lowest possible temperature, 0 K or −273 °C.","Particle motion is at its minimum.",8],
+["ideal gas","An imaginary gas whose particles have no size and no attraction to each other.","It follows PV = nRT exactly.",8]
+];
+const FML=[
+["Density","mass ÷ volume","Units: g/mL or g/cm³"],["Celsius to kelvins","K = °C + 273","Do this before any gas law"],["Pressure and volume, constant temperature","P₁V₁ = P₂V₂","Opposite ways"],["Volume and temperature, constant pressure","V₁/T₁ = V₂/T₂","Same way, kelvins only"],["Pressure and temperature, constant volume (rigid tank)","P₁/T₁ = P₂/T₂","Same way, kelvins only. This was quiz question 5."],["Ideal gas law","PV = nRT","R = 0.0821 L·atm/(mol·K)"],["One mole of gas at STP","22.4 L",""],["One mole of anything","6.02 × 10²³ particles",""],["Grams to moles","Divide by the molar mass","22.0 g ÷ 44.01 g/mol = 0.500 mol"],["Moles to grams","Multiply by the molar mass",""],["Percent yield","actual ÷ theoretical × 100","Actual goes on top"],["Number of neutrons","mass number − atomic number",""],["Average atomic mass","Add up (mass × percent as a decimal)",""],["Sulfate ion","SO₄²⁻",""],["Nitrate ion","NO₃⁻",""],["Phosphate ion","PO₄³⁻",""],["Ammonium ion","NH₄⁺","The common positive polyatomic ion"],["Hydroxide ion","OH⁻",""],["Carbonate ion","CO₃²⁻",""]
+];
+
+/* ---------- lessons ---------- */
+const LES={
+u1:{t:"Unit 1: Matter and Measurement",s:"Kinds of matter, significant figures, density, conversions",secs:[
+{t:"Elements, compounds and mixtures",b:()=>`<p>Matter is anything with mass that takes up space. Ask two questions to sort it.</p><ul class="pl"><li><b>One kind of atom?</b> It is an element.</li><li><b>Different atoms bonded in a fixed ratio?</b> It is a compound.</li><li><b>Substances just sitting together?</b> It is a mixture, and you can separate it without a reaction.</li></ul>${G.matter()}`,c:Q("Salt water is",M("a mixture","an element","a compound"),["The salt and water are not bonded to each other.","You can boil off the water and get the salt back, so it is a mixture."])},
+{t:"Physical or chemical change",b:()=>`<p>A <b>physical change</b> keeps the same substance in a new form. A <b>chemical change</b> makes a new substance.</p><div class="tblw"><table><tr><th>Physical</th><th>Chemical</th></tr><tr><td>melting, freezing, boiling</td><td>burning</td></tr><tr><td>dissolving</td><td>rusting, tarnishing</td></tr><tr><td>cutting, breaking</td><td>cooking, souring</td></tr></table></div><p>Clues to a chemical change: gas bubbles, a color change you did not expect, heat or light given off, or a solid appearing in a clear liquid.</p>`,c:Q("Which one is physical?",M("tearing paper","burning paper","an apple turning brown","a nail rusting"),["Torn paper is still paper.","The others all make new substances."])},
+{t:"Significant figures",b:()=>`<p>Your teacher takes points off for these, so they are worth getting automatic.</p><ul class="pl"><li>Digits 1 to 9 always count.</li><li>Zeros <b>between</b> digits count: 305 has 3.</li><li>Zeros <b>in front</b> never count: 0.0042 has 2.</li><li>Zeros <b>at the end</b> count if there is a decimal point: 2.50 has 3.</li></ul><div class="widget" data-w="sf"></div><div class="rule"><b>Multiplying or dividing:</b> match the fewest significant figures.<br><b>Adding or subtracting:</b> match the fewest decimal places.</div>`,c:Q("How many significant figures are in 10.05 g?",C(4,"significant figures"),["Both zeros sit between counted digits, so they count.","1, 0, 0, 5 makes 4."])},
+{t:"Accuracy and precision",b:()=>`<p><b>Accuracy</b> is about the true value. <b>Precision</b> is about your measurements agreeing with each other.</p>${G.targets()}`,c:Q("A scale always reads 2 g too high, and gives the same reading every time. It is",M("precise but not accurate","accurate but not precise","both","neither"),["The readings agree with each other: precise.","They miss the true value by 2 g: not accurate."])},
+{t:"Density",b:()=>`<p>Density tells you how much mass is packed into each unit of volume.</p><div class="ex"><p><b>density = mass ÷ volume</b></p><p>mass = density × volume</p><p>volume = mass ÷ density</p></div><p>For a cube or box, volume is length × width × height. For an odd shape, use how far the water rises.</p>${G.cyl()}<div class="ex"><p>The rock has a mass of 21.6 g.</p><p>Volume = 28.0 − 20.0 = 8.0 mL</p><p>Density = 21.6 g ÷ 8.0 mL = <b>2.7 g/mL</b></p><p>8.0 has 2 significant figures, so the answer does too.</p></div>`,c:Q("Ice has a density of 0.92 g/mL. Water is 1.00 g/mL. Ice in water will",M("float","sink","dissolve right away"),["Ice is less dense than water, so it floats."])},
+{t:"Unit conversions",b:()=>`<p>Moving to a smaller unit means you need more of them, so multiply. Moving to a bigger unit, divide.</p>${G.ladder()}<div class="ex"><p>Convert 0.450 km to centimeters.</p><p>0.450 × 1000 = 450. m</p><p>450. × 100 = <b>4.50 × 10⁴ cm</b></p></div><p>Also know: 1 kg = 1000 g and 1 L = 1000 mL. One mL is the same size as one cm³.</p>`,c:Q("Convert 0.250 km to meters.",N("250","m",250),["1 km = 1000 m.","0.250 × 1000 = 250 m."])}]},
+u2:{t:"Unit 2: Atoms and the Periodic Table",s:"Particles, isotopes, electron configurations, trends",secs:[
+{t:"Build an atom",b:()=>`<p><b>Protons</b> decide which element it is. <b>Neutrons</b> change the mass. <b>Electrons</b> change the charge.</p><div class="ex"><p>atomic number = protons</p><p>mass number = protons + neutrons</p><p>charge = protons − electrons</p></div><div class="widget" data-w="atom"></div>`,c:Q("How many electrons does Na⁺ have? (Sodium is element 11.)",C(10,"electrons"),["Neutral sodium has 11.","A 1+ charge means one was lost: 11 − 1 = 10."])},
+{t:"Isotopes and average atomic mass",b:()=>`<p>Isotopes have the same number of protons and different numbers of neutrons. The average on the periodic table counts the common isotope more.</p>${G.iso()}<div class="ex"><p>35 × 0.75 = 26.25</p><p>37 × 0.25 = 9.25</p><p>26.25 + 9.25 = <b>35.5</b></p></div><p>A quick check: the average must land between the two masses, closer to the common one.</p>`,c:Q("An element is 90% mass 20 and 10% mass 22. The average is closest to",M("20","21","22"),["20 × 0.90 + 22 × 0.10 = 18 + 2.2 = 20.2.","That is closest to 20, the common isotope."])},
+{t:"Electron configurations",b:()=>`<p>Fill the lowest energy first: <b>1s, 2s, 2p, 3s, 3p, 4s</b>. An s holds 2 and a p holds 6.</p>${G.orb()}<p>Silicon is 1s²2s²2p⁶3s²3p². Add the small numbers to check: 2 + 2 + 6 + 2 + 2 = 14.</p><div class="rule"><b>Valence electrons</b> are all the electrons in the highest shell. Add the s and the p together.</div>`,c:Q("An atom ends in 3s²3p³. How many valence electrons does it have?",{...C(5,"valence electrons"),w:[[3,"Add the 3s electrons too."]]},["Shell 3 has 2 in s and 3 in p.","2 + 3 = 5."])},
+{t:"Periodic trends",b:()=>`<p>Going <b>down</b> a group adds shells, so atoms get bigger. Going <b>across</b> a period adds protons that pull the electrons in, so atoms shrink.</p>${G.trend()}<p>Electronegativity and ionization energy do the opposite of size. Small atoms hold electrons tightly.</p>`,c:Q("Which atom is larger, Mg or Ca?",M("Ca","Mg"),["Both are in group 2. Ca is lower, with one more shell.","Ca is larger."])}]},
+u3:{t:"Unit 3: Bonding and Naming",s:"Bond types, formulas, names, molecular shapes",secs:[
+{t:"What type of bond is it?",b:()=>`<p>Subtract the two electronegativities. A small difference means the atoms share evenly. A big one means an electron is transferred.</p><div class="widget" data-w="bond"></div><div class="tblw"><table><tr><th>Difference</th><th>Bond</th></tr><tr><td>below 0.5</td><td>nonpolar covalent</td></tr><tr><td>0.5 to 1.7</td><td>polar covalent</td></tr><tr><td>above 1.7</td><td>ionic</td></tr></table></div>`,c:Q("The electronegativity difference is 2.1. The bond is",M("ionic","polar covalent","nonpolar covalent"),["2.1 is above 1.7, so it is ionic."])},
+{t:"Writing ionic formulas",b:()=>`<p>The charges must add to zero. A fast way: cross the numbers down, then reduce if you can.</p>${G.cross()}<p>Learn these ions. They move as one piece, so use parentheses when you need more than one.</p><div class="tblw"><table><tr><th>Ion</th><th>Formula</th><th>Ion</th><th>Formula</th></tr><tr><td>ammonium</td><td>NH₄⁺</td><td>sulfate</td><td>SO₄²⁻</td></tr><tr><td>nitrate</td><td>NO₃⁻</td><td>carbonate</td><td>CO₃²⁻</td></tr><tr><td>hydroxide</td><td>OH⁻</td><td>phosphate</td><td>PO₄³⁻</td></tr></table></div>`,c:Q("Write the formula of calcium phosphate.",F("Ca₃(PO₄)₂"),["Ca²⁺ and PO₄³⁻.","3 × (2+) = 6+ and 2 × (3−) = 6−.","Ca₃(PO₄)₂."])},
+{t:"Naming compounds",b:()=>`<p>First ask: does it start with a metal?</p><ul class="pl"><li><b>Metal with one charge</b> (groups 1 and 2, Al): metal name + ending in -ide. CaCl₂ is calcium chloride.</li><li><b>Metal with more than one charge</b> (Fe, Cu, Pb, Sn): add a Roman numeral for the charge. FeO is iron(II) oxide.</li><li><b>Two nonmetals</b>: use Greek prefixes. CO₂ is carbon dioxide.</li></ul><div class="ex"><p>1 mono, 2 di, 3 tri, 4 tetra, 5 penta, 6 hexa, 7 hepta, 8 octa, 9 nona, 10 deca</p><p>Leave off mono- on the first word.</p></div><div class="rule">The Roman numeral is the <b>charge</b> on one metal atom. It is not the subscript.</div>`,c:Q("Name CO.",T("carbon monoxide"),["Two nonmetals: use prefixes.","One carbon: no prefix on the first word. One oxygen: monoxide."])},
+{t:"Molecular shapes",b:()=>`<p>Count the bonded atoms and the lone pairs on the center atom. Lone pairs take up space and push the bonds away.</p>${G.shapes()}<p>The gold dots are lone pairs. NH₃ and BF₃ both have three bonds. The lone pair on nitrogen is what makes NH₃ a pyramid.</p>`,c:Q("A center atom has 2 bonds and 2 lone pairs. The shape is",M("bent","linear","trigonal planar"),["This is water. Two lone pairs push the bonds into a bent shape."])}]},
+u4:{t:"Unit 4: Reactions and Stoichiometry",s:"Balancing, reaction types, moles, grams to grams",secs:[
+{t:"Balancing equations",b:()=>`<p>Atoms are never lost, so each element needs the same count on both sides. Change only the numbers in front. Never change a subscript.</p><div class="ex"><p><b>N₂ + H₂ → NH₃</b></p><p>N: 2 on the left, 1 on the right. Write 2 NH₃.</p><p>H: now 6 on the right, 2 on the left. Write 3 H₂.</p><p><b>N₂ + 3 H₂ → 2 NH₃</b></p></div><p>If something burns, do C first, then H, then O last.</p>`,c:Q("Balance the equation.",B(["H₂",2],["O₂",1],0,["H₂O",2]),["Two O on the left, so 2 H₂O.","That is 4 H on the right, so 2 H₂.","2 H₂ + O₂ → 2 H₂O."])},
+{t:"Types of reactions",b:()=>`<div class="tblw"><table><tr><th>Type</th><th>Pattern</th><th>Example</th></tr><tr><td>synthesis</td><td>A + B → AB</td><td>2 Na + Cl₂ → 2 NaCl</td></tr><tr><td>decomposition</td><td>AB → A + B</td><td>2 H₂O → 2 H₂ + O₂</td></tr><tr><td>single replacement</td><td>A + BC → AC + B</td><td>Mg + CuCl₂ → MgCl₂ + Cu</td></tr><tr><td>double replacement</td><td>AB + CD → AD + CB</td><td>KCl + AgNO₃ → KNO₃ + AgCl</td></tr><tr><td>combustion</td><td>fuel + O₂ → CO₂ + H₂O</td><td>CH₄ + 2 O₂ → CO₂ + 2 H₂O</td></tr></table></div>`,c:Q("CaO + CO₂ → CaCO₃ is",M("synthesis","decomposition","double replacement","combustion"),["Two substances join into one. That is synthesis."])},
+{t:"The mole map",b:()=>`<p>Moles are in the middle of everything. <b>Divide to get into moles. Multiply to get out.</b></p>${G.moles()}<div class="rule"><b>From your quiz:</b> 22.0 g of CO₂ is not 2.00 mol. One mole weighs 44.01 g, and 22.0 g is less than that, so the answer must be less than 1.</div><p>Molar mass: add up the atomic masses for every atom in the formula. For MgCl₂ that is 24.31 + 2 × 35.45 = 95.21 g/mol.</p>`,c:Q("What is the mass of 2.00 mol of NaOH (40.00 g/mol)?",N("80.0","g",80,{w:[[.05,"You divided. Moles to grams is multiply."]]}),["Leaving moles: multiply.","2.00 × 40.00 = 80.0 g."])},
+{t:"Grams to grams",b:()=>`<p>You cannot use the balanced equation with grams. Change to moles, use the ratio, change back.</p>${G.road()}<div class="ex"><p><b>2 H₂ + O₂ → 2 H₂O. How much water forms from 6.06 g of H₂?</b></p><p>6.06 g ÷ 2.02 g/mol = 3.00 mol H₂</p><p>3.00 mol × (2 H₂O / 2 H₂) = 3.00 mol H₂O</p><p>3.00 mol × 18.02 g/mol = 54.06 g, so <b>54.1 g</b></p></div><p>The coefficient of what you <b>want</b> goes on top. The one you <b>have</b> goes on the bottom.</p>`,c:Q("N₂ + 3 H₂ → 2 NH₃. How many moles of NH₃ form from 6.0 mol of H₂ and plenty of N₂?",N("4.0","mol",4,{w:[[9,"The ratio is upside down. NH₃ is what you want, so 2 goes on top."]]}),["Want NH₃ (2), have H₂ (3).","6.0 × 2/3 = 4.0 mol."])}]},
+lim:{t:"Limiting reactant or percent yield?",s:"The mix-up to fix, side by side",secs:[
+{t:"They answer different questions",b:()=>`<div class="tblw"><table><tr><th></th><th>Limiting reactant</th><th>Percent yield</th></tr><tr><td><b>Asks</b></td><td>Which one runs out first?</td><td>How well did the lab go?</td></tr><tr><td><b>You are given</b></td><td>amounts of <b>two reactants</b></td><td>an amount <b>collected</b></td></tr><tr><td><b>Clue words</b></td><td>"mixed with", "can form", "excess"</td><td>"collected", "actual", "obtained"</td></tr><tr><td><b>Answer looks like</b></td><td>a formula, then grams</td><td>a %</td></tr></table></div>${G.ceil()}<p>They connect in one place. The limiting reactant sets the theoretical yield, and the theoretical yield goes on the <b>bottom</b> of percent yield.</p>`,c:Q("A problem says 10.0 g of A is mixed with 12.0 g of B. What do you find first?",M("the limiting reactant","the percent yield","the actual yield"),["Two reactant amounts are given and nothing was collected.","Find the limiting reactant first."])},
+{t:"Try it with molecules",b:()=>`<div class="widget" data-w="lim"></div><p>Changing the reactants moves the ceiling. Changing how much you collect moves only the percent yield.</p>`,c:Q("In the lab, some product spills. What changes?",M("the percent yield","the limiting reactant","the theoretical yield"),["The starting amounts did not change, so the limiting reactant and theoretical yield stay the same.","Less was collected, so the percent yield drops."])},
+{t:"Finding the limiting reactant",b:()=>`<p>Do the same road twice, once for each reactant. The <b>smaller</b> product amount wins.</p><div class="ex"><p><b>2 H₂ + O₂ → 2 H₂O with 10.0 g of H₂ and 64.0 g of O₂</b></p><p>H₂: 10.0 ÷ 2.02 = 4.950 mol, makes 4.950 mol H₂O</p><p>O₂: 64.0 ÷ 32.00 = 2.00 mol, makes 4.00 mol H₂O</p><p>4.00 is smaller, so <b>O₂ is limiting</b>.</p><p>Theoretical yield = 4.00 × 18.02 = <b>72.1 g</b></p></div><div class="rule">There were more grams of O₂, and it still ran out first. Never pick the limiting reactant by looking at grams.</div>`,c:Q("Reactant A could make 5.2 g of product. Reactant B could make 3.8 g. The theoretical yield is",M("3.8 g","5.2 g","9.0 g"),["B makes less, so B is limiting.","The reaction stops at 3.8 g."])},
+{t:"Then percent yield",b:()=>`<div class="ex"><p>In that same lab, 65.0 g of water is collected.</p><p>65.0 g ÷ 72.1 g × 100 = <b>90.2%</b></p></div><ul class="pl"><li>Actual (collected) goes on top.</li><li>Theoretical (calculated) goes on the bottom.</li><li>If you get more than 100%, you probably flipped it.</li></ul>`,c:Q("Theoretical yield is 50.0 g and 40.0 g is collected. What is the percent yield?",N("80.0","%",80,{w:[[125,"You flipped it. Collected goes on top."]]}),["40.0 ÷ 50.0 × 100 = 80.0%."])}]},
+u5:{t:"Unit 5: Gases",s:"Kelvins, the gas laws, PV = nRT, STP",secs:[
+{t:"Kelvins first, always",b:()=>`<p>Gas laws compare temperatures by dividing them. That works only on a scale where zero means zero, and that is kelvins.</p>${G.kelv()}<div class="rule"><b>From your quiz:</b> going from 20 °C to 40 °C does not double a balloon. In kelvins it goes from 293 to 313. Before you touch a gas law, write <b>K = °C + 273</b>.</div>`,c:Q("Convert −50 °C to kelvins.",N("223","K",223,{s:1}),["−50 + 273 = 223 K."])},
+{t:"Three gas laws, one habit",b:()=>`<div class="widget" data-w="gas"></div>${G.laws()}<div class="tblw"><table><tr><th>What stays the same</th><th>Law</th><th>Direction</th></tr><tr><td>temperature</td><td>P₁V₁ = P₂V₂</td><td>opposite</td></tr><tr><td>pressure</td><td>V₁/T₁ = V₂/T₂</td><td>same</td></tr><tr><td>volume (rigid tank)</td><td>P₁/T₁ = P₂/T₂</td><td>same</td></tr></table></div><p>The last law was on your quiz but is not printed on the review sheet, so memorize it.</p><div class="rule"><b>The habit:</b> before you calculate, decide if the answer should be bigger or smaller. Then check.</div>`,c:Q("A gas in a rigid tank cools from 300. K to 200. K. It started at 1.80 atm. What is the new pressure?",N("1.20","atm",1.2,{w:[[2.7,"It cooled, so the pressure must drop. Flip the temperatures."]]}),["Cooler gas in the same space pushes less, so expect less than 1.80.","P₂ = 1.80 × 200. ÷ 300. = 1.20 atm."])},
+{t:"Which law do I use?",b:()=>`<ul class="pl"><li><b>Before and after?</b> Two pressures, volumes or temperatures. Use one of the three laws above.</li><li><b>One moment, with moles?</b> Use PV = nRT.</li><li><b>Says STP?</b> Use 22.4 L for each mole.</li></ul><div class="ex"><p><b>A gas fills 1.50 L at 17 °C. What is its volume at 57 °C, same pressure?</b></p><p>Before and after, pressure constant: V₁/T₁ = V₂/T₂</p><p>17 °C = 290 K and 57 °C = 330 K. Warmer, so expect more than 1.50 L.</p><p>1.50 × 330 ÷ 290 = 1.7069, so <b>1.71 L</b></p></div>`,c:Q("You know the volume, pressure and temperature of one tank and want the moles. Use",M("PV = nRT","P₁V₁ = P₂V₂","V₁/T₁ = V₂/T₂","22.4 L per mole"),["There is only one moment and you want moles.","That is PV = nRT."])},
+{t:"PV = nRT and STP",b:()=>`<p>R = 0.0821 L·atm/(mol·K). So pressure must be in atm, volume in L and temperature in K.</p><div class="ex"><p>n = PV ÷ RT</p><p>P = nRT ÷ V</p><p>V = nRT ÷ P</p></div><p>STP here means 0 °C (273 K) and 1 atm. Try 2.00 mol: V = 2.00 × 0.0821 × 273 ÷ 1.00 = 44.8 L. That is 2 × 22.4 L, so the shortcut and the big formula agree.</p>`,c:Q("What is the volume of 3.00 mol of gas at STP?",N("67.2","L",67.2),["3.00 × 22.4 = 67.2 L."])}]},
+lab:{t:"Lab: Heating curves",s:"Reading the graph from your lab sheet",secs:[
+{t:"Slopes and flat parts",b:()=>`<p>Move the slider and watch the state change. This sketch is for water.</p><div class="widget" data-w="curve"></div><ul class="pl"><li><b>Slope:</b> one state, getting hotter.</li><li><b>First flat part:</b> melting. Its height is the melting point.</li><li><b>Second flat part:</b> boiling. Its height is the boiling point.</li></ul>`,c:Q("On the water curve, what is present at minute 12?",M("liquid and gas together","only liquid","only gas","solid and liquid together"),["Minute 12 is on the second flat part, so the water is boiling.","Liquid and gas are both there."])},
+{t:"Why it goes flat",b:()=>`<p>Heat keeps coming in the whole time. On a flat part, that energy pulls particles apart instead of speeding them up, so the temperature waits.</p><div class="ex"><p><b>How fast does the liquid warm up?</b> Use only the slope between the flat parts.</p><p>Water: 0 °C at minute 4, 100 °C at minute 9.</p><p>100 °C ÷ 5 min = <b>20 °C/min</b></p></div>`,c:Q("Boiling runs from minute 4 to minute 17 on another graph. How long did it take?",N("13","min",13,{i:1}),["17 − 4 = 13 min."])}]}
+};
+
+/* ---------- register questions ---------- */
+const QS={};
+const reg=(pre,a,u,src,off=0)=>a.map((q,i)=>{const id=pre+(i+1);Object.assign(q,{id,u,src:src?src+(i+1+off):""});QS[id]=q;return id});
+const UN={u1:"Unit 1: Matter and Measurement",u2:"Unit 2: Atoms and the Periodic Table",u3:"Unit 3: Bonding and Naming",u4:"Unit 4: Reactions and Stoichiometry",u5:"Unit 5: Gases",lim:"Limiting reactant or percent yield",sig:"Units and significant figures",lab:"Lab: Heating curves",vocab:"Vocabulary",drill:"Vocabulary drill",final:"Full practice final"};
+const WS=[{id:"quiz",t:"Your gases and moles quiz",s:"All 5 questions, with what went wrong",ids:reg("z",QUIZ,"u5","Quiz, question ")}];
+let off=0;for(const u of["u1","u2","u3","u4","u5"]){WS.push({id:u,t:UN[u],s:"Review sheet questions "+(off+1)+" to "+(off+RV[u].length),ids:reg("r"+u+"-",RV[u],u,"Review sheet, question ",off)});off+=RV[u].length}
+WS.push({id:"lab",t:"Lab: Heating curve of substance Z",s:"All 5 lab questions",ids:reg("l",LAB,"lab","Lab sheet, question ")});
+const TS={};for(const k in PT)TS[k]=reg("t"+k+"-",PT[k],k);
+const FIDS=[];for(const k in FX)FIDS.push(...reg("f"+k+"-",FX[k],k));
+for(const k in LES)LES[k].secs.forEach((s,i)=>reg("c"+k+"-"+i+"-",[s.c],k));
+
+function getQ(id){
+  if(QS[id])return QS[id];
+  const[,d,n]=id.split("-"),i=+n,v=VOC[i],r=rngOf(id);
+  const oth=VOC.map((_,j)=>j).filter(j=>j!==i),near=shuf(oth.filter(j=>VOC[j][3]===v[3]),r),far=shuf(oth.filter(j=>VOC[j][3]!==v[3]),r),pk=near.concat(far).slice(0,3);
+  const e=["<b>"+v[0]+"</b>: "+v[1],"Example: "+v[2]];
+  const q=d==="d"?Q("Which word means this? "+v[1],M(v[0],...pk.map(j=>VOC[j][0])),e):d==="w"?Q("What does <b>"+v[0]+"</b> mean?",M(v[1],...pk.map(j=>VOC[j][1])),e):Q("Type the word that means this: "+v[1],T(v[0],[v[0]+"s"]),e);
+  Object.assign(q,{id,u:"vocab",src:"Vocabulary"});return QS[id]=q;
+}
+
+/* ---------- saved state ---------- */
+const KEY="nle-sam-chem-final-v1",fresh=()=>({les:{},walk:{},wi:{},best:{},runs:{},cards:{}});
+let S=fresh();try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let tmp={},V={p:"home"},FC={d:"v",only:false,list:null,i:0,f:false},resetArm=false;
+
+function ctx(k){
+  const p=k.split("|");
+  if(p[0]==="w")return{q:getQ(p[1]),ans:S.walk[p[1]]||(S.walk[p[1]]={v:[]}),mode:"walk",seed:p[1]};
+  if(p[0]==="t"){const r=S.runs[p[1]];return{q:getQ(p[2]),ans:r.a[p[2]]||(r.a[p[2]]={v:[]}),mode:r.done?"review":p[1]==="final"?"exam":"test",seed:p[2]+r.n}}
+  return{q:getQ(p[1]),ans:tmp[p[1]]||(tmp[p[1]]={v:[]}),mode:"check",seed:p[1]};
+}
+
+/* ---------- question card ---------- */
+const TIP={n:"Type the number and the unit, like 12.5 g",c:"Type a number",f:"Type small numbers as normal ones, like H2O",w:"Type the name",e:"Type it like 1s2 2s2 2p6"};
+function fieldH(k,f,i,ans,locked,show,seed){
+  const v=ans.v[i],lab=f.l?`<div class="fl">${f.l}</div>`:"",id=k+"-"+i;
+  if(f.t==="m"){
+    const o=f.c.map((_,j)=>j),ord=f.fx?o:shuf(o,rngOf(seed+i));
+    return lab+`<div role="group" aria-label="${f.l||"Choices"}">`+ord.map(j=>{const on=v!=null&&v!==""&&+v===j;let c="ch",m="";if(locked){if(j===f.a&&(show||on)){c+=" r";m=" ✓"}else if(on){c+=" x";m=" ✗"}}else if(on)c+=" on";return`<button class="${c}" id="${id}-${j}" data-a="pick" data-k="${k}" data-f="${i}" data-i="${j}" aria-pressed="${on}" ${locked?"disabled":""}>${f.c[j]}${m}</button>`}).join("")+"</div>";
+  }
+  if(f.t==="b"){
+    const b=(v||"").split(",");let n=0,h="",prev=false;
+    for(const z of f.p){if(!z){h+="<span>→</span>";prev=false;continue}h+=(prev?"<span>+</span>":"")+`<span><input class="in b" id="${id}-${n}" inputmode="numeric" autocomplete="off" aria-label="Coefficient for ${z[0]}" data-k="${k}" data-f="${i}" data-b="${n}" value="${esc(b[n]||"")}" ${locked?"disabled":""}> ${z[0]}</span>`;prev=true;n++}
+    return lab+`<div class="eq">${h}</div>`;
+  }
+  return lab+`<input class="in" id="${id}" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${f.l||"Your answer"}" data-k="${k}" data-f="${i}" value="${esc(v||"")}" ${locked?"disabled":""}>`+(locked?"":`<p class="tip">${TIP[f.t]}</p>`);
+}
+function card(k){
+  const{q,ans,mode,seed}=ctx(k),locked=mode==="review"||(mode!=="exam"&&ans.r!=null),show=locked&&(mode==="test"||mode==="review"||ans.show);
+  let h=`<div class="card" data-card="${k}">`+(q.src?`<p class="src">${q.src}</p>`:"")+`<h3 class="qt">${q.q}</h3>`+(q.g?q.g():"");
+  if(q.sam&&mode==="walk")h+=`<div class="sam">Your quiz answer: <b>${q.sam.v}</b> ${q.sam.ok?"✓ marked right":"✗ marked wrong"}</div>`;
+  h+=q.f.map((f,i)=>fieldH(k,f,i,ans,locked,show,seed)).join("");
+  if(!locked&&mode!=="exam"){
+    h+=`<div class="row"><button class="btn" id="chk-${k}" data-a="check" data-k="${k}">Check my answer</button>`+(q.h&&!ans.h?`<button class="btn s" data-a="hint" data-k="${k}">Hint</button>`:"")+"</div>";
+    if(ans.h)h+=`<div class="rule"><b>Hint:</b> ${q.h}</div>`;
+    if(ans.need)h+=`<p class="mut" role="status">Answer first, then check. A guess is fine.</p>`;
+  }
+  if(locked){
+    const g=grade(q,ans.v),c=g.s===1?"ok":g.s>0?"mid":"bad",ms=[];
+    g.f.forEach((r,i)=>r.m.forEach(m=>ms.push((q.f[i].l?q.f[i].l+": ":"")+m)));
+    if(g.s<1&&!ms.length)ms.push(show?"Compare your answer with the steps below.":"Try once more, or look at the steps.");
+    h+=`<div class="fb ${c}" id="fb-${k}" tabindex="-1" role="status"><strong>${c==="ok"?"Correct":c==="mid"?"Partly right: "+fmt(g.s)+" of 1 point":"Not yet"}</strong>${ms.map(m=>`<p>${m}</p>`).join("")}</div>`;
+    if(show){
+      h+=`<ol class="steps">${q.e.map(s=>`<li>${s}</li>`).join("")}</ol><div class="final">Answer: <b>${q.f.map(ansT).join(", ")}</b></div>`;
+      if(q.sam&&mode==="walk")h+=`<div class="rule"><b>${q.sam.ok?"Your quiz":"What happened on the quiz"}:</b> ${q.sam.why}</div>`;
+    }
+    if(mode==="walk"||mode==="check")h+=`<div class="row">`+(g.s<1||mode==="walk"?`<button class="btn s" data-a="again" data-k="${k}">Try again</button>`:"")+(show?"":`<button class="btn" data-a="steps" data-k="${k}">Show me the steps</button>`)+"</div>";
+  }
+  return h+"</div>";
+}
+
+/* ---------- progress helpers ---------- */
+const wSet=id=>WS.find(w=>w.id===id);
+const wDone=id=>{const s=wSet(id);return s?s.ids.filter(i=>S.walk[i]&&(S.walk[i].r===1||S.walk[i].show)).length:0};
+const best=id=>S.best[id]==null?null:Math.round(S.best[id]*100);
+const known=()=>VOC.filter((_,i)=>S.cards["v"+i]==="k").length;
+function overall(){
+  const w=WS.reduce((a,s)=>a+s.ids.length,0),wd=WS.reduce((a,s)=>a+wDone(s.id),0),tk=Object.keys(TS);
+  return Math.round(100*(Object.keys(LES).filter(l=>S.les[l]).length/7*.2+wd/w*.25+tk.filter(t=>S.best[t]!=null).length/tk.length*.25+known()/30*.15+(S.best.final!=null?.15:0)));
+}
+const b=(label,a,o={},cls="s")=>`<button class="btn ${cls}" data-a="${a}" ${Object.entries(o).map(([k,v])=>`data-${k}="${v}"`).join(" ")}>${label}</button>`;
+const goB=(label,p,x="",cls="s")=>b(label,"go",{p,x},cls);
+const testB=(id,cls="s")=>{const r=S.runs[id];return r&&!r.done?b("Continue test","open",{id},cls):b(S.best[id]!=null?"Take it again":"Start test","start",{id},cls)};
+const ROUTE=[
+{t:"Fix the quiz",w:"Three of five were wrong, and each one is a single habit to change.",d:()=>wDone("quiz")===5,a:()=>goB("Open the quiz walkthrough","walk","quiz")},
+{t:"Gases",w:"Kelvins first, and pressure rises with temperature.",d:()=>S.les.u5&&best("u5")>=80,a:()=>goB("Lesson","learn","u5")+testB("u5")},
+{t:"Moles and reactions",w:"Grams to moles is divide. It is the first step in most of Unit 4.",d:()=>S.les.u4&&best("u4")>=80,a:()=>goB("Lesson","learn","u4")+testB("u4")},
+{t:"Limiting reactant or percent yield",w:"The two that get mixed up, side by side.",d:()=>S.les.lim&&best("lim")>=80,a:()=>goB("Lesson","learn","lim")+testB("lim")},
+{t:"Units and significant figures",w:"Easy points that the teacher takes off.",d:()=>best("sig")>=80,a:()=>testB("sig")},
+{t:"Units 1, 2 and 3",w:"Matter, atoms, bonding and naming.",d:()=>["u1","u2","u3"].every(u=>best(u)>=80),a:()=>goB("Unit 1","learn","u1")+goB("Unit 2","learn","u2")+goB("Unit 3","learn","u3")},
+{t:"The heating curve lab",w:"Five questions from your lab sheet, then a new graph.",d:()=>wDone("lab")===5&&best("lab")>=80,a:()=>goB("Lab walkthrough","walk","lab")+testB("lab")},
+{t:"All 30 vocabulary words",w:"Expect about 10 on the test.",d:()=>known()===30,a:()=>goB("Flashcards and drills","vocab")},
+{t:"Full practice final",w:"42 new questions: Units 1 to 5, the lab, and 10 vocabulary words.",d:()=>best("final")>=80,a:()=>goB("Go to the final","final")}
+];
+
+/* ---------- views ---------- */
+const VIEW={
+home(){
+  const o=overall(),n=ROUTE.find(r=>!r.d());
+  return`<h2>Hi, Sam</h2><p class="lead">Everything from your review sheet, vocabulary list, lab and quiz is in here. Work down the list, and your progress saves on this device.</p>
+  <div class="card next"><h3>${n?"Up next: "+n.t:"Every step is done"}</h3><p>${n?n.w:"Retake the practice final to stay sharp."}</p><div class="bar go"><i style="width:${o}%"></i></div><p>${o}% of the hub complete</p><div class="row">${n?n.a():goB("Practice final","final")}</div></div>
+  <div class="card"><h3>What to fix first</h3><div class="tblw"><table><tr><th>What went wrong</th><th>What to do instead</th></tr>
+  <tr><td>Quiz 2: used 20 °C and 40 °C</td><td>Add 273 before any gas law.</td></tr>
+  <tr><td>Quiz 3: divided 44.01 by 22.0</td><td>Grams you have ÷ molar mass.</td></tr>
+  <tr><td>Quiz 5: pressure fell as gas got hotter</td><td>In a rigid tank, P and T rise together.</td></tr>
+  <tr><td>Limiting reactant and percent yield mixed up</td><td>Two reactant amounts: limiting. Amount collected: percent yield.</td></tr>
+  <tr><td>Points lost on units and significant figures</td><td>Check both before you move on.</td></tr></table></div>
+  <div class="rule"><b>How answers are graded here:</b> the right number with a missing unit or the wrong significant figures earns half a point.</div></div>
+  <div class="card"><h3>Your route</h3><ol class="route">${ROUTE.map(r=>`<li class="${r.d()?"done":""}"><div><b>${r.t}</b><div class="mut">${r.w}</div><div class="row">${r.a()}</div></div></li>`).join("")}</ol><p class="mut">A step with a test is checked off when your best score reaches 80%.</p></div>
+  <div class="card"><h3>Where you are</h3><div class="tblw"><table><tr><th>Topic</th><th>Lesson</th><th>Walkthrough</th><th>Best test</th></tr>${["u1","u2","u3","u4","u5","lim","sig","lab"].map(u=>{const w=wSet(u);return`<tr><td>${UN[u]}</td><td>${LES[u]?S.les[u]?"Done":"To do":"In Unit 1"}</td><td>${w?wDone(u)+" of "+w.ids.length:"n/a"}</td><td>${best(u)==null?"None yet":best(u)+"%"}</td></tr>`}).join("")}<tr><td>Vocabulary</td><td colspan="2">${known()} of 30 words known</td><td>${best("drill")==null?"None yet":best("drill")+"%"}</td></tr><tr><td>Full practice final</td><td colspan="2"></td><td>${best("final")==null?"None yet":best("final")+"%"}</td></tr></table></div></div>`;
+},
+learn(id){
+  if(!LES[id])return`<h2>Learn</h2><p class="lead">Short lessons with pictures and things to try. Each part ends with a quick check.</p><div class="grid">${Object.keys(LES).map(k=>`<div class="card"><h3>${LES[k].t}</h3><p class="mut">${LES[k].s}</p><div class="row">${goB(S.les[k]?"Read again":"Start lesson","learn",k,S.les[k]?"s":"")}${S.les[k]?`<span class="mk ok">✓ Done</span>`:""}</div></div>`).join("")}</div>`;
+  const l=LES[id],keys=Object.keys(LES),nx=keys[keys.indexOf(id)+1];
+  return`<div class="row" style="margin:0 0 12px">${goB("All lessons","learn")}</div><h2>${l.t}</h2><p class="lead">${l.s}</p><div class="jump">${l.secs.map((s,i)=>`<button data-a="jump" data-i="${i}">${s.t}</button>`).join("")}</div>`+
+  l.secs.map((s,i)=>`<section class="les" id="sec${i}"><div class="card"><h3>${s.t}</h3>${s.b()}</div>${card("c|"+s.c.id)}</section>`).join("")+
+  `<div class="card"><h3>Finished this one?</h3><div class="row">${S.les[id]?`<span class="mk ok">✓ Lesson done</span>`:b("Mark lesson done","les",{id},"g")}${wSet(id)?goB("Walkthrough","walk",id):""}${testB(id)}${nx?goB("Next lesson","learn",nx):""}</div></div>`;
+},
+walk(id){
+  const s=wSet(id);
+  if(!s)return`<h2>Step-by-Step Walkthrough</h2><p class="lead">Every question from your sheets, one at a time. Answer first, then see how it is done.</p><div class="grid">${WS.map(w=>{const d=wDone(w.id);return`<div class="card"><h3>${w.t}</h3><p class="mut">${w.s}</p><div class="bar"><i style="width:${pct(d,w.ids.length)}%"></i></div><span class="mut">${d} of ${w.ids.length} done</span><div class="row">${goB(d?"Continue":"Start","walk",w.id,"")}</div></div>`}).join("")}</div>`;
+  const i=Math.min(S.wi[id]||0,s.ids.length-1),nx=WS[WS.indexOf(s)+1];
+  return`<div class="row" style="margin:0 0 12px">${goB("All walkthroughs","walk")}</div><h2>${s.t}</h2><div class="dots">${s.ids.map((q,j)=>{const a=S.walk[q],c=a&&a.r!=null?a.r===1?"ok":a.r>0?"mid":"bad":"";return`<button class="${c} ${j===i?"cur":""}" data-a="wi" data-id="${id}" data-i="${j}" aria-label="Question ${j+1}">${j+1}</button>`}).join("")}</div>${card("w|"+s.ids[i])}<div class="row sp">${i?b("Back","wi",{id,i:i-1}):"<span></span>"}${i<s.ids.length-1?b("Next question","wi",{id,i:i+1},""):nx?goB("Next set: "+nx.t,"walk",nx.id,""):goB("Practice tests","tests","","")}</div>`;
+},
+tests(id){
+  if(id&&S.runs[id])return runner(id);
+  return`<h2>Practice tests</h2><p class="lead">New questions with new numbers. Each answer is graded as soon as you check it. Write the unit every time.</p><div class="grid">${Object.keys(TS).map(k=>`<div class="card"><h3>${UN[k]}</h3><p class="mut">${TS[k].length} questions${best(k)!=null?". Best score "+best(k)+"%":""}</p><div class="row">${testB(k,S.best[k]!=null?"s":"")}</div></div>`).join("")}</div><div class="row">${goB("Go to the full practice final","final","","g")}</div>`;
+},
+final(){
+  if(S.runs.final)return runner("final");
+  return`<h2>Full practice final</h2><p class="lead">42 questions: 30 across Units 1 to 5, 2 on a heating curve, and 10 vocabulary words picked at random.</p><div class="card"><h3>Before you start</h3><ul class="pl"><li>Get a calculator, a periodic table and scratch paper.</li><li>You can skip a question and come back to it.</li><li>Nothing is graded until you submit. Then you see your score, your weak spots and every solution.</li><li>If you close the page, your answers are still here.</li></ul><div class="row">${b("Start the final","start",{id:"final"},"g")}</div></div>`;
+},
+vocab(tab){
+  tab=tab||"cards";
+  if(tab==="run"&&S.runs.drill)return runner("drill");
+  let h=`<h2>Vocabulary</h2><p class="lead">The sheet says to know all 30 and expect about 10 on the test. You know ${known()} of 30 so far.</p><div class="jump">${[["cards","Flashcards"],["drill","Drills"],["list","Word list"]].map(t=>`<button data-a="go" data-p="vocab" data-x="${t[0]}" ${tab===t[0]?'style="background:#1e3a8a;color:#fff"':""}>${t[1]}</button>`).join("")}</div>`;
+  if(tab==="list")return h+`<div class="card tblw"><table><tr><th>Word</th><th>Meaning</th></tr>${VOC.map((v,i)=>`<tr><td><b>${i+1}. ${v[0]}</b></td><td>${v[1]}<div class="mut">${v[2]}</div></td></tr>`).join("")}</table></div>`;
+  if(tab==="drill"){const r=S.runs.drill;return h+`<div class="grid">${[["d","Pick the word","Read the meaning and choose the word."],["w","Pick the meaning","Read the word and choose what it means."],["t","Type the word","Hardest. No choices to lean on."]].map(m=>`<div class="card"><h3>${m[1]}</h3><p class="mut">${m[2]}</p><div class="row">${b("10 words","drill",{m:m[0],n:10},"")}${b("All 30","drill",{m:m[0],n:30})}</div></div>`).join("")}${r&&!r.done?`<div class="card"><h3>Unfinished drill</h3><p class="mut">Question ${r.i+1} of ${r.list.length}</p><div class="row">${goB("Continue","vocab","run","")}</div></div>`:""}</div>`}
+  const deck=FC.d==="v"?VOC:FML;
+  if(!FC.list)FC.list=deck.map((_,i)=>i).filter(i=>!FC.only||S.cards[FC.d+i]!=="k");
+  h+=`<div class="row" style="margin:0 0 12px">${b("Vocabulary (30)","deck",{d:"v"},FC.d==="v"?"":"s")}${b("Formulas and ions ("+FML.length+")","deck",{d:"f"},FC.d==="f"?"":"s")}</div><div class="row" style="margin:0 0 12px">${b(FC.only?"Show all cards":"Only cards I am still learning","only")}${b("Shuffle","shuf")}</div>`;
+  if(FC.i>=FC.list.length)return h+`<div class="card"><h3>${FC.list.length?"End of the deck":"No cards left to learn here"}</h3><p>You know ${deck.filter((_,i)=>S.cards[FC.d+i]==="k").length} of ${deck.length} cards.</p><div class="row">${b("Go again","deck",{d:FC.d},"")}${goB("Try a drill","vocab","drill")}</div></div>`;
+  const c=deck[FC.list[FC.i]],st=S.cards[FC.d+FC.list[FC.i]];
+  return h+`<p class="mut">Card ${FC.i+1} of ${FC.list.length}${st==="k"?". Marked as known":st==="l"?". Still learning":""}</p><button class="flash ${FC.f?"bk":""}" id="flash" data-a="flip">${FC.f?`<span class="big">${c[1]}</span>${c[2]?`<small>${c[2]}</small>`:""}`:`<span class="big">${c[0]}</span><small>Say the answer, then tap to flip</small>`}</button><div class="row sp">${b("Still learning","mark",{s:"l"})}${b("I know it","mark",{s:"k"},"")}</div>`;
+}
+};
+function runner(id){
+  const r=S.runs[id];if(r.done)return results(id);
+  const i=r.i,ex=id==="final",n=r.list.length,left=r.list.filter(q=>{const a=r.a[q];return ex?!a||getQ(q).f.some((f,j)=>blank(f,a.v[j])):!a||a.r==null}).length;
+  const u=getQ(r.list[i]).u;
+  return`<h2>${UN[id]}${r.sub?": missed questions":""}</h2><p class="mut">Question ${i+1} of ${n}${ex?". "+(UN[u]||""):""}. ${left} left to ${ex?"answer":"check"}.</p><div class="bar"><i style="width:${pct(n-left,n)}%"></i></div>
+  <div class="dots">${r.list.map((q,j)=>{const a=r.a[q];let c="";if(ex){if(a&&!getQ(q).f.some((f,z)=>blank(f,a.v[z])))c="ans"}else if(a&&a.r!=null)c=a.r===1?"ok":a.r>0?"mid":"bad";return`<button class="${c} ${j===i?"cur":""}" data-a="ti" data-id="${id}" data-i="${j}" aria-label="Question ${j+1}">${j+1}</button>`}).join("")}</div>
+  ${card("t|"+id+"|"+r.list[i])}
+  <div class="row sp">${i?b("Back","ti",{id,i:i-1}):"<span></span>"}${i<n-1?b("Next question","ti",{id,i:i+1},""):""}${i===n-1||!left?b(ex?"Submit the final":"See my score","finish",{id},"g"):""}</div>
+  ${r.warn?`<div class="fb mid" role="status"><strong>${left} ${left===1?"question is":"questions are"} not ${ex?"answered":"checked"} yet</strong><p>Blank questions score zero.</p><div class="row">${b("Finish anyway","finish",{id,ok:1})}</div></div>`:""}`;
+}
+function results(id){
+  const r=S.runs[id],n=r.list.length,sum=r.list.reduce((a,q)=>a+r.a[q].r,0),p=pct(sum,n);let su=0,ss=0;const U={};
+  r.list.forEach(k=>{const q=getQ(k),a=r.a[k];(U[q.u]=U[q.u]||[0,0]);U[q.u][0]+=a.r;U[q.u][1]++;grade(q,a.v).f.forEach(f=>{if(f.slip){if(f.slip.includes("u"))su++;if(f.slip.includes("s"))ss++}})});
+  const miss=r.list.filter(q=>r.a[q].r<1),ex=id==="final",weak=Object.keys(U).filter(u=>U[u][0]/U[u][1]<.8);
+  return`<h2>${UN[id]}${r.sub?": missed questions":""}</h2><div class="card"><div class="score">${p}%</div><p>${fmt(sum)} of ${n} points${best(id)!=null&&!r.sub?". Best so far: "+best(id)+"%":""}</p>
+  ${su+ss?`<div class="rule"><b>Points you had and gave back:</b> ${su?su+" unit "+(su===1?"slip":"slips"):""}${su&&ss?" and ":""}${ss?ss+" significant figure "+(ss===1?"slip":"slips"):""}. The numbers were right.</div>`:""}
+  <div class="row">${b("Take it again",id==="drill"?"redrill":"start",{id},"")}${miss.length&&!ex?b("Redo the "+miss.length+" I missed","retry",{id}):""}${id==="drill"?goB("Back to vocabulary","vocab","drill"):LES[id]?goB("Review the lesson","learn",id):""}${goB("Home","home")}</div></div>
+  ${ex?`<div class="card"><h3>Score by topic</h3>${Object.keys(U).map(u=>`<div style="margin:10px 0"><div class="row sp" style="margin:0"><span>${UN[u]}</span><b>${fmt(U[u][0])} of ${U[u][1]}</b></div><div class="bar ${U[u][0]/U[u][1]<.8?"go":""}"><i style="width:${pct(U[u][0],U[u][1])}%"></i></div></div>`).join("")}${weak.length?`<p><b>Go back to these first</b>, lowest score at the top of your list:</p><div class="row">${weak.sort((x,y)=>U[x][0]/U[x][1]-U[y][0]/U[y][1]).map(u=>u==="vocab"?goB("Vocabulary","vocab"):goB(UN[u],"learn",u)).join("")}</div>`:"<p>Every topic is at 80% or higher.</p>"}</div>`:""}
+  <h3 style="margin:18px 0 8px">Every question, with steps</h3>${r.list.map((q,j)=>{const a=r.a[q].r,c=a===1?"ok":a>0?"mid":"bad";return`<details><summary><span class="mk ${c}">${a===1?"✓":a>0?fmt(a):"✗"}</span>${j+1}. ${getQ(q).q}</summary>${card("t|"+id+"|"+q)}</details>`}).join("")}`;
+}
+
+/* ---------- widgets ---------- */
+const rg=(n,l,a,z,s,v)=>`<label class="rg"><span>${l} <b data-o="${n}"></b></span><input type="range" data-r="${n}" min="${a}" max="${z}" step="${s}" value="${v}"></label>`;
+function wire(el,html,fn){el.innerHTML=html;const R=n=>{const i=el.querySelector(`[data-r="${n}"]`);return i.type==="range"?+i.value:i.value},O=(n,t)=>{el.querySelector(`[data-o="${n}"]`).innerHTML=t};const up=()=>fn(R,O);el.addEventListener("input",up);up()}
+const EL="H hydrogen,He helium,Li lithium,Be beryllium,B boron,C carbon,N nitrogen,O oxygen,F fluorine,Ne neon,Na sodium,Mg magnesium,Al aluminum,Si silicon,P phosphorus,S sulfur,Cl chlorine,Ar argon,K potassium,Ca calcium".split(",").map(s=>s.split(" "));
+const EN={H:2.2,C:2.55,N:3.04,O:3.44,F:3.98,Na:.93,Mg:1.31,Al:1.61,S:2.58,Cl:3.16,K:.82,Ca:1};
+const W={
+sf(el){wire(el,`<h4>Significant figure checker</h4><label>Type any number<br><input class="in" data-r="n" value="0.04070" inputmode="decimal" autocomplete="off"></label><div data-o="d" class="sfd"></div><div class="out" data-o="t"></div>`,(R,O)=>{
+  const s=R("n").trim();if(!/^\d*\.?\d*$/.test(s)||!/[1-9]/.test(s)){O("d","");O("t","Type a plain number such as 0.00450 or 305.");return}
+  const dot=s.includes("."),a=s.search(/[1-9]/);let z=s.length-1;while(!/[1-9]/.test(s[z]))z--;let n=0,lead=0,trail=0;
+  O("d",[...s].map((c,i)=>{if(c===".")return".";const y=i>=a&&(i<=z||dot);if(y)n++;else if(i<a)lead++;else trail++;return`<span class="${y?"y":"n"}">${c}</span>`}).join(""));
+  O("t",`<b>${n} significant ${n===1?"figure":"figures"}.</b> ${lead?"Zeros in front do not count. ":""}${trail?"Zeros at the end do not count here because there is no decimal point. ":""}${dot&&z<s.length-1&&s[s.length-1]!=="."?"Zeros at the end count because there is a decimal point.":""}`)})},
+atom(el){wire(el,`<h4>Atom builder</h4><div data-o="g"></div>${rg("p","Protons",1,20,1,11)}${rg("n","Neutrons",0,22,1,12)}${rg("e","Electrons",0,20,1,11)}<div class="out" data-o="t"></div>`,(R,O)=>{
+  const p=R("p"),n=R("n"),e=R("e"),q=p-e;O("p",p);O("n",n);O("e",e);let l=e,g="";[2,8,8,2].forEach((c,i)=>{const k=Math.min(l,c),r=38+i*21;l-=k;if(k<1)return;g+=ci(130,110,r,"none",`stroke="#9fb0cd"`);for(let j=0;j<k;j++){const t=j/k*6.2832-1.57;g+=ci(130+r*Math.cos(t),110+r*Math.sin(t),5,GD,`stroke="${NV}"`)}});
+  g+=ci(130,110,24,RY)+tx(130,107,p+" p","middle","fill:#fff;font-weight:700")+tx(130,121,n+" n","middle","fill:#fff;font-weight:700");O("g",svg(260,220,g,"Atom diagram"));
+  const x=EL[p-1],ch=q?`<sup>${Math.abs(q)>1?Math.abs(q):""}${q>0?"+":"−"}</sup>`:"";
+  O("t",`<b>${x[0]}${ch}</b>, ${x[1]}-${p+n}. Mass number ${p} + ${n} = ${p+n}. ${q===0?"Neutral: protons equal electrons.":q>0?`Cation: it has ${q} fewer ${q===1?"electron":"electrons"} than protons.`:`Anion: it has ${-q} more ${q===-1?"electron":"electrons"} than protons.`}`)})},
+bond(el){const op=(a,s)=>a.map(k=>`<option ${k===s?"selected":""}>${k}</option>`).join("");wire(el,`<h4>Bond tester</h4><div class="row" style="margin:0"><label>Atom 1 <select data-r="a">${op(Object.keys(EN),"Na")}</select></label><label>Atom 2 <select data-r="b">${op(["Cl","O"],"Cl")}</select></label></div><div data-o="g"></div><div class="out" data-o="t"></div>`,(R,O)=>{
+  const a=EN[R("a")],c=EN[R("b")],d=Math.round(Math.abs(a-c)*100)/100,X=v=>15+v*95;O("g",svg(340,92,re(X(0),32,X(.5)-X(0),24,LB)+re(X(.5),32,X(1.7)-X(.5),24,"#7da2e6")+re(X(1.7),32,X(3.3)-X(1.7),24,GD)+tx(X(.25),49,"nonpolar","middle","font-size:10px")+tx(X(1.1),49,"polar covalent")+tx(X(2.5),49,"ionic")+tx(X(0),72,"0")+tx(X(.5),72,"0.5")+tx(X(1.7),72,"1.7")+tx(X(3.2),72,"3.2")+`<polygon points="${X(d)},32 ${X(d)-7},18 ${X(d)+7},18" fill="${NV}"/>`+tx(Math.max(X(d),22),13,d.toFixed(2),"middle","font-weight:700"),"Electronegativity scale"));
+  O("t",`${Math.max(a,c).toFixed(2)} − ${Math.min(a,c).toFixed(2)} = <b>${d.toFixed(2)}</b>, so the bond is <b>${d<.5?"nonpolar covalent":d<=1.7?"polar covalent":"ionic"}</b>.`)})},
+lim(el){wire(el,`<h4>Make ammonia: N₂ + 3 H₂ → 2 NH₃</h4>${rg("n","N₂ molecules",1,6,1,4)}${rg("h","H₂ molecules",3,18,3,9)}${rg("c","NH₃ collected in the lab, out of the most possible",0,100,1,70)}<div data-o="g"></div><div class="out" data-o="t"></div><div class="out" data-o="y"></div>`,(R,O)=>{
+  const n=R("n"),h=R("h"),runs=Math.min(n,h/3),th=runs*2,got=Math.round(th*R("c")/100);O("n",n);O("h",h);O("c",got+" of "+th);
+  const N2=(x,y,o)=>`<g opacity="${o}">`+ci(x,y,6,RY)+ci(x+9,y,6,RY)+"</g>",H2=(x,y,o)=>`<g opacity="${o}">`+ci(x,y,3.6,WH,`stroke="${NV}"`)+ci(x+6,y,3.6,WH,`stroke="${NV}"`)+"</g>",A=(x,y,o)=>`<g opacity="${o}">`+ci(x-6,y+4,3.4,WH,`stroke="${NV}"`)+ci(x+6,y+4,3.4,WH,`stroke="${NV}"`)+ci(x,y+8,3.4,WH,`stroke="${NV}"`)+ci(x,y,6,RY)+"</g>";
+  let g=tx(5,14,"N₂ (faded = used up)","start");for(let i=0;i<n;i++)g+=N2(14+i*28,30,i<runs?.3:1);g+=tx(5,58,"H₂ (faded = used up)","start");for(let i=0;i<h;i++)g+=H2(10+i*18,73,i<runs*3?.3:1);g+=tx(5,102,"NH₃ (bright = collected)","start");for(let i=0;i<th;i++)g+=A(15+i*27,117,i<got?1:.25);O("g",svg(340,134,g,"Molecules used, left over and made"));
+  O("t",h===n*3?`<b>Neither is limiting.</b> Both run out together. Most possible: ${th} NH₃.`:`<b>${h<n*3?"H₂":"N₂"} is limiting.</b> N₂ could make ${n*2} NH₃ and H₂ could make ${h/3*2}. The smaller number wins. Left over: ${h<n*3?n-runs+" N₂":h-runs*3+" H₂"}.`);
+  O("y",`<b>Percent yield: ${Math.round(got/th*100)}%.</b> ${got} collected ÷ ${th} possible × 100.`)})},
+gas(el){wire(el,`<h4>Gas in a cylinder</h4><label>Keep constant <select data-r="m"><option value="b">temperature</option><option value="c">pressure</option><option value="g">volume (rigid tank)</option></select></label>${rg("s","",0,100,1,30)}<div data-o="g"></div><div class="out" data-o="t"></div>`,(R,O)=>{
+  const m=R("m"),s=R("s")/100;let P=1,Vv=2,Tt=300;if(m==="b"){P=.5+3.5*s;Vv=2/P}else{Tt=150+450*s;if(m==="c")Vv=2*Tt/300;else P=Tt/300}
+  O("s",m==="b"?"Pressure":"Temperature");const top=195-Vv*40,rnd=rngOf("gas");let g=re(60,20,100,175,"#f1f5fd",`stroke="${NV}" stroke-width="2"`)+re(61,top,98,194-top,m==="b"?LB:Tt>330?"#fcd9b0":Tt<270?"#cfe0fb":LB);
+  for(let i=0;i<16;i++)g+=ci(70+rnd()*80,top+7+rnd()*(180-top),4,RY);g+=re(60,top-9,100,9,NV)+(m==="g"?tx(110,top-15,"locked","middle","font-weight:700"):ln(110,10,110,top-9,NV,5));
+  const f=x=>x.toPrecision(3);[["P",f(P)+" atm",P/4],["V",f(Vv)+" L",Vv/4],["T",f(Tt)+" K",Tt/600]].forEach((z,i)=>{const y=50+i*50;g+=tx(190,y-6,z[0]+" = "+z[1],"start","font-weight:700")+re(190,y,130,11,"#dfe7f5",`rx="5"`)+re(190,y,130*z[2],11,GD,`rx="5"`)});
+  O("g",svg(340,205,g,"Gas cylinder with pressure, volume and temperature"));
+  O("t",m==="b"?`More pressure, less volume. P × V stays at <b>2.00</b>: opposite ways.`:m==="c"?`Hotter gas takes more space. V and T rise <b>together</b>, in kelvins.`:`Hotter gas cannot spread out, so it pushes harder. P and T rise <b>together</b>, in kelvins.`)})},
+curve(el){wire(el,`<h4>Heat some ice</h4>${rg("t","Minute",0,18,.5,2)}<div data-o="g"></div><div class="out" data-o="s"></div>`,(R,O)=>{const t=R("t"),i=segAt(WATC,t);O("t",t);O("g",curve(WATC,t));O("s",`<b>${Math.round(tempAt(WATC,t))} °C.</b> ${["All solid, warming up.","Melting: solid and liquid together. The temperature holds still.","All liquid, warming up.","Boiling: liquid and gas together. The temperature holds still.","All gas, warming up."][i]}`)})}
+};
+
+/* ---------- render and actions ---------- */
+const app=document.getElementById("app"),nav=document.getElementById("nav");
+const TABS=[["home","Home","Home"],["learn","Learn","Learn"],["walk","Steps","Walkthrough"],["tests","Tests","Practice tests"],["final","Final","Practice final"],["vocab","Vocab","Vocabulary"]];
+function widgets(root){root.querySelectorAll("[data-w]").forEach(el=>W[el.dataset.w](el))}
+function render(){
+  const id=document.activeElement&&document.activeElement.id;
+  app.innerHTML=VIEW[V.p](V.x);
+  nav.innerHTML=TABS.map(t=>`<button data-a="go" data-p="${t[0]}" data-x="" ${V.p===t[0]?'aria-current="page"':""}><span class="sm">${t[1]}</span><span class="lg">${t[2]}</span></button>`).join("");
+  widgets(app);save();
+  if(id){const e=document.getElementById(id);if(e&&app.contains(e))e.focus({preventScroll:true})}
+}
+function go(p,x){V={p,x:x||""};render();window.scrollTo(0,0)}
+function refresh(k){
+  if(k[0]!=="c")return render();
+  const old=[...app.querySelectorAll("[data-card]")].find(e=>e.dataset.card===k),id=document.activeElement&&document.activeElement.id;
+  if(old)old.outerHTML=card(k);
+  if(id){const e=document.getElementById(id);if(e)e.focus({preventScroll:true})}
+}
+const showFb=k=>{const e=document.getElementById("fb-"+k);if(e){e.focus({preventScroll:true});e.scrollIntoView({block:"nearest"})}};
+const markVoc=(id,r)=>{if(id.startsWith("v-"))S.cards["v"+id.split("-")[2]]=r===1?"k":"l"};
+function start(id,list,sub){const o=S.runs[id];S.runs[id]={n:o?o.n+1:1,i:0,list,a:{},done:false,sub:!!sub};if(id==="final")go("final");else if(id==="drill")go("vocab","run");else go("tests",id)}
+const pickV=n=>shuf(VOC.map((_,i)=>i)).slice(0,n);
+const ACT={
+go:d=>go(d.p,d.x),
+open:d=>go("tests",d.id),
+jump:d=>{const e=document.getElementById("sec"+d.i);if(e)e.scrollIntoView()},
+pick:d=>{const c=ctx(d.k);c.ans.v[+d.f]=+d.i;c.ans.need=false;refresh(d.k)},
+hint:d=>{ctx(d.k).ans.h=true;refresh(d.k)},
+check:d=>{const{q,ans}=ctx(d.k);if(q.f.some((f,i)=>blank(f,ans.v[i]))){ans.need=true;return refresh(d.k)}ans.need=false;ans.r=grade(q,ans.v).s;if(ans.r===1)ans.show=true;if(d.k[0]==="t")markVoc(q.id,ans.r);refresh(d.k);showFb(d.k)},
+again:d=>{const a=ctx(d.k).ans;a.r=null;a.show=false;a.v=[];refresh(d.k)},
+steps:d=>{ctx(d.k).ans.show=true;refresh(d.k);showFb(d.k)},
+wi:d=>{S.wi[d.id]=+d.i;render();window.scrollTo(0,0)},
+les:d=>{S.les[d.id]=true;render()},
+start:d=>start(d.id,d.id==="final"?FIDS.concat(pickV(10).map((v,i)=>"v-"+(i<6?"d":"w")+"-"+v)):TS[d.id].slice()),
+ti:d=>{const r=S.runs[d.id];r.i=+d.i;r.warn=false;render();window.scrollTo(0,0)},
+finish:d=>{
+  const r=S.runs[d.id],ex=d.id==="final",left=r.list.some(q=>{const a=r.a[q];return ex?!a||getQ(q).f.some((f,j)=>blank(f,a.v[j])):!a||a.r==null});
+  if(left&&!d.ok){r.warn=true;return render()}
+  r.list.forEach(q=>{const a=r.a[q]||(r.a[q]={v:[]});a.r=grade(getQ(q),a.v).s;markVoc(q,a.r)});
+  r.done=true;r.warn=false;const s=r.list.reduce((x,q)=>x+r.a[q].r,0)/r.list.length;
+  if(!r.sub)S.best[d.id]=Math.max(S.best[d.id]||0,s);render();window.scrollTo(0,0)},
+retry:d=>{const r=S.runs[d.id];start(d.id,r.list.filter(q=>r.a[q].r<1),true)},
+drill:d=>start("drill",pickV(+d.n).map(i=>"v-"+d.m+"-"+i)),
+redrill:()=>{const l=S.runs.drill.list,m=l[0].split("-")[1];start("drill",pickV(l.length<10?10:l.length).map(i=>"v-"+m+"-"+i))},
+deck:d=>{Object.assign(FC,{d:d.d,list:null,i:0,f:false});render()},
+only:()=>{Object.assign(FC,{only:!FC.only,list:null,i:0,f:false});render()},
+shuf:()=>{Object.assign(FC,{list:shuf(FC.list),i:0,f:false});render()},
+flip:()=>{FC.f=!FC.f;render()},
+mark:d=>{S.cards[FC.d+FC.list[FC.i]]=d.s;FC.i++;FC.f=false;render()},
+reset:(d,el)=>{
+  if(!resetArm){resetArm=true;el.textContent="Tap again to erase all progress";setTimeout(()=>{resetArm=false;el.textContent="Reset Progress"},5000);return}
+  resetArm=false;el.textContent="Reset Progress";S=fresh();tmp={};FC={d:"v",only:false,list:null,i:0,f:false};save();go("home")}
+};
+document.addEventListener("click",e=>{const el=e.target.closest("[data-a]");if(el&&!el.disabled&&ACT[el.dataset.a])ACT[el.dataset.a](el.dataset,el)});
+document.addEventListener("input",e=>{
+  const d=e.target.dataset;if(!d||!d.k)return;const a=ctx(d.k).ans;
+  if(d.b!=null){const p=String(a.v[+d.f]||"").split(",");while(p.length<=+d.b)p.push("");p[+d.b]=e.target.value.replace(/[^\d]/g,"");a.v[+d.f]=p.join(",")}else a.v[+d.f]=e.target.value;
+  save();
+});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches&&e.target.matches("input[data-k]")){e.preventDefault();const c=document.getElementById("chk-"+e.target.dataset.k);if(c)c.click()}});
+render();
+</script>
+</body>
+</html>
