@@ -8,8 +8,8 @@
 //              only one of them
 //   Claude     works the sums out, so it disagrees with the wrong answer keys; compared with the uploaded page, it finds
 //              the graph drawn wrong. It refuses a request that hands it the writer's drawings along with the page.
-//              It also writes study pages and corrects their code, and answers with an error if a request breaks one of
-//              its rules
+//              It also writes study pages, corrects their code, changes a title when it's shown pictures of its page, and
+//              answers with an error if a request breaks one of its rules
 // A request can ask for a problem with a word in its notes or page name: BREAK (no page comes back), TYPO (its code has a
 // mistake), HOPELESS (a mistake that can't be corrected), SLOW, nosave; for Gemini STUCK (it doesn't answer the first
 // time) and SILENT (it never answers; both with a quiet limit of half a second); for Claude LOST (the first answer stops
@@ -102,20 +102,22 @@ function claudeChecks({ messages: [{ content }] }) {
   return answer({ model: 'claude-haiku-5-5', blocks: [{ type: 'text', text: JSON.stringify(reply) }], usage: { input_tokens: 500, output_tokens: 100 } });
 }
 
-// The study page writer, and the correction of a page's code
+// The study page writer, the look at its own page, and the correction of a page's code
 let lost = false;
 function claudeWrites(body, headers) {
   const { model, stream, max_tokens: room, messages, output_config: { effort, format }, fallbacks, ...rest } = body;
   const standIn = 'claude-opus-4-8';
   const usage = { input_tokens: 10000, output_tokens: 20000 }; // $0.44, or $0.55 for the stand-in
   const words = typeof messages[0].content === 'string' ? messages[0].content : messages[0].content.map((c) => c.text || '').join('\n');
+  const looks = words.includes('Your file:');
   const photos = messages.flatMap((m) => m.content).filter((c) => c.type === 'image').map((c) => c.source.media_type);
   const wrong = Object.keys(rest).length ? `not allowed here: ${Object.keys(rest)}`
     : headers.get('anthropic-beta') !== 'server-side-fallback-2026-07-01' || fallbacks !== 'default' ? 'no stand-in asked for'
-    : !stream || room !== (format ? 64000 : 128000) || effort !== 'medium' ? 'wrong length or thinking level'
+    : !stream || room !== (looks ? 40000 : format ? 64000 : 128000) || effort !== 'medium' ? 'wrong length or thinking level'
     : photos.some((type) => type !== 'image/jpeg') ? 'unreadable photo'
     : messages.at(-1).role !== 'user' ? 'the last message has to be the user\'s' : '';
   if (wrong) return json({ type: 'error', error: { type: 'invalid_request_error', message: wrong } }, 400);
+  if (looks) return answer({ model, blocks: [{ type: 'text', text: JSON.stringify({ edits: [{ find: '<h1>Cells', through: '</h1>', replace: '<h1>Cells up close</h1>' }] }) }], usage });
   if (format) {
     const edits = words.includes('HOPELESS') ? [{ find: 'something else', replace: '' }] : [{ find: 'const', replace: 'let' }, { find: "'cell' }", replace: "'cell' }]" }];
     return answer({ model, blocks: [{ type: 'text', text: JSON.stringify({ edits }) }], usage });
@@ -169,7 +171,7 @@ const onOnePassage = ([first, second, third]) => {
 function studyPage(prompt) {
   if (prompt.includes('BREAK')) return 'this is not a finished page';
   const mistake = prompt.match(/TYPO|HOPELESS/);
-  return `<!DOCTYPE html><html><head><title>Study page</title></head><body><h1>Cells</h1><script>const cards = [{ q: 'cell' }${mistake ? ` /* ${mistake} */` : ']'};</script><footer>${prompt.match(/clean footer: "(.+?)"/)[1]}</footer></body></html>`;
+  return `<!DOCTYPE html><html><head><title>Study page</title></head><body><h1>Cells</h1><script>const cards = [{ q: 'cell' }${mistake ? ` /* ${mistake} */` : ']'};</script><footer>${prompt.match(/(?:clean footer:|last line of the page is) "(.+?)"/)[1]}</footer></body></html>`;
 }
 
 function gemini(body) {

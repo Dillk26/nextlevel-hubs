@@ -201,6 +201,12 @@ function anthropic() {
   return anthropicClient;
 }
 
+// The answer's format without the library's own reader, which throws a whole answer away when its end is missing.
+function formatOf(schema) {
+  const { type, schema: strict } = jsonSchemaOutputFormat(schema);
+  return { type, schema: strict };
+}
+
 // messages: Claude conversation (earlier assistant turns must be passed back as returned, thinking
 // blocks included). Without a schema, the answer is plain text. Writers on Opus/Sonnet/Fable get server-side refusal
 // fallbacks; Haiku (the checker) does not support them.
@@ -211,7 +217,7 @@ export async function callClaude({ model, effort = 'high', system, messages, sch
     max_tokens: maxTokens,
     system,
     messages,
-    output_config: { effort, ...(schema && { format: jsonSchemaOutputFormat(schema) }) },
+    output_config: { effort, ...(schema && { format: formatOf(schema) }) },
   };
   const withFallback = /^claude-(opus|sonnet|fable)/.test(model);
   const stream = withFallback

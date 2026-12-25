@@ -287,13 +287,18 @@ try {
     return ok === true && liveUrl === `${door}/next-level/${folder}/${token}/` && modelUsed === model && Number(costUsd.toFixed(3)) === cost && /<h1>Cells.*const cards = \[\{ q: 'cell' \}\];.*<\/html>$/.test((await open(liveUrl)).text);
   };
   const [claude, gemini] = ['claude-opus-5-6 (medium)', 'gemini-4-neon (HIGH)'];
-  check('study guide: written by Claude, whatever the request says, and reported once', await made('good-guide', 'drafts', claude, 0.44), reportOf('good-guide'));
+  // Where there is a browser, Claude also gets pictures of its study guide. In this test it then changes the title.
+  const [look, title] = log.includes('Opened the page') ? [0.44, 'Cells up close'] : [0, 'Cells'];
+  const total = (cost) => Number((cost + look).toFixed(3));
+  const guideText = (await open(only('good-guide').liveUrl)).text;
+  check(`study guide: ${look ? 'Claude saw its page, and what it changed is on it' : 'no browser here, so the page stays as Claude wrote it'}`, guideText.includes(`<h1>${title}</h1>`), guideText);
+  check('study guide: written by Claude, whatever the request says, and reported once', await made('good-guide', 'drafts', claude, total(0.44)), reportOf('good-guide'));
   check('subject tutoring: written by Gemini and reported once', await made('good-hub', 'subjects', gemini, 0.063), reportOf('good-hub'));
-  check('study guide longer than one answer, and finished by a stand-in: joined without a gap, and every model’s work is in the cost', await made('long-guide', 'drafts', claude, 1.13), reportOf('long-guide'));
-  check('connection to Claude lost halfway: asked once more', await made('lost-guide', 'drafts', claude, 0.44), reportOf('lost-guide'));
-  for (const [token, folder, model, cost] of [['typo-guide', 'drafts', claude, 0.88], ['typo-hub', 'subjects', gemini, 0.503]]) {
+  check('study guide longer than one answer, and finished by a stand-in: joined without a gap, and every model’s work is in the cost', await made('long-guide', 'drafts', claude, total(1.13)), reportOf('long-guide'));
+  check('connection to Claude lost halfway: asked once more', await made('lost-guide', 'drafts', claude, total(0.44)), reportOf('lost-guide'));
+  for (const [token, folder, model, cost] of [['typo-guide', 'drafts', claude, total(0.88)], ['typo-hub', 'subjects', gemini, 0.503]]) {
     const { costUsd, liveUrl } = only(token);
-    check(`${token}: the mistake in its code is corrected, and nothing else is changed`, Number(costUsd?.toFixed(3)) === cost && only(token).modelUsed === model && liveUrl.includes(`/${folder}/`) && (await open(liveUrl)).text.includes("<h1>Cells</h1><script>let cards = [{ q: 'cell' }] /* TYPO */;</script><footer>"), reportOf(token));
+    check(`${token}: the mistake in its code is corrected, and nothing else is changed`, Number(costUsd?.toFixed(3)) === cost && only(token).modelUsed === model && liveUrl.includes(`/${folder}/`) && (await open(liveUrl)).text.includes(`<h1>${folder === 'drafts' ? title : 'Cells'}</h1><script>let cards = [{ q: 'cell' }] /* TYPO */;</script><footer>`), reportOf(token));
   }
   check('study guide with a mistake that can’t be corrected: not used, and reported once with the place', /mistake that would stop it from working.*in line 1: const cards/.test(only('hopeless-guide').error), reportOf('hopeless-guide'));
   check('study guide stopped by Claude’s safety filter: reported once, in plain words', /safety filter stopped this page/.test(only('refused-guide').error), reportOf('refused-guide'));

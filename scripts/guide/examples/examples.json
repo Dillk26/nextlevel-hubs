@@ -1,0 +1,10 @@
+[
+  { "file": "1-map.jpg", "shows": "the map is the lesson: a tap on a state opens its card beside it" },
+  { "file": "2-cell.jpg", "shows": "one big drawing with labels, and a card for the part that was tapped" },
+  { "file": "3-home.jpg", "shows": "the banner talks to the student, and the two cards below fix what went wrong in the graded test" },
+  { "file": "4-lesson.jpg", "shows": "two ideas side by side, each with its own color and scene, then a sorting game" },
+  { "file": "5-lab.jpg", "shows": "four steps in four colors, then a lab with a graph that changes at once" },
+  { "file": "6-simulator.jpg", "shows": "one drawing explains the whole process; below it a simulator and a table in color" },
+  { "file": "7-question.jpg", "shows": "a question from the worksheet: the drawing points at what is asked, the answers are tiles with icons" },
+  { "file": "8-game.jpg", "shows": "a quick game with a score and a streak" }
+]

@@ -1,5 +1,5 @@
-// Does Claude's thinking level change a study guide? The real builder makes one guide per level from the same made-up
-// request (packet.mjs), with real AI calls. Runs on GitHub (bench-study-guide.yml), never on main.
+// The real builder makes a study guide from the made-up 20-page request in packet.mjs, with real AI calls. Runs on GitHub
+// (bench-study-guide.yml), never on main.
 //
 //   node run.mjs <results folder>
 //
@@ -11,6 +11,7 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
+import { canLook, lookAt } from '../../sat-act/lib/look.mjs';
 import { request as form } from './packet.mjs';
 import { startMeter } from './meter.mjs';
 
@@ -18,10 +19,14 @@ const here = import.meta.dirname;
 const out = path.resolve(process.argv[2]);
 const { levels, budgetUsd } = JSON.parse(fs.readFileSync(process.env.RUN_REQUEST || path.join(here, 'run-request.json'), 'utf8'));
 const KEPT_FOR_NEXT = 2.3; // dollars; enough for an answer of 110,000 tokens, about twice a long guide
-const LIMIT = 40; // minutes per guide; the longest answer takes Claude about 30
-const UPLOADS = ['review.pdf', 'vocabulary.jpg', 'lab.jpg', 'quiz.jpg'];
+const LIMIT = 50; // minutes per guide; the longest answers take Claude about 40
+const UPLOADS = ['review.pdf', 'notes-1.jpg', 'notes-2.jpg', 'notes-3.jpg', 'vocabulary-1.jpg', 'vocabulary-2.jpg', 'lab.jpg', 'quiz-1.jpg', 'quiz-2.jpg'];
 const log = (text) => console.log(`[${new Date().toISOString().slice(11, 19)}] ${text}`);
 const noKey = (text) => text.split(process.env.ANTHROPIC_API_KEY.trim()).join('(key)'); // the results are public
+
+// Claude gets to see its page, for which this computer needs a browser. Without one, the test stops here, before it costs anything.
+if (!canLook) throw new Error('There is no browser here.');
+await lookAt('<!DOCTYPE html><title>Try-out</title><p>Can this computer open a page?</p>');
 
 // Hands the builder its uploads and takes its error message, as the Sheet's script would.
 let error;
@@ -44,7 +49,8 @@ for (const [i, effort] of levels.entries()) {
   const [spent, calls] = [meter.spentUsd, meter.calls.length];
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'guide-'));
   const job = { ...form, provider: 'claude', effort, slug: 'guide', outputPrefix: '', fileIds: UPLOADS, webAppUrl: `http://127.0.0.1:${sheet.address().port}/`, sheetName: 'Test', row: 2, token: 'test' };
-  const env = { PATH: process.env.PATH, HOME: os.homedir(), ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY, ANTHROPIC_BASE_URL: meter.address, CLIENT_PAYLOAD: JSON.stringify(job) };
+  const first = path.join(dir, 'first.html'); // the guide before Claude looked at it
+  const env = { PATH: process.env.PATH, HOME: os.homedir(), ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY, ANTHROPIC_BASE_URL: meter.address, CLIENT_PAYLOAD: JSON.stringify(job), KEEP_FIRST: first };
   const started = Date.now();
   let text = '';
   const child = spawn(process.execPath, [path.join(here, '../../scripts/build_hub.js')], { cwd: dir, env, timeout: LIMIT * 60000 });
@@ -62,6 +68,7 @@ for (const [i, effort] of levels.entries()) {
   fs.mkdirSync(folder, { recursive: true });
   fs.writeFileSync(path.join(folder, 'log.txt'), noKey(text));
   if (ok) fs.copyFileSync(page, path.join(folder, 'guide.html'));
+  if (fs.existsSync(first)) fs.copyFileSync(first, path.join(folder, 'first.html'));
   results.push({
     effort,
     ok,

@@ -1,4 +1,4 @@
-name: Study guide thinking level test (bench)
+name: Study guide test (bench)
 
 # Runs only when bench/study-guide/run-request.json changes on this side branch. It uses real AI calls, up to the budget in that
 # file. It never runs on main and never touches the live study hubs or GitHub Pages.
@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  thinking-level-test:
+  study-guide-test:
     runs-on: ubuntu-latest
     timeout-minutes: 100
 
@@ -45,7 +45,7 @@ jobs:
           git config user.email "bot@nextleveleducate.com"
           git add bench/study-guide/results/ || true
           if git diff --cached --quiet; then echo "No results to save"; exit 0; fi
-          git commit -m "Bench results: study guide thinking level test (run ${{ github.run_number }})"
+          git commit -m "Bench results: study guide test (run ${{ github.run_number }})"
           for i in 1 2 3; do
             git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
             sleep 5
