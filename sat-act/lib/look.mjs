@@ -82,7 +82,9 @@ async function walk(browser, html, size, visit) {
     at = name;
     await page.evaluate(([k, n]) => {
       const same = buttonsOf(k).filter(([other]) => other === n).map(([, e]) => e);
-      (same.find((e) => e.checkVisibility()) || same[0])?.click();
+      const e = same.find((x) => x.checkVisibility()) || same[0];
+      if (e?.click) e.click();
+      else e?.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })); // a part of a drawing has no click()
       window.scrollTo(0, 0);
     }, [kind, name]);
     await page.waitForTimeout(300);
@@ -163,7 +165,8 @@ function faultsHere(size) {
   const over = document.documentElement.scrollWidth - wide;
   if (over > 2) {
     const sticksOut = (e) => e.getBoundingClientRect().right > wide + 2;
-    const cause = [...document.body.querySelectorAll('*')].find((e) => sticksOut(e) && !sticksOut(e.parentElement) && seen(e) && !cuts(e.parentElement));
+    // A bar that is fixed to the screen grows with the page: it is never the cause itself
+    const cause = [...document.body.querySelectorAll('*')].find((e) => sticksOut(e) && !sticksOut(e.parentElement) && seen(e) && !cuts(e.parentElement) && style(e).position !== 'fixed');
     out.add(`the page is ${over} pixels wider than the screen${cause ? `, because of <${cause.tagName.toLowerCase()} class="${cause.getAttribute('class') || ''}"> ${quote(cause.textContent)}` : ''}`);
   }
 
@@ -180,12 +183,24 @@ function faultsHere(size) {
     return [255, 255, 255];
   };
   const small = [];
+  const range = document.createRange();
   for (const e of document.body.querySelectorAll('*')) {
     if (e instanceof SVGElement || !seen(e)) continue;
-    const own = [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').trim();
+    const words = [...e.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim());
+    const own = words.map((n) => n.textContent).join('').trim();
     if (!own || !/[\p{L}\p{N}]/u.test(own)) continue;
-    if (e.clientWidth && e.scrollWidth > e.clientWidth + 3 && !/auto|scroll/.test(style(e).overflowX)) out.add(`the text ${quote(e.textContent)} is wider than its box`);
-    if (parseFloat(style(e).fontSize) < 12.5 && own.length > 1) small.push(own);
+    // Where the words themselves are, so that a badge on the corner of a button doesn't count
+    const spots = words.map((n) => { range.selectNode(n); return range.getBoundingClientRect(); });
+    let holder = e;
+    while (!holder.clientWidth && holder.parentElement) holder = holder.parentElement; // a <span> has no box of its own
+    const box = holder.getBoundingClientRect();
+    if (!/auto|scroll/.test(style(holder).overflowX) && spots.some((s) => s.right > box.right + 3 || s.left < box.left - 3)) out.add(`the text ${quote(own)} is wider than its box`);
+    for (let p = e; p && p !== document.body; p = p.parentElement) {
+      if (/auto|scroll/.test(style(p).overflowY)) break;
+      const { top, bottom } = p.getBoundingClientRect();
+      if (style(p).overflowY !== 'visible' && spots.some((s) => s.top >= top - 2 && s.top < bottom - 4 && s.bottom > bottom + 6)) { out.add(`the text ${quote(own)} is cut off at the bottom`); break; }
+    }
+    if (parseFloat(style(e).fontSize) < (e.closest('sup, sub') ? 9.5 : 12.5) && own.length > 1) small.push(own);
     const [text, back] = [channels(style(e).color), behind(e)];
     if (back && text.length === 3) {
       const [a, b] = [light(text), light(back)].sort((x, y) => y - x);
@@ -194,19 +209,35 @@ function faultsHere(size) {
   }
   if (small.length) out.add(`${small.length} pieces of text are smaller than 13 pixels, such as ${quote(small[0])}`);
   if (phone) {
-    const low = [...document.querySelectorAll('button, [role="button"], select, input:not([type="checkbox"]):not([type="radio"]):not([type="range"])')].filter((e) => seen(e) && e.getBoundingClientRect().height < 32);
-    if (low.length) out.add(`${low.length} buttons or boxes are less than 32 pixels tall, such as ${quote(low[0].textContent || low[0].placeholder || low[0].tagName)}`);
+    const buttons = [...document.querySelectorAll('button, [role="button"], select, input:not([type="checkbox"]):not([type="radio"]):not([type="range"])')].filter(seen);
+    const name = (e) => quote(e.textContent.trim() || e.ariaLabel || e.placeholder || e.tagName);
+    const low = buttons.filter((e) => !(e instanceof SVGElement) && e.getBoundingClientRect().height < 32);
+    if (low.length) out.add(`${low.length} buttons or boxes are less than 32 pixels tall, such as ${name(low[0])}`);
+    const parts = buttons.filter((e) => e instanceof SVGElement && Math.min(e.getBoundingClientRect().height, e.getBoundingClientRect().width) < 16); // a periodic table can't have large ones
+    if (parts.length) out.add(`${parts.length} parts of a drawing that can be tapped are smaller than 16 pixels, such as ${name(parts[0])}`);
     const zooms = [...document.querySelectorAll('input:not([type]), input[type="text"], input[type="number"], select, textarea')].filter((e) => seen(e) && parseFloat(style(e).fontSize) < 16);
     if (zooms.length) out.add(`${zooms.length} answer boxes have text smaller than 16 pixels, so an iPhone zooms in when one is tapped`);
   }
 
-  // Labels in drawings
+  // Labels in drawings. The box of a text has empty room around the letters, a lot of it in some fonts: ink() leaves that out.
+  const pen = document.createElement('canvas').getContext('2d');
+  const ink = (e, m) => {
+    const box = e.getBoundingClientRect();
+    pen.font = `${style(e).fontStyle} ${style(e).fontWeight} ${style(e).fontSize} ${style(e).fontFamily}`;
+    const t = pen.measureText(e.textContent);
+    if (box.height > 1.6 * (t.fontBoundingBoxAscent + t.fontBoundingBoxDescent) * m.a) return box; // more than one line
+    const base = box.top + t.fontBoundingBoxAscent * m.a;
+    const plain = Math.abs(t.width * m.a - box.width) < 2; // no smaller parts such as the 2 in CO₂
+    const [left, right] = plain ? [box.left - t.actualBoundingBoxLeft * m.a, box.left + t.actualBoundingBoxRight * m.a] : [box.left, box.right];
+    return new DOMRect(left, base - t.actualBoundingBoxAscent * m.a, right - left, (t.actualBoundingBoxAscent + t.actualBoundingBoxDescent) * m.a);
+  };
   for (const svg of document.body.querySelectorAll('svg')) {
     const frame = svg.getBoundingClientRect();
     if (frame.width < 90 || !seen(svg)) continue;
-    const labels = [...svg.querySelectorAll('text')].filter((e) => e.textContent.trim() && seen(e)).map((e) => ({ e, m: e.getScreenCTM() })).filter(({ m }) => m && Math.abs(m.b) < 0.01).map(({ e, m }) => ({ name: quote(e.textContent), box: e.getBoundingClientRect(), size: parseFloat(style(e).fontSize) * m.a }));
-    const boxes = [...svg.querySelectorAll('rect')].map((e) => e.getBoundingClientRect()).filter((b) => b.width > 24 && b.width < frame.width * 0.7);
-    labels.forEach(({ name, box }, i) => {
+    const labels = [...svg.querySelectorAll('text')].filter((e) => e.textContent.trim() && seen(e)).map((e) => ({ e, m: e.getScreenCTM() })).filter(({ m }) => m && Math.abs(m.b) < 0.01).map(({ e, m }) => ({ e, name: quote(e.textContent), box: ink(e, m), size: parseFloat(style(e).fontSize) * m.a }));
+    const rects = [...svg.querySelectorAll('rect')].map((rect) => ({ rect, b: rect.getBoundingClientRect() })).filter(({ b }) => b.width > 24 && b.width < frame.width * 0.7);
+    labels.forEach(({ e, name, box }, i) => {
+      const boxes = rects.filter(({ rect }) => rect.parentNode.contains(e)).map(({ b }) => b); // not a cloud behind it
       if (box.left < frame.left - 2 || box.right > frame.right + 2 || box.top < frame.top - 3 || box.bottom > frame.bottom + 3) out.add(`the label ${name} runs out of its drawing`);
       const [x, y] = [(box.left + box.right) / 2, (box.top + box.bottom) / 2];
       const [around] = boxes.filter((b) => b.left < x && b.right > x && b.top < y && b.bottom > y).sort((a, b) => a.width - b.width);
@@ -243,7 +274,8 @@ function pressEverything() {
     if (e.type === 'range') {
       e.value = i % 2 ? e.max : e.min;
       e.dispatchEvent(new Event('input', { bubbles: true }));
-    } else e.click();
+    } else if (e.click) e.click();
+    else e.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
   }
   window.removeEventListener('error', caught);
   return [...out];
