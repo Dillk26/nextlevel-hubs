@@ -60,7 +60,7 @@ The same 20 pages, with four changes to Gemini's instructions. It's one guide ag
 | Words beside it | 92 on average | 65 |
 | Questions with a typed answer | 4 of 187 | 79 of 163 |
 | After a mistake | the steps | a line about this mistake and a second try, then the steps |
-| Missed questions | | in a pile that empties as they're answered right |
+| Missed questions | listed after the exam only | in a pile that empties as they're answered right |
 | Right answers | all | all |
 | Wrong facts in drawings | 1 | 3 |
 | Topics without a lesson | 1 | 8 |
