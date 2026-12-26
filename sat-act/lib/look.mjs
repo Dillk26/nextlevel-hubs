@@ -51,7 +51,13 @@ export function lookAt(html, { pictures = true, most = 24 } = {}) {
       return [...await page.evaluate(faultsHere, size), ...(size === 'phone' ? await page.evaluate(tallHeader) : [])];
     });
     const press = () => walk(browser, html, 'laptop', most, (page) => page.evaluate(pressEverything));
-    const [laptop, phone, pressed] = await Promise.all([look('laptop'), look('phone'), press()]);
+    const ask = async () => {
+      const page = await open(browser, html, SIZES.laptop, () => {});
+      const wrong = await page.evaluate(wrongQuestions).catch((err) => ({ errors: [`the questions can't be read: ${err.message.split('\n')[0]}`], faults: [] }));
+      await page.context().close();
+      return wrong;
+    };
+    const [laptop, phone, pressed, questions] = await Promise.all([look('laptop'), look('phone'), press(), ask()]);
     const once = (where, { found }) => {
       const first = new Map(); // a fault that is on every screen is told once
       for (const { name, wrong } of found) for (const fault of wrong) if (!first.has(fault)) first.set(fault, `${where}, ${name}: ${fault}`);
@@ -59,8 +65,8 @@ export function lookAt(html, { pictures = true, most = 24 } = {}) {
     };
     return {
       screens: laptop.found.map(({ name }) => name),
-      errors: [...new Set([...laptop.errors, ...phone.errors, ...pressed.errors, ...once('pressing the buttons', pressed)])],
-      faults: [...once('laptop', laptop), ...once('phone', phone)].slice(0, MOST_FAULTS),
+      errors: [...new Set([...laptop.errors, ...phone.errors, ...pressed.errors, ...once('pressing the buttons', pressed), ...questions.errors])],
+      faults: [...questions.faults, ...once('laptop', laptop), ...once('phone', phone)].slice(0, MOST_FAULTS),
       pictures: pictures ? [...shots.laptop.map(({ name, jpeg }) => ({ title: `Laptop: ${name}`, jpeg })), ...await inRows(browser, shots.phone)] : [],
     };
   });
@@ -450,6 +456,32 @@ function showTogether({ views, columns, width }) {
   document.body.innerHTML = `<div style="display:grid;grid-template-columns:repeat(${columns},${width}px);gap:14px;padding:14px;width:max-content;align-items:start;background:#fff">${views.map(({ title, svg, paint }) => `<div style="${paint}"><b style="display:block;font:700 17px sans-serif;color:#111;margin-bottom:4px">${title}</b><div class="drawing" style="background:var(--soft);border-radius:12px;overflow:hidden">${svg}</div></div>`).join('')}</div>`;
   const { x, y, width: w, height: h } = document.body.firstChild.getBoundingClientRect();
   return { x, y, width: w, height: h };
+}
+
+// The questions of a study guide (scripts/guide/answers.js): each has to accept its own answer and none of the typical
+// mistakes, and nothing that a student can read before answering may say the answer.
+function wrongQuestions() {
+  const [errors, faults] = [[], []];
+  const plain = (x) => String(x ?? '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+  if (window.hub?.all.size === 0) errors.push('the questions never went through hub.prepare');
+  for (const q of window.hub?.all || []) {
+    const name = `the question "${plain(q.ask || q.id).slice(0, 70)}"`;
+    const { solution } = hub.check(q, '');
+    const slips = [].concat(q.slips ?? []).filter(q.choices ? Boolean : Array.isArray);
+    if (q.choices) {
+      const twice = q.choices.map(plain).find((choice, i, all) => all.indexOf(choice) < i);
+      if (!q.choices[q.answer]) errors.push(`${name} has no right choice (answer: ${q.answer})`);
+      if (twice !== undefined) errors.push(`${name} has the choice "${twice}" twice`);
+    } else {
+      if (!hub.check(q, solution).right) errors.push(`${name} doesn't accept its own answer "${plain(solution)}"`);
+      for (const [wrong] of slips) if (hub.check(q, wrong).right || /add the unit/.test(hub.check(q, wrong).say)) errors.push(`${name} takes the mistake "${plain(wrong)}" for the right answer`);
+    }
+    const goal = q.number ? plain(solution).match(/[\d.,]*/)[0] : plain(solution);
+    const whole = new RegExp(`(?<![\\w.])${goal.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w]|\\.\\d)`, 'i');
+    const lines = [['hint', q.hint], ...slips.map((slip) => ['line about a mistake', q.choices ? slip : slip[1]])];
+    if (goal.length > 3) for (const [kind, line] of lines) if (whole.test(plain(line))) faults.push(`the ${kind} "${plain(line).slice(0, 70)}" says the answer of ${name}`);
+  }
+  return { errors, faults };
 }
 
 // Presses up to 60 buttons, one after the other, with something typed in every box. Returns the mistakes that caused.

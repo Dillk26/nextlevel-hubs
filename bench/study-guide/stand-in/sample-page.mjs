@@ -9,6 +9,12 @@ export function samplePage(mistakes = []) {
     + (has('tiny part') ? part(9, '') : '')
     + (has('part throws') ? part(40, 'nobody()') : '')
     + (has('wide row') ? '<nav style="position:fixed;left:0;right:0;bottom:0;background:#fff">Bar</nav><div class="row" style="width:900px;background:#fde68a">A row that is too wide</div>' : '');
+  // Questions for hub (scripts/guide/answers.js), with one mistake or none
+  const asked = {
+    'own answer': { digits: 2 }, 'right mistake': { slips: [['4.26', 'Round at the end.']] }, 'hint tells': { hint: 'It is a little more than 4 L: 4.27 L.' },
+    'same choice': { number: undefined, choices: ['4.27 L', '8.00 L', '8.00 L', '3.74 L'], answer: 0 }, questions: {},
+  };
+  const question = Object.entries(asked).filter(([name]) => has(name)).map(([, wrong]) => ({ id: 'w1', ask: 'A balloon holds 4.00 L at 20 °C. How big is it at 40 °C?', unit: 2, number: '4.27 L', digits: 3, slips: [['8.00', 'You doubled °C.']], hint: 'Kelvins!', ...wrong }));
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sample</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
@@ -23,6 +29,7 @@ main{max-width:1150px;margin:auto;padding:16px;display:grid;gap:16px;grid-templa
 <header><h1>Sam's Sample Lab</h1></header><nav id="menu"></nav><main id="main"></main>
 <script>
 const UNITS = ${JSON.stringify(units)};
+${question.length ? `hub.prepare(${JSON.stringify(question)});` : ''}
 let playing = '';
 const main = document.getElementById('main'), menu = document.getElementById('menu');
 const views = {

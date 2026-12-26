@@ -5,6 +5,7 @@ import { spawn } from 'node:child_process';
 import { lookAt, lookAtDrawings } from '../../../sat-act/lib/look.mjs';
 import { contentOf } from '../../../scripts/guide/content.mjs';
 import { codeOf, readSet, readable } from '../../../scripts/guide/drawings.mjs';
+import { withHub } from '../../../scripts/guide/gemini.mjs';
 import { putTogether } from '../../../scripts/guide/guide.mjs';
 import { findFonts, readPlan, readablePage } from '../../../scripts/guide/plan.mjs';
 import { plan } from './claude.mjs';
@@ -14,13 +15,14 @@ import { samplePage } from './sample-page.mjs';
 const ON_THE_PAGE = {
   'small box': /answer boxes have text smaller than 16/, wide: /pixels wider than the screen/, label: /wider than its box|runs out of its drawing/, pale: /hard to read/, throws: /nowhere is not defined/, nan: /shows ".*NaN"/,
   empty: /"Exam" shows nothing/, 'dead units': /none of the 3 buttons with data-unit/, 'cut off': /is cut off at the bottom/, 'tiny part': /parts of a drawing that can be tapped are smaller than 16 pixels, such as "Neon"/,
-  'open game': /start "Match game"" shows ".*NaN"/, 'tall header': /the header stays on the screen and takes 2\d\d of its 844 pixels/, 'part throws': /nobody is not defined/, 'wide row': /pixels wider than the screen, because of <div class="row">/,
+  'open game': /start "Match game"" shows ".*NaN"/, 'tall header': /the header stays on the screen and takes 2\d\d of its 844 pixels/, 'own answer': /balloon.*doesn't accept its own answer "4\.27 L"/, 'right mistake': /takes the mistake "4\.26" for the right answer/, 'same choice': /has the choice "8\.00 L" twice/, 'hint tells': /the hint "It is a little.*says the answer/,
+  'part throws': /nobody is not defined/, 'wide row': /pixels wider than the screen, because of <div class="row">/,
 };
-const FINE = { 'header scrolls away': /the header stays/ }; // looks like a mistake in the code, but isn't one on the screen
+const FINE = { 'header scrolls away': /the header stays/, questions: /the question/ }; // looks like a mistake in the code, but isn't one on the screen
 const IN_DRAWINGS = { 1.1: 'throws', 1.3: 'tiny', 2.1: 'nan', 3.1: 'out', 4.1: 'missing', 5.3: 'dead', 6.2: 'won', 7.1: 'never', 8.1: 'overlap', 4.4: 'changes', q3: 'gives away' };
 
 async function page(mistake) {
-  const { errors, faults } = await lookAt(samplePage([mistake]), { pictures: false });
+  const { errors, faults } = await lookAt(withHub(samplePage([mistake])), { pictures: false });
   const all = [...errors, ...faults];
   if (FINE[mistake]) return console.log(`${all.some((line) => FINE[mistake].test(line)) ? 'BAD' : 'ok '} page, ${mistake}: ${all.join(' | ')}`);
   const hit = all.find((line) => ON_THE_PAGE[mistake].test(line));

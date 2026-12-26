@@ -1,4 +1,4 @@
-// How the finished pages judge what a student types (hub.check in scripts/guide/page.js): many ways to write an answer
+// How the finished pages judge what a student types (hub.check in scripts/guide/page.js and answers.js): many ways to write an answer
 import fs from 'node:fs'; import vm from 'node:vm';
 const page = vm.createContext({ GUIDE: {}, location: { pathname: '' }, matchMedia: () => ({}), document: { createElement: () => ({ getContext: () => ({}) }) } });
 const check = vm.runInContext(`${fs.readFileSync(new URL('../../../scripts/guide/page.js', import.meta.url), 'utf8')}\nhub.check`, page);
@@ -37,10 +37,47 @@ const table = [
   [{ open: 'because' }, { right: [{ text: 'x', right: true }], wrong: [{ text: 'x', right: false }], empty: [{ text: 'x' }, undefined] }],
 ];
 let bad = 0, all = 0;
+const expect = (what, got, wanted) => { all++; if (JSON.stringify(got) !== JSON.stringify(wanted)) { bad++; console.log(`BAD ${what}: ${JSON.stringify(got)}, should be ${JSON.stringify(wanted)}`); } };
+
+// The same list for the script in Gemini's pages (scripts/guide/answers.js)
+const hub = vm.runInContext(`${fs.readFileSync(new URL('../../../scripts/guide/answers.js', import.meta.url), 'utf8')}\nwindow.hub`, vm.createContext({ window: {} }));
+const how = (r) => (r.empty ? 'empty' : r.right ? 'right' : r.almost ? 'almost' : 'wrong');
 for (const [part, wanted] of table) for (const [say, tries] of Object.entries(wanted)) for (const t of tries) {
-  all++;
-  const r = check({ parts: [part] }, [t]);
-  const got = r.empty ? 'empty' : r.right ? 'right' : r.almost ? 'almost' : 'wrong';
-  if (got !== say) { bad++; console.log(`BAD ${JSON.stringify(part)}: ${JSON.stringify(t)} is ${got}, should be ${say} (${r.say})`); }
+  expect(`${JSON.stringify(part)}, ${JSON.stringify(t)}`, how(check({ parts: [part] }, [t])), say);
+  if (part.open) continue;
+  const { text: words, right: answer, number, unit = '', ...rest } = part;
+  const goals = number && [].concat(unit).map((u) => (u === '$' ? `$${number}` : `${number} ${u}`));
+  expect(`hub, ${JSON.stringify(part)}, ${JSON.stringify(t)}`, how(hub.check({ ...rest, words, answer, number: goals, unit: 5 }, t)), say === 'empty' ? 'wrong' : say);
 }
+
+const balloon = { unit: 5, number: '4.27 L', digits: 3, slips: [['8.00', 'You doubled °C.'], ['3.74', 'Upside down.']] };
+const said = (q, given) => { const { right, almost, say, solution } = hub.check(q, given); return [right, almost, say, solution]; };
+expect('a typical mistake', said(balloon, '8 L'), [false, false, 'You doubled °C.', '4.27 L']);
+expect('the same without a unit', said(balloon, '8.0'), [false, false, 'You doubled °C.', '4.27 L']);
+expect('another mistake', said(balloon, '5 L'), [false, false, '', '4.27 L']);
+expect('no unit', said(balloon, '4.27'), [false, true, 'Right number. Now add the unit!', '4.27 L']);
+expect('nothing', said(balloon, ' '), [false, false, 'Type your answer first.', '4.27 L']);
+expect('right', said(balloon, '4.27 liters'), [true, false, '', '4.27 L']);
+expect('another unit', said(balloon, '4270 mL')[0], false);
+expect('a wrong name', said({ words: ['copper(II) chloride'], slips: [['copper chloride', 'Which copper?']] }, 'Copper Chloride'), [false, false, 'Which copper?', 'copper(II) chloride']);
+expect('dollars', said({ number: '$12.50' }, '12.5 dollars'), [true, false, '', '$12.50']);
+expect('a power of ten', said({ number: ['3.01 × 10²³ molecules', '3.01 × 10²³ particles'] }, '3.01e23 particles'), [true, false, '', '3.01 × 10²³ molecules']);
+expect('a capital letter', said({ words: ['CO'], exact: true }, 'Co')[1], true);
+
+// Each choice keeps its line, and the right answers are spread
+const quiz = (from) => Array.from({ length: 24 }, (_, i) => ({ id: `${from}${i}`, choices: ['right', 'w1', 'w2', 'w3'], answer: 0, slips: i % 2 ? ['', 'one', 'two', 'three'] : ['one', 'two', 'three'] }));
+const lists = { 1: quiz('a'), 2: { title: 'Atoms', questions: quiz('b') }, exam: [balloon] };
+hub.prepare(lists);
+const seen = [...lists[1], ...lists[2].questions];
+expect('all of them are known', hub.all.size, 49);
+expect('spread over A to D', [0, 1, 2, 3].map((place) => seen.filter((q) => q.answer === place).length), [12, 12, 12, 12]);
+expect('each choice keeps its line', seen.every((q) => q.choices.every((c, i) => said(q, i)[0] === (c === 'right') && said(q, String(i))[2] === { right: '', w1: 'one', w2: 'two', w3: 'three' }[c])), true);
+const odd = [{ choices: ['a', 'b', 'c'], answer: 1, slips: [['a', 'Not a.'], [2, 'Not c.']] }, { choices: ['a', 'b'], answer: 5 }, { choices: ['a', 'b', 'c', 'd'], answer: 3 }, { number: '5', slips: 'Think again.' }];
+hub.prepare(odd);
+expect('lines that came as pairs', ['a', 'b', 'c'].map((c) => said(odd[0], odd[0].choices.indexOf(c))[2]), ['Not a.', '', 'Not c.']);
+expect('no lines, a choice that is not there, a line without its answer', [said(odd[2], 0)[2], said(odd[1], 0)[0], said(odd[3], '4')[2]], ['', false, '']);
+const before = JSON.stringify(lists);
+hub.prepare(lists[1]);
+expect('a second time changes nothing', JSON.stringify(lists), before);
+expect('the text instead of the place', said(seen[0], 'right')[0], true);
 console.log(`${all - bad} of ${all} fine`);

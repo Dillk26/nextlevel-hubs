@@ -123,6 +123,17 @@ const tests = {
     const other = PAGE.replace('</body>', box('placeholder="Search a word" class="placeholder:text-slate-400"'));
     assert.equal((await build([{ text: other }])).html, other);
   },
+  async 'our own script for the answers: it goes in before the page\'s first script, and each question is tried'() {
+    const own = fs.readFileSync(path.join(here, '../../../scripts/guide/answers.js'), 'utf8');
+    const asks = (number) => PAGE.replace('<script', `<script>const list = [{ id: 'w1', ask: 'How big is it?', number: '${number}', digits: 3 }]; hub.prepare(list);</script>\n<script`);
+    const wanted = asks('4.27 L').replace('<script', () => `<script>\n${own}</script>\n<script`);
+    const { html, asked } = await build([{ text: asks('4.27 L') }]);
+    assert.equal(html, wanted);
+    assert.equal(asked.length, 1);
+    const again = await build([{ text: asks('4.3 L') }, { text: JSON.stringify({ edits: [{ find: "number: '4.3 L'", replace: "number: '4.27 L'" }] }) }]);
+    assert.equal(again.html, wanted);
+    assert.match(again.asked[1].contents[0].parts[0].text, /"How big is it\?" doesn't accept its own answer "4\.3 L"/);
+  },
   async 'a correction that makes it worse: the page stays as it was'() {
     const edits = JSON.stringify({ edits: [{ find: 'function show(text) {', replace: 'function show(text) { nothing();' }] });
     const { html, asked } = await build([{ text: DEAD }, { text: edits }]);

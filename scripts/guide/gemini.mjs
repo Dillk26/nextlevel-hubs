@@ -1,5 +1,5 @@
 // Study guides by Gemini. It writes the whole page itself, unlike Claude (guide.mjs). scripts/build_hub.js uses this.
-import { applyEdits, bullets, fill, readEdits, styleExamples } from './ask.mjs';
+import { applyEdits, bullets, fill, read, readEdits, styleExamples } from './ask.mjs';
 import { aboutCompany } from './content.mjs';
 import { canLook, lookAt } from '../../sat-act/lib/look.mjs';
 
@@ -22,10 +22,13 @@ export const guideRequest = ({ uploads, studentName, subjectInfo, features, extr
 export const hideExamples = (html) => html.replace(/(\bplaceholder["']?\s*[:=]\s*)(["'`])([^"'`\\\n$]+)\2/gi, (all, before, quote, gray) =>
   (/\be\.? ?g\b|\bex(ample)?\b|\bsuch as\b|^\W*\d/i.test(gray) ? `${before}${quote}Your answer${quote}` : all));
 
+// Our own script that checks the answers (answers.js) goes in before the page's first script, if the page uses it.
+export const withHub = (html) => (/\bhub\.(prepare|check)\b/.test(html) ? html.replace(/<script\b/i, (tag) => `<script>\n${read('answers.js')}</script>\n${tag}`) : html);
+
 // Opens the page in a browser, goes to every screen on a laptop and a phone, and presses the buttons. If something
 // doesn't work, Gemini gets the page and the list, once. Its correction is only used if more works than before.
 export async function tryOut(written, ask) {
-  const html = hideExamples(written);
+  const html = withHub(hideExamples(written));
   if (!canLook) return html;
   try {
     const { screens, errors, faults } = await lookAt(html, { pictures: false });
