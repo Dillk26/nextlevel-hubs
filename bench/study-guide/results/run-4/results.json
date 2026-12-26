@@ -1,0 +1,14 @@
+{
+ "budgetUsd": 3,
+ "spentUsd": 2.56,
+ "results": [
+  {
+   "name": "gemini",
+   "ok": true,
+   "characters": 252413,
+   "costUsd": 2.56,
+   "seconds": 831,
+   "calls": []
+  }
+ ]
+}

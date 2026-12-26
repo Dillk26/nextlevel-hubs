@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sam's Chem Lab • Fall Final Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        display: ['Fredoka', 'sans-serif'],
+        sans: ['Plus Jakarta Sans', 'sans-serif']
+      }
+    }
+  }
+};
+</script>
+<style>
+  :root {
+    --bg-main: #f4f7fb;
+  }
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg-main);
+    color: #0f172a;
+    overflow-x: clip;
+  }
+  h1, h2, h3, .font-display {
+    font-family: 'Fredoka', sans-serif;
+  }
+  .sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 2px solid #e2e8f0;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+  .lesson-svg-wrap svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 1.25rem;
+  }
+  .q-svg-wrap svg {
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    display: block;
+    border-radius: 1rem;
+  }
+  /* 3D Flashcard */
+  .card-scene {
+    perspective: 1200px;
+  }
+  .card-flipper {
+    position: relative;
+    width: 100%;
+    min-height: 290px;
+    transition: transform 0.5s cubic-bezier(.22,1,.36,1);
+    transform-style: preserve-3d;
+    cursor: pointer;
+  }
+  .card-flipper.flipped {
+    transform: rotateY(180deg);
+  }
+  .card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1.75rem;
+  }
+  .card-back {
+    transform: rotateY(180deg);
+  }
+  /* Custom range slider */
+  input[type="range"].chem-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 10px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    outline: none;
+  }
+  input[type="range"].chem-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #0f172a;
+    border: 3px solid #ffffff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.28);
+    cursor: pointer;
+  }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  @keyframes popIn {
+    0% { transform: scale(0.92); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .pop-in { animation: popIn 0.25s ease-out; }
+  @keyframes pulseGlow {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+  }
+  .cheer-pulse { animation: pulseGlow 0.55s ease-in-out 2; }
+  .ptable-grid {
+    display: grid;
+    grid-template-columns: repeat(18, minmax(36px, 1fr));
+    gap: 3px;
+  }
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<!-- TOP HEADER (scrolls away cleanly) -->
+<header class="bg-white border-b border-slate-200">
+  <div class="max-w-[1160px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-teal-500 to-indigo-600 flex items-center justify-center shadow-md shrink-0">
+        <svg viewBox="0 0 40 40" class="w-8 h-8" aria-hidden="true">
+          <path d="M15 6h10v3h-2v8l9 14a3 3 0 0 1-2.5 4.5h-19A3 3 0 0 1 8 31l9-14V9h-2V6z" fill="#ffffff"/>
+          <path d="M12.5 27.5l15 0 2.5 4a1.5 1.5 0 0 1-1.3 2.3H11.3a1.5 1.5 0 0 1-1.3-2.3l2.5-4z" fill="#2dd4bf"/>
+          <circle cx="17" cy="24" r="2" fill="#fde047"/>
+          <circle cx="22.5" cy="21" r="1.5" fill="#fde047"/>
+        </svg>
+      </div>
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-display text-xl sm:text-2xl font-bold text-slate-900 leading-tight">Sam's Chem Lab</span>
+          <span class="text-sm font-semibold px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-900">Fall Final • Units 1–8</span>
+        </div>
+        <p class="text-sm text-slate-600 leading-tight">Visual labs, 79 guided problems, 60 vocab cards &amp; full 44-Q final</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2.5 flex-wrap">
+      <!-- Company Badge ONLY in Navy/Royal/Gold -->
+      <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-bold text-sm tracking-wide shadow-sm" style="background:#0f172a;color:#ffffff;border:2px solid #1e3a8a;">
+        <span class="inline-block w-2.5 h-2.5 rounded-full" style="background:#f59e0b;"></span>
+        <span style="color:#ffffff;">NEXT LEVEL</span>
+        <span style="color:#f59e0b;">EDUCATION</span>
+      </div>
+      <button id="btn-ptable-top" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-900 font-semibold text-sm border border-indigo-200 transition">
+        Periodic Table
+      </button>
+      <button id="btn-reset" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-100 hover:text-rose-900 text-slate-700 font-semibold text-sm border border-slate-200 transition">
+        Reset
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- STICKY MAIN NAVIGATION (stays <= 70px tall) -->
+<nav class="sticky-nav" aria-label="Main menu">
+  <div class="max-w-[1160px] mx-auto px-3 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+    <button data-view="home" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl font-bold text-sm flex items-center gap-1.5 transition">
+      <span>🧪</span><span>Home</span>
+    </button>
+    <button data-view="lessons" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl font-bold text-sm flex items-center gap-1.5 transition">
+      <span>🔬</span><span>Visual Labs</span>
+    </button>
+    <button data-view="walkthrough" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl font-bold text-sm flex items-center gap-1.5 transition">
+      <span>🧭</span><span>Walkthrough</span>
+    </button>
+    <button data-view="misses" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl font-bold text-sm flex items-center gap-1.5 transition">
+      <span>🎯</span><span>My Misses</span>
+      <span id="nav-miss-badge" class="ml-0.5 px-2 py-0.5 rounded-full text-sm font-extrabold bg-rose-600 text-white hidden">0</span>
+    </button>
+    <button data-view="practice" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl font-bold text-sm flex items-center gap-1.5 transition">
+      <span>🎮</span><span>Practice &amp; Cards</span>
+    </button>
+    <button data-view="exam" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl font-bold text-sm flex items-center gap-1.5 transition">
+      <span>🏆</span><span>Final Exam</span>
+    </button>
+  </div>
+</nav>
+
+<!-- MAIN APP CONTAINER -->
+<main id="app-root" class="flex-1 max-w-[1160px] w-full mx-auto px-3 sm:px-4 py-5"></main>
+
+<!-- PERIODIC TABLE MODAL (outside header so position:fixed works cleanly) -->
+<div id="ptable-modal" class="fixed inset-0 z-50 bg-slate-900/70 hidden items-center justify-center p-3">
+  <div class="bg-white rounded-3xl max-w-[1060px] w-full max-h-[90vh] flex flex-col shadow-2xl border-2 border-slate-200 overflow-hidden">
+    <div class="px-5 py-3.5 bg-indigo-700 text-white flex items-center justify-between">
+      <div>
+        <h2 class="font-display text-xl font-bold">Reference Periodic Table (Same as Your Final!)</h2>
+        <p class="text-sm text-indigo-100">Tap any element to see its atomic number, molar mass, and group</p>
+      </div>
+      <button id="btn-close-ptable" type="button" class="px-3.5 py-1.5 rounded-xl bg-white text-indigo-900 font-bold text-sm hover:bg-indigo-50">Close ✕</button>
+    </div>
+    <div id="ptable-detail" class="px-5 py-2.5 bg-indigo-50 border-b border-indigo-200 text-sm font-semibold text-indigo-950">
+      Tap an element below to inspect it — remember: NO formula sheet on the final, only this table!
+    </div>
+    <div class="p-4 overflow-auto">
+      <div id="ptable-grid-body" class="ptable-grid min-w-[700px]"></div>
+      <div class="mt-3 flex flex-wrap gap-2 text-sm font-semibold">
+        <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-900 border border-rose-300">Alkali Metals</span>
+        <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300">Alkaline Earth</span>
+        <span class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-900 border border-sky-300">Transition Metals</span>
+        <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-300">Nonmetals / Metalloids</span>
+        <span class="px-2.5 py-1 rounded-lg bg-orange-100 text-orange-900 border border-orange-300">Halogens</span>
+        <span class="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-900 border border-purple-300">Noble Gases</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="mt-8 border-t border-slate-200 bg-white">
+  <div class="max-w-[1160px] mx-auto px-4 py-4 text-center text-sm font-semibold text-slate-600">
+    Built by Next Level Education • nextleveleducate.com
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   1. UNITS METADATA (8 distinct colors & icons)
+   ============================================================ */
+const UNITS = [
+  { id: 1, short: 'Matter & Units', name: 'Matter & Measurement', icon: '⚗️', hex: '#0d9488', dark: '#115e59', soft: '#ccfbf1', border: '#5eead4', textOnSoft: '#134e4a', bgClass: 'bg-teal-600', lightBg: 'bg-teal-50', ring: 'ring-teal-500' },
+  { id: 2, short: 'Atoms & Table', name: 'Atoms & Periodic Table', icon: '⚛️', hex: '#4f46e5', dark: '#3730a3', soft: '#e0e7ff', border: '#a5b4fc', textOnSoft: '#312e81', bgClass: 'bg-indigo-600', lightBg: 'bg-indigo-50', ring: 'ring-indigo-500' },
+  { id: 3, short: 'Bonding & Names', name: 'Bonding & Naming', icon: '🔗', hex: '#e11d48', dark: '#9f1239', soft: '#ffe4e6', border: '#fda4af', textOnSoft: '#881337', bgClass: 'bg-rose-600', lightBg: 'bg-rose-50', ring: 'ring-rose-500' },
+  { id: 4, short: 'Moles & Stoich', name: 'Reactions & Stoichiometry', icon: '⚖️', hex: '#d97706', dark: '#92400e', soft: '#fef3c7', border: '#fcd34d', textOnSoft: '#78350f', bgClass: 'bg-amber-600', lightBg: 'bg-amber-50', ring: 'ring-amber-500' },
+  { id: 5, short: 'Gases', name: 'Gas Laws & Kelvin', icon: '🎈', hex: '#0284c7', dark: '#075985', soft: '#e0f2fe', border: '#7dd3fc', textOnSoft: '#0c4a6e', bgClass: 'bg-sky-600', lightBg: 'bg-sky-50', ring: 'ring-sky-500' },
+  { id: 6, short: 'Solutions & pH', name: 'Solutions, Acids & Bases', icon: '🧪', hex: '#059669', dark: '#065f46', soft: '#d1fae5', border: '#6ee7b7', textOnSoft: '#064e3b', bgClass: 'bg-emerald-600', lightBg: 'bg-emerald-50', ring: 'ring-emerald-500' },
+  { id: 7, short: 'Energy & Rates', name: 'Energy, Curves & Rates', icon: '🔥', hex: '#ea580c', dark: '#9a3412', soft: '#ffedd5', border: '#fdba74', textOnSoft: '#7c2d12', bgClass: 'bg-orange-600', lightBg: 'bg-orange-50', ring: 'ring-orange-500' },
+  { id: 8, short: 'Nuclear', name: 'Nuclear Chemistry', icon: '☢️', hex: '#7c3aed', dark: '#5b21b6', soft: '#ede9fe', border: '#c4b5fd', textOnSoft: '#4c1d95', bgClass: 'bg-purple-600', lightBg: 'bg-purple-50', ring: 'ring-purple-500' }
+];
+const U = id => UNITS[id - 1];
+
+/* ============================================================
+   2. STATE & LOCALSTORAGE PERSISTENCE
+   ============================================================ */
+const STORAGE_KEY = 'sam_chem_final_v1';
+function defaultState(){
+  return {
+    view: 'home',
+    lessonUnit: 1,
+    lessonIdx: 0,
+    lessonsDone: {},        // lessonId: true
+    wtUnit: 1,
+    wtIdx: 0,               // index inside filtered unit or global id
+    wtResults: {},          // q.id: 'first' | 'second' | 'wrong'
+    misses: {},             // q.id: { source: 'wt'|'quiz'|'exam', qId }
+    missIdx: 0,
+    quizBest: {},           // unitId: score out of 5
+    cardsKnown: {},         // vocabId: true
+    gameBest: { naming: 0, traps: 0 },
+    examBest: null,         // { pct, score, total }
+    examLast: null
+  };
+}
+let state = loadState();
+function loadState(){
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    return Object.assign(defaultState(), JSON.parse(raw));
+  } catch(e){ return defaultState(); }
+}
+function saveState(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){}
+}
+
+/* ============================================================
+   3. REUSABLE SVG HELPERS (rich lab visuals, zero clutter)
+   ============================================================ */
+function svgLabel(x, y, text, opts={}){
+  const size = opts.size || 26;
+  const fill = opts.fill || '#0f172a';
+  const anchor = opts.anchor || 'middle';
+  const weight = opts.weight || '700';
+  return `<text x="${x}" y="${y}" font-family="Fredoka, Plus Jakarta Sans, sans-serif" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${text}</text>`;
+}
+function svgPill(x, y, w, h, bg, stroke, text, textColor='#0f172a', size=26){
+  return `<g>
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h/2}" fill="${bg}" stroke="${stroke}" stroke-width="3"/>
+    ${svgLabel(x + w/2, y + h/2 + size*0.34, text, { size, fill: textColor })}
+  </g>`;
+}
+function svgArrow(x1, y1, x2, y2, color='#0f172a', width=5){
+  const ang = Math.atan2(y2 - y1, x2 - x1);
+  const hl = 16;
+  const ax1 = x2 - hl * Math.cos(ang - 0.45);
+  const ay1 = y2 - hl * Math.sin(ang - 0.45);
+  const ax2 = x2 - hl * Math.cos(ang + 0.45);
+  const ay2 = y2 - hl * Math.sin(ang + 0.45);
+  return `<g>
+    <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${width}" stroke-linecap="round"/>
+    <polygon points="${x2},${y2} ${ax1.toFixed(1)},${ay1.toFixed(1)} ${ax2.toFixed(1)},${ay2.toFixed(1)}" fill="${color}"/>
+  </g>`;
+}
+function svgBeaker(x, y, w, h, fillPct, liquidColor, opts={}){
+  const liqH = Math.max(0, Math.min(1, fillPct)) * (h - 24);
+  const liqY = y + h - 8 - liqH;
+  const ticks = [0.25, 0.5, 0.75].map(t => {
+    const ty = y + h - 8 - t * (h - 24);
+    return `<line x1="${x+12}" y1="${ty}" x2="${x+32}" y2="${ty}" stroke="#475569" stroke-width="3" stroke-linecap="round"/>`;
+  }).join('');
+  return `<g>
+    <rect x="${x+4}" y="${y+8}" width="${w-8}" height="${h-12}" rx="14" fill="#ffffff" fill-opacity="0.72"/>
+    ${liqH > 2 ? `<path d="M${x+6} ${liqY} Q${x+w/2} ${liqY+8} ${x+w-6} ${liqY} L${x+w-6} ${y+h-14} Q${x+w-6} ${y+h-6} ${x+w-14} ${y+h-6} L${x+14} ${y+h-6} Q${x+6} ${y+h-6} ${x+6} ${y+h-14} Z" fill="${liquidColor}"/>` : ''}
+    <path d="M${x-6} ${y} L${x+6} ${y+12} L${x+6} ${y+h-14} Q${x+6} ${y+h} ${x+20} ${y+h} L${x+w-20} ${y+h} Q${x+w-6} ${y+h} ${x+w-6} ${y+h-14} L${x+w-6} ${y+12} L${x+w+6} ${y}" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="${x+14}" y="${y+18}" width="8" height="${h-40}" rx="4" fill="#ffffff" fill-opacity="0.45"/>
+    ${ticks}
+    ${opts.label ? svgLabel(x + w/2, y + h + 30, opts.label, { size: 26, fill: '#1e293b' }) : ''}
+  </g>`;
+}
+function svgSphere(cx, cy, r, color, highlight='#ffffff', label='', textColor='#ffffff', fontSize=26){
+  return `<g>
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="${color}" stroke="#0f172a" stroke-width="3"/>
+    <circle cx="${cx - r*0.32}" cy="${cy - r*0.32}" r="${r*0.26}" fill="${highlight}" fill-opacity="0.48"/>
+    ${label ? svgLabel(cx, cy + fontSize*0.34, label, { size: fontSize, fill: textColor }) : ''}
+  </g>`;
+}
+
+/* ============================================================
+   4. 18 INTERACTIVE VISUAL LESSONS (2-3 per unit)
+   ============================================================ */
+const LESSONS = [
+  // --- UNIT 1 ---
+  {
+    id: 'u1-1', unit: 1, title: 'Density & Meniscus Lab',
+    idea: 'Density = mass ÷ volume. Denser objects sink; always read the meniscus bottom.',
+    challenge: 'Pick Copper (8.96 g/cm³) and watch the water rise by 8.0 mL!',
+    trick: 'Heart trick: D = M / V (draw a heart, slice it horizontally!).',
+    trap: 'Reading the meniscus edge or forgetting units costs −1 every time!',
+    init: { metal: 0 }, // 0:Al, 1:Fe, 2:Cu, 3:Pb
+    controls(st){
+      const metals = [
+        { n:'Aluminum', d:2.70, m:21.6, col:'#94a3b8' },
+        { n:'Iron', d:7.87, m:63.0, col:'#64748b' },
+        { n:'Copper', d:8.96, m:71.7, col:'#d97706' },
+        { n:'Lead', d:11.3, m:90.4, col:'#334155' }
+      ];
+      return `<div class="flex flex-wrap gap-2 items-center">
+        <span class="text-sm font-bold text-slate-700 mr-1">Drop a 2.00 cm cube (8.00 cm³):</span>
+        ${metals.map((m,i)=>`<button data-lact="metal:${i}" class="px-3 py-1.5 rounded-xl text-sm font-bold border-2 transition ${st.metal===i?'bg-teal-600 text-white border-teal-700 shadow':'bg-white text-slate-800 border-slate-300 hover:border-teal-500'}">${m.n} (${m.d})</button>`).join('')}
+      </div>`;
+    },
+    solved(st){ return st.metal === 2; },
+    draw(st){
+      const metals = [
+        { n:'Al', full:'Aluminum', d:2.70, m:21.6, col:'#94a3b8', sinkY:260 },
+        { n:'Fe', full:'Iron', d:7.87, m:63.0, col:'#64748b', sinkY:292 },
+        { n:'Cu', full:'Copper', d:8.96, m:71.7, col:'#ea580c', sinkY:304 },
+        { n:'Pb', full:'Lead', d:11.3, m:90.4, col:'#334155', sinkY:310 }
+      ];
+      const m = metals[st.metal];
+      const cylVol = 30 + (st.metal === 0 ? 5.0 : st.metal === 1 ? 6.5 : 8.0);
+      const meniscusY = 340 - (cylVol - 25) * 14;
+      const needleAng = -45 + (m.d / 12) * 90;
+      return `<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+        <rect width="600" height="400" rx="22" fill="#f0fdfa"/>
+        <rect x="0" y="345" width="600" height="55" fill="#ccfbf1"/>
+        <!-- Graduated Cylinder (left) -->
+        <rect x="64" y="65" width="110" height="285" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="5"/>
+        <path d="M68 ${meniscusY-8} Q119 ${meniscusY+12} 170 ${meniscusY-8} L170 346 L68 346 Z" fill="#38bdf8" fill-opacity="0.78"/>
+        <line x1="68" y1="${meniscusY+2}" x2="212" y2="${meniscusY+2}" stroke="#e11d48" stroke-width="4" stroke-dasharray="7 5"/>
+        <circle cx="119" cy="${meniscusY+2}" r="6" fill="#e11d48"/>
+        ${[30,35,40].map(v=>{
+          const ty = 340 - (v - 25)*14;
+          return `<line x1="68" y1="${ty}" x2="96" y2="${ty}" stroke="#0f172a" stroke-width="4"/>`+svgLabel(42, ty+9, `${v}`, {size:26, fill:'#0f172a', anchor:'end'});
+        }).join('')}
+        ${svgLabel(119, 44, 'Meniscus', {size:26, fill:'#115e59'})}
+        ${svgPill(192, meniscusY-22, 134, 44, '#ffe4e6', '#e11d48', `${cylVol.toFixed(1)} mL`, '#9f1239', 26)}
+        <!-- Cube & Scale (right) -->
+        <rect x="355" y="105" width="190" height="240" rx="18" fill="#ffffff" stroke="#0d9488" stroke-width="4"/>
+        ${svgLabel(450, 144, m.full, {size:28, fill:'#0f172a'})}
+        <!-- 3D Cube -->
+        <g transform="translate(415,165)">
+          <rect x="0" y="14" width="62" height="62" rx="6" fill="${m.col}" stroke="#0f172a" stroke-width="4"/>
+          <polygon points="0,14 18,0 80,0 62,14" fill="${m.col}" fill-opacity="0.7" stroke="#0f172a" stroke-width="3"/>
+          <polygon points="62,14 80,0 80,62 62,76" fill="${m.col}" fill-opacity="0.85" stroke="#0f172a" stroke-width="3"/>
+          ${svgLabel(31, 56, m.n, {size:28, fill:'#ffffff'})}
+        </g>
+        ${svgLabel(450, 282, `${m.m} g ÷ 8.00`, {size:26, fill:'#334155'})}
+        ${svgPill(368, 294, 164, 42, '#0d9488', '#115e59', `${m.d} g/cm³`, '#ffffff', 26)}
+        ${svgLabel(300, 384, 'Read bottom of curve • D = m ÷ V', {size:26, fill:'#115e59'})}
+      </svg>`;
+    }
+  },
+  {
+    id: 'u1-2', unit: 1, title: 'States of Matter & Changes',
+    idea: 'Solids lock tight; liquids slide together; gases zoom apart. Chemical changes make new stuff.',
+    challenge: 'Pick Liquid and toggle Chemical Change (Iron Rusting)!',
+    trick: 'Solid = soldiers in rows; Liquid = crowd at bottom; Gas = bees everywhere.',
+    trap: 'Melting & dissolving are PHYSICAL—only rusting/burning makes a new substance!',
+    init: { phase: 0, change: 0 }, // phase 0:S,1:L,2:G; change 0:Phys,1:Chem
+    controls(st){
+      return `<div class="flex flex-wrap gap-2 items-center">
+        ${['Solid','Liquid','Gas'].map((p,i)=>`<button data-lact="phase:${i}" class="px-3 py-1.5 rounded-xl text-sm font-bold border-2 ${st.phase===i?'bg-teal-600 text-white border-teal-700':'bg-white text-slate-800 border-slate-300'}">${p}</button>`).join('')}
+        <span class="mx-1 text-slate-400">|</span>
+        ${['Physical (Ice Melts)','Chemical (Iron Rusts)'].map((c,i)=>`<button data-lact="change:${i}" class="px-3 py-1.5 rounded-xl text-sm font-bold border-2 ${st.change===i?'bg-rose-600 text-white border-rose-700':'bg-white text-slate-800 border-slate-300'}">${c}</button>`).join('')}
+      </div>`;
+    },
+    solved(st){ return st.phase === 1 && st.change === 1; },
+    draw(st){
+      const solidPts = [];
+      for(let r=0;r<3;r++) for(let c=0;c<4;c++) solidPts.push([78+c*42, 200+r*42]);
+      const liqPts = [[78,292],[118,286],[160,294],[202,288],[95,254],[138,248],[182,258],[115,216],[160,220],[200,224],[78,242],[148,278]];
+      const gasPts = [[78,108],[185,124],[125,176],[206,204],[86,256],[152,276],[205,296],[112,126]];
+      const pts = st.phase===0 ? solidPts : st.phase===1 ? liqPts : gasPts;
+      const pCol = st.phase===0 ? '#0d9488' : st.phase===1 ? '#0284c7' : '#f59e0b';
+      const pName = ['Solid','Liquid','Gas'][st.phase];
+      const pDesc = ['Fixed shape','Flows loosely','Fills box'][st.phase];
+      return `<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+        <rect width="600" height="400" rx="22" fill="#f0fdfa"/>
+        <!-- Particle Box -->
+        <rect x="44" y="70" width="198" height="254" rx="16" fill="#ffffff" stroke="#0f172a" stroke-width="5"/>
+        ${pts.map(([x,y],i)=>`${st.phase===2?svgArrow(x,y,x+(i%2?26:-24),y+(i%3?18:-20),'#f59e0b',3):''}${svgSphere(x,y,16,pCol)}`).join('')}
+        ${svgLabel(143, 48, pName, {size:28, fill:'#115e59'})}
+        ${svgLabel(143, 362, pDesc, {size:26, fill:'#0f172a'})}
+        <!-- Right side: Physical vs Chemical -->
+        <rect x="275" y="70" width="290" height="254" rx="18" fill="${st.change===0?'#e0f2fe':'#ffe4e6'}" stroke="${st.change===0?'#0284c7':'#e11d48'}" stroke-width="4"/>
+        ${svgLabel(420, 110, st.change===0?'Physical Change':'Chemical Change', {size:28, fill:st.change===0?'#075985':'#9f1239'})}
+        ${st.change===0 ? `
+          <rect x="305" y="148" width="66" height="66" rx="10" fill="#7dd3fc" stroke="#0369a1" stroke-width="4"/>
+          ${svgArrow(386, 181, 444, 181, '#0369a1', 6)}
+          <path d="M460 198 Q495 162 530 198 Q540 222 495 222 Q450 222 460 198 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="4"/>
+          ${svgLabel(420, 270, 'Still H₂O!', {size:28, fill:'#0c4a6e'})}
+          ${svgLabel(420, 304, 'Same formula', {size:26, fill:'#075985'})}
+        ` : `
+          <rect x="302" y="160" width="76" height="44" rx="8" fill="#64748b" stroke="#0f172a" stroke-width="4"/>
+          ${svgLabel(340, 191, 'Fe', {size:26, fill:'#ffffff'})}
+          ${svgArrow(390, 182, 444, 182, '#be123c', 6)}
+          <rect x="456" y="160" width="84" height="44" rx="8" fill="#c2410c" stroke="#7c2d12" stroke-width="4"/>
+          ${svgLabel(498, 191, 'Rust', {size:26, fill:'#ffffff'})}
+          ${svgLabel(420, 270, 'New: Fe₂O₃!', {size:28, fill:'#9f1239'})}
+          ${svgLabel(420, 304, 'New substance', {size:26, fill:'#881337'})}
+        `}
+        ${svgLabel(420, 362, 'Sig figs: count at end!', {size:26, fill:'#334155'})}
+      </svg>`;
+    }
+  },
+
+  // --- UNIT 2 ---
+  {
+    id: 'u2-1', unit: 2, title: 'Bohr Atom & Ion Builder',
+    idea: 'Protons set the element; Mass # = p⁺ + n⁰; losing electrons makes a + ion.',
+    challenge: 'Build neutral Sodium-23 (11 p⁺, 12 n⁰, 11 e⁻) from Q16!',
+    trick: 'CATions are PAW-sitive (lost e⁻); ANions are Negative (gained e⁻).',
+    trap: 'Ca²⁺ LOST 2 electrons (18 e⁻), it did NOT gain 2!',
+    init: { p: 11, n: 11, e: 10 },
+    controls(st){
+      return `<div class="flex flex-wrap gap-2 items-center">
+        <button data-lact="p:-1" class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-900 font-bold text-sm">p⁺ −</button>
+        <span class="text-sm font-bold text-indigo-900">${st.p} p⁺</span>
+        <button data-lact="p:1" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold text-sm">p⁺ +</button>
+        <span class="text-slate-300">|</span>
+        <button data-lact="n:-1" class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-900 font-bold text-sm">n⁰ −</button>
+        <span class="text-sm font-bold text-slate-800">${st.n} n⁰</span>
+        <button data-lact="n:1" class="px-2.5 py-1 rounded-lg bg-slate-700 text-white font-bold text-sm">n⁰ +</button>
+        <span class="text-slate-300">|</span>
+        <button data-lact="e:-1" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold text-sm">e⁻ −</button>
+        <span class="text-sm font-bold text-amber-900">${st.e} e⁻</span>
+        <button data-lact="e:1" class="px-2.5 py-1 rounded-lg bg-amber-600 text-white font-bold text-sm">e⁻ +</button>
+        <button data-lact="preset:ca" class="ml-auto px-2.5 py-1 rounded-lg bg-purple-100 text-purple-900 font-bold text-sm">Try Ca²⁺</button>
+      </div>`;
+    },
+    solved(st){ return st.p === 11 && st.n === 12 && st.e === 11; },
+    draw(st){
+      const syms = {6:'C',7:'N',8:'O',9:'F',10:'Ne',11:'Na',12:'Mg',13:'Al',14:'Si',15:'P',16:'S',17:'Cl',18:'Ar',19:'K',20:'Ca'};
+      const sym = syms[st.p] || `Z${st.p}`;
+      const mass = st.p + st.n;
+      const chg = st.p - st.e;
+      const chgTxt = chg === 0 ? 'Neutral' : (chg > 0 ? `${chg}+ ion` : `${Math.abs(chg)}− ion`);
+      const s1 = Math.min(2, st.e);
+      const s2 = Math.min(8, Math.max(0, st.e - 2));
+      const s3 = Math.min(8, Math.max(0, st.e - 10));
+      const s4 = Math.max(0, st.e - 18);
+      const shells = [[s1,72],[s2,110],[s3,146],[s4,174]];
+      const cx = 205, cy = 200;
+      let dots = '';
+      shells.forEach(([cnt, r])=>{
+        if (cnt === 0) return;
+        dots += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#94a3b8" stroke-width="3"/>`;
+        for(let i=0;i<cnt;i++){
+          const a = -Math.PI/2 + (i * 2 * Math.PI / cnt);
+          const ex = cx + r * Math.cos(a);
+          const ey = cy + r * Math.sin(a);
+          dots += `<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="9" fill="#f59e0b" stroke="#0f172a" stroke-width="2.5"/>`;
+        }
+      });
+      const valE = s4 > 0 ? s4 : (s3 > 0 ? s3 : (s2 > 0 ? s2 : s1));
+      return `<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+        <rect width="600" height="400" rx="22" fill="#eef2ff"/>
+        ${dots}
+        <circle cx="${cx}" cy="${cy}" r="48" fill="#4f46e5" stroke="#1e1b4b" stroke-width="4"/>
+        ${svgLabel(cx, cy-4, `${st.p} p⁺`, {size:26, fill:'#ffffff'})}
+        ${svgLabel(cx, cy+26, `${st.n} n⁰`, {size:26, fill:'#e0e7ff'})}
+        <!-- Readout card -->
+        <rect x="400" y="54" width="176" height="292" rx="20" fill="#ffffff" stroke="#4f46e5" stroke-width="4"/>
+        ${svgLabel(488, 108, `${sym}-${mass}`, {size:34, fill:'#312e81'})}
+        ${svgPill(416, 126, 144, 44, chg===0?'#d1fae5':'#fef3c7', chg===0?'#059669':'#d97706', chgTxt, '#0f172a', 26)}
+        ${svgLabel(488, 214, `Mass # ${mass}`, {size:26, fill:'#1e293b'})}
+        ${svgLabel(488, 258, `${st.e} e⁻ total`, {size:26, fill:'#475569'})}
+        ${svgLabel(488, 304, `${valE} valence`, {size:26, fill:'#4f46e5'})}
+      </svg>`;
+    }
+  },
+  {
+    id: 'u2-2', unit: 2, title: 'Periodic Families & Trends',
+    idea: 'Radius grows down & left (K is big). Electronegativity grows up & right (F wins!).',
+    challenge: 'Switch to Electronegativity and spot why F > O > N!',
+    trick: 'Fluorine is the tiny electron-hog (highest EN); Francium is the giant (biggest radius).',
+    trap: 'Radius and Electronegativity point in OPPOSITE directions!',
+    init: { mode: 'radius', fam: 0 }, // mode: 'radius'|'en'|'fam'
+    controls(st){
+      return `<div class="flex flex-wrap gap-2 items-center">
+        <button data-lact="mode:radius" class="px-3 py-1.5 rounded-xl text-sm font-bold border-2 ${st.mode==='radius'?'bg-indigo-600 text-white border-indigo-700':'bg-white text-slate-800 border-slate-300'}">Atomic Radius</button>
+        <button data-lact="mode:en" class="px-3 py-1.5 rounded-xl text-sm font-bold border-2 ${st.mode==='en'?'bg-rose-600 text-white border-rose-700':'bg-white text-slate-800 border-slate-300'}">Electronegativity</button>
+        <button data-lact="mode:fam" class="px-3 py-1.5 rounded-xl text-sm font-bold border-2 ${st.mode==='fam'?'bg-teal-600 text-white border-teal-700':'bg-white text-slate-800 border-slate-300'}">4 Shaded Groups</button>
+      </div>`;
+    },
+    solved(st){ return st.mode === 'en'; },
+    draw(st){
+      const isR = st.mode === 'radius';
+      const isE = st.mode === 'en';
+      return `<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+        <rect width="600" height="400" rx="22" fill="#eef2ff"/>
+        <!-- Mini Periodic Table Silhouette -->
+        <g transform="translate(46,72)">
+          <!-- Group 1 Alkali -->
+          <rect x="0" y="0" width="38" height="32" fill="#e2e8f0" stroke="#334155" stroke-width="2.5"/>
+          <rect x="0" y="32" width="38" height="160" fill="${st.mode==='fam'?'#f43f5e':'#c7d2fe'}" stroke="#334155" stroke-width="2.5"/>
+          <!-- Group 2 -->
+          <rect x="38" y="32" width="38" height="160" fill="#f1f5f9" stroke="#334155" stroke-width="2.5"/>
+          <!-- Transition B -->
+          <rect x="76" y="96" width="210" height="96" fill="${st.mode==='fam'?'#38bdf8':'#e2e8f0'}" stroke="#334155" stroke-width="2.5"/>
+          <!-- Right block -->
+          <rect x="286" y="32" width="144" height="160" fill="#f1f5f9" stroke="#334155" stroke-width="2.5"/>
+          <!-- Halogens C -->
+          <rect x="430" y="32" width="38" height="160" fill="${st.mode==='fam'?'#f59e0b':'#fecdd3'}" stroke="#334155" stroke-width="2.5"/>
+          <!-- Noble Gases D -->
+          <rect x="468" y="0" width="38" height="192" fill="${st.mode==='fam'?'#8b5cf6':'#e2e8f0'}" stroke="#334155" stroke-width="2.5"/>
+          ${st.mode==='fam' ? `
+            ${svgLabel(19, 122, 'A', {size:28, fill:'#ffffff'})}
+            ${svgLabel(181, 154, 'B', {size:28, fill:'#0f172a'})}
+            ${svgLabel(449, 122, 'C', {size:28, fill:'#0f172a'})}
+            ${svgLabel(487, 122, 'D', {size:28, fill:'#ffffff'})}
+          ` : ''}
+          ${isR ? `
+            ${svgArrow(420, 18, 60, 18, '#4f46e5', 7)}
+            ${svgArrow(20, 50, 20, 180, '#4f46e5', 7)}
+            ${svgSphere(19, 152, 26, '#4f46e5', '#ffffff', 'K', '#ffffff', 26)}
+            ${svgSphere(449, 54, 14, '#818cf8', '#ffffff', '', '#ffffff', 26)}
+          ` : ''}
+          ${isE ? `
+            ${svgArrow(60, 18, 420, 18, '#e11d48', 7)}
+            ${svgArrow(449, 180, 449, 64, '#e11d48', 7)}
+            ${svgSphere(449, 54, 24, '#e11d48', '#ffffff', 'F', '#ffffff', 26)}
+            ${svgSphere(392, 54, 18, '#fb7185', '#ffffff', 'O', '#ffffff', 26)}
+          ` : ''}
+        </g>
+        ${st.mode==='fam' ? `
+          ${svgLabel(300, 48, '4 Key Periodic Families', {size:28, fill:'#1e1b4b'})}
+          ${svgPill(34, 294, 250, 44, '#ffe4e6', '#e11d48', 'A: Alkali Metals', '#881337', 26)}
+          ${svgPill(304, 294, 264, 44, '#e0f2fe', '#0284c7', 'B: Transition', '#0c4a6e', 26)}
+          ${svgPill(34, 346, 250, 44, '#fef3c7', '#d97706', 'C: Halogens', '#78350f', 26)}
+          ${svgPill(304, 346, 264, 44, '#ede9fe', '#7c3aed', 'D: Noble Gases', '#4c1d95', 26)}
+        ` : isR ? `
+          ${svgLabel(300, 48, 'Atomic Radius Trend', {size:28, fill:'#312e81'})}
+          ${svgPill(54, 304, 492, 56, '#e0e7ff', '#4f46e5', 'Bigger DOWN & LEFT → K > Na > Cl', '#312e81', 26)}
+        ` : `
+          ${svgLabel(300, 48, 'Electronegativity Trend', {size:28, fill:'#9f1239'})}
+          ${svgPill(54, 304, 492, 56, '#ffe4e6', '#e11d48', 'Higher UP & RIGHT → N < O < F!', '#881337', 26)}
+        `}
+      </svg>`;
+    }
+  },
+
+  // --- UNIT 3 ---
+  {
+    id: 'u3-1', unit: 3, title: 'Compound Naming Machine',
+    idea: 'Starts with metal? Fixed charge = plain name. Variable metal = Roman numeral. Two nonmetals = prefixes!',
+    challenge: 'Run CuCl₂ through the machine to fix your Quiz 1 miss!',
+    trick: 'Follow your note flowchart: Metal? → Multi-charge? → Roman numeral!',
+    trap: 'Never skip Roman numerals on Cu or Fe, and never use prefixes on metals!',
+    init: { comp: 0 },
+    controls(st){
+      const list = ['NaCl', 'CuCl₂', 'Fe₂O₃', 'N₂O₄', 'Al₂(SO₄)₃'];
+      return `<div class="flex flex-wrap gap-2 items-center">
+        <span class="text-sm font-bold text-slate-700">Test formula:</span>
+        ${list.map((c,i)=>`<button data-lact="comp:${i}" class="px-3 py-1.5 rounded-xl text-sm font-bold border-2 ${st.comp===i?'bg-rose-600 text-white border-rose-700 shadow':'bg-white text-slate-800 border-slate-300'}">${c}</button>`).join('')}
+      </div>`;
+    },
+    solved(st){ return st.comp === 1; },
+    draw(st){
+      const data = [
+        { f:'NaCl', path:'L1', rule:'Fixed Metal', out:'sodium chloride' },
+        { f:'CuCl₂', path:'L2', rule:'Roman Numeral!', out:'copper(II) chloride' },
+        { f:'Fe₂O₃', path:'L2', rule:'Roman Numeral!', out:'iron(III) oxide' },
+        { f:'N₂O₄', path:'R', rule:'Greek Prefixes', out:'dinitrogen tetroxide' },
+        { f:'Al₂(SO₄)₃', path:'L1', rule:'Fixed + Polyatomic', out:'aluminum sulfate' }
+      ];
+      const d = data[st.comp];
+      const isLeft = d.path !== 'R';
+      const isMulti = d.path === 'L2';
+      return `<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+        <rect width="600" height="400" rx="22" fill="#fff1f2"/>
+        <!-- Top Decision -->
+        ${svgPill(148, 22, 304, 54, '#ffffff', '#e11d48', `Metal first? (${d.f})`, '#881337', 26)}
+        ${svgArrow(225, 76, 155, 134, isLeft?'#e11d48':'#cbd5e1', isLeft?7:4)}
+        ${svgArrow(375, 76, 450, 134, !isLeft?'#0284c7':'#cbd5e1', !isLeft?7:4)}
+        ${svgLabel(156, 114, 'YES', {size:26, fill:isLeft?'#be123c':'#94a3b8'})}
+        ${svgLabel(444, 114, 'NO', {size:26, fill:!isLeft?'#0369a1':'#94a3b8'})}
+        <!-- Left Branch -->
+        ${svgPill(28, 136, 260, 54, isLeft?'#ffe4e6':'#f1f5f9', isLeft?'#e11d48':'#cbd5e1', 'Multi-charge?', isLeft?'#881337':'#64748b', 26)}
+        ${svgArrow(100, 190, 88, 244, d.path==='L1'?'#059669':'#cbd5e1', d.path==='L1'?7:4)}
+        ${svgArrow(216, 190, 232, 244, isMulti?'#e11d48':'#cbd5e1', isMulti?7:4)}
+        <!-- Right Branch -->
+        ${svgPill(322, 136, 250, 54, !isLeft?'#e0f2fe':'#f1f5f9', !isLeft?'#0284c7':'#cbd5e1', '2 Nonmetals', !isLeft?'#0c4a6e':'#64748b', 26)}
+        ${svgArrow(447, 190, 447, 244, !isLeft?'#0284c7':'#cbd5e1', !isLeft?7:4)}
+        <!-- 3 Output Buckets -->
+        ${svgPill(18, 248, 146, 52, d.path==='L1'?'#059669':'#e2e8f0', '#0f172a', 'Plain', d.path==='L1'?'#ffffff':'#475569', 26)}
+        ${svgPill(174, 248, 166, 52, isMulti?'#e11d48':'#e2e8f0', '#0f172a', '(II) (III)', isMulti?'#ffffff':'#475569', 26)}
+        ${svgPill(350, 248, 232, 52, !isLeft?'#0284c7':'#e2e8f0', '#0f172a', 'di- tri- tetra-', !isLeft?'#ffffff':'#475569', 26)}
+        <!-- Final Result Banner -->
+        ${svgPill(54, 324, 492, 58, '#0f172a', '#e11d48', d.out, '#ffffff', 28)}
+      </svg>`;
+    }
+  },
+  {
+    id: 'u3-2', unit: 3, title: 'VSEPR Molecule Shaper',
+    idea: 'Lone pairs on the center atom are invisible bullies—they push bonds downward!',
+    challenge: 'Select CO₂ to see 0 lone pairs = straight Linear shape!',
+    trick: 'No lone pairs on CO₂ = straight line (180°). Water has 2 lone pairs = bent!',
+    trap: 'On Quiz 1 you called CO₂ bent—check the central Carbon for lone pairs first!',
+    init: { mol: 1 }, // 0:CO2, 1:H2O, 2:NH3, 3:CH4
+    controls(st){
+      const ms = ['CO₂', 'H₂O', 'NH₃', 'CH₄'];
+      return `<div class="flex flex-wrap gap-2 items-center">
+        <span class="text-sm font-bold text-slate-700">Inspect shape:</span>
+        ${ms.map((m,i)=>`<button data-lact="mol:${i}" class="px-3.5 py-1.5 rounded-xl text-sm font-bold border-2 ${st.mol===i?'bg-rose-600 text-white border-rose-700 shadow':'bg-white text-slate-800 border-slate-300'}">${m}</button>`).join('')}
+      </div>`;
+    },
+    solved(st){ return st.mol === 0; },
+    draw(st){
+      const info = [
+        { f:'CO₂', shape:'Linear', lp:'0 lone pairs', angle:'180°' },
+        { f:'H₂O', shape:'Bent', lp:'2 lone pairs', angle:'104.5°' },
+        { f:'NH₃', shape:'Trigonal Pyramidal', lp:'1 lone pair', angle:'107°' },
+        { f:'CH₄', shape:'Tetrahedral', lp:'0 lone pairs', angle:'109.5°' }
+      ][st.mol];
+      let geo = '';
+      if (st.mol === 0){
+        geo = `
+          <line x1="125" y1="184" x2="275" y2="184" stroke="#0f172a" stroke-width="6"/>
+          <line x1="125" y1="202" x2="275" y2="202" stroke="#0f172a" stroke-width="6"/>
+          ${svgSphere(115, 193, 34, '#e11d48', '#ffffff', 'O', '#ffffff', 28)}
+          ${svgSphere(200, 193, 36, '#334155', '#ffffff', 'C', '#ffffff', 28)}
+          ${svgSphere(285, 193, 34, '#e11d48', '#ffffff', 'O', '#ffffff', 28)}
+        `;
+      } else if (st.mol === 1){
+        geo = `
+          <ellipse cx="164" cy="116" rx="34" ry="20" transform="rotate(-28 164 116)" fill="#c4b5fd" stroke="#7c3aed" stroke-width="3"/>
+          <circle cx="155" cy="112" r="5" fill="#4c1d95"/><circle cx="172" cy="118" r="5" fill="#4c1d95"/>
+          <ellipse cx="236" cy="116" rx="34" ry="20" transform="rotate(28 236 116)" fill="#c4b5fd" stroke="#7c3aed" stroke-width="3"/>
+          <circle cx="228" cy="118" r="5" fill="#4c1d95"/><circle cx="245" cy="112" r="5" fill="#4c1d95"/>
+          <line x1="200" y1="175" x2="122" y2="255" stroke="#0f172a" stroke-width="8"/>
+          <line x1="200" y1="175" x2="278" y2="255" stroke="#0f172a" stroke-width="8"/>
+          ${svgSphere(200, 175, 36, '#e11d48', '#ffffff', 'O', '#ffffff', 28)}
+          ${svgSphere(122, 255, 28, '#38bdf8', '#ffffff', 'H', '#0f172a', 26)}
+          ${svgSphere(278, 255, 28, '#38bdf8', '#ffffff', 'H', '#0f172a', 26)}
+        `;
+      } else if (st.mol === 2){
+        geo = `
+          <ellipse cx="200" cy="108" rx="38" ry="22" fill="#c4b5fd" stroke="#7c3aed" stroke-width="3"/>
+          <circle cx="188" cy="108" r="6" fill="#4c1d95"/><circle cx="212" cy="108" r="6" fill="#4c1d95"/>
+          <line x1="200" y1="175" x2="112" y2="252" stroke="#0f172a" stroke-width="8"/>
+          <line x1="200" y1="175" x2="200" y2="274" stroke="#0f172a" stroke-width="8"/>
+          <line x1="200" y1="175" x2="288" y2="252" stroke="#0f172a" stroke-width="8"/>
+          ${svgSphere(200, 175, 36, '#4f46e5', '#ffffff', 'N', '#ffffff', 28)}
+          ${svgSphere(112, 252, 26, '#38bdf8', '#ffffff', 'H', '#0f172a', 26)}
+          ${svgSphere(200, 274, 26, '#38bdf8', '#ffffff', 'H', '#0f172a', 26)}
+          ${svgSphere(288, 252, 26, '#38bdf8', '#ffffff', 'H', '#0f172a', 26)}
+        `;
+      } else {
+        geo = `
+          <line x1="200" y1="190" x2="200" y2="96" stroke="#0f172a" stroke-width="8"/>
+          <line x1="200" y1="190" x2="110" y2="246" stroke="#0f172a" stroke-width="8"/>
+          <line x1="200" y1="190" x2="290" y2="246" stroke="#0f172a" stroke-width="8"/>
+          <line x1="200" y1="190" x2="248" y2="288" stroke="#0f172a" stroke-width="10"/>
+          ${svgSphere(200, 190, 36, '#334155', '#ffffff', 'C', '#ffffff', 28)}
+          ${svgSphere(200, 96, 26, '#38bdf8', '#ffffff', 'H', '#0f172a', 26)}
+          ${svgSphere(110, 246, 26, '#38bdf8', '#ffffff', 'H', '#0f172a', 26)}
+          ${svgSphere(290, 246, 26, '#38bdf8', '#ffffff', 'H', '#0f172a', 26)}
+          ${svgSphere(248, 288, 26, '#38bdf8', '#ffffff', 'H', '#0f172a', 26)}
+        `;
+      }
+      return `<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+        <rect width="600" height="400" rx="22" fill="#fff1f2"/>
+        <rect x="28" y="42" width="340" height="316" rx="20" fill="#ffffff" stroke="#fda4af" stroke-width="4"/>
+        ${geo}
+        <!-- Right info panel -->
+        <rect x="388" y="42" width="188" height="316" rx="20" fill="#ffffff" stroke="#e11d48" stroke-width="4"/>
+        ${svgLabel(482, 98, info.f, {size:36, fill:'#881337'})}
+        ${svgPill(398, 122, 168, 48, '#ede9fe', '#7c3aed', info.lp, '#4c1d95', 26)}
+        ${svgLabel(482, 224, info.angle, {size:32, fill:'#0f172a'})}
+        ${svgPill(396, 260, 172, 68, '#e11d48', '#9f1239', st.mol===2?'Pyramidal':info.shape, '#ffffff', 26)}
+      </svg>`;
+    }
+  },
+  {
+    id: 'u3-3', unit: 3, title: 'Bond Tug-of-War (ΔEN)',
+    idea: 'Subtract electronegativities: <0.5 nonpolar, 0.5–1.7 polar covalent, >1.7 ionic!',
+    challenge: 'Pull H–Cl (ΔEN = 0.96) to create a Polar Covalent bond!',
+    trick: 'Equal pull = share fair (nonpolar). Big bully = steals electron (ionic!).',
+    trap: 'Metal + nonmetal is ionic (transfer), NOT shared covalent!',
+    init: { pair: 0 },
+    controls(st){
+      const ps = ['H – H (0.0)', 'H – Cl (0.96)', 'K – Br (2.14)'];
+      return `<div class="flex flex-wrap gap-2 items-center">
+        <span class="text-sm font-bold text-slate-700">Pick atom pair:</span>
+        ${ps.map((p,i)=>`<button data-lact="pair:${i}" class="px-3.5 py-1.5 rounded-xl text-sm font-bold border-2 ${st.pair===i?'bg-rose-600 text-white border-rose-700':'bg-white text-slate-800 border-slate-300'}">${p}</button>`).join('')}
+      </div>`;
+    },
+    solved(st){ return st.pair === 1; },
+    draw(st){
+      const pairs = [
+        { a:'H', ea:'2.20', b:'H', eb:'2.20', diff:'0.00', type:'Nonpolar Covalent', shift:0, col:'#059669', bg:'#d1fae5' },
+        { a:'H', ea:'2.20', b:'Cl', eb:'3.16', diff:'0.96', type:'Polar Covalent', shift:58, col:'#0284c7', bg:'#e0f2fe' },
+        { a:'K', ea:'0.82', b:'Br', eb:'2.96', diff:'2.14', type:'Ionic Bond!', shift:115, col:'#e11d48', bg:'#ffe4e6' }
+      ][st.pair];
+      return `<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+        <rect width="600" height="400" rx="22" fill="#fff1f2"/>
+        ${svgLabel(300, 48, `ΔEN = ${pairs.diff}`, {size:32, fill:'#0f172a'})}
+        <!-- Tug rope -->
+        <line x1="140" y1="168" x2="460" y2="168" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/>
+        <!-- Electron cloud -->
+        <ellipse cx="${300+pairs.shift}" cy="168" rx="44" ry="26" fill="#fde047" stroke="#d97706" stroke-width="4"/>
+        ${svgLabel(300+pairs.shift, 178, 'e⁻ e⁻', {size:26, fill:'#78350f'})}
+        <!-- Left & Right Atoms -->
+        ${svgSphere(120, 168, 48, '#4f46e5', '#ffffff', pairs.a, '#ffffff', 32)}
+        ${svgSphere(480, 168, 52, '#e11d48', '#ffffff', pairs.b, '#ffffff', 32)}
+        ${svgLabel(120, 250, pairs.ea, {size:26, fill:'#312e81'})}
+        ${svgLabel(480, 250, pairs.eb, {size:26, fill:'#881337'})}
+        ${st.pair===1 ? svgLabel(120, 104, 'δ+', {size:28, fill:'#0284c7'}) + svgLabel(480, 104, 'δ−', {size:28, fill:'#e11d48'}) : ''}
+        ${st.pair===2 ? svgLabel(120, 104, 'K⁺', {size:28, fill:'#4f46e5'}) + svgLabel(480, 104, 'Br⁻', {size:28, fill:'#e11d48'}) : ''}
+        <!-- Scale bar -->
+        <rect x="44" y="286" width="512" height="22" rx="11" fill="#e2e8f0"/>
+        <rect x="44" y="286" width="140" height="22" rx="11" fill="#10b981"/>
+        <rect x="184" y="286" width="180" height="22" fill="#0ea5e9"/>
+        <rect x="364" y="286" width="192" height="22" rx="11" fill="#f43f5e"/>
+        ${svgPill(126, 326, 348, 54, pairs.bg, pairs.col, pairs.type, '#0f172a', 28)}
+      </svg>`;
+    }
+  },
+
+  // --- UNIT 4 ---
+  {
+    id: 'u4-1', unit: 4, title: 'The Interactive Mole Map',
+    idea: 'Everything goes through MOLES! Divide going IN to moles, multiply going OUT.',
+    challenge: 'Click Grams → Moles to fix Quiz 2 (22.0 g CO₂ ÷ 44.01 = 0.500 mol)!',
+    trick: 'IN to Moles = DIVIDE (÷). OUT from Moles = MULTIPLY (×).',
+    trap: 'On Quiz 2 you divided 44 ÷ 22 instead of 22.0 g ÷ 44.01 g/mol!',
+    init: { route: 1 }, // 0:g->mol, 1:mol->g, 2:mol->part, 3:mol->L
+    controls(st){
+      const rs = ['Grams → Moles', 'Moles → Grams', 'Moles → Particles', 'Moles → L (STP)'];
+      return `<div class="flex flex-wrap gap-2 items-center">
+        ${rs.map((r,i)=>`<button data-lact="route:${i}" class="px-3 py-1.5 rounded-xl text-sm font-bold border-2 ${st.route===i?'bg-amber-600 text-white border-amber-700 shadow':'bg-white text-slate-800 border-slate-300'}">${r}</button>`).join('')}
+      </div>`;
+    },
+    solved(st){ return st.route === 0; },
+    draw(st){
+      const r = st.route;
+      const calc = [
+        '22.0 g ÷ 44.01 = 0.500 mol',
+        '2.50 mol × 18.02 = 45.0 g',
+        '0.350 × 6.02×10²³ = 2.11×10²³',
+        '0.750 mol × 22.4 = 16.8 L'
+      ][r];
+      return `<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+        <rect width="600" height="400" rx="22" fill="#fffbeb"/>
+        <!-- Top STP Island -->
+        <ellipse cx="300" cy="64" rx="116" ry="38" fill="${r===3?'#0284c7':'#e0f2fe'}" stroke="#0284c7" stroke-width="4"/>
+        ${svgLabel(300, 74, 'Liters STP', {size:28, fill:r===3?'#ffffff':'#0c4a6e'})}
+        <!-- Left Grams Island -->
+        <ellipse cx="96" cy="214" rx="76" ry="42" fill="${r===0||r===1?'#d97706':'#fef3c7'}" stroke="#d97706" stroke-width="4"/>
+        ${svgLabel(96, 224, 'Grams', {size:28, fill:r===0||r===1?'#ffffff':'#78350f'})}
+        <!-- Center MOLES Island -->
+        <ellipse cx="300" cy="214" rx="84" ry="48" fill="#0f172a" stroke="#f59e0b" stroke-width="5"/>
+        ${svgLabel(300, 224, 'MOLES', {size:30, fill:'#fde047'})}
+        <!-- Right Particles Island -->
+        <ellipse cx="504" cy="214" rx="82" ry="42" fill="${r===2?'#7c3aed':'#ede9fe'}" stroke="#7c3aed" stroke-width="4"/>
+        ${svgLabel(504, 224, 'Particles', {size:26, fill:r===2?'#ffffff':'#4c1d95'})}
+        <!-- Arrows -->
+        ${svgArrow(176, 198, 212, 198, r===0?'#e11d48':'#94a3b8', r===0?7:4)}
+        ${svgArrow(212, 232, 176, 232, r===1?'#e11d48':'#94a3b8', r===1?7:4)}
+        ${svgArrow(388, 214, 418, 214, r===2?'#7c3aed':'#94a3b8', r===2?7:4)}
+        ${svgArrow(300, 162, 300, 108, r===3?'#0284c7':'#94a3b8', r===3?7:4)}
+        ${svgLabel(194, 178, '÷ MM', {size:26, fill:r===0?'#be123c':'#64748b'})}
+        ${svgLabel(194, 278, '× MM', {size:26, fill:r===1?'#be123c':'#64748b'})}
+        ${svgLabel(404, 184, '×6.02', {size:26, fill:r===2?'#6d28d9':'#64748b'})}
+        ${svgLabel(352, 142, '×22.4', {size:26, fill:r===3?'#0369a1':'#64748b'})}
+        <!-- Live Calculation Banner -->
+        ${svgPill(38, 322, 524, 56, '#fef3c7', '#d97706', calc, '#78350f', 26)}
+      </svg>`;
+    }
+  },
+  {
+    id: 'u4-2', unit: 4, title: 'Limiting Reactant vs % Yield',
+    idea: 'Limiting reactant runs out FIRST (makes LESS product). % Yield = actual ÷ theoretical × 100.',
+    challenge: 'Set 6 H₂ + 2 O₂ (just like Q33!) and check why O₂ limits!',
+    trick: 'Grilled cheese: 10 bread + 4 cheese → only 4 sandwiches! Cheese limits.',
+    trap: 'Don’t mix them up! Limiting = runs out first. % Yield = never over 100%!',
+    init: { h2: 4, o2: 3, actual: 3 },
+    controls(st){
+      return `<div class="flex flex-wrap gap-2 items-center">
+        <span class="text-sm font-bold text-slate-800">H₂: ${st.h2}</span>
+        <button data-lact="h2:-1" class="px-2.5 py-1 rounded-lg bg-slate-200 font-bold text-sm">−</button>
+        <button data-lact="h2:1" class="px-2.5 py-1 rounded-lg bg-amber-600 text-white font-bold text-sm">+</button>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-bold text-slate-800">O₂: ${st.o2}</span>
+        <button data-lact="o2:-1" class="px-2.5 py-1 rounded-lg bg-slate-200 font-bold text-sm">−</button>
+        <button data-lact="o2:1" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-bold text-sm">+</button>
+        <span class="text-slate-300">|</span>
+        <label class="text-sm font-bold text-slate-800 flex items-center gap-1.5">Actual H₂O:
+          <input type="range" min="1" max="6" value="${st.actual}" data-lslider="actual" class="chem-slider w-20"/>
+        </label>
+      </div>`;
+    },
+    solved(st){ return st.h2 === 6 && st.o2 === 2; },
+    draw(st){
+      // 2 H2 + O2 -> 2 H2O
+      const fromH2 = Math.floor(st.h2 / 2) * 2;
+      const fromO2 = st.o2 * 2;
+      const theo = Math.min(fromH2, fromO2);
+      const lim = fromO2 < fromH2 ? 'O₂ limits!' : (fromH2 < fromO2 ? 'H₂ limits!' : 'Exact tie!');
+      const leftH2 = st.h2 - theo;
+      const leftO2 = st.o2 - theo/2;
+      const act = Math.min(st.actual, Math.max(1, theo));
+      const pct = theo > 0 ? Math.round((act / theo) * 100) : 0;
+      return `<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+        <rect width="600" height="400" rx="22" fill="#fffbeb"/>
+        ${svgLabel(300, 42, '2 H₂ + O₂ → 2 H₂O', {size:30, fill:'#78350f'})}
+        <!-- Reactants Box -->
+        <rect x="26" y="62" width="256" height="178" rx="18" fill="#ffffff" stroke="#d97706" stroke-width="4"/>
+        ${svgLabel(154, 96, `Start: ${st.h2} H₂, ${st.o2} O₂`, {size:26, fill:'#0f172a'})}
+        ${Array.from({length:st.h2}).map((_,i)=>`<g transform="translate(${50+(i%3)*74},${122+Math.floor(i/3)*46})"><circle cx="0" cy="0" r="12" fill="#38bdf8" stroke="#0f172a" stroke-width="2.5"/><circle cx="18" cy="0" r="12" fill="#38bdf8" stroke="#0f172a" stroke-width="2.5"/></g>`).join('')}
+        ${Array.from({length:st.o2}).map((_,i)=>`<g transform="translate(${50+i*74},214)"><circle cx="0" cy="0" r="14" fill="#f43f5e" stroke="#0f172a" stroke-width="2.5"/><circle cx="22" cy="0" r="14" fill="#f43f5e" stroke="#0f172a" stroke-width="2.5"/></g>`).join('')}
+        <!-- Arrow -->
+        ${svgArrow(288, 150, 326, 150, '#d97706', 7)}
+        <!-- Product Box -->
+        <rect x="334" y="62" width="240" height="178" rx="18" fill="#ffffff" stroke="#059669" stroke-width="4"/>
+        ${svgLabel(454, 96, `Makes ${theo} H₂O`, {size:26, fill:'#065f46'})}
+        ${Array.from({length:Math.min(6,theo)}).map((_,i)=>`<g transform="translate(${376+(i%3)*74},${136+Math.floor(i/3)*54})"><circle cx="0" cy="0" r="13" fill="#f43f5e" stroke="#0f172a" stroke-width="2.5"/><circle cx="-13" cy="12" r="9" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/><circle cx="13" cy="12" r="9" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/></g>`).join('')}
+        <!-- Bottom Split: Limiting vs % Yield -->
+        ${svgPill(26, 260, 264, 52, '#ffe4e6', '#e11d48', lim, '#881337', 26)}
+        ${svgLabel(158, 348, `Leftover: ${leftH2} H₂, ${leftO2} O₂`, {size:26, fill:'#475569'})}
+        ${svgPill(310, 260, 264, 52, '#d1fae5', '#059669', `% Yield: ${pct}%`, '#065f46', 26)}
+        ${svgLabel(442, 348, `${act} ÷ ${theo} × 100`, {size:26, fill:'#065f46'})}
+      </svg>`;
+    }
+  },
+  {
+    id: 'u4-3', unit: 4, title: 'Equation Balancer Scale',
+    idea: 'Same count of every atom on both sides! Change coefficients, NEVER subscripts.',
+    challenge: 'Balance Al + O₂ → Al₂O₃ (make left & right pans level)!',
+    trick: 'Odd oxygen (3) vs even (2)? Put a 2 in front of Al₂O₃ first!',
+    trap: 'Never change Al₂O₃ to AlO—subscripts lock the molecule’s identity!',
+    init: { a: 2, b: 1, c: 1 },
+    controls(st){
+      return `<div class="flex flex-wrap gap-2 items-center">
+        <span class="text-sm font-bold text-slate-800">${st.a} Al</span>
+        <button data-lact="a:-1" class="px-2.5 py-1 rounded-lg bg-slate-200 font-bold text-sm">−</button>
+        <button data-lact="a:1" class="px-2.5 py-1 rounded-lg bg-amber-600 text-white font-bold text-sm">+</button>
+        <span class="text-sm font-bold text-slate-800 ml-2">${st.b} O₂</span>
+        <button data-lact="b:-1" class="px-2.5 py-1 rounded-lg bg-slate-200 font-bold text-sm">−</button>
+        <button data-lact="b:1" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-bold text-sm">+</button>
+        <span class="text-sm font-bold text-slate-800 ml-2">→ ${st.c} Al₂O₃</span>
+        <button data-lact="c:-1" class="px-2.5 py-1 rounded-lg bg-slate-200 font-bold text-sm">−</button>
+        <button data-lact="c:1" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold text-sm">+</button>
+      </div>`;
+    },
+    solved(st){ return st.a === 2*st.c && 2*st.b === 3*st.c; },
+    draw(st){
+      const lAl = st.a, lO = st.b * 2;
+      const rAl = st.c * 2, rO = st.c * 3;
+      const bal = lAl === rAl && lO === rO;
+      const diff = (lAl + lO) - (rAl + rO);
+      const tilt = bal ? 0 : Math.max(-12, Math.min(12, -diff * 3));
+      return `<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+        <rect width="600" height="400" rx="22" fill="${bal?'#ecfdf5':'#fffbeb'}"/>
+        ${svgLabel(300, 48, `${st.a} Al + ${st.b} O₂ → ${st.c} Al₂O₃`, {size:30, fill:'#0f172a'})}
+        <!-- Fulcrum -->
+        <polygon points="300,260 264,340 336,340" fill="#475569" stroke="#0f172a" stroke-width="4"/>
+        <!-- Beam -->
+        <g transform="rotate(${tilt} 300 258)">
+          <rect x="82" y="248" width="436" height="18" rx="9" fill="${bal?'#059669':'#d97706'}" stroke="#0f172a" stroke-width="4"/>
+          <!-- Left Pan -->
+          <rect x="74" y="136" width="166" height="106" rx="16" fill="#ffffff" stroke="#0f172a" stroke-width="4"/>
+          ${svgLabel(157, 178, `Al: ${lAl}`, {size:28, fill:lAl===rAl?'#059669':'#be123c'})}
+          ${svgLabel(157, 220, `O: ${lO}`, {size:28, fill:lO===rO?'#059669':'#be123c'})}
+          <!-- Right Pan -->
+          <rect x="360" y="136" width="166" height="106" rx="16" fill="#ffffff" stroke="#0f172a" stroke-width="4"/>
+          ${svgLabel(443, 178, `Al: ${rAl}`, {size:28, fill:lAl===rAl?'#059669':'#be123c'})}
+          ${svgLabel(443, 220, `O: ${rO}`, {size:28, fill:lO===rO?'#059669':'#be123c'})}
+        </g>
+        ${svgPill(152, 344, 296, 46, bal?'#059669':'#fef3c7', bal?'#065f46':'#d97706', bal?'BALANCED! ★':'Keep balancing!', bal?'#ffffff':'#78350f', 26)}
+      </svg>`;
+    }
+  },
+
+  // --- UNIT 5 ---
+  {
+    id: 'u5-1', unit: 5, title: 'Gas Laws & Kelvin Lab',
+    idea: 'Squeeze syringe (P↑ V↓). Heat balloon (T↑ V↑). Heat rigid tank (T↑ P↑). ALWAYS KELVIN!',
+    challenge: 'Switch to Rigid Tank and heat to 450 K—watch P hit 3.00 atm (Quiz 2 fix)!',
+    trick: 'ALWAYS KELVIN (+273)! Never double 20°C to 40°C—that’s only 293 K to 313 K!',
+    trap: 'On Quiz 2 you dropped P to 1.33 atm when heating—hotter gas pushes HARDER!',
+    init: { mode: 0, val: 2 }, // mode 0:Boyle, 1:Charles, 2:Rigid Tank
+    controls(st){
+      const modes = ['Boyle (Syringe)', 'Charles (Balloon)', 'Rigid Tank (P vs T)'];
+      const slLabel = st.mode===0 ? `Pressure: ${st.val} atm` : st.mode===1 ? `Temp: ${st.val*20} °C (${st.val*20+273} K)` : `Temp: ${200 + st.val*50} K`;
+      return `<div class="flex flex-wrap gap-2 items-center">
+        ${modes.map((m,i)=>`<button data-lact="mode:${i}" class="px-3 py-1.5 rounded-xl text-sm font-bold border-2 ${st.mode===i?'bg-sky-600 text-white border-sky-700 shadow':'bg-white text-slate-800 border-slate-300'}">${m}</button>`).join('')}
+        <label class="text-sm font-bold text-sky-900 flex items-center gap-2 ml-1">${slLabel}
+          <input type="range" min="1" max="5" step="1" value="${st.val}" data-lslider="val" class="chem-slider w-28"/>
+        </label>
+      </div>`;
+    },
+    solved(st){ return st.mode === 2 && st.val === 5; },
+    draw(st){
+      if (st.mode === 0){
+        const P = st.val;
+        const V = (12 / P).toFixed(1);
+        const plungX = 110 + (6 - P) * 44;
+        return `<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+          <rect width="600" height="400" rx="22" fill="#f0f9ff"/>
+          ${svgLabel(300, 48, 'Boyle: P₁V₁ = P₂V₂ (Inverse)', {size:28, fill:'#0c4a6e'})}
+          <!-- Syringe Body -->
+          <rect x="64" y="128" width="330" height="114" rx="12" fill="#ffffff" stroke="#0f172a" stroke-width="5"/>
+          <rect x="68" y="132" width="${plungX-68}" height="106" rx="8" fill="#bae6fd"/>
+          <!-- Particles inside -->
+          ${[0,1,2,3,4,5].map(i=>svgSphere(88 + (i%3)*((plungX-110)/2.5), 158 + Math.floor(i/3)*48, 10, '#0284c7')).join('')}
+          <!-- Plunger -->
+          <rect x="${plungX}" y="132" width="24" height="106" fill="#334155"/>
+          <rect x="${plungX+24}" y="176" width="120" height="18" fill="#64748b"/>
+          <rect x="${plungX+140}" y="146" width="22" height="78" rx="6" fill="#0284c7" stroke="#0f172a" stroke-width="3"/>
+          ${svgPill(60, 286, 220, 56, '#e0f2fe', '#0284c7', `P = ${P}.0 atm`, '#0c4a6e', 28)}
+          ${svgPill(316, 286, 220, 56, '#fef3c7', '#d97706', `V = ${V} L`, '#78350f', 28)}
+        </svg>`;
+      } else if (st.mode === 1){
+        const C = st.val * 20;
+        const K = C + 273;
+        const V = (4.00 * K / 293).toFixed(2);
+        const rad = 52 + st.val * 10;
+        return `<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+          <rect width="600" height="400" rx="22" fill="#f0f9ff"/>
+          ${svgLabel(300, 44, 'Charles: V₁/T₁ = V₂/T₂ (Direct)', {size:28, fill:'#0c4a6e'})}
+          <!-- Sun -->
+          <circle cx="96" cy="110" r="${26+st.val*4}" fill="#fbbf24" stroke="#d97706" stroke-width="4"/>
+          ${svgLabel(96, 184, `${C} °C`, {size:26, fill:'#92400e'})}
+          ${svgLabel(96, 218, `= ${K} K`, {size:28, fill:'#be123c'})}
+          <!-- Balloon -->
+          <line x1="310" y1="${190+rad}" x2="310" y2="350" stroke="#475569" stroke-width="4"/>
+          <circle cx="310" cy="186" r="${rad}" fill="#38bdf8" stroke="#0369a1" stroke-width="5"/>
+          <circle cx="${310-rad*0.3}" cy="${186-rad*0.3}" r="${rad*0.2}" fill="#ffffff" fill-opacity="0.5"/>
+          ${svgLabel(310, 196, `${V} L`, {size:28, fill:'#0f172a'})}
+          ${svgPill(430, 146, 150, 86, '#ffe4e6', '#e11d48', '+273 K!', '#881337', 28)}
+          ${svgLabel(300, 380, 'Not double! 40°C is only 313/293 K', {size:26, fill:'#075985'})}
+        </svg>`;
+      } else {
+        const K = 200 + st.val * 50; // val=5 -> 450 K
+        const P = (2.00 * K / 300).toFixed(2); // at 450 K -> 3.00 atm
+        const hotCol = st.val >= 4 ? '#ef4444' : '#0284c7';
+        const dialAng = -75 + (parseFloat(P) / 3.5) * 150;
+        return `<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+          <rect width="600" height="400" rx="22" fill="#f0f9ff"/>
+          ${svgLabel(300, 44, 'Rigid Tank: P₁/T₁ = P₂/T₂', {size:28, fill:'#0c4a6e'})}
+          <!-- Steel Tank -->
+          <rect x="66" y="106" width="246" height="186" rx="26" fill="#e2e8f0" stroke="#1e293b" stroke-width="8"/>
+          ${[[118,154],[186,144],[252,162],[134,234],[216,240],[266,220]].map(([x,y],i)=>`${svgArrow(x,y,x+(i%2?26:-24),y+(i%3?18:-18),hotCol,4)}${svgSphere(x,y,13,hotCol)}`).join('')}
+          <!-- Flame beneath -->
+          <path d="M168 338 Q189 ${320-st.val*7} 210 338 Q189 354 168 338 Z" fill="#f97316"/>
+          ${svgLabel(189, 378, `T = ${K} K`, {size:28, fill:'#9a3412'})}
+          <!-- Pressure Gauge -->
+          <circle cx="456" cy="184" r="82" fill="#ffffff" stroke="#0f172a" stroke-width="6"/>
+          <g transform="rotate(${dialAng} 456 184)">
+            <line x1="456" y1="184" x2="456" y2="116" stroke="#e11d48" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          <circle cx="456" cy="184" r="10" fill="#0f172a"/>
+          ${svgPill(358, 294, 196, 56, '#0284c7', '#075985', `${P} atm`, '#ffffff', 30)}
+        </svg>`;
+      }
+    }
+  },
+  {
+    id: 'u5-2', unit: 5, title: 'Ideal Gas (PV = nRT) & STP',
+    idea: 'PV = nRT with R = 0.0821. At STP (0 °C, 1 atm), 1 mole of ANY gas fills 22.4 L!',
+    challenge: 'Set 0.75 mol at STP to see it fill 16.8 L (just like Q40)!',
+    trick: 'Say "Piv-Nert" for PV = nRT! And 1 mol STP = 22.4 L.',
+    trap: 'Use R = 0.0821 only when P is in atm, V in L, and T in KELVIN!',
+    init: { mol: 1.0 },
+    controls(st){
+      return `<div class="flex flex-wrap gap-2 items-center">
+        <span class="text-sm font-bold text-slate-800">Moles at STP (1 atm, 273 K):</span>
+        ${[0.50, 0.75, 1.00, 1.50].map(m=>`<button data-lact="mol:${m}" class="px-3 py-1.5 rounded-xl text-sm font-bold border-2 ${st.mol===m?'bg-sky-600 text-white border-sky-700':'bg-white text-slate-800 border-slate-300'}">${m.toFixed(2)} mol</button>`).join('')}
+      </div>`;
+    },
+    solved(st){ return st.mol === 0.75; },
+    draw(st){
+      const V = (st.mol * 22.4).toFixed(1);
+      const r = 46 + st.mol * 48;
+      return `<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+        <rect width="600" height="400" rx="22" fill="#f0f9ff"/>
+        ${svgLabel(300, 48, 'STP = 1.00 atm & 273 K (0 °C)', {size:28, fill:'#0c4a6e'})}
+        <circle cx="210" cy="212" r="${r}" fill="#38bdf8" stroke="#0369a1" stroke-width="5"/>
+        ${svgLabel(210, 206, `${st.mol.toFixed(2)} mol`, {size:26, fill:'#ffffff'})}
+        ${svgLabel(210, 240, `${V} L`, {size:30, fill:'#0f172a'})}
+        <rect x="368" y="88" width="204" height="248" rx="20" fill="#ffffff" stroke="#0284c7" stroke-width="4"/>
+        ${svgLabel(470, 134, 'PV = nRT', {size:30, fill:'#0c4a6e'})}
+        ${svgLabel(470, 180, 'R = 0.0821', {size:26, fill:'#334155'})}
+        ${svgLabel(470, 224, '1 mol = 22.4 L', {size:26, fill:'#0284c7'})}
+        ${svgPill(386, 256, 168, 54, '#0284c7', '#075985', `${V} L`, '#ffffff', 30)}
+      </svg>`;
+    }
+  },
+
+  // --- UNIT 6 ---
+  {
+    id: 'u6-1', unit: 6, title: 'Molarity & Dilution Lab',
+    idea: 'M = moles ÷ liters. When you add water to dilute (M₁V₁ = M₂V₂), MOLES stay the same!',
+    challenge: 'Dilute 50 mL of 6.0 M HCl up to 300 mL—watch M drop to 1.00 M!',
+    trick: 'Adding water spreads the same solute dots out → paler color, lower M.',
+    trap: 'Convert mL to Liters (÷ 1000) for M = mol/L! (500 mL = 0.500 L)',
+    init: { vol: 50 }, // 50, 100, 150, 300 mL of 0.30 mol HCl
+    controls(st){
+      return `<div class="flex flex-wrap gap-2 items-center">
+        <span class="text-sm font-bold text-slate-800">Add water to total volume:</span>
+        ${[50, 100, 150, 300].map(v=>`<button data-lact="vol:${v}" class="px-3 py-1.5 rounded-xl text-sm font-bold border-2 ${st.vol===v?'bg-emerald-600 text-white border-emerald-700':'bg-white text-slate-800 border-slate-300'}">${v} mL</button>`).join('')}
+      </div>`;
+    },
+    solved(st){ return st.vol === 300; },
+    draw(st){
+      const M = (6.00 * 50 / st.vol).toFixed(2);
+      const fill = 0.22 + (st.vol / 300) * 0.68;
+      const alpha = (0.25 + (50 / st.vol) * 0.72).toFixed(2);
+      return `<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+        <rect width="600" height="400" rx="22" fill="#ecfdf5"/>
+        ${svgLabel(300, 44, 'Dilution: M₁V₁ = M₂V₂', {size:28, fill:'#064e3b'})}
+        ${svgBeaker(70, 96, 210, 236, fill, `rgba(5,150,105,${alpha})`)}
+        <!-- Same 8 solute dots spread over water height -->
+        ${Array.from({length:8}).map((_,i)=>{
+          const dx = 104 + (i%4)*46;
+          const dy = 312 - (Math.floor(i/4)+0.4) * (fill * 170);
+          return `<circle cx="${dx}" cy="${dy.toFixed(0)}" r="8" fill="#064e3b"/>`;
+        }).join('')}
+        <rect x="316" y="88" width="254" height="256" rx="20" fill="#ffffff" stroke="#059669" stroke-width="4"/>
+        ${svgLabel(443, 132, 'Moles = 0.30 mol', {size:26, fill:'#065f46'})}
+        ${svgLabel(443, 168, '(Never changes!)', {size:26, fill:'#475569'})}
+        ${svgLabel(443, 224, `Vol = ${st.vol} mL`, {size:26, fill:'#0f172a'})}
+        ${svgPill(344, 256, 198, 60, '#059669', '#065f46', `${M} M`, '#ffffff', 32)}
+      </svg>`;
+    }
+  },
+  {
+    id: 'u6-2', unit: 6, title: 'pH Rainbow & Solubility',
+    idea: 'Below 7 = acid (more H⁺). Above 7 = base. pH + pOH = 14. Each pH step = 10× H⁺!',
+    challenge: 'Slide pH to 11 (Cleaner) to see Basic + pOH = 3!',
+    trick: 'pH 3 has 100× more H⁺ than pH 5 (2 steps = 10 × 10 = 100)!',
+    trap: 'MORE H⁺ means a LOWER pH number, NOT a higher one!',
+    init: { ph: 3 },
+    controls(st){
+      return `<div class="flex flex-wrap gap-3 items-center">
+        <label class="text-sm font-bold text-emerald-950 flex items-center gap-2">Slide pH (0–14): <span class="text-base font-extrabold">${st.ph}</span>
+          <input type="range" min="1" max="13" value="${st.ph}" data-lslider="ph" class="chem-slider w-40"/>
+        </label>
+        <button data-lact="ph:2" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-900 font-bold text-sm">Lemon (2)</button>
+        <button data-lact="ph:7" class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 font-bold text-sm">Water (7)</button>
+        <button data-lact="ph:11" class="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-900 font-bold text-sm">Cleaner (11)</button>
+      </div>`;
+    },
+    solved(st){ return st.ph === 11; },
+    draw(st){
+      const ph = st.ph;
+      const poh = 14 - ph;
+      const kind = ph < 7 ? 'ACID (Sour)' : ph === 7 ? 'NEUTRAL' : 'BASE (Slippery)';
+      const col = ph < 4 ? '#e11d48' : ph < 7 ? '#f59e0b' : ph === 7 ? '#10b981' : ph < 11 ? '#0284c7' : '#7c3aed';
+      const ex = ph<=2?'Lemon':ph<=5?'Coffee':ph===7?'Water':ph<=10?'Soap':ph===11?'Cleaner':'Bleach';
+      const markerX = 46 + (ph / 14) * 508;
+      return `<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+        <rect width="600" height="400" rx="22" fill="#ecfdf5"/>
+        <!-- Rainbow bar -->
+        <defs><linearGradient id="phGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#e11d48"/><stop offset="35%" stop-color="#f59e0b"/><stop offset="50%" stop-color="#10b981"/><stop offset="75%" stop-color="#0284c7"/><stop offset="100%" stop-color="#7c3aed"/>
+        </linearGradient></defs>
+        <rect x="46" y="72" width="508" height="36" rx="18" fill="url(#phGrad)" stroke="#0f172a" stroke-width="3"/>
+        <polygon points="${markerX},114 ${markerX-14},142 ${markerX+14},142" fill="#0f172a"/>
+        ${svgLabel(54, 54, '0 Acid', {size:26, fill:'#9f1239', anchor:'start'})}
+        ${svgLabel(300, 54, '7', {size:26, fill:'#065f46'})}
+        ${svgLabel(546, 54, '14 Base', {size:26, fill:'#5b21b6', anchor:'end'})}
+        <!-- Liquid Flask + Readout -->
+        ${svgBeaker(64, 168, 174, 188, 0.72, col)}
+        <rect x="272" y="164" width="294" height="196" rx="20" fill="#ffffff" stroke="${col}" stroke-width="4"/>
+        ${svgLabel(419, 210, `pH ${ph}  •  pOH ${poh}`, {size:28, fill:'#0f172a'})}
+        ${svgPill(298, 228, 242, 48, col, '#0f172a', kind, '#ffffff', 26)}
+        ${svgLabel(419, 324, `Like: ${ex}`, {size:26, fill:'#334155'})}
+      </svg>`;
+    }
+  },
+
+  // --- UNIT 7 ---
+  {
+    id: 'u7-1', unit: 7, title: 'Heating Curve of Substance Z',
+    idea: 'Slanted lines = temperature rises (q = m·c·ΔT). Flat plateaus = phase change (T stays steady!).',
+    challenge: 'Slide Time into the melting plateau (3–8 min) at 15 °C!',
+    trick: 'Flat = Phase change (melting or boiling). Slant = Warming one state.',
+    trap: 'Melting takes 8 − 3 = 5 minutes—don’t count from minute 0!',
+    init: { t: 10 },
+    controls(st){
+      return `<div class="flex flex-wrap gap-3 items-center">
+        <label class="text-sm font-bold text-orange-950 flex items-center gap-2">Time: <span class="text-base font-extrabold">${st.t} min</span>
+          <input type="range" min="0" max="27" step="1" value="${st.t}" data-lslider="t" class="chem-slider w-48"/>
+        </label>
+        <button data-lact="t:5" class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-900 font-bold text-sm">Melting (5m)</button>
+        <button data-lact="t:18" class="px-2.5 py-1 rounded-lg bg-orange-100 text-orange-900 font-bold text-sm">Boiling (18m)</button>
+      </div>`;
+    },
+    solved(st){ return st.t >= 3 && st.t <= 8; },
+    draw(st){
+      const t = st.t;
+      let T, stateName, col;
+      if (t < 3){ T = -15 + t*10; stateName = 'Solid warming'; col = '#0284c7'; }
+      else if (t <= 8){ T = 15; stateName = 'Melting (15°C)'; col = '#0d9488'; }
+      else if (t < 14){ T = 15 + (t-8)*10; stateName = 'Liquid warming'; col = '#ea580c'; }
+      else if (t <= 24){ T = 75; stateName = 'Boiling (75°C)'; col = '#e11d48'; }
+      else { T = 75 + (t-24)*10; stateName = 'Gas warming'; col = '#7c3aed'; }
+      const mapX = m => 86 + (m / 28) * 476;
+      const mapY = temp => 312 - ((temp + 30) / 150) * 234;
+      const pts = [[0,-15],[3,15],[8,15],[14,75],[24,75],[27,105]].map(([x,y])=>`${mapX(x).toFixed(1)},${mapY(y).toFixed(1)}`).join(' ');
+      const cx = mapX(t), cy = mapY(T);
+      return `<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+        <rect width="600" height="400" rx="22" fill="#fff7ed"/>
+        <!-- Grid -->
+        <rect x="86" y="78" width="476" height="234" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+        ${[15, 75].map(val=>`<line x1="86" y1="${mapY(val)}" x2="562" y2="${mapY(val)}" stroke="#fdba74" stroke-width="2.5" stroke-dasharray="6 5"/>`+svgLabel(74, mapY(val)+9, `${val}°`, {size:26, fill:'#9a3412', anchor:'end'})).join('')}
+        <!-- Curve -->
+        <polyline points="${pts}" fill="none" stroke="#ea580c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="${cx}" cy="${cy}" r="13" fill="${col}" stroke="#ffffff" stroke-width="4"/>
+        ${svgLabel(324, 46, `${stateName} • ${T} °C`, {size:28, fill:col})}
+        ${svgLabel(86, 352, '0', {size:26, fill:'#475569'})}
+        ${svgLabel(mapX(8), 352, '8', {size:26, fill:'#475569'})}
+        ${svgLabel(mapX(14), 352, '14', {size:26, fill:'#475569'})}
+        ${svgLabel(mapX(24), 352, '24 min', {size:26, fill:'#475569'})}
+      </svg>`;
+    }
+  },
+  {
+    id: 'u7-2', unit: 7, title: 'Energy Hill & Catalyst',
+    idea: 'Exothermic drops down (−ΔH). Activation energy (Ea) is reactants → peak. Catalyst lowers the hill!',
+    challenge: 'Switch ON the Catalyst on an Exothermic hill—watch Ea shrink!',
+    trick: 'EXO = EXits (products lower, −ΔH). ENDO = ENters (products higher, +ΔH).',
+    trap: 'Ea starts from REACTANTS (40 kJ), NOT from 0! Catalyst never changes ΔH!',
+    init: { exo: 1, cat: 0 },
+    controls(st){
+      return `<div class="flex flex-wrap gap-2 items-center">
+        <button data-lact="exo:1" class="px-3 py-1.5 rounded-xl text-sm font-bold border-2 ${st.exo===1?'bg-orange-600 text-white border-orange-700':'bg-white text-slate-800 border-slate-300'}">Exothermic (−ΔH)</button>
+        <button data-lact="exo:0" class="px-3 py-1.5 rounded-xl text-sm font-bold border-2 ${st.exo===0?'bg-sky-600 text-white border-sky-700':'bg-white text-slate-800 border-slate-300'}">Endothermic (+ΔH)</button>
+        <button data-lact="cat:${st.cat?0:1}" class="px-3.5 py-1.5 rounded-xl text-sm font-bold border-2 ${st.cat?'bg-emerald-600 text-white border-emerald-700 shadow':'bg-white text-slate-800 border-slate-300'}">Catalyst: ${st.cat?'ON ⚡':'OFF'}</button>
+      </div>`;
+    },
+    solved(st){ return st.exo === 1 && st.cat === 1; },
+    draw(st){
+      const rY = st.exo ? 228 : 278;
+      const pY = st.exo ? 286 : 196;
+      const peakY = st.cat ? 154 : 88;
+      const ea = st.exo ? (st.cat ? 35 : 60) : (st.cat ? 45 : 75);
+      const dh = st.exo ? '−20 kJ' : '+30 kJ';
+      return `<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+        <rect width="600" height="400" rx="22" fill="#fff7ed"/>
+        <!-- Axes -->
+        <line x1="68" y1="54" x2="68" y2="334" stroke="#0f172a" stroke-width="5"/>
+        <line x1="68" y1="334" x2="554" y2="334" stroke="#0f172a" stroke-width="5"/>
+        <!-- Original hill (faded when catalyst on) -->
+        ${st.cat ? `<path d="M90 ${rY} L168 ${rY} C220 ${rY} 240 88 296 88 C352 88 378 ${pY} 430 ${pY} L524 ${pY}" fill="none" stroke="#cbd5e1" stroke-width="5" stroke-dasharray="8 6"/>` : ''}
+        <!-- Active curve -->
+        <path d="M90 ${rY} L168 ${rY} C220 ${rY} 240 ${peakY} 296 ${peakY} C352 ${peakY} 378 ${pY} 430 ${pY} L524 ${pY}" fill="none" stroke="${st.cat?'#059669':'#ea580c'}" stroke-width="7" stroke-linecap="round"/>
+        <!-- Ea arrow -->
+        <line x1="168" y1="${rY}" x2="310" y2="${rY}" stroke="#94a3b8" stroke-width="3" stroke-dasharray="5 5"/>
+        ${svgArrow(296, rY, 296, peakY+8, '#e11d48', 5)}
+        ${svgPill(314, peakY+14, 152, 44, '#ffe4e6', '#e11d48', `Ea=${ea} kJ`, '#881337', 26)}
+        ${svgLabel(130, rY-14, 'React', {size:26, fill:'#0f172a'})}
+        ${svgLabel(486, pY-14, 'Prod', {size:26, fill:'#0f172a'})}
+        ${svgPill(162, 344, 296, 46, st.exo?'#ffedd5':'#e0f2fe', st.exo?'#ea580c':'#0284c7', `ΔH = ${dh}`, '#0f172a', 26)}
+      </svg>`;
+    }
+  },
+
+  // --- UNIT 8 ---
+  {
+    id: 'u8-1', unit: 8, title: 'Nuclear Shield & Equations',
+    idea: 'Alpha (⁴₂He) stops at paper; Beta (⁰₋₁e) stops at foil; Gamma needs thick lead!',
+    challenge: 'Fire Beta (⁰₋₁e) to see aluminum foil stop it and check ¹⁴₆C → ¹⁴₇N!',
+    trick: 'Top numbers add to the SAME on both sides. Bottom numbers too!',
+    trap: 'In beta decay, 6 = −1 + 7, so atomic number goes UP by 1!',
+    init: { ray: 0 }, // 0:alpha, 1:beta, 2:gamma
+    controls(st){
+      return `<div class="flex flex-wrap gap-2 items-center">
+        <span class="text-sm font-bold text-slate-800">Fire particle:</span>
+        ${['Alpha (⁴₂He)', 'Beta (⁰₋₁e)', 'Gamma (γ)'].map((r,i)=>`<button data-lact="ray:${i}" class="px-3.5 py-1.5 rounded-xl text-sm font-bold border-2 ${st.ray===i?'bg-purple-600 text-white border-purple-700 shadow':'bg-white text-slate-800 border-slate-300'}">${r}</button>`).join('')}
+      </div>`;
+    },
+    solved(st){ return st.ray === 1; },
+    draw(st){
+      const endX = st.ray === 0 ? 228 : st.ray === 1 ? 358 : 494;
+      const rayCol = ['#e11d48', '#0284c7', '#7c3aed'][st.ray];
+      const eq = ['²³⁸₉₂U → ⁴₂He + ²³⁴₉₀Th', '¹⁴₆C → ⁰₋₁e + ¹⁴₇N', 'Pure energy (no mass)'][st.ray];
+      return `<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+        <rect width="600" height="400" rx="22" fill="#f5f3ff"/>
+        <!-- Source -->
+        ${svgSphere(82, 174, 42, '#7c3aed', '#ffffff', '☢', '#ffffff', 34)}
+        <!-- 3 Shields -->
+        <rect x="234" y="88" width="18" height="172" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+        <rect x="364" y="88" width="26" height="172" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
+        <rect x="500" y="88" width="52" height="172" rx="6" fill="#334155" stroke="#0f172a" stroke-width="4"/>
+        ${svgLabel(243, 74, 'Paper', {size:26, fill:'#92400e'})}
+        ${svgLabel(377, 74, 'Foil', {size:26, fill:'#334155'})}
+        ${svgLabel(526, 74, 'Lead', {size:26, fill:'#0f172a'})}
+        <!-- Beam -->
+        ${svgArrow(126, 174, endX, 174, rayCol, 9)}
+        <circle cx="${endX}" cy="174" r="14" fill="#fde047" stroke="${rayCol}" stroke-width="4"/>
+        <!-- Nuclear equation -->
+        ${svgPill(42, 300, 516, 62, '#ffffff', '#7c3aed', eq, '#4c1d95', 28)}
+      </svg>`;
+    }
+  },
+  {
+    id: 'u8-2', unit: 8, title: 'Half-Life & Fusion Clock',
+    idea: 'Every half-life cuts remaining isotope in HALF (1 → 1/2 → 1/4 → 1/8). Sun = FUSION!',
+    challenge: 'Click +1 Half-Life until 3 half-lives pass (10 g / 1/8 left)!',
+    trick: 'FuSion = S for Sun (nuclei fuse together). FiSSion = Splits apart!',
+    trap: '3 half-lives is 1/8 left (1/2 × 1/2 × 1/2), NOT 1/3!',
+    init: { hl: 0 },
+    controls(st){
+      return `<div class="flex flex-wrap gap-2 items-center">
+        <button data-lact="hl:0" class="px-3 py-1.5 rounded-xl text-sm font-bold bg-slate-200 text-slate-900">Reset (0)</button>
+        <button data-lact="hl:inc" class="px-4 py-1.5 rounded-xl text-sm font-bold bg-purple-600 text-white shadow hover:bg-purple-700">+1 Half-Life (6 days) →</button>
+        <span class="text-sm font-bold text-purple-900 ml-1">Elapsed: ${st.hl} half-lives (${st.hl*6} days)</span>
+      </div>`;
+    },
+    solved(st){ return st.hl === 3; },
+    draw(st){
+      const grams = 80 / Math.pow(2, st.hl);
+      const frac = ['1', '1/2', '1/4', '1/8', '1/16'][st.hl];
+      const activeCnt = Math.round(16 / Math.pow(2, st.hl));
+      let grid = '';
+      for(let i=0;i<16;i++){
+        const gx = 72 + (i%4)*54;
+        const gy = 104 + Math.floor(i/4)*54;
+        const alive = i < activeCnt;
+        grid += `<circle cx="${gx}" cy="${gy}" r="19" fill="${alive?'#7c3aed':'#cbd5e1'}" stroke="${alive?'#4c1d95':'#94a3b8'}" stroke-width="3"/>`;
+      }
+      return `<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+        <rect width="600" height="400" rx="22" fill="#f5f3ff"/>
+        ${svgLabel(300, 44, `Half-Life = 6 days • Day ${st.hl*6}`, {size:28, fill:'#4c1d95'})}
+        <rect x="36" y="66" width="234" height="234" rx="20" fill="#ffffff" stroke="#c4b5fd" stroke-width="4"/>
+        ${grid}
+        <!-- Readout -->
+        <rect x="296" y="66" width="272" height="234" rx="20" fill="#ffffff" stroke="#7c3aed" stroke-width="4"/>
+        ${svgLabel(432, 122, `${grams} g left`, {size:34, fill:'#5b21b6'})}
+        ${svgPill(344, 146, 176, 52, '#ede9fe', '#7c3aed', `Fraction: ${frac}`, '#4c1d95', 26)}
+        ${svgLabel(432, 246, '80 → 40 → 20 → 10', {size:26, fill:'#334155'})}
+        ${svgPill(74, 326, 452, 50, '#fef3c7', '#d97706', 'Sun = FUSION • Power Plant = Fission', '#78350f', 26)}
+      </svg>`;
+    }
+  }
+];
+
+// Lesson local interactive state
+const lessonState = {};
+LESSONS.forEach(l => { lessonState[l.id] = Object.assign({}, l.init); });
+
+/* ============================================================
+   5. QUESTION SVG DRAWINGS (viewBox="0 0 320 220", font >= 16)
+   NOTE: Never reveal the answer point before `revealed === true`!
+   ============================================================ */
+function drawQuestionSVG(kind, revealed){
+  const T = (x,y,txt,col='#0f172a',sz=16,anc='middle') =>
+    `<text x="${x}" y="${y}" font-family="Fredoka, Plus Jakarta Sans, sans-serif" font-size="${sz}" font-weight="700" fill="${col}" text-anchor="${anc}">${txt}</text>`;
+  if (kind === 'cylinder'){
+    // Page 2 Q7: Graduated cylinder, ticks 30..40, bottom of meniscus at 36.5 mL
+    const mapY = v => 190 - (v - 29) * 14;
+    const my = mapY(36.5);
+    let ticks = '';
+    for(let v=30; v<=40; v++){
+      const y = mapY(v);
+      const long = v % 5 === 0;
+      ticks += `<line x1="112" y1="${y}" x2="${long?142:128}" y2="${y}" stroke="#0f172a" stroke-width="${long?3:2}"/>`;
+      if (long) ticks += T(100, y+6, `${v}`, '#0f172a', 17, 'end');
+    }
+    return `<svg viewBox="0 0 320 220"><rect width="320" height="220" rx="16" fill="#f0fdfa"/>
+      <rect x="110" y="20" width="94" height="182" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="4"/>
+      <path d="M112 ${my-7} Q157 ${my+9} 202 ${my-7} L202 200 L112 200 Z" fill="#38bdf8" fill-opacity="0.72"/>
+      ${ticks}
+      ${T(234, 38, 'mL', '#115e59', 18)}
+      ${revealed ? `<line x1="112" y1="${my+1}" x2="242" y2="${my+1}" stroke="#e11d48" stroke-width="3" stroke-dasharray="5 4"/>${T(264, my+7, '36.5', '#be123c', 18)}` : ''}
+    </svg>`;
+  }
+  if (kind === 'states'){
+    // Page 2 Q8: Boxes A (gas), B (solid), C (liquid)
+    const aPts = [[24,52],[62,40],[42,84],[82,74],[26,122],[56,136],[78,112]];
+    let bPts = []; for(let r=0;r<4;r++) for(let c=0;c<5;c++) bPts.push([124+c*17, 94+r*17]);
+    const cPts = [[224,142],[242,142],[260,142],[278,142],[294,142],[230,124],[248,120],[266,126],[286,122],[224,104],[244,102],[264,106],[282,102]];
+    const drawDots = (arr, col) => arr.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="${col}" stroke="#0f172a" stroke-width="2"/>`).join('');
+    return `<svg viewBox="0 0 320 220"><rect width="320" height="220" rx="16" fill="#f0fdfa"/>
+      <rect x="12" y="28" width="90" height="130" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
+      <rect x="114" y="28" width="90" height="130" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
+      <rect x="216" y="28" width="92" height="130" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
+      ${drawDots(aPts, '#f59e0b')}${drawDots(bPts, '#0d9488')}${drawDots(cPts, '#0284c7')}
+      ${T(57, 184, revealed?'A (Gas)':'A', '#0f172a', 17)}
+      ${T(159, 184, revealed?'B (Solid)':'B', '#0f172a', 17)}
+      ${T(262, 184, revealed?'C (Liq)':'C', '#0f172a', 17)}
+    </svg>`;
+  }
+  if (kind === 'cube'){
+    return `<svg viewBox="0 0 320 220"><rect width="320" height="220" rx="16" fill="#f0fdfa"/>
+      <g transform="translate(36,48)">
+        <rect x="0" y="20" width="76" height="76" rx="6" fill="#cbd5e1" stroke="#0f172a" stroke-width="3.5"/>
+        <polygon points="0,20 22,0 98,0 76,20" fill="#e2e8f0" stroke="#0f172a" stroke-width="3"/>
+        <polygon points="76,20 98,0 98,76 76,96" fill="#94a3b8" stroke="#0f172a" stroke-width="3"/>
+        ${T(38, 66, '71.7 g', '#0f172a', 17)}
+        ${T(38, 120, '2.00 cm', '#115e59', 16)}
+      </g>
+      <rect x="160" y="30" width="144" height="160" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="3"/>
+      ${T(232, 58, 'Al: 2.70', '#334155', 16)}
+      ${T(232, 92, 'Fe: 7.87', '#334155', 16)}
+      ${T(232, 126, 'Cu: 8.96', revealed?'#be123c':'#334155', revealed?18:16)}
+      ${T(232, 160, 'Pb: 11.3', '#334155', 16)}
+    </svg>`;
+  }
+  if (kind === 'bohr16'){
+    // Page 4 Q16: 11 p+, 12 n0, rings 2, 8, 1
+    const cx=124, cy=112;
+    let dots='';
+    [[2,42],[8,66],[1,90]].forEach(([cnt,r])=>{
+      dots += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#64748b" stroke-width="2"/>`;
+      for(let i=0;i<cnt;i++){
+        const a = -Math.PI/2 + i*2*Math.PI/cnt;
+        dots += `<circle cx="${(cx+r*Math.cos(a)).toFixed(1)}" cy="${(cy+r*Math.sin(a)).toFixed(1)}" r="5.5" fill="#0f172a"/>`;
+      }
+    });
+    return `<svg viewBox="0 0 320 220"><rect width="320" height="220" rx="16" fill="#eef2ff"/>
+      ${dots}
+      <circle cx="${cx}" cy="${cy}" r="28" fill="#4f46e5" stroke="#1e1b4b" stroke-width="3"/>
+      ${T(cx, cy-2, '11 p⁺', '#ffffff', 16)}${T(cx, cy+16, '12 n⁰', '#e0e7ff', 16)}
+      <circle cx="242" cy="84" r="6" fill="#0f172a"/>
+      ${T(264, 90, '= e⁻', '#0f172a', 17, 'start')}
+      ${revealed ? T(260, 146, 'Na-23', '#4338ca', 20) : ''}
+    </svg>`;
+  }
+  if (kind === 'ptable17'){
+    // Page 4 Q17: Shaded groups A, B, C, D
+    return `<svg viewBox="0 0 320 220"><rect width="320" height="220" rx="16" fill="#eef2ff"/>
+      <g transform="translate(22,42)">
+        <rect x="0" y="0" width="22" height="20" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+        <rect x="0" y="20" width="22" height="108" fill="#64748b" stroke="#334155" stroke-width="2"/>
+        <rect x="22" y="20" width="22" height="108" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+        <rect x="44" y="64" width="118" height="64" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+        <rect x="162" y="20" width="70" height="108" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+        <rect x="232" y="20" width="22" height="108" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+        <rect x="254" y="0" width="22" height="128" fill="#475569" stroke="#334155" stroke-width="2"/>
+        ${T(11, 82, 'A', '#ffffff', 17)}${T(103, 102, 'B', '#0f172a', 17)}${T(243, 82, 'C', '#0f172a', 17)}${T(265, 82, 'D', '#ffffff', 17)}
+      </g>
+      ${T(160, 198, revealed?'Alkali • Trans • Halog • Noble':'Name groups A, B, C, D', '#312e81', 16)}
+    </svg>`;
+  }
+  if (kind === 'lewis25'){
+    return `<svg viewBox="0 0 320 220"><rect width="320" height="220" rx="16" fill="#fff1f2"/>
+      <line x1="94" y1="114" x2="136" y2="114" stroke="#0f172a" stroke-width="5"/>
+      <line x1="184" y1="114" x2="226" y2="114" stroke="#0f172a" stroke-width="5"/>
+      ${T(74, 124, 'H', '#0f172a', 32)}${T(160, 124, 'O', '#be123c', 34)}${T(246, 124, 'H', '#0f172a', 32)}
+      ${revealed ? `
+        <circle cx="152" cy="82" r="5" fill="#7c3aed"/><circle cx="168" cy="82" r="5" fill="#7c3aed"/>
+        <circle cx="152" cy="144" r="5" fill="#7c3aed"/><circle cx="168" cy="144" r="5" fill="#7c3aed"/>
+        ${T(160, 186, '2 lone pairs!', '#6d28d9', 18)}
+      ` : T(160, 186, 'Lone pairs missing!', '#881337', 17)}
+    </svg>`;
+  }
+  if (kind === 'shapes26'){
+    return `<svg viewBox="0 0 320 220"><rect width="320" height="220" rx="16" fill="#fff1f2"/>
+      <!-- CO2 -->
+      <line x1="28" y1="86" x2="94" y2="86" stroke="#0f172a" stroke-width="3"/><line x1="28" y1="94" x2="94" y2="94" stroke="#0f172a" stroke-width="3"/>
+      <circle cx="26" cy="90" r="13" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/><circle cx="61" cy="90" r="14" fill="#334155" stroke="#0f172a" stroke-width="2"/><circle cx="96" cy="90" r="13" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
+      ${T(61, 146, 'CO₂', '#0f172a', 17)}
+      <!-- H2O -->
+      <line x1="164" y1="76" x2="136" y2="112" stroke="#0f172a" stroke-width="4"/><line x1="164" y1="76" x2="192" y2="112" stroke="#0f172a" stroke-width="4"/>
+      <circle cx="164" cy="76" r="14" fill="#fda4af" stroke="#0f172a" stroke-width="2"/><circle cx="136" cy="112" r="11" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><circle cx="192" cy="112" r="11" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+      ${T(164, 146, 'H₂O', '#0f172a', 17)}
+      <!-- CH4 -->
+      <line x1="262" y1="88" x2="262" y2="54" stroke="#0f172a" stroke-width="3.5"/><line x1="262" y1="88" x2="232" y2="108" stroke="#0f172a" stroke-width="3.5"/><line x1="262" y1="88" x2="294" y2="100" stroke="#0f172a" stroke-width="3.5" stroke-dasharray="3 2"/><line x1="262" y1="88" x2="278" y2="122" stroke="#0f172a" stroke-width="5"/>
+      <circle cx="262" cy="88" r="14" fill="#334155" stroke="#0f172a" stroke-width="2"/><circle cx="262" cy="54" r="10" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><circle cx="232" cy="108" r="10" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><circle cx="294" cy="100" r="10" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><circle cx="278" cy="122" r="10" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+      ${T(262, 146, 'CH₄', '#0f172a', 17)}
+      ${revealed ? T(160, 192, 'Linear • Bent • Tetrahedral', '#be123c', 16) : ''}
+    </svg>`;
+  }
+  if (kind === 'box33'){
+    // Page 8 Q33: 6 H2 (white pairs) + 2 O2 (gray pairs)
+    const h2 = [[34,46],[198,46],[72,96],[156,96],[104,132],[204,126]];
+    const o2 = [[116,44],[44,134]];
+    return `<svg viewBox="0 0 320 220"><rect width="320" height="220" rx="16" fill="#fffbeb"/>
+      <rect x="14" y="20" width="224" height="142" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="3.5"/>
+      ${h2.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="8" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/><circle cx="${x+13}" cy="${y}" r="8" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>`).join('')}
+      ${o2.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="11" fill="#64748b" stroke="#0f172a" stroke-width="2.5"/><circle cx="${x+18}" cy="${y}" r="11" fill="#64748b" stroke="#0f172a" stroke-width="2.5"/>`).join('')}
+      <circle cx="254" cy="64" r="7" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><circle cx="265" cy="64" r="7" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+      ${T(292, 70, 'H₂', '#0f172a', 17)}
+      <circle cx="252" cy="108" r="9" fill="#64748b" stroke="#0f172a" stroke-width="2"/><circle cx="267" cy="108" r="9" fill="#64748b" stroke="#0f172a" stroke-width="2"/>
+      ${T(294, 114, 'O₂', '#0f172a', 17)}
+      ${T(160, 196, revealed?'6 H₂ + 2 O₂ → 4 H₂O (O₂ limits!)':'2 H₂ + O₂ → 2 H₂O', '#78350f', 16)}
+    </svg>`;
+  }
+  if (kind === 'boyleGraph'){
+    // Page 9 Q42/43: PV = 12, P: 0..6, V: 0..12
+    const mx = p => 56 + (p/6)*232;
+    const my = v => 176 - (v/12)*146;
+    let d = '';
+    for(let p=1; p<=6; p+=0.15){
+      d += (p===1?'M':'L') + `${mx(p).toFixed(1)},${my(12/p).toFixed(1)} `;
+    }
+    return `<svg viewBox="0 0 320 220"><rect width="320" height="220" rx="16" fill="#f0f9ff"/>
+      <rect x="56" y="30" width="232" height="146" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+      ${[2,4,6,8,10,12].map(v=>`<line x1="56" y1="${my(v)}" x2="288" y2="${my(v)}" stroke="#e2e8f0" stroke-width="1.5"/>`+(v%4===0?T(46, my(v)+6, `${v}`, '#334155', 16, 'end'):'')).join('')}
+      ${[1,2,3,4,5,6].map(p=>`<line x1="${mx(p)}" y1="30" x2="${mx(p)}" y2="176" stroke="#e2e8f0" stroke-width="1.5"/>`+T(mx(p), 196, `${p}`, '#334155', 16)).join('')}
+      <path d="${d}" fill="none" stroke="#0284c7" stroke-width="4"/>
+      ${T(172, 215, 'Pressure (atm)', '#0c4a6e', 16)}
+      ${T(20, 22, 'V(L)', '#0c4a6e', 16, 'start')}
+      ${revealed ? `<circle cx="${mx(3)}" cy="${my(4)}" r="6" fill="#e11d48"/><circle cx="${mx(5)}" cy="${my(2.4)}" r="6" fill="#059669"/>` : ''}
+    </svg>`;
+  }
+  if (kind === 'solubility'){
+    // Page 10 Q51/52: Salt K, (0,15),(10,21),(20,30),(30,43),(40,60),(50,87),(60,110)
+    const mx = t => 58 + (t/60)*232;
+    const my = g => 176 - (g/120)*146;
+    const pts = [[0,15],[10,21],[20,30],[30,43],[40,60],[50,87],[60,110]].map(([t,g])=>`${mx(t).toFixed(1)},${my(g).toFixed(1)}`).join(' ');
+    return `<svg viewBox="0 0 320 220"><rect width="320" height="220" rx="16" fill="#ecfdf5"/>
+      <rect x="58" y="30" width="232" height="146" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+      ${[20,40,60,80,100,120].map(g=>`<line x1="58" y1="${my(g)}" x2="290" y2="${my(g)}" stroke="#e2e8f0" stroke-width="1.5"/>`+(g%40===0?T(48, my(g)+6, `${g}`, '#334155', 16, 'end'):'')).join('')}
+      ${[0,20,40,60].map(t=>`<line x1="${mx(t)}" y1="30" x2="${mx(t)}" y2="176" stroke="#e2e8f0" stroke-width="1.5"/>`+T(mx(t), 196, `${t}`, '#334155', 16)).join('')}
+      <polyline points="${pts}" fill="none" stroke="#059669" stroke-width="4"/>
+      ${T(174, 215, 'Temp (°C)', '#065f46', 16)}
+      ${T(14, 22, 'g/100g', '#065f46', 16, 'start')}
+      ${revealed ? `<line x1="${mx(40)}" y1="176" x2="${mx(40)}" y2="${my(60)}" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="4 3"/><line x1="58" y1="${my(60)}" x2="${mx(40)}" y2="${my(60)}" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="4 3"/><circle cx="${mx(40)}" cy="${my(60)}" r="6" fill="#e11d48"/>` : ''}
+    </svg>`;
+  }
+  if (kind === 'energyHill'){
+    // Page 11 Q55/56: Reactants 40, Peak 100, Products 20
+    const my = e => 176 - (e/120)*146;
+    return `<svg viewBox="0 0 320 220"><rect width="320" height="220" rx="16" fill="#fff7ed"/>
+      <rect x="58" y="30" width="234" height="146" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+      ${[0,20,40,60,80,100,120].map(e=>`<line x1="58" y1="${my(e)}" x2="292" y2="${my(e)}" stroke="#e2e8f0" stroke-width="1.5"/>`+(e%40===0||e===100||e===20?T(48, my(e)+5, `${e}`, '#334155', 16, 'end'):'')).join('')}
+      <path d="M58 ${my(40)} L112 ${my(40)} C142 ${my(40)} 152 ${my(100)} 178 ${my(100)} C204 ${my(100)} 218 ${my(20)} 246 ${my(20)} L292 ${my(20)}" fill="none" stroke="#ea580c" stroke-width="4"/>
+      ${T(86, my(40)-8, 'react', '#0f172a', 16)}
+      ${T(264, my(20)-8, 'prod', '#0f172a', 16)}
+      ${T(176, 206, 'Energy (kJ)', '#9a3412', 16)}
+      ${revealed ? `<line x1="178" y1="${my(40)}" x2="178" y2="${my(100)}" stroke="#e11d48" stroke-width="3"/>${T(224, my(72), 'Ea=60', '#be123c', 16)}` : ''}
+    </svg>`;
+  }
+  if (kind === 'heatingZ'){
+    // Lab Heating Curve of Substance Z
+    const mx = m => 56 + (m/28)*236;
+    const my = temp => 176 - ((temp+30)/150)*146;
+    const pts = [[0,-15],[3,15],[8,15],[14,75],[24,75],[27,105]].map(([x,y])=>`${mx(x).toFixed(1)},${my(y).toFixed(1)}`).join(' ');
+    return `<svg viewBox="0 0 320 220"><rect width="320" height="220" rx="16" fill="#fff7ed"/>
+      <rect x="56" y="30" width="236" height="146" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+      ${[-15,15,45,75,105].map(temp=>`<line x1="56" y1="${my(temp)}" x2="292" y2="${my(temp)}" stroke="#e2e8f0" stroke-width="1.5"/>`+T(48, my(temp)+5, `${temp}`, '#334155', 16, 'end')).join('')}
+      ${[0,8,14,24].map(m=>`<line x1="${mx(m)}" y1="30" x2="${mx(m)}" y2="176" stroke="#e2e8f0" stroke-width="1.5"/>`+T(mx(m), 196, `${m}`, '#334155', 16)).join('')}
+      <polyline points="${pts}" fill="none" stroke="#ea580c" stroke-width="4"/>
+      ${T(174, 215, 'Time (min)', '#9a3412', 16)}
+      ${T(12, 22, '°C', '#9a3412', 16, 'start')}
+      ${revealed ? `<line x1="${mx(3)}" y1="${my(15)}" x2="${mx(8)}" y2="${my(15)}" stroke="#0d9488" stroke-width="6"/><line x1="${mx(14)}" y1="${my(75)}" x2="${mx(24)}" y2="${my(75)}" stroke="#e11d48" stroke-width="6"/>` : ''}
+    </svg>`;
+  }
+  if (kind === 'halfLife'){
+    // Page 12 Q61/62: 80 g -> 40 (6d) -> 20 (12d) -> 10 (18d) -> 5 (24d)
+    const mx = d => 56 + (d/24)*232;
+    const my = g => 176 - (g/80)*146;
+    let path = '';
+    for(let d=0; d<=24; d+=0.8){
+      const g = 80 * Math.pow(0.5, d/6);
+      path += (d===0?'M':'L') + `${mx(d).toFixed(1)},${my(g).toFixed(1)} `;
+    }
+    return `<svg viewBox="0 0 320 220"><rect width="320" height="220" rx="16" fill="#f5f3ff"/>
+      <rect x="56" y="30" width="232" height="146" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+      ${[0,20,40,60,80].map(g=>`<line x1="56" y1="${my(g)}" x2="288" y2="${my(g)}" stroke="#e2e8f0" stroke-width="1.5"/>`+T(48, my(g)+6, `${g}`, '#334155', 16, 'end')).join('')}
+      ${[0,6,12,18,24].map(d=>`<line x1="${mx(d)}" y1="30" x2="${mx(d)}" y2="176" stroke="#e2e8f0" stroke-width="1.5"/>`+T(mx(d), 196, `${d}`, '#334155', 16)).join('')}
+      <path d="${path}" fill="none" stroke="#7c3aed" stroke-width="4"/>
+      ${T(172, 215, 'Time (days)', '#4c1d95', 16)}
+      ${T(16, 22, 'g Q', '#4c1d95', 16, 'start')}
+      ${revealed ? `<circle cx="${mx(6)}" cy="${my(40)}" r="6" fill="#e11d48"/><circle cx="${mx(18)}" cy="${my(10)}" r="6" fill="#059669"/>` : ''}
+    </svg>`;
+  }
+  return '';
+}
+
+/* ============================================================
+   6. ALL 79 WALKTHROUGH QUESTIONS (64 Review + 5 Lab + 10 Quiz)
+   ============================================================ */
+const WALKTHROUGH = [
+  // --- UNIT 1 (Q1-Q8) ---
+  { id:'w1', num:'Q1', unit:1, ask:'How many significant figures are in 0.00450 m?', number:'3',
+    placeholder:'number only',
+    slips:[['5','Leading zeros (0.00) never count as significant figures!'],['2','The trailing zero after 5 counts because there is a decimal point!']],
+    hint:'Skip leading zeros; count 4, 5, and any trailing zero after a decimal.',
+    steps:['Leading zeros (0.00) are only placeholders — do not count them.','Digits 4 and 5 are nonzero, so they count (2).','The final 0 is after a decimal point, so it counts too → 3 significant figures.'] },
+  { id:'w2', num:'Q2', unit:1, ask:'Round 28.4635 g to three significant figures.', number:'28.5 g', digits:3,
+    placeholder:'number and unit',
+    slips:[['28.4','Look at the 4th digit (6): since 6 ≥ 5, round the 4 up!'],['28.46','That has four significant figures—keep only three!']],
+    hint:'Keep the first 3 digits (28.4), look at the next digit (6), and keep the unit g.',
+    steps:['Identify the first three significant figures: 2, 8, and 4.','The next digit is 6 (≥ 5), so round 28.4 up to 28.5.','Always include the unit: 28.5 g.'] },
+  { id:'w3', num:'Q3', unit:1, ask:'A 35.0 mL sample of a liquid has a mass of 27.6 g. What is its density?', number:'0.789 g/mL', digits:3,
+    placeholder:'number and unit',
+    slips:[['1.27','You divided volume by mass! Density is mass ÷ volume.'],['0.788','Check the 4th digit of 0.78857…—round up to 0.789!']],
+    hint:'Use Density = mass ÷ volume, then round to 3 significant figures.',
+    steps:['Formula: Density = mass ÷ volume.','Divide: 27.6 g ÷ 35.0 mL = 0.78857… g/mL.','Both measurements have 3 sig figs → 0.789 g/mL.'] },
+  { id:'w4', num:'Q4', unit:1, ask:'Convert 0.0825 km to centimeters.', number:'8250 cm', digits:3,
+    placeholder:'number and unit',
+    slips:[['82.5','That is meters! Multiply by 100 more to reach centimeters.'],['825','You missed one power of 10: 1 km = 100,000 cm!']],
+    hint:'1 km = 1,000 m and 1 m = 100 cm, so 1 km = 100,000 cm.',
+    steps:['Convert km to m: 0.0825 km × 1,000 = 82.5 m.','Convert m to cm: 82.5 m × 100 = 8,250 cm.','Keep 3 significant figures and unit: 8250 cm.'] },
+  { id:'w5', num:'Q5', unit:1, ask:'Which one is a chemical change?',
+    choices:['Ice melting','Iron rusting','Sugar dissolving in water','Rubbing alcohol evaporating'], answer:1,
+    slips:['Melting only changes state—it is still H₂O.','','Dissolving spreads sugar out—still sugar!','Evaporating only changes liquid to gas.'],
+    hint:'Ask: which one creates a brand-new substance with a new formula?',
+    steps:['Physical changes (melting, dissolving, evaporating) keep the same substance.','Iron rusting reacts Fe with O₂ to form iron(III) oxide (rust).','Therefore, iron rusting is the chemical change.'] },
+  { id:'w6', num:'Q6', unit:1, svg:'cube', ask:'A metal cube is 2.00 cm on each side and has a mass of 71.7 g. Find its density (with unit) to identify it from the table.', number:'8.96 g/cm³', digits:3,
+    placeholder:'density with unit',
+    slips:[['35.9','Cube volume is side × side × side (2.00³ = 8.00 cm³), not 2.00!'],['17.9','Volume is 2.00 × 2.00 × 2.00 = 8.00 cm³, not 4.00!']],
+    hint:'First find volume = side³ (2.00 × 2.00 × 2.00), then divide mass ÷ volume.',
+    steps:['Volume of cube = (2.00 cm)³ = 8.00 cm³.','Density = 71.7 g ÷ 8.00 cm³ = 8.9625 → 8.96 g/cm³ (3 sig figs).','Matching the table: 8.96 g/cm³ is Copper!'] },
+  { id:'w7', num:'Q7', unit:1, svg:'cylinder', ask:'Read the volume in the graduated cylinder to the nearest tenth of a milliliter.', number:'36.5 mL', digits:3, within:0.2,
+    placeholder:'number and unit',
+    slips:[['37','Read the BOTTOM of the meniscus curve, not where the edges climb!'],['36','Look closely—the bottom of the curve sits halfway above 36!']],
+    hint:'Each small tick is 1 mL. Read the lowest point of the curved meniscus.',
+    steps:['The long tick is 35 mL, then 36 mL, then 37 mL.','The bottom of the meniscus sits halfway between 36 and 37 mL.','Estimate to the nearest tenth with unit: 36.5 mL.'] },
+  { id:'w8', num:'Q8', unit:1, svg:'states', ask:'Which box shows a solid, which one a liquid and which one a gas?',
+    choices:['Solid = B, Liquid = C, Gas = A','Solid = C, Liquid = B, Gas = A','Solid = B, Liquid = A, Gas = C','Solid = A, Liquid = C, Gas = B'], answer:0,
+    slips:['','Box B is neatly locked in rows—that is the solid!','Box A has particles spread all over—that is the gas!','Box A has wide empty spaces—that is the gas, not solid!'],
+    hint:'Solid = neat rows; Liquid = close & jumbled at bottom; Gas = spread out.',
+    steps:['Box B has tightly packed, orderly rows → Solid.','Box C has close particles jumbled at the bottom → Liquid.','Box A has widely spaced particles filling the box → Gas.'] },
+
+  // --- UNIT 2 (Q9-Q17) ---
+  { id:'w9', num:'Q9', unit:2, ask:'How many neutrons are in an atom of iron-56 (atomic number 26)?', number:'30',
+    placeholder:'number only',
+    slips:[['26','26 is the number of protons! Subtract 26 from 56.'],['82','Subtract atomic number from mass number, do not add!']],
+    hint:'Mass number = protons + neutrons, so neutrons = 56 − 26.',
+    steps:['Atomic number 26 means 26 protons.','Mass number 56 = protons + neutrons.','Neutrons = 56 − 26 = 30.'] },
+  { id:'w10', num:'Q10', unit:2, ask:'Element X has two isotopes: X-63 (62.93 u, 69.15%) and X-65 (64.93 u, 30.85%). What is its average atomic mass?', number:'63.55 u', digits:4,
+    placeholder:'number and unit (u)',
+    slips:[['63.93','That is a plain average! Weight each mass by its percent abundance.'],['6355','Convert percents to decimals (0.6915 and 0.3085) before multiplying!']],
+    hint:'Multiply each isotope mass by its percent as a decimal, then add them.',
+    steps:['Convert % to decimals: 69.15% = 0.6915 and 30.85% = 0.3085.','Weighted sum: (62.93 × 0.6915) + (64.93 × 0.3085) = 43.516 + 20.031 = 63.547 u.','Round to 4 sig figs with unit: 63.55 u (that is Copper!).'] },
+  { id:'w11', num:'Q11', unit:2, ask:'Write the full electron configuration of sulfur (atomic number 16).',
+    words:['1s2 2s2 2p6 3s2 3p4','1s² 2s² 2p⁶ 3s² 3p⁴','1s22s22p63s23p4','1s²2s²2p⁶3s²3p⁴'],
+    placeholder:'e.g. orbitals with counts',
+    slips:[['[Ne] 3s2 3p4','Write the FULL configuration from 1s, not noble-gas shorthand!'],['1s2 2s2 2p6 3s2 3p6','Count your exponents—16 electrons total, not 18!']],
+    hint:'Fill in order: 1s (2), 2s (2), 2p (6), 3s (2), 3p (remaining) until exponents sum to 16.',
+    steps:['Sulfur has 16 electrons.','Fill shells: 1s² (2) → 2s² (4) → 2p⁶ (10) → 3s² (12).','Put the remaining 4 electrons in 3p → 1s² 2s² 2p⁶ 3s² 3p⁴.'] },
+  { id:'w12', num:'Q12', unit:2, ask:'How many valence electrons does an atom of phosphorus have?', number:'5',
+    placeholder:'number only',
+    slips:[['15','15 is total electrons! Valence electrons are only in the outermost shell.'],['3','Don’t forget the two 3s electrons in the outer shell (3s² 3p³)!']],
+    hint:'Check phosphorus on the periodic table (Group 15) or its 3rd shell: 3s² 3p³.',
+    steps:['Phosphorus is atomic number 15, in Group 15.','Its outer (3rd) shell is 3s² 3p³.','2 + 3 = 5 valence electrons.'] },
+  { id:'w13', num:'Q13', unit:2, ask:'Which atom has the largest radius: Na, Mg, Cl or K?',
+    choices:['Na','Mg','Cl','K'], answer:3,
+    slips:['K is right below Na with an extra electron shell!','Radius shrinks going right across Period 3.','Cl is far to the right—it is the smallest of the four!',''],
+    hint:'Atomic radius gets LARGER going down a group and to the left.',
+    steps:['Na, Mg, and Cl are all in Period 3 (3 shells).','K is in Period 4 (4 shells), directly below Na.','More shells = largest radius → K.'] },
+  { id:'w14', num:'Q14', unit:2, ask:'Put F, N and O in order from lowest to highest electronegativity.',
+    choices:['N, O, F','F, O, N','O, N, F','N, F, O'], answer:0,
+    slips:['','That is highest to lowest—read the order carefully!','Electronegativity rises steadily left to right across Period 2.','Fluorine is the highest of all elements, so it must come last!'],
+    hint:'Electronegativity increases going right across a period toward Fluorine.',
+    steps:['In Period 2 from left to right, the elements are N, then O, then F.','Electronegativity increases left → right (N 3.0 < O 3.4 < F 4.0).','Lowest to highest: N, O, F.'] },
+  { id:'w15', num:'Q15', unit:2, ask:'How many electrons does a Ca²⁺ ion have?', number:'18',
+    placeholder:'number only',
+    slips:[['22','A 2+ charge means it LOST 2 negative electrons, not gained!'],['20','20 is a neutral Ca atom—subtract 2 for the 2+ charge!']],
+    hint:'Neutral Ca has 20 electrons. A 2+ charge means 2 electrons were lost.',
+    steps:['Calcium has atomic number 20 (20 protons, 20 e⁻ when neutral).','A 2+ charge means 2 fewer negative electrons.','20 − 2 = 18 electrons.'] },
+  { id:'w16', num:'Q16', unit:2, svg:'bohr16', ask:'This model shows a neutral atom. Which element is it, and what is its mass number?',
+    choices:['Sodium (Na), mass number 23','Sodium (Na), mass number 11','Magnesium (Mg), mass number 23','Magnesium (Mg), mass number 12'], answer:0,
+    slips:['','11 is the atomic number—add protons + neutrons for mass number!','11 protons is Sodium (Na), not Magnesium (12 protons)!','Check both: 11 p⁺ = Sodium, and mass # = 11 + 12!'],
+    hint:'Protons give the element name; protons + neutrons give the mass number.',
+    steps:['The nucleus shows 11 p⁺ → atomic number 11 = Sodium (Na).','Mass number = protons + neutrons = 11 + 12 = 23.','Answer: Sodium (Na), mass number 23.'] },
+  { id:'w17', num:'Q17', unit:2, svg:'ptable17', ask

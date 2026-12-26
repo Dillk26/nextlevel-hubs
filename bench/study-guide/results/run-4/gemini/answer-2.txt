@@ -1,0 +1,1977 @@
+:'Name the four shaded groups A, B, C and D.',
+    choices:[
+      'A: Alkali metals, B: Transition metals, C: Halogens, D: Noble gases',
+      'A: Alkaline earth, B: Transition metals, C: Noble gases, D: Halogens',
+      'A: Alkali metals, B: Metalloids, C: Halogens, D: Noble gases',
+      'A: Halogens, B: Transition metals, C: Alkali metals, D: Noble gases'
+    ], answer:0,
+    slips:['','Group 1 (A) is Alkali metals, and D (Group 18) is Noble gases!','B is the wide center block—those are Transition metals!','Group 1 on the far left is Alkali metals, not Halogens!'],
+    hint:'Leftmost column (below H) = Alkali; middle block = Transition; Group 17 = Halogens; far right = Noble gases.',
+    steps:['A (Group 1 below H) = Alkali metals.','B (Groups 3–12 center block) = Transition metals.','C (Group 17) = Halogens; D (Group 18) = Noble gases.'] },
+
+  // --- UNIT 3 (Q18-Q26 + Quiz 1 Q1-Q5) ---
+  { id:'w18', num:'Q18', unit:3, ask:'Write the formula of aluminum sulfate.',
+    words:['Al2(SO4)3','Al₂(SO₄)₃'], exact:true,
+    placeholder:'chemical formula',
+    slips:[['AlSO4','Balance charges! Al is 3+ and SO₄ is 2−, so criss-cross!'],['Al2SO43','Put parentheses around SO₄ before adding the subscript 3!']],
+    hint:'Al³⁺ and SO₄²⁻: criss-cross the charges and put parentheses around sulfate.',
+    steps:['Aluminum ion is Al³⁺; sulfate polyatomic ion is SO₄²⁻.','Criss-cross charges to balance to zero: 2(+3) + 3(−2) = 0.','Use parentheses for multiple polyatomic ions → Al₂(SO₄)₃.'] },
+  { id:'w19', num:'Q19', unit:3, ask:'Name Fe₂O₃.',
+    words:['iron(III) oxide','iron (III) oxide'],
+    placeholder:'compound name',
+    slips:[['iron oxide','Iron can have more than one charge—add a Roman numeral!'],['diiron trioxide','Fe is a metal! Never use Greek prefixes for ionic compounds.']],
+    hint:'Iron is a transition metal with multiple charges. Find Fe’s charge from 3 O²⁻ ions.',
+    steps:['Three oxide ions (O²⁻) give a total negative charge of −6.','Two iron ions must total +6, so each iron is Fe³⁺.','Name with Roman numeral: iron(III) oxide.'] },
+  { id:'w20', num:'Q20', unit:3, ask:'Name N₂O₄.',
+    words:['dinitrogen tetroxide','dinitrogen tetraoxide'],
+    placeholder:'compound name',
+    slips:[['nitrogen oxide','Both N and O are nonmetals—use Greek prefixes (di-, tetra-)!'],['nitrogen(IV) oxide','Two nonmetals use prefixes, never Roman numerals!']],
+    hint:'Two nonmetals! Use Greek prefixes: 2 = di-, 4 = tetra- (or tetr- before oxide).',
+    steps:['N and O are both nonmetals → covalent compound, use Greek prefixes.','2 nitrogens = dinitrogen; 4 oxygens = tetroxide.','Full name: dinitrogen tetroxide.'] },
+  { id:'w21', num:'Q21', unit:3, ask:'Write the formula of ammonium phosphate.',
+    words:['(NH4)3PO4','(NH₄)₃PO₄'], exact:true,
+    placeholder:'chemical formula',
+    slips:[['NH4PO4','Ammonium is 1+ and phosphate is 3−, so you need three NH₄⁺!'],['NH43PO4','Put parentheses around NH₄ before the subscript 3!']],
+    hint:'Ammonium is NH₄⁺ (+1) and phosphate is PO₄³⁻ (−3).',
+    steps:['Write ions: NH₄⁺ and PO₄³⁻.','You need 3 ammonium ions (+3) to balance 1 phosphate (−3).','Add parentheses around NH₄ → (NH₄)₃PO₄.'] },
+  { id:'w22', num:'Q22', unit:3, ask:'What is the molecular shape of NH₃?',
+    choices:['Trigonal pyramidal','Trigonal planar','Tetrahedral','Bent'], answer:0,
+    slips:['','Nitrogen has 1 lone pair that pushes the 3 H atoms down into a pyramid!','There are only 3 bonded atoms + 1 lone pair, not 4 bonded atoms!','Bent only has 2 bonded atoms (like H₂O), while NH₃ has 3!'],
+    hint:'Nitrogen has 3 bonds to H and 1 lone pair on top pushing them down.',
+    steps:['N has 5 valence electrons: 3 form N–H bonds, leaving 1 lone pair.','3 bonded atoms + 1 lone pair form a 3D pyramid.','Molecular shape: trigonal pyramidal.'] },
+  { id:'w23', num:'Q23', unit:3, ask:'Electronegativity: H 2.20, Cl 3.16. What type of bond joins H and Cl?',
+    choices:['Polar covalent','Nonpolar covalent','Ionic','Metallic'], answer:0,
+    slips:['','ΔEN = 0.96 is between 0.5 and 1.7, so sharing is unequal!','Ionic needs ΔEN above 1.7; here ΔEN is 0.96!','Both H and Cl are nonmetals, so it cannot be metallic!'],
+    hint:'Subtract the two electronegativities: 3.16 − 2.20, then check the cutoff ranges.',
+    steps:['Find ΔEN = |3.16 − 2.20| = 0.96.','Cutoffs: <0.5 nonpolar covalent, 0.5–1.7 polar covalent, >1.7 ionic.','0.96 falls in 0.5 to 1.7 → polar covalent.'] },
+  { id:'w24', num:'Q24', unit:3, ask:'How many atoms in total are in one formula unit of Ca(NO₃)₂?', number:'9',
+    placeholder:'number only',
+    slips:[['6','Multiply everything inside parentheses by the outside 2: 2 N and 6 O!'],['5','Don’t forget the subscript 2 multiplies both N and O₃!']],
+    hint:'Count Ca (1), then multiply inside (NO₃) by 2.',
+    steps:['1 Ca atom.','Inside (NO₃)₂: 2 × 1 = 2 N atoms, and 2 × 3 = 6 O atoms.','Total atoms = 1 + 2 + 6 = 9.'] },
+  { id:'w25', num:'Q25', unit:3, svg:'lewis25', ask:'The lone pairs are missing in this Lewis structure of water. How many lone pairs belong on the oxygen atom?', number:'2',
+    placeholder:'number of lone pairs',
+    slips:[['4','4 is the number of individual lone electrons—how many PAIRS is that?'],['0','Oxygen needs 8 valence electrons (octet), and two bonds only give 4!']],
+    hint:'Oxygen has 6 valence electrons; 2 are in bonds, leaving 4 nonbonding electrons.',
+    steps:['Oxygen starts with 6 valence electrons (2 used in the two O–H single bonds).','That leaves 4 unshared electrons to complete its octet.','4 electrons = 2 lone pairs on oxygen.'] },
+  { id:'w26', num:'Q26', unit:3, svg:'shapes26', ask:'Name the molecular shape of each molecule: CO₂, H₂O and CH₄.',
+    choices:[
+      'CO₂: linear, H₂O: bent, CH₄: tetrahedral',
+      'CO₂: bent, H₂O: linear, CH₄: tetrahedral',
+      'CO₂: linear, H₂O: bent, CH₄: trigonal pyramidal',
+      'CO₂: linear, H₂O: linear, CH₄: tetrahedral'
+    ], answer:0,
+    slips:['','CO₂ has 0 lone pairs on C so it is straight (linear); H₂O is bent!','CH₄ has 4 bonded H atoms and 0 lone pairs—that is tetrahedral!','Water has 2 lone pairs on O that bend the H–O–H angle!'],
+    hint:'Check lone pairs on each center atom: C in CO₂ (0), O in H₂O (2), C in CH₄ (0, 4 bonds).',
+    steps:['CO₂ has 2 double bonds and 0 lone pairs on C → linear.','H₂O has 2 bonds and 2 lone pairs on O → bent.','CH₄ has 4 single bonds and 0 lone pairs on C → tetrahedral.'] },
+  // Graded Quiz 1 (Bonding & Naming — 3/5)
+  { id:'q1_1', num:'Quiz 1 #1', unit:3, ask:'(From your Bonding Quiz) Name CuCl₂.',
+    words:['copper(II) chloride','copper (II) chloride'],
+    placeholder:'compound name',
+    slips:[['copper chloride','You wrote this on Quiz 1! Copper needs a Roman numeral for its 2+ charge.'],['copper dichloride','Copper is a metal—use Roman numerals, never Greek prefixes!']],
+    gradedNote:'On Quiz 1 you wrote "copper chloride" — remember Cu is a transition metal so it needs (II)!',
+    hint:'Copper is a transition metal with multiple charges. Two Cl⁻ ions balance what charge on Cu?',
+    steps:['Two Cl⁻ ions give a total charge of −2.','One Cu ion must be +2 to balance it → Cu²⁺.','Add the Roman numeral: copper(II) chloride.'] },
+  { id:'q1_2', num:'Quiz 1 #2', unit:3, ask:'(From your Bonding Quiz) Write the formula of magnesium nitrate.',
+    words:['Mg(NO3)2','Mg(NO₃)₂'], exact:true,
+    placeholder:'chemical formula',
+    slips:[['MgNO3','Mg is 2+ and NO₃ is 1−, so you need two nitrate ions!'],['MgNO32','Use parentheses around NO₃ before the subscript 2!']],
+    hint:'Mg²⁺ and NO₃⁻: you nailed this one on Quiz 1!',
+    steps:['Magnesium ion is Mg²⁺; nitrate is NO₃⁻.','Need 2 nitrate ions to balance +2.','Formula: Mg(NO₃)₂.'] },
+  { id:'q1_3', num:'Quiz 1 #3', unit:3, ask:'(From your Bonding Quiz) Name CO.',
+    words:['carbon monoxide'],
+    placeholder:'compound name',
+    slips:[['monocarbon monoxide','Never put mono- on the first element!'],['carbon oxide','Two nonmetals need a prefix on the second element (monoxide).']],
+    hint:'Two nonmetals; drop mono- on the first element, keep it on the second.',
+    steps:['C and O are both nonmetals → covalent naming with prefixes.','1 carbon = carbon (no mono- on first); 1 oxygen = monoxide.','Name: carbon monoxide.'] },
+  { id:'q1_4', num:'Quiz 1 #4', unit:3, ask:'(From your Bonding Quiz) What is the molecular shape of CO₂?',
+    choices:['Linear','Bent','Trigonal planar','Tetrahedral'], answer:0,
+    slips:['','You picked bent on Quiz 1! Carbon has NO lone pairs, so O=C=O is straight!','Carbon only bonds to 2 oxygen atoms, not 3!','Tetrahedral requires 4 bonded atoms around the center!'],
+    gradedNote:'On Quiz 1 you wrote "bent" — check Carbon’s lone pairs: 0 lone pairs means straight Linear!',
+    hint:'Draw O=C=O: does Carbon have any lone pairs pushing the bonds?',
+    steps:['Carbon uses all 4 valence electrons in two double bonds (O=C=O).','There are 0 lone pairs on Carbon to bend the molecule.','Two equal pulls at 180° → Linear.'] },
+  { id:'q1_5', num:'Quiz 1 #5', unit:3, ask:'(From your Bonding Quiz) Is the bond between K and Br ionic or covalent?',
+    choices:['Ionic','Polar covalent','Nonpolar covalent','Metallic'], answer:0,
+    slips:['','K is a metal and Br is a nonmetal—electrons transfer, not share!','A metal + nonmetal bond is ionic, not nonpolar covalent!','Metallic bonds are between two metals only!'],
+    hint:'K is an alkali metal (left) and Br is a halogen nonmetal (right).',
+    steps:['Potassium (K) is a metal; Bromine (Br) is a nonmetal.','K transfers 1 electron to Br, forming K⁺ and Br⁻.','Metal + nonmetal → Ionic bond.'] },
+
+  // --- UNIT 4 (Q27-Q36) ---
+  { id:'w27', num:'Q27', unit:4, ask:'Balance: __ C₃H₈ + __ O₂ → __ CO₂ + __ H₂O (type the 4 numbers separated by commas, e.g. 1, 2, 3, 4).',
+    words:['1, 5, 3, 4','1,5,3,4','1 5 3 4'],
+    placeholder:'4 coefficients',
+    slips:[['1, 3, 3, 4','Count O on the right: 3(2) + 4(1) = 10 oxygens, so you need 5 O₂!'],['1, 10, 3, 4','Each O₂ already has 2 oxygens—10 ÷ 2 = 5 O₂!']],
+    hint:'Balance C first (3 CO₂), then H (4 H₂O), then count total O atoms on the right.',
+    steps:['3 carbons in C₃H₈ → put 3 in front of CO₂.','8 hydrogens in C₃H₈ → put 4 in front of H₂O.','Right side has 3(2) + 4(1) = 10 O atoms → put 5 in front of O₂ → 1, 5, 3, 4.'] },
+  { id:'w28', num:'Q28', unit:4, ask:'Balance: __ Al + __ O₂ → __ Al₂O₃ (type the 3 numbers separated by commas).',
+    words:['4, 3, 2','4,3,2','4 3 2'],
+    placeholder:'3 coefficients',
+    slips:[['2, 3, 1','Check O: 3 O₂ is 6 oxygens, so you need 2 Al₂O₃ (and 4 Al)!'],['2, 1.5, 1','Double all coefficients to get whole numbers: 4, 3, 2!']],
+    hint:'O₂ has 2 O and Al₂O₃ has 3 O. Use least common multiple 6 (3 O₂ and 2 Al₂O₃).',
+    steps:['Balance O first using LCM of 2 and 3 (= 6): 3 O₂ and 2 Al₂O₃.','Now right side has 2 × 2 = 4 Al atoms → put 4 in front of Al.','Balanced coefficients: 4, 3, 2.'] },
+  { id:'w29', num:'Q29', unit:4, ask:'What type of reaction is 2 KClO₃ → 2 KCl + 3 O₂?',
+    choices:['Decomposition','Synthesis','Single replacement','Combustion'], answer:0,
+    slips:['','Synthesis builds ONE product from multiple reactants—this is the reverse!','Single replacement needs an element + compound on both sides!','Combustion reacts a fuel with O₂ as a reactant!'],
+    hint:'Notice ONE compound breaks apart into TWO simpler products.',
+    steps:['Start with a single compound: KClO₃.','It breaks down into two substances: KCl and O₂.','One reactant → multiple products = Decomposition.'] },
+  { id:'w30', num:'Q30', unit:4, ask:'Find the molar mass of Ca(OH)₂. (Ca 40.08, O 16.00, H 1.01)', number:'74.10 g/mol', digits:4,
+    placeholder:'number and unit',
+    slips:[['57.09','The subscript 2 multiplies BOTH O and H: 2 O and 2 H!'],['58.10','Don’t forget to double Oxygen too (2 × 16.00 = 32.00)!']],
+    hint:'Add 1 Ca + 2 O + 2 H, and include the unit g/mol.',
+    steps:['Ca: 1 × 40.08 = 40.08 g/mol.','O: 2 × 16.00 = 32.00 g/mol; H: 2 × 1.01 = 2.02 g/mol.','Total = 40.08 + 32.00 + 2.02 = 74.10 g/mol.'] },
+  { id:'w31', num:'Q31', unit:4, ask:'How many moles are in 45.0 g of H₂O (18.02 g/mol)?', number:'2.50 mol', digits:3,
+    placeholder:'number and unit',
+    slips:[['811','Grams → Moles means DIVIDE by molar mass, not multiply!'],['0.400','You divided molar mass by grams! Always do grams ÷ molar mass.']],
+    hint:'Mole Map: going IN from grams to moles → divide by molar mass.',
+    steps:['Formula: moles = grams ÷ molar mass.','45.0 g ÷ 18.02 g/mol = 2.4972… mol.','Round to 3 sig figs with unit: 2.50 mol.'] },
+  { id:'w32', num:'Q32', unit:4, ask:'How many molecules are in 0.350 mol of CO₂?', number:'2.11e23 molecules', digits:3,
+    placeholder:'number and unit (e.g. 2.11e23 molecules)',
+    slips:[['5.81e-25','Moles → Molecules means MULTIPLY by 6.02 × 10²³, not divide!'],['15.4','That is grams! For molecules, multiply by 6.02 × 10²³.']],
+    hint:'Multiply moles by Avogadro’s number (6.02 × 10²³). You can type 2.11e23 or 2.11 x 10^23.',
+    steps:['1 mole = 6.02 × 10²³ molecules.','0.350 mol × 6.02 × 10²³ = 2.107 × 10²³ molecules.','Round to 3 sig figs: 2.11 × 10²³ molecules.'] },
+  { id:'w33', num:'Q33', unit:4, svg:'box33', ask:'The box shows hydrogen and oxygen before they react: 2 H₂ + O₂ → 2 H₂O. Which one runs out first, and how many H₂O molecules can form?',
+    choices:['O₂ runs out first; 4 H₂O molecules form','H₂ runs out first; 6 H₂O molecules form','O₂ runs out first; 2 H₂O molecules form','H₂ runs out first; 4 H₂O molecules form'], answer:0,
+    slips:['','Count the box: 6 H₂ and 2 O₂. Each O₂ needs 2 H₂, so 2 O₂ use only 4 H₂!','Each 1 O₂ makes TWO H₂O molecules (2 × 2 = 4)!','There are 6 H₂, so 2 H₂ are left over—O₂ runs out first!'],
+    hint:'Count carefully: there are 6 H₂ and 2 O₂ in the box. Pair 2 H₂ with each 1 O₂.',
+    steps:['Box contains 6 H₂ molecules and 2 O₂ molecules.','From 2 O₂ (× 2 H₂O/O₂) = 4 H₂O; from 6 H₂ = 6 H₂O.','O₂ makes less product → O₂ runs out first, forming 4 H₂O (2 H₂ left over).'] },
+  { id:'w34', num:'Q34', unit:4, ask:'N₂ + 3 H₂ → 2 NH₃. How many grams of NH₃ (17.04 g/mol) form from 42.0 g of N₂ (28.02 g/mol) and plenty of H₂?', number:'51.1 g', digits:3,
+    placeholder:'number and unit',
+    slips:[['25.5','Don’t forget the mole ratio: 1 mol N₂ makes 2 mol NH₃!'],['12.8','Multiply by 2 (ratio 2 NH₃ : 1 N₂), don’t divide by 2!']],
+    hint:'Grams N₂ → moles N₂ → (× 2) moles NH₃ → grams NH₃.',
+    steps:['Moles N₂ = 42.0 g ÷ 28.02 g/mol = 1.4989 mol N₂.','Mole ratio (2 NH₃ / 1 N₂): 1.4989 × 2 = 2.9979 mol NH₃.','Grams NH₃ = 2.9979 mol × 17.04 g/mol = 51.08 → 51.1 g.'] },
+  { id:'w35', num:'Q35', unit:4, ask:'Same reaction (N₂ + 3 H₂ → 2 NH₃): 28.0 g of N₂ (28.02 g/mol) is mixed with 5.00 g of H₂ (2.02 g/mol). How many grams of NH₃ (17.04 g/mol) can form?', number:'28.1 g', digits:3,
+    placeholder:'number and unit',
+    slips:[['34.1','That is from N₂! Check H₂: 5.00 g H₂ makes LESS NH₃, so H₂ is limiting!'],['42.2','Use the mole ratio 2 NH₃ / 3 H₂ (not 1:1)!']],
+    hint:'Find how much NH₃ each reactant can make. The SMALLER amount wins (that reactant is limiting!).',
+    steps:['From N₂: 28.0 ÷ 28.02 = 0.9993 mol N₂ → ×2 = 1.999 mol NH₃ = 34.1 g NH₃.','From H₂: 5.00 ÷ 2.02 = 2.475 mol H₂ → ×(2/3) = 1.650 mol NH₃ = 28.1 g NH₃.','H₂ makes LESS product → H₂ is limiting, and 28.1 g NH₃ can form.'] },
+  { id:'w36', num:'Q36', unit:4, ask:'In the last problem (theoretical yield = 28.1 g), 21.5 g of NH₃ is collected. What is the percent yield?', number:'76.5%', digits:3,
+    placeholder:'number with %',
+    slips:[['131','Percent yield is actual ÷ theoretical × 100—never over 100%!'],['63.0','Use the limiting theoretical yield (28.1 g from H₂), not 34.1 g!']],
+    hint:'% yield = (what you got ÷ what you should get) × 100.',
+    steps:['Actual yield = 21.5 g; Theoretical yield (from Q35) = 28.1 g.','% yield = (21.5 ÷ 28.1) × 100 = 76.51%.','Round to 3 sig figs: 76.5%.'] },
+
+  // --- UNIT 5 (Q37-Q43 + Quiz 2 Q1-Q5) ---
+  { id:'w37', num:'Q37', unit:5, ask:'A gas fills 3.50 L at 1.20 atm. What is its volume at 0.800 atm and the same temperature?', number:'5.25 L', digits:3,
+    placeholder:'number and unit',
+    slips:[['2.33','Pressure dropped, so volume must EXPAND! Use P₁V₁ = P₂V₂.'],['0.190','Solve for V₂ = (P₁ × V₁) ÷ P₂.']],
+    hint:'Constant temperature → Boyle’s Law: P₁V₁ = P₂V₂.',
+    steps:['P₁V₁ = P₂V₂ → (1.20 atm)(3.50 L) = (0.800 atm)(V₂).','V₂ = 4.20 ÷ 0.800 = 5.25 L.','Sanity check: P went down, so V went up! 5.25 L.'] },
+  { id:'w38', num:'Q38', unit:5, ask:'A gas fills 2.00 L at 27 °C. What is its volume at 127 °C and the same pressure?', number:'2.67 L', digits:3,
+    placeholder:'number and unit',
+    slips:[['9.41','ALWAYS KELVIN! Convert 27 °C → 300 K and 127 °C → 400 K first!'],['1.50','Gas got hotter, so volume must grow! Multiply by 400/300.']],
+    hint:'Convert BOTH temperatures to Kelvin (+273) first, then use V₁/T₁ = V₂/T₂.',
+    steps:['Convert to Kelvin: T₁ = 27 + 273 = 300 K; T₂ = 127 + 273 = 400 K.','Charles’s Law: 2.00 / 300 = V₂ / 400.','V₂ = 2.00 × (400 / 300) = 2.67 L.'] },
+  { id:'w39', num:'Q39', unit:5, ask:'How many moles of gas are in a 5.00 L tank at 2.00 atm and 300. K? (R = 0.0821)', number:'0.406 mol', digits:3,
+    placeholder:'number and unit',
+    slips:[['2.46','Solve PV = nRT for n: n = PV ÷ (RT), not RT ÷ PV!'],['246','Check your division: (2.00 × 5.00) ÷ (0.0821 × 300) = 10.0 ÷ 24.63!']],
+    hint:'Use PV = nRT → n = (P × V) ÷ (R × T).',
+    steps:['PV = nRT → n = (2.00 atm × 5.00 L) ÷ (0.0821 × 300. K).','n = 10.0 ÷ 24.63 = 0.4060 mol.','Round to 3 sig figs with unit: 0.406 mol.'] },
+  { id:'w40', num:'Q40', unit:5, ask:'What is the volume of 0.750 mol of gas at STP?', number:'16.8 L', digits:3,
+    placeholder:'number and unit',
+    slips:[['29.9','Multiply 0.750 mol × 22.4 L/mol (don’t divide)!'],['0.0335','Multiply moles by 22.4 L/mol to get liters!']],
+    hint:'At STP, 1 mole of any gas fills 22.4 L.',
+    steps:['At STP, molar volume = 22.4 L/mol.','V = 0.750 mol × 22.4 L/mol = 16.8 L.','3 sig figs with unit: 16.8 L.'] },
+  { id:'w41', num:'Q41', unit:5, ask:'A gas fills 2.00 L at 1.00 atm and 300. K. What is its volume at 2.00 atm and 450. K?', number:'1.50 L', digits:3,
+    placeholder:'number and unit',
+    slips:[['2.67','Check which numbers go on top: V₂ = V₁ × (P₁/P₂) × (T₂/T₁).'],['6.00','Doubling pressure cuts volume in HALF, while 1.5× T multiplies it by 1.5!']],
+    hint:'Use Combined Gas Law: (P₁V₁)/T₁ = (P₂V₂)/T₂.',
+    steps:['(1.00 × 2.00) / 300 = (2.00 × V₂) / 450.','V₂ = (2.00 × 450) ÷ (300 × 2.00) = 900 ÷ 600 = 1.50 L.','Keep 3 sig figs and unit: 1.50 L.'] },
+  { id:'w42', num:'Q42', unit:5, svg:'boyleGraph', ask:'The graph shows a gas at a constant temperature. What is its volume at 3 atm?', number:'4 L', within:0.2,
+    placeholder:'number and unit',
+    slips:[['3','Find 3 on the horizontal Pressure axis, go up to the curve, then read left!'],['6','6 L is at 2 atm—slide over to 3 atm!']],
+    hint:'Find 3 on the Pressure (x) axis, move straight up to the blue curve, then read Volume (y).',
+    steps:['Locate P = 3 atm on the horizontal axis.','Move straight up to meet the curve.','Read across to the vertical axis: 4 L (notice P × V = 3 × 4 = 12!).'] },
+  { id:'w43', num:'Q43', unit:5, svg:'boyleGraph', ask:'Work out the volume of the same gas at 5 atm.', number:'2.4 L', digits:2, within:0.1,
+    placeholder:'number and unit',
+    slips:[['2','Calculate it exactly with P₁V₁ = P₂V₂ (12 ÷ 5), don’t just guess!'],['2.5','Almost! Divide 12 ÷ 5 exactly: 2.4 L.']],
+    hint:'From the curve, P × V = 12 (e.g., 3 atm × 4 L = 12). Now solve 5 × V₂ = 12.',
+    steps:['Pick a clean point on the curve: P₁ = 3 atm, V₁ = 4 L → P₁V₁ = 12.','Use Boyle’s Law: 5 atm × V₂ = 12.','V₂ = 12 ÷ 5 = 2.4 L.'] },
+  // Graded Quiz 2 (Gases & Moles — 2/5)
+  { id:'q2_1', num:'Quiz 2 #1', unit:5, ask:'(From your Gases Quiz) Convert −23 °C to kelvins.', number:'250 K',
+    placeholder:'number and unit',
+    slips:[['296','Watch the minus sign: −23 + 273 = 250 K!']],
+    hint:'K = °C + 273 (you got this one right on Quiz 2!).',
+    steps:['Formula: K = °C + 273.','−23 + 273 = 250 K.'] },
+  { id:'q2_2', num:'Quiz 2 #2', unit:5, ask:'(From your Gases Quiz) A balloon holds 4.00 L at 20 °C. What is its volume at 40 °C and the same pressure?', number:'4.27 L', digits:3,
+    placeholder:'number and unit',
+    slips:[['8.00','You wrote 8.00 L on Quiz 2 by doubling °C! ALWAYS convert to KELVIN (+273) first!'],['3.74','Gas warmed up, so volume increases! Multiply by 313/293.']],
+    gradedNote:'On Quiz 2 you wrote 8.00 L — 40 °C is NOT double 20 °C in Kelvin (293 K → 313 K)!',
+    hint:'Convert 20 °C and 40 °C to Kelvin first (+273), then use V₁/T₁ = V₂/T₂.',
+    steps:['Convert to Kelvin: T₁ = 20 + 273 = 293 K; T₂ = 40 + 273 = 313 K.','V₂ = 4.00 L × (313 K / 293 K) = 4.273 L.','Round to 3 sig figs with unit: 4.27 L.'] },
+  { id:'q2_3', num:'Quiz 2 #3', unit:4, ask:'(From your Gases & Moles Quiz) How many moles are in 22.0 g of CO₂ (44.01 g/mol)?', number:'0.500 mol', digits:3,
+    placeholder:'number and unit',
+    slips:[['2.00','You wrote 2.00 mol on Quiz 2! You flipped it—always do GRAMS ÷ MOLAR MASS!'],['968','Divide grams by molar mass, do not multiply!']],
+    gradedNote:'On Quiz 2 you wrote 2.00 mol — remember Mole Map: grams ÷ molar mass (22.0 ÷ 44.01)!',
+    hint:'22.0 g is HALF of 44.01 g/mol! Always do grams ÷ molar mass.',
+    steps:['Formula: moles = grams ÷ molar mass.','22.0 g ÷ 44.01 g/mol = 0.4999 mol.','Round to 3 sig figs with unit: 0.500 mol.'] },
+  { id:'q2_4', num:'Quiz 2 #4', unit:5, ask:'(From your Gases Quiz) At constant temperature, are pressure and volume directly or inversely related?',
+    choices:['Inversely','Directly','Not related','Exponentially'], answer:0,
+    slips:['','Squeeze a syringe: P goes up, V goes DOWN—that’s inverse!','Boyle’s Law links P and V tightly!','They multiply to a constant (P₁V₁ = P₂V₂) = inversely related!'],
+    hint:'Squeeze a syringe: when P goes up, what happens to V?',
+    steps:['Boyle’s Law: P₁V₁ = P₂V₂ at constant T.','When pressure increases, volume decreases.','Opposite directions = inversely related.'] },
+  { id:'q2_5', num:'Quiz 2 #5', unit:5, ask:'(From your Gases Quiz) A gas in a rigid tank is at 2.00 atm and 300 K. What is its pressure at 450 K?', number:'3.00 atm', digits:3,
+    placeholder:'number and unit',
+    slips:[['1.33','You wrote 1.33 atm on Quiz 2! Heating a rigid tank makes P go UP, not down!'],['4.50','Ratio is 450/300 = 1.5, so multiply 2.00 atm × 1.5!']],
+    gradedNote:'On Quiz 2 you wrote 1.33 atm — hotter gas hits the walls HARDER, so P must go UP!',
+    hint:'Rigid tank = constant volume → P₁/T₁ = P₂/T₂ (direct relationship!).',
+    steps:['Use Gay-Lussac’s Law: P₁/T₁ = P₂/T₂.','2.00 / 300 = P₂ / 450 → P₂ = 2.00 × (450 / 300).','P₂ = 3.00 atm (hotter = higher pressure!).'] },
+
+  // --- UNIT 6 (Q44-Q52) ---
+  { id:'w44', num:'Q44', unit:6, ask:'What is the molarity of 0.500 mol of NaCl in 2.00 L of solution?', number:'0.250 M', digits:3,
+    placeholder:'number and unit (M)',
+    slips:[['1.00','Molarity is moles DIVIDED by liters, not multiplied!'],['4.00','You divided liters by moles—flip it to moles ÷ liters!']],
+    hint:'M = moles of solute ÷ liters of solution.',
+    steps:['Formula: M = mol ÷ L.','0.500 mol ÷ 2.00 L = 0.250 M.','3 sig figs with unit: 0.250 M.'] },
+  { id:'w45', num:'Q45', unit:6, ask:'How many grams of NaOH (40.00 g/mol) do you need for 500. mL of a 0.200 M solution?', number:'4.00 g', digits:3,
+    placeholder:'number and unit',
+    slips:[['4000','Convert 500. mL to LITERS (0.500 L) first!'],['0.100','0.100 is moles! Multiply by molar mass (40.00 g/mol) to get grams.']],
+    hint:'First convert 500. mL to L, find moles (M × L), then multiply by 40.00 g/mol.',
+    steps:['Convert volume: 500. mL = 0.500 L.','Find moles: n = M × V = 0.200 M × 0.500 L = 0.100 mol.','Grams = 0.100 mol × 40.00 g/mol = 4.00 g.'] },
+  { id:'w46', num:'Q46', unit:6, ask:'50.0 mL of 6.00 M HCl is diluted to 300. mL. What is the new molarity?', number:'1.00 M', digits:3,
+    placeholder:'number and unit',
+    slips:[['36.0','Adding water makes concentration LOWER! Divide (6.00 × 50.0) by 300.'],['0.167','Use M₁V₁ = M₂V₂: (6.00)(50.0) = M₂(300.).']],
+    hint:'Dilution: M₁V₁ = M₂V₂. (Both volumes are in mL, so mL cancels cleanly!)',
+    steps:['M₁V₁ = M₂V₂ → (6.00 M)(50.0 mL) = M₂(300. mL).','M₂ = 300 ÷ 300 = 1.00 M.','3 sig figs with unit: 1.00 M.'] },
+  { id:'w47', num:'Q47', unit:6, ask:'What is the pH of a solution with [H⁺] = 1.0 × 10⁻³ M?', number:'3',
+    placeholder:'pH value',
+    slips:[['-3','pH = −log[H⁺]: the negative sign cancels the −3 exponent!'],['11','11 is the pOH (14 − 3)! Here we want pH.']],
+    hint:'For 1.0 × 10⁻ⁿ M, the pH is simply the positive exponent n!',
+    steps:['Formula: pH = −log[H⁺].','pH = −log(1.0 × 10⁻³) = −(−3) = 3 (or 3.00).','Below 7 → acidic solution!'] },
+  { id:'w48', num:'Q48', unit:6, ask:'A cleaner has a pH of 11. Is it acidic or basic, and what is its pOH?',
+    choices:['Basic, pOH = 3','Acidic, pOH = 3','Basic, pOH = 11','Acidic, pOH = 11'], answer:0,
+    slips:['','Above 7 is BASIC (slippery), below 7 is acidic!','Use pH + pOH = 14 → 14 − 11 = 3!','Above 7 is basic, and pOH = 14 − 11 = 3!'],
+    hint:'Above 7 = basic; pH + pOH = 14.',
+    steps:['pH 11 is greater than 7 → Basic.','pOH = 14 − pH = 14 − 11 = 3.','Answer: Basic, pOH = 3.'] },
+  { id:'w49', num:'Q49', unit:6, ask:'Complete the neutralization: HCl + NaOH → ____ + ____',
+    choices:['NaCl + H₂O','NaH + ClOH','NaCl + H₂','NaOH + HCl'], answer:0,
+    slips:['','Acid + base always forms a SALT + WATER!','Oxygen from OH⁻ joins H⁺ to make H₂O, not H₂!','Reactants swap partners to form salt (NaCl) and water (H₂O)!'],
+    hint:'Acid + Base → Salt + Water.',
+    steps:['H⁺ from HCl combines with OH⁻ from NaOH to make H₂O.','Remaining ions Na⁺ and Cl⁻ form the salt NaCl.','Products: NaCl + H₂O.'] },
+  { id:'w50', num:'Q50', unit:6, ask:'25.0 mL of HCl is neutralized by 20.0 mL of 0.100 M NaOH. What is the molarity of the HCl?', number:'0.0800 M', digits:3,
+    placeholder:'number and unit',
+    slips:[['0.125','You swapped the volumes! Solve M_a(25.0) = (0.100)(20.0).'],['0.00200','0.00200 is moles of HCl—divide by 0.0250 L to get Molarity!']],
+    hint:'1:1 neutralization (HCl + NaOH), so MₐVₐ = M_bV_b.',
+    steps:['1 mol HCl reacts with 1 mol NaOH → MₐVₐ = M_bV_b.','Mₐ(25.0 mL) = (0.100 M)(20.0 mL).','Mₐ = 2.00 ÷ 25.0 = 0.0800 M.'] },
+  { id:'w51', num:'Q51', unit:6, svg:'solubility', ask:'How many grams of salt K dissolve in 100 g of water at 40 °C?', number:'60 g', within:2,
+    placeholder:'number and unit',
+    slips:[['40','40 is the temperature! Go UP from 40 °C to the curve, then read LEFT.'],['80','80 g is closer to 48 °C—check right above 40 °C!']],
+    hint:'Find 40 on the bottom Temperature axis, go straight up to the green line, then read left.',
+    steps:['Find 40 °C on the horizontal axis.','Move up to the solubility curve.','Read across to the y-axis: 60 g of salt K.'] },
+  { id:'w52', num:'Q52', unit:6, svg:'solubility', ask:'80 g of salt K is stirred into 100 g of water at 40 °C. How much of it stays undissolved?', number:'20 g', within:2,
+    placeholder:'number and unit',
+    slips:[['60','60 g is the amount that DISSOLVES! Subtract 60 g from 80 g.'],['140','Subtract the dissolved amount (60 g) from 80 g—don’t add!']],
+    hint:'Only 60 g can dissolve at 40 °C. The rest sits at the bottom!',
+    steps:['Maximum that dissolves at 40 °C (from Q51) = 60 g.','Total added = 80 g.','Undissolved = 80 g − 60 g = 20 g.'] },
+
+  // --- UNIT 7 (Q53-Q58 + Heating Curve Lab 1-5) ---
+  { id:'w53', num:'Q53', unit:7, ask:'How much heat warms 50.0 g of water from 20.0 °C to 62.0 °C? (c = 4.18 J/(g·°C))', number:'8780 J', digits:3,
+    placeholder:'number and unit (J)',
+    slips:[['13000','Use ΔT = 62.0 − 20.0 = 42.0 °C, not 62.0 °C!'],['4180','Check ΔT: 62.0 − 20.0 = 42.0 °C (not 20.0 °C)!']],
+    hint:'Use q = m · c · ΔT, where ΔT = T_final − T_initial.',
+    steps:['Find ΔT = 62.0 − 20.0 = 42.0 °C.','q = (50.0 g)(4.18 J/g·°C)(42.0 °C) = 8,778 J.','Round to 3 sig figs with unit: 8780 J (or 8.78 kJ).'] },
+  { id:'w54', num:'Q54', unit:7, ask:'A 25.0 g piece of metal takes in 450. J and warms from 20.0 °C to 60.0 °C. What is its specific heat?', number:'0.450 J/(g*C)', digits:3,
+    placeholder:'number and unit (J/(g*C))',
+    slips:[['0.300','Use ΔT = 60.0 − 20.0 = 40.0 °C, not 60.0 °C!'],['2.22','Solve c = q ÷ (m · ΔT), not (m · ΔT) ÷ q!']],
+    hint:'Rearrange q = m·c·ΔT → c = q ÷ (m · ΔT).',
+    steps:['ΔT = 60.0 − 20.0 = 40.0 °C.','c = 450. J ÷ (25.0 g × 40.0 °C) = 450 ÷ 1000.','c = 0.450 J/(g·°C) (that’s iron!).'] },
+  { id:'w55', num:'Q55', unit:7, svg:'energyHill', ask:'What is the activation energy of the reaction in the diagram?', number:'60 kJ', within:2,
+    placeholder:'number and unit (kJ)',
+    slips:[['100','100 kJ is the peak height from 0—activation energy starts from REACTANTS (40 kJ)!'],['80','Measure from REACTANTS (40 kJ) to peak (100 kJ), not from products!']],
+    hint:'Activation energy = peak energy − reactants energy.',
+    steps:['Reactants start at 40 kJ; the top of the hill is at 100 kJ.','Ea = Peak − Reactants = 100 − 40 = 60 kJ.'] },
+  { id:'w56', num:'Q56', unit:7, svg:'energyHill', ask:'What is ΔH for the same reaction, and is it exothermic or endothermic?',
+    choices:['−20 kJ, exothermic','+20 kJ, endothermic','−60 kJ, exothermic','+60 kJ, endothermic'], answer:0,
+    slips:['','Products (20) are LOWER than reactants (40), so ΔH is negative (exothermic)!','60 kJ is activation energy! ΔH = Products − Reactants = 20 − 40.','Products ended lower than reactants—energy was released (exothermic)!'],
+    hint:'ΔH = Products − Reactants. Negative ΔH = exothermic; positive = endothermic.',
+    steps:['Reactants = 40 kJ; Products = 20 kJ.','ΔH = Products − Reactants = 20 − 40 = −20 kJ.','Negative ΔH means heat went out → Exothermic.'] },
+  { id:'w57', num:'Q57', unit:7, ask:'Which one does NOT make a reaction faster?',
+    choices:['Bigger pieces of the solid','A higher temperature','A catalyst','A higher concentration'], answer:0,
+    slips:['','Higher temperature makes particles collide faster and harder!','A catalyst lowers the activation energy hill!','Higher concentration packs more particles together for more collisions!'],
+    hint:'Smaller pieces = more surface area = faster. What about BIGGER chunks?',
+    steps:['Higher T, a catalyst, and higher concentration all speed up reactions.','Bigger pieces of a solid have LESS surface area exposed.','So bigger pieces make the reaction SLOWER (does NOT make it faster).'] },
+  { id:'w58', num:'Q58', unit:7, ask:'Ice melts in your hand. Does the ice take in heat or give it off, and is that exothermic or endothermic?',
+    choices:['Takes in heat; endothermic','Gives off heat; exothermic','Takes in heat; exothermic','Gives off heat; endothermic'], answer:0,
+    slips:['','Your hand feels cold because the ice is ABSORBING heat from your hand!','Taking heat IN is ENDOthermic (EN = enters)!','Ice needs energy to break solid bonds, so it takes heat IN!'],
+    hint:'Why does your hand feel cold? Where is the heat going?',
+    steps:['Heat flows from your warm hand INTO the cold ice.','Taking heat in = Endothermic (+ΔH).'] },
+  // Heating Curve Lab (5 questions)
+  { id:'lab1', num:'Lab #1', unit:7, svg:'heatingZ', ask:'(Heating Curve Lab) What is the melting point of Substance Z?', number:'15 C', within:1,
+    placeholder:'number and unit (C)',
+    slips:[['75','75 °C is the second plateau (boiling point)! Melting is the FIRST flat plateau.'],['-15','−15 °C is just the starting temperature of the solid!']],
+    hint:'Substance Z starts as a solid. Find the temperature of the FIRST flat plateau.',
+    steps:['The first flat plateau is where solid melts into liquid.','Read left from that flat line: 15 °C.'] },
+  { id:'lab2', num:'Lab #2', unit:7, svg:'heatingZ', ask:'(Heating Curve Lab) Between which minutes was Z boiling?',
+    choices:['14 to 24 minutes','3 to 8 minutes','8 to 14 minutes','24 to 27 minutes'], answer:0,
+    slips:['','3 to 8 minutes is the first plateau (melting)!','8 to 14 minutes is slanted—the liquid is warming up!','24 to 27 minutes is slanted—the gas is warming up!'],
+    hint:'Boiling is the SECOND flat plateau (at 75 °C). Read its start and end minutes.',
+    steps:['The second flat plateau (75 °C) is boiling (liquid → gas).','It starts at minute 14 and ends at minute 24.'] },
+  { id:'lab3', num:'Lab #3', unit:7, svg:'heatingZ', ask:'(Heating Curve Lab) In what state was Z at minute 10?',
+    choices:['Liquid','Solid','Gas','Melting (solid + liquid)'], answer:0,
+    slips:['','All the solid finished melting at minute 8!','Boiling doesn’t begin until minute 14!','Melting ended at minute 8—at minute 10 the line is rising again!'],
+    hint:'Minute 10 is between the melting plateau (ends at 8 min) and boiling plateau (starts at 14 min).',
+    steps:['0–3 min: solid; 3–8 min: melting; 8–14 min: liquid warming.','Minute 10 sits squarely on the 8–14 min slant → Liquid.'] },
+  { id:'lab4', num:'Lab #4', unit:7, svg:'heatingZ', ask:'(Heating Curve Lab) How many minutes did it take to melt all of Z?', number:'5 min',
+    placeholder:'number and unit (min)',
+    slips:[['8','Melting started at minute 3 and ended at minute 8: subtract 8 − 3!'],['10','10 minutes is how long it took to BOIL (24 − 14)!']],
+    hint:'Subtract start time from end time on the first flat plateau.',
+    steps:['Melting plateau runs from minute 3 to minute 8.','Duration = 8 − 3 = 5 minutes.'] },
+  { id:'lab5', num:'Lab #5', unit:7, svg:'heatingZ', ask:'(Heating Curve Lab) How fast did the temperature of the liquid rise, in °C per minute?', number:'10 C/min',
+    placeholder:'number and unit (C/min)',
+    slips:[['15','Check the slope on the liquid slant: ΔT = 75 − 15 = 60 °C over 6 minutes!'],['60','60 °C is the total temperature rise—divide by the 6 minutes it took!']],
+    hint:'Rate = (change in temperature) ÷ (change in time) on the liquid slant (8 to 14 min).',
+    steps:['Liquid warms from 15 °C (at 8 min) to 75 °C (at 14 min).','ΔT = 75 − 15 = 60 °C; Δt = 14 − 8 = 6 min.','Rate = 60 °C ÷ 6 min = 10 °C/min.'] },
+
+  // --- UNIT 8 (Q59-Q64) ---
+  { id:'w59', num:'Q59', unit:8, ask:'Complete: ²³⁸₉₂U → ⁴₂He + ____',
+    choices:['²³⁴₉₀Th','²³⁴₉₄Pu','²⁴²₉₄Pu','²³⁴₉₀U'], answer:0,
+    slips:['','Bottom numbers must add to 92: 2 + 90 = 92 (not 94)!','Subtract 4 and 2 from 238 and 92—do not add!','Atomic number 90 is Thorium (Th), not Uranium (92)!'],
+    hint:'Top numbers: 238 = 4 + ?. Bottom numbers: 92 = 2 + ?. Check element 90!',
+    steps:['Top (mass #): 238 − 4 = 234.','Bottom (atomic #): 92 − 2 = 90.','Element 90 on the periodic table is Thorium (Th) → ²³⁴₉₀Th.'] },
+  { id:'w60', num:'Q60', unit:8, ask:'Complete: ¹⁴₆C → ⁰₋₁e + ____',
+    choices:['¹⁴₇N','¹⁴₅B','¹³₇N','¹⁴₆N'], answer:0,
+    slips:['','Careful with −1! 6 = (−1) + 7, so atomic number goes UP to 7!','Top number stays 14 because beta has mass 0!','Atomic number 7 is Nitrogen, not 6!'],
+    hint:'Top: 14 = 0 + ?. Bottom: 6 = −1 + ?. (Be careful with the minus sign!)',
+    steps:['Top (mass #): 14 − 0 = 14.','Bottom (atomic #): 6 = −1 + 7 → atomic number is 7.','Element 7 is Nitrogen (N) → ¹⁴₇N.'] },
+  { id:'w61', num:'Q61', unit:8, svg:'halfLife', ask:'What is the half-life of isotope Q in the graph?', number:'6 days', within:0.5,
+    placeholder:'number and unit',
+    slips:[['12','At 12 days it dropped to 20 g (one quarter)—find when it hits HALF (40 g)!'],['40','40 g is half the mass—read DOWN to the time axis for the half-life!']],
+    hint:'It starts at 80 g. How many days does it take to drop to HALF (40 g)?',
+    steps:['Starting mass at Day 0 = 80 g.','Half of 80 g is 40 g.','On the graph, 40 g occurs at 6 days → half-life = 6 days.'] },
+  { id:'w62', num:'Q62', unit:8, svg:'halfLife', ask:'How many grams of isotope Q are left after 18 days?', number:'10 g', within:1,
+    placeholder:'number and unit',
+    slips:[['20','20 g is at 12 days (2 half-lives)—cut it in half one more time for 18 days!'],['5','5 g is at 24 days (4 half-lives)!']],
+    hint:'18 days = 3 half-lives (6, 12, 18). Halve 80 g three times or read the graph at 18 days.',
+    steps:['18 days ÷ 6 days/half-life = 3 half-lives.','80 g → 40 g → 20 g → 10 g.','Also matches Day 18 on the graph: 10 g.'] },
+  { id:'w63', num:'Q63', unit:8, ask:'Iodine-131 has a half-life of 8 days. What fraction of it is left after 24 days?',
+    choices:['1/8','1/3','1/6','1/4'], answer:0,
+    slips:['','Don’t divide 1 by 3! Cut in half 3 times: 1/2 × 1/2 × 1/2!','Cut in half 3 times (1/2³ = 1/8), not 1/(2×3)!','1/4 is after 2 half-lives (16 days)—24 days is 3 half-lives!'],
+    hint:'24 days ÷ 8 days = 3 half-lives. Cut 1 in half three times.',
+    steps:['Number of half-lives = 24 ÷ 8 = 3.','1 → 1/2 → 1/4 → 1/8.','Fraction remaining = 1/8.'] },
+  { id:'w64', num:'Q64', unit:8, ask:'Does the sun make its energy by fission or by fusion?',
+    choices:['Fusion','Fission','Alpha decay','Combustion'], answer:0,
+    slips:['','Fission splits heavy uranium in power plants; the sun FUSES hydrogen!','The sun powers itself by fusing light hydrogen nuclei into helium!','Stars are nuclear, not chemical burning!'],
+    hint:'Remember: FuSion = S for Sun!',
+    steps:['The sun combines light hydrogen nuclei into helium, releasing huge energy.','Joining small nuclei together = Nuclear Fusion.'] }
+];
+
+/* ============================================================
+   7. ALL 60 VOCABULARY WORDS (vocabulary-1.jpg & vocabulary-2.jpg)
+   ============================================================ */
+const VOCAB = [
+  {id:1,u:1,w:'matter',i:'🧱',d:'Anything that has mass and takes up space.'},
+  {id:2,u:1,w:'element',i:'⚛️',d:'Pure substance made of only one kind of atom.'},
+  {id:3,u:1,w:'compound',i:'🔗',d:'Two or more elements chemically bonded in a fixed ratio.'},
+  {id:4,u:1,w:'mixture',i:'🥗',d:'Physical blend of two or more substances (not chemically bonded).'},
+  {id:5,u:1,w:'density',i:'⚖️',d:'Mass divided by volume (D = m ÷ V).'},
+  {id:6,u:1,w:'accuracy',i:'🎯',d:'How close a measurement is to the true value.'},
+  {id:7,u:1,w:'precision',i:'📍',d:'How close repeated measurements are to each other.'},
+  {id:8,u:2,w:'atomic number',i:'🔢',d:'Number of protons in an atom’s nucleus; identifies the element.'},
+  {id:9,u:2,w:'mass number',i:'🏋️',d:'Total number of protons plus neutrons in an atom.'},
+  {id:10,u:2,w:'isotope',i:'👯',d:'Atoms of the same element with different numbers of neutrons.'},
+  {id:11,u:2,w:'valence electron',i:'🪐',d:'Electron in the outermost shell; controls chemical bonding.'},
+  {id:12,u:2,w:'ion',i:'⚡',d:'Charged atom that has gained or lost electrons.'},
+  {id:13,u:2,w:'cation',i:'➕',d:'Positively charged ion formed by losing electrons (e.g., Ca²⁺).'},
+  {id:14,u:2,w:'anion',i:'➖',d:'Negatively charged ion formed by gaining electrons (e.g., Cl⁻).'},
+  {id:15,u:2,w:'electronegativity',i:'🧲',d:'An atom’s pull on shared electrons in a chemical bond.'},
+  {id:16,u:2,w:'ionization energy',i:'💥',d:'Energy needed to remove an electron from an atom.'},
+  {id:17,u:3,w:'ionic bond',i:'🤝',d:'Electrostatic attraction after electrons transfer (metal + nonmetal).'},
+  {id:18,u:3,w:'covalent bond',i:'🔄',d:'Bond formed when nonmetal atoms share pairs of electrons.'},
+  {id:19,u:3,w:'polar molecule',i:'🧭',d:'Molecule with uneven charge pull, giving δ+ and δ− ends (like H₂O).'},
+  {id:20,u:4,w:'reactant',i:'⬅️',d:'Starting substance on the left side of a chemical equation.'},
+  {id:21,u:4,w:'product',i:'➡️',d:'New substance formed on the right side of a chemical equation.'},
+  {id:22,u:4,w:'coefficient',i:'2️⃣',d:'Number placed in front of a formula to balance an equation.'},
+  {id:23,u:4,w:'mole',i:'📦',d:'Counting unit equal to 6.02 × 10²³ particles.'},
+  {id:24,u:4,w:'molar mass',i:'⚖️',d:'Mass in grams of one mole of a substance (g/mol).'},
+  {id:25,u:4,w:'limiting reactant',i:'🛑',d:'Reactant that runs out first and caps how much product forms.'},
+  {id:26,u:4,w:'theoretical yield',i:'📐',d:'Maximum product predicted by stoichiometry calculations.'},
+  {id:27,u:4,w:'percent yield',i:'📊',d:'(Actual yield ÷ theoretical yield) × 100; never over 100%.'},
+  {id:28,u:5,w:'pressure',i:'💨',d:'Force of gas particle collisions per unit area (atm).'},
+  {id:29,u:5,w:'absolute zero',i:'❄️',d:'0 K (−273 °C), the lowest possible temperature where motion stops.'},
+  {id:30,u:5,w:'ideal gas',i:'🎈',d:'Model gas obeying PV = nRT with no attractions between particles.'},
+  {id:31,u:6,w:'solute',i:'🧂',d:'Substance that gets dissolved in a solution (smaller amount).'},
+  {id:32,u:6,w:'solvent',i:'💧',d:'Substance that does the dissolving (usually water).'},
+  {id:33,u:6,w:'saturated',i:'🥤',d:'Solution holding the maximum solute possible at that temperature.'},
+  {id:34,u:6,w:'solubility',i:'📈',d:'Maximum grams of solute that dissolve in 100 g of solvent at a given T.'},
+  {id:35,u:6,w:'molarity',i:'🧪',d:'Concentration measured as moles of solute per liter of solution (M).'},
+  {id:36,u:6,w:'dilution',i:'🚰',d:'Adding solvent to lower molarity while keeping moles constant (M₁V₁ = M₂V₂).'},
+  {id:37,u:6,w:'acid',i:'🍋',d:'Substance with pH < 7 that releases H⁺ ions (sour taste).'},
+  {id:38,u:6,w:'base',i:'🧼',d:'Substance with pH > 7 that releases OH⁻ ions (slippery feel).'},
+  {id:39,u:6,w:'pH',i:'🌈',d:'0–14 acidity scale: pH = −log[H⁺]; each step is a 10× change.'},
+  {id:40,u:6,w:'indicator',i:'🎨',d:'Dye that changes color to show whether a solution is acidic or basic.'},
+  {id:41,u:6,w:'neutralization',i:'⚖️',d:'Reaction of an acid and a base to produce a salt and water.'},
+  {id:42,u:6,w:'titration',i:'💧',d:'Lab method using a known solution to find an unknown concentration.'},
+  {id:43,u:6,w:'salt',i:'🧂',d:'Ionic compound formed from an acid-base neutralization (e.g., NaCl).'},
+  {id:44,u:7,w:'exothermic',i:'🔥',d:'Process that releases heat to surroundings (ΔH is negative).'},
+  {id:45,u:7,w:'endothermic',i:'🧊',d:'Process that absorbs heat from surroundings (ΔH is positive).'},
+  {id:46,u:7,w:'enthalpy',i:'⚡',d:'Total heat content of a system; change is written ΔH.'},
+  {id:47,u:7,w:'specific heat',i:'🌡️',d:'Heat needed to raise 1 g of a substance by 1 °C (c).'},
+  {id:48,u:7,w:'calorimeter',i:'☕',d:'Insulated container used to measure heat flow in a reaction.'},
+  {id:49,u:7,w:'activation energy',i:'⛰️',d:'Minimum energy hill reactants must climb to react (Ea).'},
+  {id:50,u:7,w:'catalyst',i:'🚀',d:'Speeds up a reaction by lowering Ea without being used up.'},
+  {id:51,u:7,w:'reaction rate',i:'⏱️',d:'How fast reactants turn into products over time.'},
+  {id:52,u:7,w:'concentration',i:'🫧',d:'Amount of particles packed into a given volume.'},
+  {id:53,u:8,w:'radioactive',i:'☢️',d:'Having an unstable nucleus that emits particles or energy.'},
+  {id:54,u:8,w:'alpha particle',i:'🅰️',d:'Helium nucleus (⁴₂He); heavy, positive, stopped by paper.'},
+  {id:55,u:8,w:'beta particle',i:'🅱️',d:'Fast electron (⁰₋₁e) emitted from a nucleus; stopped by aluminum foil.'},
+  {id:56,u:8,w:'gamma ray',i:'⚡',d:'High-energy wave with no mass or charge; needs thick lead to stop.'},
+  {id:57,u:8,w:'half-life',i:'⏳',d:'Time needed for half of a radioactive sample to decay.'},
+  {id:58,u:8,w:'fission',i:'✂️',d:'Splitting a heavy nucleus into smaller nuclei, releasing energy.'},
+  {id:59,u:8,w:'fusion',i:'☀️',d:'Combining light nuclei into a heavier one (powers the sun!).'},
+  {id:60,u:8,w:'chain reaction',i:' dominoes',d:'Self-sustaining fission where neutrons trigger more fissions.'}
+];
+VOCAB[59].i = '🁢';
+
+/* ============================================================
+   8. UNIT PRACTICE QUIZZES (5 NEW questions per unit = 40 Qs)
+   ============================================================ */
+const UNIT_QUIZZES = {
+  1: [
+    { id:'q_u1_1', unit:1, ask:'How many significant figures are in 0.03080 g?', number:'4',
+      hint:'Skip leading zeros; count 3, 0, 8, and the trailing 0.', steps:['Skip leading 0.0.','Count 3, sandwiched 0, 8, and trailing 0 after decimal → 4 sig figs.'] },
+    { id:'q_u1_2', unit:1, ask:'A 24.0 mL liquid has a mass of 31.2 g. What is its density?', number:'1.30 g/mL', digits:3,
+      hint:'D = m ÷ V with 3 sig figs.', steps:['D = 31.2 g ÷ 24.0 mL = 1.30 g/mL.'] },
+    { id:'q_u1_3', unit:1, ask:'Convert 1.45 m to millimeters.', number:'1450 mm', digits:3,
+      hint:'1 m = 1,000 mm.', steps:['1.45 m × 1000 = 1450 mm.'] },
+    { id:'q_u1_4', unit:1, ask:'Which is a physical change?', choices:['Boiling water','Burning wood','Silver tarnishing','Baking a cake'], answer:0,
+      hint:'Which one keeps the same chemical formula?', steps:['Boiling water only changes liquid H₂O to gaseous H₂O.'] },
+    { id:'q_u1_5', unit:1, ask:'Measurements 5.11, 5.12, 5.11 g when the true mass is 8.00 g are:', choices:['Precise but not accurate','Accurate and precise','Accurate but not precise','Neither'], answer:0,
+      hint:'Close to each other = precise; close to true value = accurate.', steps:['They cluster tightly (precise) but are far from 8.00 g (not accurate).'] }
+  ],
+  2: [
+    { id:'q_u2_1', unit:2, ask:'How many neutrons are in chlorine-37 (atomic number 17)?', number:'20',
+      hint:'Neutrons = mass # − atomic #.', steps:['37 − 17 = 20 neutrons.'] },
+    { id:'q_u2_2', unit:2, ask:'How many electrons are in an O²⁻ ion (atomic number 8)?', number:'10',
+      hint:'2− means it GAINED 2 electrons.', steps:['Neutral O has 8 e⁻; 2− gains 2 → 10 e⁻.'] },
+    { id:'q_u2_3', unit:2, ask:'Which element has the HIGHEST electronegativity: C, N, O, or F?', choices:['F','C','N','O'], answer:0,
+      hint:'Electronegativity peaks at the top-right corner (excluding noble gases).', steps:['Fluorine (F) is the most electronegative element on the periodic table.'] },
+    { id:'q_u2_4', unit:2, ask:'How many valence electrons does Magnesium (Group 2) have?', number:'2',
+      hint:'Group 2 elements have 2 outer electrons.', steps:['Mg is 1s² 2s² 2p⁶ 3s² → 2 valence electrons.'] },
+    { id:'q_u2_5', unit:2, ask:'Which group contains the Noble Gases?', choices:['Group 18','Group 1','Group 2','Group 17'], answer:0,
+      hint:'Far right column with full outer shells.', steps:['Group 18 (He, Ne, Ar, Kr...) are the Noble Gases.'] }
+  ],
+  3: [
+    { id:'q_u3_1', unit:3, ask:'Name FeCl₂.', words:['iron(II) chloride','iron (II) chloride'],
+      hint:'Two Cl⁻ ions (−2) balance what charge on Fe?', steps:['2 Cl⁻ = −2 → Fe²⁺ → iron(II) chloride.'] },
+    { id:'q_u3_2', unit:3, ask:'Name PCl₃.', words:['phosphorus trichloride'],
+      hint:'Two nonmetals → Greek prefixes!', steps:['1 P = phosphorus; 3 Cl = trichloride → phosphorus trichloride.'] },
+    { id:'q_u3_3', unit:3, ask:'Write the formula of calcium hydroxide.', words:['Ca(OH)2','Ca(OH)₂'], exact:true,
+      hint:'Ca²⁺ and OH⁻: use parentheses around OH.', steps:['Need two OH⁻ to balance Ca²⁺ → Ca(OH)₂.'] },
+    { id:'q_u3_4', unit:3, ask:'What is the molecular shape of CH₄?', choices:['Tetrahedral','Linear','Bent','Trigonal planar'], answer:0,
+      hint:'4 single bonds and 0 lone pairs around Carbon.', steps:['4 bonded atoms + 0 lone pairs = Tetrahedral.'] },
+    { id:'q_u3_5', unit:3, ask:'If ΔEN = 0.25, the bond is:', choices:['Nonpolar covalent','Polar covalent','Ionic','Hydrogen'], answer:0,
+      hint:'Below 0.5 = nonpolar covalent.', steps:['0.25 < 0.5 → nonpolar covalent.'] }
+  ],
+  4: [
+    { id:'q_u4_1', unit:4, ask:'Find the molar mass of Na₂CO₃ (Na 22.99, C 12.01, O 16.00).', number:'105.99 g/mol', digits:5,
+      hint:'2(22.99) + 12.01 + 3(16.00).', steps:['45.98 + 12.01 + 48.00 = 105.99 g/mol.'] },
+    { id:'q_u4_2', unit:4, ask:'How many moles are in 36.0 g of H₂O (18.02 g/mol)?', number:'2.00 mol', digits:3,
+      hint:'Grams ÷ molar mass.', steps:['36.0 ÷ 18.02 = 2.00 mol.'] },
+    { id:'q_u4_3', unit:4, ask:'You predicted 40.0 g of product, and collected 32.0 g in lab. What is your percent yield?', number:'80.0%', digits:3,
+      hint:'(Actual ÷ Theoretical) × 100.', steps:['(32.0 ÷ 40.0) × 100 = 80.0%.'] },
+    { id:'q_u4_4', unit:4, ask:'Which statement defines the limiting reactant?', choices:['Runs out first and caps product','Always has the smallest mass in grams','Is left over at the end','Makes percent yield over 100%'], answer:0,
+      hint:'Remember the grilled cheese analogy!', steps:['The limiting reactant runs out first and determines the maximum product.'] },
+    { id:'q_u4_5', unit:4, ask:'Which elements are diatomic (HOFBrINCl)?', choices:['H₂, O₂, F₂, Br₂, I₂, N₂, Cl₂','H₂, C₂, N₂, O₂, F₂, S₂, Cl₂','He₂, O₂, F₂, Br₂, I₂, N₂, Cl₂','H₂, O₂, P₂, S₂, N₂, Cl₂, F₂'], answer:0,
+      hint:'Say it like a name: HOFBrINCl!', steps:['H, O, F, Br, I, N, Cl always come in pairs when alone.'] }
+  ],
+  5: [
+    { id:'q_u5_1', unit:5, ask:'Convert 27 °C to kelvins.', number:'300 K',
+      hint:'K = °C + 273.', steps:['27 + 273 = 300 K.'] },
+    { id:'q_u5_2', unit:5, ask:'A gas fills 6.00 L at 1.00 atm. What is its volume at 3.00 atm (constant T)?', number:'2.00 L', digits:3,
+      hint:'Boyle’s Law: P₁V₁ = P₂V₂.', steps:['(1.00)(6.00) = (3.00)V₂ → V₂ = 2.00 L.'] },
+    { id:'q_u5_3', unit:5, ask:'What volume does 2.00 mol of gas occupy at STP?', number:'44.8 L', digits:3,
+      hint:'1 mol = 22.4 L at STP.', steps:['2.00 mol × 22.4 L/mol = 44.8 L.'] },
+    { id:'q_u5_4', unit:5, ask:'A rigid tank holds gas at 1.50 atm and 300 K. What is P at 600 K?', number:'3.00 atm', digits:3,
+      hint:'Doubling Kelvin temperature doubles pressure!', steps:['P₂ = 1.50 × (600/300) = 3.00 atm.'] },
+    { id:'q_u5_5', unit:5, ask:'If you heat a balloon from 20 °C to 40 °C at constant pressure, its volume:', choices:['Increases slightly (by 313/293)','Doubles exactly','Cuts in half','Stays the same'], answer:0,
+      hint:'Always convert °C to Kelvin (+273)!', steps:['20 °C = 293 K and 40 °C = 313 K, so volume increases by 313/293 (~7%), not double!'] }
+  ],
+  6: [
+    { id:'q_u6_1', unit:6, ask:'What is the molarity of 1.50 mol of KCl in 0.500 L of solution?', number:'3.00 M', digits:3,
+      hint:'M = mol ÷ L.', steps:['1.50 mol ÷ 0.500 L = 3.00 M.'] },
+    { id:'q_u6_2', unit:6, ask:'100. mL of 4.00 M NaOH is diluted to 400. mL. What is the new molarity?', number:'1.00 M', digits:3,
+      hint:'M₁V₁ = M₂V₂.', steps:['(4.00)(100) ÷ 400 = 1.00 M.'] },
+    { id:'q_u6_3', unit:6, ask:'How many times more H⁺ does pH 2 have than pH 5?', choices:['1,000 times','3 times','30 times','100 times'], answer:0,
+      hint:'Each pH step is 10×! 3 steps = 10³.', steps:['5 − 2 = 3 steps → 10 × 10 × 10 = 1,000× more H⁺.'] },
+    { id:'q_u6_4', unit:6, ask:'A solution has pOH = 4. What is its pH?', number:'10',
+      hint:'pH + pOH = 14.', steps:['pH = 14 − 4 = 10 (basic).'] },
+    { id:'q_u6_5', unit:6, ask:'When you dilute a solution by adding water, what stays the same?', choices:['Moles of solute','Molarity','Total volume','pH'], answer:0,
+      hint:'Remember your notes: "Dilute: add water, the moles stay the same"!', steps:['Adding water increases volume and lowers molarity, but moles of solute never change.'] }
+  ],
+  7: [
+    { id:'q_u7_1', unit:7, ask:'How much heat warms 20.0 g of water by 10.0 °C? (c = 4.18 J/g·°C)', number:'836 J', digits:3,
+      hint:'q = m · c · ΔT.', steps:['q = 20.0 × 4.18 × 10.0 = 836 J.'] },
+    { id:'q_u7_2', unit:7, ask:'What does a catalyst do to a reaction?', choices:['Lowers activation energy without being used up','Raises ΔH','Gets consumed as a reactant','Slows down collisions'], answer:0,
+      hint:'A catalyst lowers the hill and is not used up.', steps:['Catalysts lower Ea, speeding up the reaction without being consumed.'] },
+    { id:'q_u7_3', unit:7, ask:'On a heating curve, a flat horizontal plateau represents:', choices:['A phase change at constant temperature','A liquid warming up','A solid cooling down','A catalyst being added'], answer:0,
+      hint:'Temperature stays steady during melting or boiling.', steps:['Flat lines = melting or boiling while T remains constant.'] },
+    { id:'q_u7_4', unit:7, ask:'A reaction with ΔH = −150 kJ is:', choices:['Exothermic (releases heat)','Endothermic (absorbs heat)','At equilibrium','Impossible'], answer:0,
+      hint:'Negative ΔH = heat exits.', steps:['Negative ΔH means energy is released → exothermic.'] },
+    { id:'q_u7_5', unit:7, ask:'Crushing a solid tablet into powder speeds up dissolving because it increases:', choices:['Surface area','Activation energy','Molar mass','Boiling point'], answer:0,
+      hint:'More exposed particles = more collisions per second.', steps:['Powder has much greater surface area than a single chunk.'] }
+  ],
+  8: [
+    { id:'q_u8_1', unit:8, ask:'Which radiation is stopped by a single sheet of paper?', choices:['Alpha (⁴₂He)','Beta (⁰₋₁e)','Gamma (γ)','Neutron'], answer:0,
+      hint:'Alpha = paper, Beta = aluminum foil, Gamma = thick lead.', steps:['Alpha particles are heavy and easily stopped by paper.'] },
+    { id:'q_u8_2', unit:8, ask:'A 64 g sample has a half-life of 5 days. How much remains after 15 days?', number:'8 g',
+      hint:'15 ÷ 5 = 3 half-lives: 64 → 32 → 16 → ?.', steps:['3 half-lives: 64 → 32 → 16 → 8 g.'] },
+    { id:'q_u8_3', unit:8, ask:'Complete: ²²⁶₈₈Ra → ⁴₂He + ____', choices:['²²²₈₆Rn','²²²₉₀Th','²³⁰₉₀Th','²²²₈₈Ra'], answer:0,
+      hint:'Top: 226 − 4 = 222; Bottom: 88 − 2 = 86.', steps:['Mass # = 222, Atomic # = 86 (Radon) → ²²²₈₆Rn.'] },
+    { id:'q_u8_4', unit:8, ask:'Which radiation needs thick lead to block?', choices:['Gamma rays','Alpha particles','Beta particles','Visible light'], answer:0,
+      hint:'Pure high-energy wave with zero mass.', steps:['Gamma rays penetrate deepest and require thick lead shielding.'] },
+    { id:'q_u8_5', unit:8, ask:'Splitting a heavy uranium-235 nucleus into lighter nuclei is called:', choices:['Fission','Fusion','Beta decay','Neutralization'], answer:0,
+      hint:'FiSSion = Splits.', steps:['Splitting a heavy nucleus = nuclear fission.'] }
+  ]
+};
+
+/* ============================================================
+   9. FULL FINAL PRACTICE EXAM (40 MC + 4 Problems = 44 Qs, 90 min)
+   Matches notes-3.jpg: "TEST: 40 multiple choice + 4 problems, 90 min"
+   ============================================================ */
+const FINAL_EXAM = [
+  // 40 Multiple Choice (5 per unit, units 1–8)
+  {id:'ex1',unit:1,ask:'How many significant figures are in 0.05020 L?',choices:['4','3','5','6'],answer:0,steps:['Skip leading 0.0; count 5, 0, 2, trailing 0 → 4 sig figs.']},
+  {id:'ex2',unit:1,ask:'Round 46.782 g to three significant figures.',choices:['46.8 g','46.7 g','46.78 g','47 g'],answer:0,steps:['4th digit is 8 (≥5), so 46.7 rounds up to 46.8 g.']},
+  {id:'ex3',unit:1,ask:'Convert 0.0450 km to meters.',choices:['45.0 m','4.50 m','450 m','4500 m'],answer:0,steps:['0.0450 km × 1000 m/km = 45.0 m.']},
+  {id:'ex4',unit:1,ask:'Which is a chemical change?',choices:['Milk souring','Water freezing','Salt dissolving','Chopping wood'],answer:0,steps:['Milk souring creates new acidic substances (chemical change).']},
+  {id:'ex5',unit:1,ask:'Particles packed in neat, fixed rows represent a:',choices:['Solid','Liquid','Gas','Solution'],answer:0,steps:['Solids have tightly packed, orderly particles.']},
+
+  {id:'ex6',unit:2,ask:'How many neutrons are in an atom of potassium-39 (atomic number 19)?',choices:['20','19','39','58'],answer:0,steps:['Neutrons = 39 − 19 = 20.']},
+  {id:'ex7',unit:2,ask:'How many electrons does an Al³⁺ ion (atomic number 13) have?',choices:['10','13','16','3'],answer:0,steps:['3+ means 3 electrons lost: 13 − 3 = 10 electrons.']},
+  {id:'ex8',unit:2,ask:'Which atom has the LARGEST atomic radius: Li, Be, F, or Na?',choices:['Na','Li','Be','F'],answer:0,steps:['Radius grows down & left; Na is in Period 3 below Li.']},
+  {id:'ex9',unit:2,ask:'How many valence electrons does Sulfur (Group 16) have?',choices:['6','16','2','8'],answer:0,steps:['Group 16 elements have 6 valence electrons (3s² 3p⁴).']},
+  {id:'ex10',unit:2,ask:'Group 17 elements (F, Cl, Br, I) are called:',choices:['Halogens','Alkali metals','Noble gases','Transition metals'],answer:0,steps:['Group 17 is the Halogen family.']},
+
+  {id:'ex11',unit:3,ask:'What is the correct name for CuO?',choices:['copper(II) oxide','copper oxide','copper(I) oxide','copper monoxide'],answer:0,steps:['O is 2−, so Cu must be 2+ → copper(II) oxide.']},
+  {id:'ex12',unit:3,ask:'What is the correct name for SF₆?',choices:['sulfur hexafluoride','sulfur fluoride','sulfur(VI) fluoride','monosulfur hexafluoride'],answer:0,steps:['Two nonmetals use prefixes; 6 = hexa → sulfur hexafluoride.']},
+  {id:'ex13',unit:3,ask:'What is the formula of aluminum chloride?',choices:['AlCl₃','AlCl','Al₃Cl','Al₂Cl₃'],answer:0,steps:['Al³⁺ and Cl⁻ balance as AlCl₃.']},
+  {id:'ex14',unit:3,ask:'What is the molecular shape of CO₂?',choices:['Linear','Bent','Trigonal pyramidal','Tetrahedral'],answer:0,steps:['0 lone pairs on Carbon → straight Linear (180°).']},
+  {id:'ex15',unit:3,ask:'How many atoms in total are in one formula unit of Mg(NO₃)₂?',choices:['9','6','5','7'],answer:0,steps:['1 Mg + 2 N + 6 O = 9 atoms total.']},
+
+  {id:'ex16',unit:4,ask:'When balanced with smallest whole numbers, __ H₂ + __ O₂ → __ H₂O has coefficients:',choices:['2, 1, 2','1, 1, 1','2, 2, 2','4, 2, 4'],answer:0,steps:['2 H₂ + 1 O₂ → 2 H₂O gives 4 H and 2 O on each side.']},
+  {id:'ex17',unit:4,ask:'What type of reaction is 2 Na + Cl₂ → 2 NaCl?',choices:['Synthesis','Decomposition','Single replacement','Double replacement'],answer:0,steps:['Two elements combine into one compound → Synthesis.']},
+  {id:'ex18',unit:4,ask:'How many molecules are in 0.500 mol of N₂?',choices:['3.01 × 10²³','6.02 × 10²³','1.20 × 10²⁴','14.0'],answer:0,steps:['0.500 × 6.02 × 10²³ = 3.01 × 10²³ molecules.']},
+  {id:'ex19',unit:4,ask:'Which is the correct formula for percent yield?',choices:['(Actual ÷ Theoretical) × 100','(Theoretical ÷ Actual) × 100','Actual × Theoretical','Theoretical − Actual'],answer:0,steps:['% yield = (what you got ÷ what you should get) × 100.']},
+  {id:'ex20',unit:4,ask:'In 2 H₂ + O₂ → 2 H₂O, if you have 4 mol H₂ and 5 mol O₂, which is limiting?',choices:['H₂','O₂','H₂O','Neither'],answer:0,steps:['4 mol H₂ makes 4 mol H₂O; 5 mol O₂ makes 10 mol H₂O → H₂ runs out first!']},
+
+  {id:'ex21',unit:5,ask:'Convert 100 °C to kelvins.',choices:['373 K','173 K','273 K','100 K'],answer:0,steps:['K = 100 + 273 = 373 K.']},
+  {id:'ex22',unit:5,ask:'If you squeeze a syringe to triple the pressure at constant T, the volume:',choices:['Drops to one-third','Triples','Stays the same','Doubles'],answer:0,steps:['Boyle’s Law: P and V are inversely related.']},
+  {id:'ex23',unit:5,ask:'What is the volume of 0.500 mol of any gas at STP?',choices:['11.2 L','22.4 L','44.8 L','5.60 L'],answer:0,steps:['0.500 mol × 22.4 L/mol = 11.2 L.']},
+  {id:'ex24',unit:5,ask:'A gas in a rigid tank is heated from 200 K to 400 K. Its pressure:',choices:['Doubles','Cuts in half','Stays the same','Drops to zero'],answer:0,steps:['At constant volume, P is directly proportional to Kelvin T.']},
+  {id:'ex25',unit:5,ask:'Which value of R is used in PV = nRT with atm, L, mol, and K?',choices:['0.0821','22.4','4.18','6.02'],answer:0,steps:['R = 0.0821 L·atm/(mol·K).']},
+
+  {id:'ex26',unit:6,ask:'What is the pH of a solution with [H⁺] = 1.0 × 10⁻⁴ M?',choices:['4','10','−4','0.0001'],answer:0,steps:['pH = −log(1.0 × 10⁻⁴) = 4.']},
+  {id:'ex27',unit:6,ask:'A solution with pH = 9 is:',choices:['Basic, with pOH = 5','Acidic, with pOH = 5','Basic, with pOH = 9','Neutral'],answer:0,steps:['pH > 7 is basic; pOH = 14 − 9 = 5.']},
+  {id:'ex28',unit:6,ask:'Compared to pH 6, a solution at pH 4 has:',choices:['100× more H⁺','2× more H⁺','100× less H⁺','20× more H⁺'],answer:0,steps:['Lower pH = more H⁺; 2 steps = 10² = 100× more H⁺.']},
+  {id:'ex29',unit:6,ask:'Acid + Base always produces:',choices:['Salt + Water','Gas + Metal','Two acids','Water only'],answer:0,steps:['Neutralization: Acid + Base → Salt + Water.']},
+  {id:'ex30',unit:6,ask:'50 mL of 2.0 M HCl is diluted to 200 mL. The new molarity is:',choices:['0.50 M','8.0 M','1.0 M','0.25 M'],answer:0,steps:['M₂ = (2.0 × 50) ÷ 200 = 0.50 M.']},
+
+  {id:'ex31',unit:7,ask:'If products have LOWER energy than reactants, the reaction is:',choices:['Exothermic (−ΔH)','Endothermic (+ΔH)','Impossible','Catalyzed'],answer:0,steps:['Products lower → heat exited → Exothermic (−ΔH).']},
+  {id:'ex32',unit:7,ask:'Adding a catalyst to a reaction:',choices:['Lowers activation energy','Lowers ΔH','Increases temperature','Gets used up'],answer:0,steps:['A catalyst lowers Ea and is not consumed.']},
+  {id:'ex33',unit:7,ask:'Which factor SLOWS DOWN a chemical reaction?',choices:['Lowering the temperature','Adding a catalyst','Increasing concentration','Crushing a solid into powder'],answer:0,steps:['Lower temperature = slower particles = fewer effective collisions.']},
+  {id:'ex34',unit:7,ask:'While a pure substance is melting on a heating curve, its temperature:',choices:['Stays constant','Rises steadily','Drops steadily','Spikes sharply'],answer:0,steps:['Added heat breaks intermolecular forces during phase change, so T stays flat.']},
+  {id:'ex35',unit:7,ask:'Water freezing into ice releases heat to the freezer, so freezing is:',choices:['Exothermic','Endothermic','Isothermal','Nuclear'],answer:0,steps:['Heat leaves the water → exothermic.']},
+
+  {id:'ex36',unit:8,ask:'Which particle has the symbol ⁰₋₁e and is stopped by aluminum foil?',choices:['Beta particle','Alpha particle','Gamma ray','Proton'],answer:0,steps:['Beta = ⁰₋₁e, stopped by aluminum foil.']},
+  {id:'ex37',unit:8,ask:'Complete: ²³⁴₉₀Th → ⁰₋₁e + ____',choices:['²³⁴₉₁Pa','²³⁴₈₉Ac','²³⁰₈₈Ra','²³⁴₉₀Pa'],answer:0,steps:['Top: 234; Bottom: 90 = −1 + 91 (Protactinium, Pa).']},
+  {id:'ex38',unit:8,ask:'What fraction of a radioactive sample remains after 4 half-lives?',choices:['1/16','1/8','1/4','1/32'],answer:0,steps:['(1/2)⁴ = 1/16.']},
+  {id:'ex39',unit:8,ask:'The sun generates its energy through nuclear:',choices:['Fusion','Fission','Alpha decay','Combustion'],answer:0,steps:['The sun fuses hydrogen nuclei into helium (Fusion).']},
+  {id:'ex40',unit:8,ask:'Why must units and sig figs be checked at the very end of a problem?',choices:['Rounding early causes error, and missing units lose points','Sig figs only matter in Unit 1','Units are optional on finals','Rounding early makes answers larger'],answer:0,steps:['From your notes: units on EVERY answer (−1 each!) and round sig figs at the very end!']},
+
+  // 4 Worked Problems (typed with units & sig figs — just like the real final!)
+  {id:'ex41',unit:1,isProblem:true,ask:'(Worked Problem 1 of 4) A 25.0 mL metal sample has a mass of 197 g. Calculate its density with correct units and significant figures.',number:'7.88 g/mL',digits:3,
+    placeholder:'number and unit',steps:['D = m ÷ V = 197 g ÷ 25.0 mL = 7.88 g/mL (3 sig figs).']},
+  {id:'ex42',unit:4,isProblem:true,ask:'(Worked Problem 2 of 4) For N₂ + 3 H₂ → 2 NH₃, how many grams of NH₃ (17.04 g/mol) form from 14.0 g of N₂ (28.02 g/mol) and excess H₂?',number:'17.0 g',digits:3,
+    placeholder:'number and unit',steps:['14.0 ÷ 28.02 = 0.4996 mol N₂ → ×2 = 0.9993 mol NH₃ → ×17.04 = 17.0 g NH₃.']},
+  {id:'ex43',unit:5,isProblem:true,ask:'(Worked Problem 3 of 4) A balloon has volume 3.00 L at 27 °C. What is its volume at 177 °C and the same pressure? (Include unit & sig figs!)',number:'4.50 L',digits:3,
+    placeholder:'number and unit',steps:['T₁ = 27 + 273 = 300 K; T₂ = 177 + 273 = 450 K.','V₂ = 3.00 × (450/300) = 4.50 L.']},
+  {id:'ex44',unit:7,isProblem:true,ask:'(Worked Problem 4 of 4) How much heat (in J) warms 40.0 g of water from 25.0 °C to 75.0 °C? (c = 4.18 J/(g·°C))',number:'8360 J',digits:3,
+    placeholder:'number and unit',steps:['ΔT = 75.0 − 25.0 = 50.0 °C.','q = 40.0 × 4.18 × 50.0 = 8360 J (3 sig figs).']}
+];
+
+/* ============================================================
+   10. PREPARE ALL QUESTION LISTS VIA HUB.PREPARE
+   ============================================================ */
+hub.prepare(WALKTHROUGH);
+Object.keys(UNIT_QUIZZES).forEach(u => hub.prepare(UNIT_QUIZZES[u]));
+hub.prepare(FINAL_EXAM);
+
+// Fast lookup map for My Misses
+const ALL_Q_MAP = {};
+WALKTHROUGH.forEach(q => { ALL_Q_MAP[q.id] = q; });
+Object.keys(UNIT_QUIZZES).forEach(u => UNIT_QUIZZES[u].forEach(q => { ALL_Q_MAP[q.id] = q; }));
+FINAL_EXAM.forEach(q => { ALL_Q_MAP[q.id] = q; });
+
+function addMiss(qId){
+  if (!state.misses[qId]) {
+    state.misses[qId] = true;
+    saveState();
+    updateMissBadge();
+  }
+}
+function clearMiss(qId){
+  if (state.misses[qId]) {
+    delete state.misses[qId];
+    saveState();
+    updateMissBadge();
+  }
+}
+function missList(){
+  return Object.keys(state.misses).map(id => ALL_Q_MAP[id]).filter(Boolean);
+}
+function updateMissBadge(){
+  const cnt = missList().length;
+  const el = document.getElementById('nav-miss-badge');
+  if (!el) return;
+  if (cnt > 0){
+    el.textContent = cnt;
+    el.classList.remove('hidden');
+  } else {
+    el.classList.add('hidden');
+  }
+}
+
+/* ============================================================
+   11. RUNTIME SESSION OBJECTS (Walkthrough, Misses, Quiz, Games, Exam)
+   ============================================================ */
+let wtSession = { tries: 0, feedback: null, showHint: false, revealed: false, lastInput: '' };
+let missSession = { tries: 0, feedback: null, showHint: false, revealed: false, lastInput: '' };
+let practiceTab = 'hub'; // 'hub' | 'quiz' | 'cards' | 'game-naming' | 'game-traps'
+let quizRun = null; // { unit, idx, score, answers: [], revealed, lastRes, lastInput }
+let cardRun = { unitFilter: 0, deck: VOCAB.slice(), idx: 0, flipped: false };
+let gameRun = null; // { type, idx, score, streak, best, items, feedback, done }
+let examRun = { started: false, finished: false, idx: 0, answers: {}, results: {}, secsLeft: 90*60, timerId: null };
+
+/* ============================================================
+   12. PERIODIC TABLE REFERENCE MODAL
+   ============================================================ */
+const PT_ELEMENTS = [
+  [1,'H','Hydrogen',1.01,1,1,'nm'],[2,'He','Helium',4.00,1,18,'ng'],
+  [3,'Li','Lithium',6.94,2,1,'ak'],[4,'Be','Beryllium',9.01,2,2,'ae'],[5,'B','Boron',10.81,2,13,'nm'],[6,'C','Carbon',12.01,2,14,'nm'],[7,'N','Nitrogen',14.01,2,15,'nm'],[8,'O','Oxygen',16.00,2,16,'nm'],[9,'F','Fluorine',19.00,2,17,'hl'],[10,'Ne','Neon',20.18,2,18,'ng'],
+  [11,'Na','Sodium',22.99,3,1,'ak'],[12,'Mg','Magnesium',24.31,3,2,'ae'],[13,'Al','Aluminum',26.98,3,13,'tr'],[14,'Si','Silicon',28.09,3,14,'nm'],[15,'P','Phosphorus',30.97,3,15,'nm'],[16,'S','Sulfur',32.06,3,16,'nm'],[17,'Cl','Chlorine',35.45,3,17,'hl'],[18,'Ar','Argon',39.95,3,18,'ng'],
+  [19,'K','Potassium',39.10,4,1,'ak'],[20,'Ca','Calcium',40.08,4,2,'ae'],[21,'Sc','Scandium',44.96,4,3,'tr'],[22,'Ti','Titanium',47.87,4,4,'tr'],[23,'V','Vanadium',50.94,4,5,'tr'],[24,'Cr','Chromium',52.00,4,6,'tr'],[25,'Mn','Manganese',54.94,4,7,'tr'],[26,'Fe','Iron',55.85,4,8,'tr'],[27,'Co','Cobalt',58.93,4,9,'tr'],[28,'Ni','Nickel',58.69,4,10,'tr'],[29,'Cu','Copper',63.55,4,11,'tr'],[30,'Zn','Zinc',65.38,4,12,'tr'],[31,'Ga','Gallium',69.72,4,13,'tr'],[32,'Ge','Germanium',72.63,4,14,'nm'],[33,'As','Arsenic',74.92,4,15,'nm'],[34,'Se','Selenium',78.97,4,16,'nm'],[35,'Br','Bromine',79.90,4,17,'hl'],[36,'Kr','Krypton',83.80,4,18,'ng'],
+  [37,'Rb','Rubidium',85.47,5,1,'ak'],[38,'Sr','Strontium',87.62,5,2,'ae'],[47,'Ag','Silver',107.87,5,11,'tr'],[50,'Sn','Tin',118.71,5,14,'tr'],[53,'I','Iodine',126.90,5,17,'hl'],[54,'Xe','Xenon',131.29,5,18,'ng'],
+  [55,'Cs','Cesium',132.91,6,1,'ak'],[56,'Ba','Barium',137.33,6,2,'ae'],[79,'Au','Gold',196.97,6,11,'tr'],[80,'Hg','Mercury',200.59,6,12,'tr'],[82,'Pb','Lead',207.2,6,14,'tr'],[86,'Rn','Radon',222,6,18,'ng'],
+  [88,'Ra','Radium',226,7,2,'ae'],[90,'Th','Thorium',232.04,7,4,'tr'],[91,'Pa','Protactinium',231.04,7,5,'tr'],[92,'U','Uranium',238.03,7,6,'tr']
+];
+function buildPeriodicTable(){
+  const grid = document.getElementById('ptable-grid-body');
+  if (!grid || grid.dataset.built) return;
+  const colMap = { ak:'bg-rose-100 text-rose-950 border-rose-300', ae:'bg-amber-100 text-amber-950 border-amber-300', tr:'bg-sky-100 text-sky-950 border-sky-300', nm:'bg-emerald-100 text-emerald-950 border-emerald-300', hl:'bg-orange-100 text-orange-950 border-orange-300', ng:'bg-purple-100 text-purple-950 border-purple-300' };
+  const famName = { ak:'Alkali Metal', ae:'Alkaline Earth', tr:'Transition / Metal', nm:'Nonmetal / Metalloid', hl:'Halogen', ng:'Noble Gas' };
+  const byPos = {};
+  PT_ELEMENTS.forEach(e => { byPos[`${e[4]}-${e[5]}`] = e; });
+  let html = '';
+  for(let r=1;r<=7;r++){
+    for(let c=1;c<=18;c++){
+      const e = byPos[`${r}-${c}`];
+      if (!e) { html += `<div></div>`; continue; }
+      html += `<button type="button" data-pt="${e[0]}" class="p-1 rounded-lg border text-center leading-tight hover:scale-105 transition ${colMap[e[6]]}">
+        <div class="text-[11px] font-bold opacity-80">${e[0]}</div>
+        <div class="text-sm font-extrabold">${e[1]}</div>
+      </button>`;
+    }
+  }
+  grid.innerHTML = html;
+  grid.dataset.built = '1';
+  grid.addEventListener('click', ev => {
+    const btn = ev.target.closest('[data-pt]');
+    if (!btn) return;
+    const z = Number(btn.dataset.pt);
+    const e = PT_ELEMENTS.find(x => x[0] === z);
+    if (!e) return;
+    document.getElementById('ptable-detail').innerHTML =
+      `<span class="font-extrabold text-indigo-700">${e[1]} — ${e[2]}</span> • Atomic # <strong>${e[0]}</strong> • Molar Mass <strong>${e[3]} g/mol</strong> • Group ${e[5]} (${famName[e[6]]})`;
+  });
+}
+function togglePTable(show){
+  buildPeriodicTable();
+  const m = document.getElementById('ptable-modal');
+  m.classList.toggle('hidden', !show);
+  m.classList.toggle('flex', show);
+}
+
+/* ============================================================
+   13. VIEW NAVIGATION & PROGRESS METRICS
+   ============================================================ */
+function unitProgress(unitId){
+  const uLessons = LESSONS.filter(l => l.unit === unitId);
+  const doneL = uLessons.filter(l => state.lessonsDone[l.id]).length;
+  const uQs = WALKTHROUGH.filter(q => q.unit === unitId);
+  const doneQ = uQs.filter(q => state.wtResults[q.id] === 'first' || state.wtResults[q.id] === 'second').length;
+  const total = uLessons.length + uQs.length;
+  const pct = total ? Math.round(((doneL + doneQ) / total) * 100) : 0;
+  return { doneL, totalL: uLessons.length, doneQ, totalQ: uQs.length, pct };
+}
+function overallProgress(){
+  const lDone = Object.keys(state.lessonsDone).length;
+  const qDone = Object.values(state.wtResults).filter(v => v === 'first' || v === 'second').length;
+  const cDone = Object.keys(state.cardsKnown).length;
+  const total = LESSONS.length + WALKTHROUGH.length + VOCAB.length;
+  return {
+    lDone, qDone, cDone,
+    pct: Math.round(((lDone + qDone + cDone) / total) * 100)
+  };
+}
+function setView(v){
+  state.view = v;
+  saveState();
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function openUnitLesson(unitId, idx=0){
+  state.lessonUnit = unitId;
+  state.lessonIdx = idx;
+  state.view = 'lessons';
+  saveState();
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ============================================================
+   14. SCREEN 1: HOME
+   ============================================================ */
+function renderHome(){
+  const ov = overallProgress();
+  const misses = missList();
+  const r = 46, circ = 2 * Math.PI * r;
+  const dash = circ * (1 - ov.pct / 100);
+
+  return `
+  <!-- HERO BANNER -->
+  <section class="rounded-3xl p-5 sm:p-7 text-white shadow-xl relative overflow-hidden" style="background:linear-gradient(125deg,#0f766e 0%,#4f46e5 58%,#7c3aed 100%);">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div class="lg:col-span-7 space-y-3">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-white text-sm font-bold">
+          <span>🧪</span><span>Sam's Personalized Fall Final Game Plan</span>
+        </div>
+        <h1 class="font-display text-3xl sm:text-4xl font-bold leading-tight">
+          Ready to Crush Your Chemistry Final, Sam?
+        </h1>
+        <p class="text-base text-teal-50 font-medium max-w-xl">
+          Fix your Quiz 1 &amp; Quiz 2 traps first, then glide through all 8 units, 60 vocab cards, and the 44-question final!
+        </p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <button data-unit="3" class="px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-base shadow-lg transition">
+            Fix Quiz Traps First →
+          </button>
+          <button data-start="misses-home" class="px-5 py-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white border-2 border-white/40 font-bold text-base transition">
+            🎯 My Misses (${misses.length})
+          </button>
+        </div>
+      </div>
+
+      <!-- Lab Illustration + Progress Ring -->
+      <div class="lg:col-span-5 flex items-center justify-center sm:justify-end gap-5">
+        <div class="bg-white/15 rounded-3xl p-4 flex items-center gap-4 border border-white/25">
+          <svg viewBox="0 0 116 116" class="w-24 h-24 shrink-0">
+            <circle cx="58" cy="58" r="${r}" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="11"/>
+            <circle cx="58" cy="58" r="${r}" fill="none" stroke="#fde047" stroke-width="11" stroke-linecap="round"
+              stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dash.toFixed(1)}" transform="rotate(-90 58 58)"/>
+            <text x="58" y="65" text-anchor="middle" font-family="Fredoka" font-size="24" font-weight="700" fill="#ffffff">${ov.pct}%</text>
+          </svg>
+          <div class="space-y-1 text-sm font-bold">
+            <div>🔬 Labs: ${ov.lDone}/${LESSONS.length}</div>
+            <div>🧭 Problems: ${ov.qDone}/${WALKTHROUGH.length}</div>
+            <div>🃏 Vocab: ${ov.cDone}/${VOCAB.length}</div>
+            <div>🏆 Best Final: ${state.examBest ? state.examBest.pct + '%' : '—'}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 FIX THIS FIRST CARDS (from graded Quiz 1, Quiz 2 & Tutor Notes) -->
+  <section class="mt-6">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="font-display text-2xl font-bold text-slate-900">🎯 Fix These 3 Traps First</h2>
+      <span class="text-sm font-bold text-rose-700 bg-rose-100 px-3 py-1 rounded-full">From your graded quizzes &amp; tutor notes</span>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <!-- Trap 1 -->
+      <div class="bg-white rounded-3xl p-5 border-2 border-rose-200 shadow-sm flex flex-col justify-between gap-3">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="inline-block text-sm font-extrabold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-900">Quiz 1 • 3/5</span>
+            <h3 class="font-display text-xl font-bold text-slate-900 mt-1.5">Roman Numerals &amp; CO₂</h3>
+            <p class="text-sm text-slate-700 mt-1">CuCl₂ needs <strong>(II)</strong>, and CO₂ has 0 lone pairs → <strong>Linear</strong>, not bent!</p>
+          </div>
+          <svg viewBox="0 0 80 80" class="w-16 h-16 shrink-0"><rect width="80" height="80" rx="16" fill="#ffe4e6"/>
+            <line x1="16" y1="36" x2="64" y2="36" stroke="#881337" stroke-width="3"/><line x1="16" y1="44" x2="64" y2="44" stroke="#881337" stroke-width="3"/>
+            <circle cx="16" cy="40" r="10" fill="#e11d48"/><circle cx="40" cy="40" r="11" fill="#334155"/><circle cx="64" cy="40" r="10" fill="#e11d48"/>
+          </svg>
+        </div>
+        <button data-unit="3" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition">
+          Open Bonding Lab →
+        </button>
+      </div>
+
+      <!-- Trap 2 -->
+      <div class="bg-white rounded-3xl p-5 border-2 border-sky-200 shadow-sm flex flex-col justify-between gap-3">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="inline-block text-sm font-extrabold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900">Quiz 2 • 2/5</span>
+            <h3 class="font-display text-xl font-bold text-slate-900 mt-1.5">Always Kelvin &amp; Moles</h3>
+            <p class="text-sm text-slate-700 mt-1">Add <strong>+273</strong> first! Hotter tank = higher P. Moles = <strong>g ÷ MM</strong>.</p>
+          </div>
+          <svg viewBox="0 0 80 80" class="w-16 h-16 shrink-0"><rect width="80" height="80" rx="16" fill="#e0f2fe"/>
+            <circle cx="40" cy="34" r="22" fill="#0284c7"/><line x1="40" y1="56" x2="40" y2="72" stroke="#0c4a6e" stroke-width="3"/>
+            <text x="40" y="40" text-anchor="middle" font-family="Fredoka" font-size="16" font-weight="700" fill="#fff">+273</text>
+          </svg>
+        </div>
+        <button data-unit="5" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm transition">
+          Open Gases Lab →
+        </button>
+      </div>
+
+      <!-- Trap 3 -->
+      <div class="bg-white rounded-3xl p-5 border-2 border-amber-200 shadow-sm flex flex-col justify-between gap-3">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="inline-block text-sm font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">Tutor Alert</span>
+            <h3 class="font-display text-xl font-bold text-slate-900 mt-1.5">Limiting vs % Yield</h3>
+            <p class="text-sm text-slate-700 mt-1">Limiting runs out first. % yield = <strong>actual ÷ theo × 100</strong> (≤100%).</p>
+          </div>
+          <svg viewBox="0 0 80 80" class="w-16 h-16 shrink-0"><rect width="80" height="80" rx="16" fill="#fef3c7"/>
+            <rect x="14" y="42" width="52" height="10" rx="5" fill="#d97706"/><polygon points="40,52 28,68 52,68" fill="#78350f"/>
+            <circle cx="24" cy="30" r="10" fill="#f43f5e"/><circle cx="56" cy="30" r="10" fill="#059669"/>
+          </svg>
+        </div>
+        <button data-unit="4" data-lidx="1" class="w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm transition">
+          Open Stoich Lab →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- REAL TEST INTEL TILES (from notes-3.jpg) -->
+  <section class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3">
+    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+      <div class="text-sm font-bold text-indigo-700">📝 Real Final Format</div>
+      <div class="font-display text-xl font-bold text-slate-900 mt-0.5">40 MC + 4 Problems</div>
+    </div>
+    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+      <div class="text-sm font-bold text-sky-700">⏱️ Time Limit</div>
+      <div class="font-display text-xl font-bold text-slate-900 mt-0.5">90 Minutes</div>
+    </div>
+    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+      <div class="text-sm font-bold text-rose-700">📋 Allowed Sheet</div>
+      <div class="font-display text-xl font-bold text-slate-900 mt-0.5">Periodic Table ONLY</div>
+    </div>
+    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+      <div class="text-sm font-bold text-amber-700">⚠️ Point Saver</div>
+      <div class="font-display text-xl font-bold text-slate-900 mt-0.5">Units &amp; Sig Figs (−1!)</div>
+    </div>
+  </section>
+
+  <!-- 8-UNIT JOURNEY MAP -->
+  <section class="mt-7">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <h2 class="font-display text-2xl font-bold text-slate-900">🗺️ Your 8-Unit Chemistry Trail</h2>
+      <p class="text-sm font-semibold text-slate-600">Tap any unit to launch its interactive lab</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      ${UNITS.map(u => {
+        const p = unitProgress(u.id);
+        return `
+        <button data-unit="${u.id}" class="text-left bg-white rounded-3xl p-4 border-2 transition hover:-translate-y-1 hover:shadow-lg flex flex-col justify-between gap-3" style="border-color:${u.border};">
+          <div class="flex items-center justify-between">
+            <span class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shadow-sm" style="background:${u.soft};">${u.icon}</span>
+            <span class="text-sm font-extrabold px-2.5 py-1 rounded-full" style="background:${u.soft};color:${u.textOnSoft};">Unit ${u.id} • ${p.pct}%</span>
+          </div>
+          <div>
+            <div class="font-display text-lg font-bold text-slate-900 leading-snug">${u.name}</div>
+            <div class="text-sm text-slate-600 font-semibold mt-0.5">${p.doneL}/${p.totalL} labs • ${p.doneQ}/${p.totalQ} Qs</div>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+            <div class="h-full rounded-full transition-all" style="width:${p.pct}%;background:${u.hex};"></div>
+          </div>
+        </button>`;
+      }).join('')}
+    </div>
+  </section>`;
+}
+
+/* ============================================================
+   15. SCREEN 2: INTERACTIVE VISUAL LABS (LESSONS)
+   Fits cleanly on laptop 1280x800 without scrolling!
+   ============================================================ */
+function renderLessons(){
+  const unit = U(state.lessonUnit);
+  const uLessons = LESSONS.filter(l => l.unit === unit.id);
+  const idx = Math.max(0, Math.min(state.lessonIdx, uLessons.length - 1));
+  const lesson = uLessons[idx];
+  const st = lessonState[lesson.id];
+  const isSolved = lesson.solved(st);
+  if (isSolved && !state.lessonsDone[lesson.id]){
+    state.lessonsDone[lesson.id] = true;
+    saveState();
+  }
+  const done = !!state.lessonsDone[lesson.id];
+
+  return `
+  <!-- Unit selector row -->
+  <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2">
+    ${UNITS.map(u => {
+      const active = u.id === unit.id;
+      return `<button data-unit="${u.id}" class="shrink-0 px-3.5 py-2 rounded-2xl text-sm font-bold border-2 transition flex items-center gap-1.5"
+        style="${active ? `background:${u.hex};color:#fff;border-color:${u.dark};` : `background:#fff;color:${u.textOnSoft};border-color:${u.border};`}">
+        <span>${u.icon}</span><span>U${u.id}: ${u.short}</span>
+      </button>`;
+    }).join('')}
+  </div>
+
+  <!-- Lesson Main Stage -->
+  <section class="mt-2 bg-white rounded-3xl p-4 sm:p-5 border-2 shadow-sm" style="border-color:${unit.border};">
+    <!-- Single-line Title + Lesson Tabs -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <div class="flex items-center gap-2.5">
+        <span class="px-3 py-1 rounded-xl text-sm font-extrabold text-white" style="background:${unit.hex};">Unit ${unit.id}</span>
+        <h1 class="font-display text-2xl font-bold text-slate-900">${lesson.title}</h1>
+      </div>
+      <div class="flex items-center gap-1.5">
+        ${uLessons.map((l, i) => `
+          <button data-lpick="${i}" class="px-3 py-1 rounded-xl text-sm font-bold border transition ${i===idx?'bg-slate-900 text-white border-slate-900':'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'}">
+            Lab ${i+1} ${state.lessonsDone[l.id]?'✓':''}
+          </button>`).join('')}
+      </div>
+    </div>
+
+    <!-- Big Drawing (left ~62%) + 4 Short Coach Cards (right ~38%) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <div class="lg:col-span-8 space-y-2.5">
+        <div class="lesson-svg-wrap rounded-2xl overflow-hidden border-2 border-slate-200 shadow-inner">
+          ${lesson.draw(st)}
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+          ${lesson.controls(st)}
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 flex flex-col gap-2.5">
+        <!-- Card 1: Core Idea -->
+        <div class="p-3.5 rounded-2xl border-2" style="background:${unit.soft};border-color:${unit.border};">
+          <div class="text-sm font-extrabold flex items-center gap-1.5" style="color:${unit.textOnSoft};"><span>💡</span><span>The Idea</span></div>
+          <p class="text-sm font-semibold text-slate-900 mt-0.5 leading-snug">${lesson.idea}</p>
+        </div>
+
+        <!-- Card 2: Interactive Challenge -->
+        <div class="p-3.5 rounded-2xl border-2 ${isSolved?'bg-emerald-100 border-emerald-500 cheer-pulse':'bg-amber-50 border-amber-300'}">
+          <div class="text-sm font-extrabold flex items-center justify-between ${isSolved?'text-emerald-900':'text-amber-900'}">
+            <span>${isSolved?'🎉 Challenge Solved!':'🎯 Try This Challenge'}</span>
+          </div>
+          <p class="text-sm font-semibold text-slate-900 mt-0.5 leading-snug">${lesson.challenge}</p>
+        </div>
+
+        <!-- Card 3: Memory Trick -->
+        <div class="p-3.5 rounded-2xl bg-indigo-50 border-2 border-indigo-200">
+          <div class="text-sm font-extrabold text-indigo-900 flex items-center gap-1.5"><span>🧠</span><span>Memory Trick</span></div>
+          <p class="text-sm font-semibold text-slate-900 mt-0.5 leading-snug">${lesson.trick}</p>
+        </div>
+
+        <!-- Card 4: Test Trap -->
+        <div class="p-3.5 rounded-2xl bg-rose-50 border-2 border-rose-200">
+          <div class="text-sm font-extrabold text-rose-900 flex items-center gap-1.5"><span>🚨</span><span>Test Trap</span></div>
+          <p class="text-sm font-semibold text-slate-900 mt-0.5 leading-snug">${lesson.trap}</p>
+        </div>
+
+        <!-- Prev / Next / Mark Done -->
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button id="btn-l-prev" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-sm">← Prev</button>
+          <button id="btn-l-done" class="px-3.5 py-2 rounded-xl text-sm font-bold transition ${done?'bg-emerald-600 text-white':'bg-slate-200 text-slate-800 hover:bg-emerald-100'}">${done?'✓ Learned':'Mark Learned'}</button>
+          <button id="btn-l-next" class="px-3.5 py-2 rounded-xl text-white font-bold text-sm shadow" style="background:${unit.hex};">Next →</button>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ============================================================
+   16. SHARED QUESTION RENDERER (Walkthrough & My Misses)
+   ============================================================ */
+function renderQuestionCard(q, sess, mode){
+  const u = U(q.unit);
+  const hasSVG = !!q.svg;
+  const isMC = Array.isArray(q.choices);
+  const letters = ['A','B','C','D'];
+
+  return `
+  <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 shadow-sm pop-in" style="border-color:${u.border};">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <div class="flex items-center gap-2">
+        <span class="px-3 py-1 rounded-xl text-sm font-extrabold text-white" style="background:${u.hex};">${u.icon} Unit ${u.id}</span>
+        <span class="px-3 py-1 rounded-xl text-sm font-extrabold" style="background:${u.soft};color:${u.textOnSoft};">${q.num || q.id.toUpperCase()}</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button data-qact="hint:${mode}" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-sm">💡 Hint</button>
+        <button data-qact="show:${mode}" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm">👀 Show me</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 ${hasSVG?'lg:grid-cols-12':''} gap-5 items-start">
+      ${hasSVG ? `<div class="lg:col-span-5 flex justify-center"><div class="q-svg-wrap w-full">${drawQuestionSVG(q.svg, sess.revealed)}</div></div>` : ''}
+      <div class="${hasSVG?'lg:col-span-7':''} space-y-4">
+        <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 leading-snug">${q.ask}</h2>
+
+        ${isMC ? `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${q.choices.map((ch, i) => {
+              let cls = 'bg-slate-50 hover:bg-slate-100 border-slate-300 text-slate-900';
+              if (sess.revealed && i === q.answer) cls = 'bg-emerald-100 border-emerald-600 text-emerald-950';
+              else if (sess.feedback && !sess.feedback.right && sess.lastInput === i) cls = 'bg-rose-100 border-rose-500 text-rose-950';
+              return `<button data-qchoice="${mode}:${i}" ${sess.revealed?'disabled':''} class="p-3.5 rounded-2xl border-2 text-left font-bold text-base flex items-center gap-3 transition ${cls}">
+                <span class="w-8 h-8 rounded-xl bg-white border border-slate-300 flex items-center justify-center font-extrabold text-sm shrink-0">${letters[i]}</span>
+                <span>${ch}</span>
+              </button>`;
+            }).join('')}
+          </div>
+        ` : `
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input id="q-typed-input" type="text" value="${escapeAttr(sess.lastInput || '')}" ${sess.revealed?'disabled':''}
+              placeholder="${q.placeholder || 'type your answer'}"
+              class="flex-1 px-4 py-3 rounded-2xl border-2 border-slate-300 focus:border-slate-900 focus:outline-none text-base font-bold bg-white text-slate-900"/>
+            <button data-qact="check:${mode}" ${sess.revealed?'disabled':''} class="px-6 py-3 rounded-2xl text-white font-extrabold text-base shadow transition disabled:opacity-50" style="background:${u.hex};">
+              Check ✓
+            </button>
+          </div>
+        `}
+
+        <!-- Hint box (only if requested before reveal) -->
+        ${sess.showHint && !sess.revealed ? `
+          <div class="p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-300 text-sm font-semibold text-amber-950">
+            <strong>💡 Hint:</strong> ${q.hint || 'Check your units, formula, and periodic table!'}
+          </div>` : ''}
+
+        <!-- Feedback banner -->
+        ${sess.feedback ? `
+          <div class="p-4 rounded-2xl border-2 text-sm font-bold ${sess.feedback.right ? 'bg-emerald-50 border-emerald-500 text-emerald-950' : sess.feedback.almost ? 'bg-amber-50 border-amber-500 text-amber-950' : 'bg-rose-50 border-rose-400 text-rose-950'}">
+            ${sess.feedback.right ? '🎉 Spot on!' : sess.feedback.almost ? '⚡ So close! ' + (sess.feedback.say || 'Check your units or sig figs and try again!') : 'Not quite yet — ' + (sess.feedback.say || q.hint || 'Try one more time!')}
+          </div>` : ''}
+
+        <!-- Revealed Steps & Graded Quiz Note -->
+        ${sess.revealed ? `
+          <div class="p-4 rounded-2xl bg-slate-50 border-2 border-slate-200 space-y-2 pop-in">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-sm font-extrabold text-emerald-800">✅ Answer: ${isMC ? q.choices[q.answer] : (q.number || (q.words && q.words[0]))}</span>
+              <button data-unit="${q.unit}" class="text-sm font-bold underline" style="color:${u.dark};">Review Unit ${q.unit} Lab →</button>
+            </div>
+            ${q.gradedNote ? `<div class="p-2.5 rounded-xl bg-rose-100 text-rose-950 text-sm font-bold">📝 ${q.gradedNote}</div>` : ''}
+            <ol class="list-decimal list-inside space-y-1 text-sm font-semibold text-slate-800">
+              ${(q.steps || []).map(s => `<li>${s}</li>`).join('')}
+            </ol>
+          </div>` : ''}
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   17. SCREEN 3: WALKTHROUGH (All 79 Questions by Unit)
+   ============================================================ */
+function renderWalkthrough(){
+  const u = U(state.wtUnit);
+  const list = WALKTHROUGH.filter(q => q.unit === u.id);
+  const idx = Math.max(0, Math.min(state.wtIdx, list.length - 1));
+  const q = list[idx];
+
+  return `
+  <!-- Unit Filter Row -->
+  <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2">
+    ${UNITS.map(unit => {
+      const active = unit.id === u.id;
+      const cnt = WALKTHROUGH.filter(x => x.unit === unit.id).length;
+      return `<button data-wtunit="${unit.id}" class="shrink-0 px-3.5 py-2 rounded-2xl text-sm font-bold border-2 transition"
+        style="${active ? `background:${unit.hex};color:#fff;border-color:${unit.dark};` : `background:#fff;color:${unit.textOnSoft};border-color:${unit.border};`}">
+        ${unit.icon} U${unit.id} (${cnt})
+      </button>`;
+    }).join('')}
+  </div>
+
+  <!-- Number Jump Row (color coded: first=green, second=amber, wrong=rose) -->
+  <div class="mt-2 bg-white rounded-2xl p-3 border border-slate-200 flex flex-wrap items-center gap-1.5">
+    <span class="text-sm font-bold text-slate-600 mr-1">Unit ${u.id} Problems:</span>
+    ${list.map((item, i) => {
+      const res = state.wtResults[item.id];
+      const cur = i === idx;
+      let bg = 'bg-slate-100 text-slate-800 border-slate-200';
+      if (res === 'first') bg = 'bg-emerald-600 text-white border-emerald-700';
+      else if (res === 'second') bg = 'bg-amber-400 text-slate-950 border-amber-500';
+      else if (res === 'wrong') bg = 'bg-rose-600 text-white border-rose-700';
+      return `<button data-wtidx="${i}" class="px-2.5 py-1 rounded-xl text-sm font-extrabold border-2 transition ${bg} ${cur?'ring-2 ring-offset-1 ring-slate-900 scale-105':''}">${item.num}</button>`;
+    }).join('')}
+  </div>
+
+  <div class="mt-4">
+    ${renderQuestionCard(q, wtSession, 'wt')}
+  </div>
+
+  <div class="mt-4 flex items-center justify-between">
+    <button id="btn-wt-prev" class="px-4 py-2.5 rounded-2xl bg-white border-2 border-slate-300 font-bold text-sm text-slate-900 hover:bg-slate-100">← Previous</button>
+    <span class="text-sm font-bold text-slate-600">${idx+1} of ${list.length} in Unit ${u.id}</span>
+    <button id="btn-wt-next" class="px-5 py-2.5 rounded-2xl text-white font-bold text-sm shadow" style="background:${u.hex};">Next Problem →</button>
+  </div>`;
+}
+
+/* ============================================================
+   18. SCREEN 4: MY MISSES
+   ============================================================ */
+function renderMisses(){
+  const list = missList();
+  if (list.length === 0){
+    return `
+    <div class="bg-white rounded-3xl p-10 border-2 border-emerald-300 text-center max-w-xl mx-auto shadow-sm space-y-4">
+      <div class="text-6xl">🎉</div>
+      <h1 class="font-display text-3xl font-bold text-emerald-900">Your Misses Pile is Empty!</h1>
+      <p class="text-base font-semibold text-slate-700">Zero unfinished misses right now, Sam. Jump into the Walkthrough, Unit Quizzes, or Final Exam—any slip lands right here so you can conquer it!</p>
+      <div class="flex justify-center gap-3 pt-2">
+        <button data-view="walkthrough" class="px-5 py-3 rounded-2xl bg-teal-600 text-white font-bold text-sm">Go to Walkthrough →</button>
+        <button data-start="exam-go" class="px-5 py-3 rounded-2xl bg-indigo-600 text-white font-bold text-sm">Try Final Exam →</button>
+      </div>
+    </div>`;
+  }
+  const idx = Math.max(0, Math.min(state.missIdx, list.length - 1));
+  const q = list[idx];
+  return `
+  <div class="bg-rose-600 text-white rounded-3xl p-5 mb-4 flex flex-wrap items-center justify-between gap-3 shadow">
+    <div>
+      <h1 class="font-display text-2xl font-bold">🎯 My Misses Pile (${list.length} to clear)</h1>
+      <p class="text-sm text-rose-100 font-semibold">Get a question right here and it leaves the pile for good!</p>
+    </div>
+    <span class="px-3.5 py-1.5 rounded-xl bg-white/20 font-extrabold text-sm">Card ${idx+1} of ${list.length}</span>
+  </div>
+  ${renderQuestionCard(q, missSession, 'miss')}
+  <div class="mt-4 flex items-center justify-between">
+    <button id="btn-miss-prev" class="px-4 py-2.5 rounded-2xl bg-white border-2 border-slate-300 font-bold text-sm">← Previous Miss</button>
+    <button id="btn-miss-next" class="px-5 py-2.5 rounded-2xl bg-rose-600 text-white font-bold text-sm shadow">Next Miss →</button>
+  </div>`;
+}
+
+/* ============================================================
+   19. SCREEN 5: PRACTICE (Unit Quizzes, 2 Arcade Games, 60 Flashcards)
+   ============================================================ */
+function renderPractice(){
+  if (practiceTab === 'quiz' && quizRun) return renderUnitQuiz();
+  if (practiceTab === 'cards') return renderFlashcards();
+  if ((practiceTab === 'game-naming' || practiceTab === 'game-traps') && gameRun) return renderGame();
+
+  const knownCnt = Object.keys(state.cardsKnown).length;
+  const missesCnt = missList().length;
+
+  return `
+  <!-- Top Arcade + Flashcards + Misses Row -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+    <!-- Flashcards Card -->
+    <div class="bg-gradient-to-br from-indigo-600 to-purple-600 text-white rounded-3xl p-5 shadow-md flex flex-col justify-between gap-3">
+      <div>
+        <span class="text-sm font-extrabold px-2.5 py-1 rounded-full bg-white/20">🃏 60 Vocab Words</span>
+        <h2 class="font-display text-2xl font-bold mt-2">Interactive Flashcards</h2>
+        <p class="text-sm text-indigo-100 font-semibold mt-1">All 60 terms from your vocab sheets! Expect ~10 on the final.</p>
+      </div>
+      <div class="flex items-center justify-between pt-1">
+        <span class="text-sm font-extrabold">Mastered: ${knownCnt}/60</span>
+        <button data-start="flashcards" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm">Flip Cards →</button>
+      </div>
+    </div>
+
+    <!-- Game 1: Naming & Shapes Blitz -->
+    <div class="bg-gradient-to-br from-rose-600 to-orange-500 text-white rounded-3xl p-5 shadow-md flex flex-col justify-between gap-3">
+      <div>
+        <span class="text-sm font-extrabold px-2.5 py-1 rounded-full bg-white/20">🎮 Quick Game 1</span>
+        <h2 class="font-display text-2xl font-bold mt-2">Naming &amp; Shapes Blitz</h2>
+        <p class="text-sm text-rose-100 font-semibold mt-1">Roman numerals, Greek prefixes &amp; VSEPR shapes—build your streak!</p>
+      </div>
+      <div class="flex items-center justify-between pt-1">
+        <span class="text-sm font-extrabold">Best: ${state.gameBest.naming}/10</span>
+        <button data-start="game-naming" class="px-4 py-2 rounded-xl bg-white text-rose-900 font-extrabold text-sm hover:bg-rose-50">Play Now →</button>
+      </div>
+    </div>
+
+    <!-- Game 2: Chem Trap Buster -->
+    <div class="bg-gradient-to-br from-teal-600 to-sky-600 text-white rounded-3xl p-5 shadow-md flex flex-col justify-between gap-3">
+      <div>
+        <span class="text-sm font-extrabold px-2.5 py-1 rounded-full bg-white/20">⚡ Quick Game 2</span>
+        <h2 class="font-display text-2xl font-bold mt-2">Chem Trap Buster</h2>
+        <p class="text-sm text-teal-50 font-semibold mt-1">Spot Kelvin, Limiting vs % Yield, pH 10× &amp; Sig Fig traps fast!</p>
+      </div>
+      <div class="flex items-center justify-between pt-1">
+        <span class="text-sm font-extrabold">Best: ${state.gameBest.traps}/10</span>
+        <button data-start="game-traps" class="px-4 py-2 rounded-xl bg-white text-teal-900 font-extrabold text-sm hover:bg-teal-50">Play Now →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unit Practice Quizzes (8 units × 5 new Qs) -->
+  <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+    <h2 class="font-display text-2xl font-bold text-slate-900">⚡ Unit Practice Quizzes (5 New Qs Each)</h2>
+    <button data-start="misses-practice" class="px-4 py-2 rounded-xl bg-rose-100 text-rose-900 font-bold text-sm border border-rose-300">
+      🎯 Drill My Misses (${missesCnt})
+    </button>
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    ${UNITS.map(u => {
+      const best = state.quizBest[u.id];
+      return `
+      <div class="bg-white rounded-3xl p-4 border-2 flex flex-col justify-between gap-3 shadow-sm" style="border-color:${u.border};">
+        <div class="flex items-center justify-between">
+          <span class="text-2xl">${u.icon}</span>
+          <span class="text-sm font-extrabold px-2.5 py-0.5 rounded-full" style="background:${u.soft};color:${u.textOnSoft};">Best: ${best !== undefined ? best + '/5' : '—'}</span>
+        </div>
+        <div>
+          <div class="font-display text-lg font-bold text-slate-900">Unit ${u.id}: ${u.short}</div>
+          <div class="text-sm text-slate-600 font-semibold">5 fresh questions • 1 try each</div>
+        </div>
+        <button data-start="quiz-u${u.id}" class="w-full py-2.5 rounded-xl text-white font-bold text-sm shadow transition" style="background:${u.hex};">
+          Start Unit ${u.id} Quiz →
+        </button>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+function renderUnitQuiz(){
+  const u = U(quizRun.unit);
+  const qs = UNIT_QUIZZES[quizRun.unit];
+  if (quizRun.idx >= qs.length){
+    const pct = Math.round((quizRun.score / qs.length) * 100);
+    return `
+    <div class="bg-white rounded-3xl p-8 border-2 max-w-xl mx-auto text-center space-y-4 shadow" style="border-color:${u.border};">
+      <div class="text-5xl">${pct >= 80 ? '🏆' : '💪'}</div>
+      <h2 class="font-display text-3xl font-bold text-slate-900">Unit ${u.id} Quiz Complete!</h2>
+      <div class="font-display text-5xl font-bold" style="color:${u.hex};">${quizRun.score} / ${qs.length} (${pct}%)</div>
+      <p class="text-base font-semibold text-slate-700">${pct===100?'Flawless victory, Sam!':'Any missed questions went straight to My Misses so you can nail them!'}</p>
+      <div class="flex flex-wrap justify-center gap-3 pt-2">
+        <button id="btn-quiz-back" class="px-5 py-2.5 rounded-2xl bg-slate-200 text-slate-900 font-bold text-sm">← Practice Hub</button>
+        <button data-start="quiz-u${u.id}" class="px-5 py-2.5 rounded-2xl text-white font-bold text-sm" style="background:${u.hex};">Retake Quiz</button>
+      </div>
+    </div>`;
+  }
+  const q = qs[quizRun.idx];
+  const isMC = Array.isArray(q.choices);
+  const letters = ['A','B','C','D'];
+  return `
+  <div class="max-w-2xl mx-auto space-y-4">
+    <div class="flex items-center justify-between">
+      <button id="btn-quiz-back" class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-300 font-bold text-sm">← Practice Hub</button>
+      <span class="px-3 py-1 rounded-xl text-sm font-extrabold text-white" style="background:${u.hex};">Unit ${u.id} Quiz • Q${quizRun.idx+1}/5</span>
+      <span class="text-sm font-extrabold text-slate-800">Score: ${quizRun.score}</span>
+    </div>
+    <div class="bg-white rounded-3xl p-6 border-2 shadow-sm space-y-4" style="border-color:${u.border};">
+      <h2 class="font-display text-2xl font-bold text-slate-900">${q.ask}</h2>
+      ${isMC ? `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${q.choices.map((ch, i) => {
+            let cls = 'bg-slate-50 hover:bg-slate-100 border-slate-300 text-slate-900';
+            if (quizRun.revealed && i === q.answer) cls = 'bg-emerald-100 border-emerald-600 text-emerald-950';
+            else if (quizRun.revealed && quizRun.lastInput === i && i !== q.answer) cls = 'bg-rose-100 border-rose-500 text-rose-950';
+            return `<button data-quizchoice="${i}" ${quizRun.revealed?'disabled':''} class="p-3.5 rounded-2xl border-2 text-left font-bold text-base flex items-center gap-3 ${cls}">
+              <span class="w-8 h-8 rounded-xl bg-white border border-slate-300 flex items-center justify-center font-extrabold text-sm shrink-0">${letters[i]}</span>
+              <span>${ch}</span>
+            </button>`;
+          }).join('')}
+        </div>
+      ` : `
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input id="quiz-typed-input" type="text" value="${escapeAttr(quizRun.lastInput || '')}" ${quizRun.revealed?'disabled':''}
+            placeholder="number and unit (or name/formula)"
+            class="flex-1 px-4 py-3 rounded-2xl border-2 border-slate-300 text-base font-bold"/>
+          <button id="btn-quiz-check" ${quizRun.revealed?'disabled':''} class="px-6 py-3 rounded-2xl text-white font-extrabold text-base disabled:opacity-50" style="background:${u.hex};">Check ✓</button>
+        </div>
+      `}
+      ${quizRun.revealed ? `
+        <div class="p-4 rounded-2xl border-2 ${quizRun.lastRes.right?'bg-emerald-50 border-emerald-500 text-emerald-950':'bg-rose-50 border-rose-400 text-rose-950'} space-y-1.5">
+          <div class="font-extrabold text-sm">${quizRun.lastRes.right ? '🎉 Correct!' : '❌ Not quite — Answer: ' + (isMC ? q.choices[q.answer] : (q.number || q.words[0]))}</div>
+          <div class="text-sm font-semibold">${(q.steps||[]).join(' ')}</div>
+        </div>
+        <button id="btn-quiz-next" class="w-full py-3 rounded-2xl text-white font-extrabold text-base shadow" style="background:${u.hex};">Next Question →</button>
+      ` : ''}
+    </div>
+  </div>`;
+}
+
+function renderFlashcards(){
+  const deck = cardRun.deck;
+  const idx = Math.max(0, Math.min(cardRun.idx, deck.length - 1));
+  const card = deck[idx];
+  const u = U(card.u);
+  const knownCnt = Object.keys(state.cardsKnown).length;
+
+  return `
+  <div class="max-w-2xl mx-auto space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <button id="btn-cards-back" class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-300 font-bold text-sm">← Practice Hub</button>
+      <div class="flex items-center gap-2">
+        <select id="sel-card-unit" class="px-3 py-1.5 rounded-xl bg-white border-2 border-slate-300 font-bold text-sm">
+          <option value="0" ${cardRun.unitFilter===0?'selected':''}>All 60 Words</option>
+          ${UNITS.map(unit => `<option value="${unit.id}" ${cardRun.unitFilter===unit.id?'selected':''}>Unit ${unit.id}: ${unit.short}</option>`).join('')}
+        </select>
+        <button id="btn-card-shuffle" class="px-3 py-1.5 rounded-xl bg-indigo-100 text-indigo-900 font-bold text-sm">🔀 Shuffle</button>
+      </div>
+      <span class="text-sm font-extrabold text-indigo-900">Mastered: ${knownCnt}/60</span>
+    </div>
+
+    <!-- 3D Flip Card -->
+    <div class="card-scene">
+      <div id="flashcard-flipper" class="card-flipper ${cardRun.flipped?'flipped':''}">
+        <!-- Front -->
+        <div class="card-face bg-white border-4 shadow-lg text-center" style="border-color:${u.hex};">
+          <span class="px-3 py-1 rounded-full text-sm font-extrabold mb-4" style="background:${u.soft};color:${u.textOnSoft};">Word #${card.id} • Unit ${u.id}</span>
+          <div class="text-6xl mb-3">${card.i}</div>
+          <div class="font-display text-4xl font-bold text-slate-900">${card.w}</div>
+          <div class="mt-5 text-sm font-bold text-slate-500">Tap card to flip ↻</div>
+        </div>
+        <!-- Back -->
+        <div class="card-face card-back text-white shadow-lg text-center" style="background:linear-gradient(135deg,${u.hex},${u.dark});">
+          <span class="px-3 py-1 rounded-full text-sm font-extrabold bg-white/20 mb-4">${card.w}</span>
+          <div class="font-display text-2xl sm:text-3xl font-bold leading-snug max-w-lg">${card.d}</div>
+          <div class="mt-5 text-sm font-bold text-white/80">Tap to flip back ↻</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="flex items-center justify-between gap-3">
+      <button id="btn-card-again" class="flex-1 py-3.5 rounded-2xl bg-rose-100 hover:bg-rose-200 text-rose-950 font-extrabold text-base border-2 border-rose-300">↻ Study Again</button>
+      <span class="text-sm font-extrabold text-slate-600 shrink-0">${idx+1} / ${deck.length}</span>
+      <button id="btn-card-knew" class="flex-1 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-base shadow">✓ Knew It!</button>
+    </div>
+  </div>`;
+}
+
+// 2 Arcade Games
+const GAME_NAMING_ITEMS = [
+  { p:'CuCl₂', q:'Pick the exact name!', c:['copper(II) chloride','copper chloride','copper dichloride','copper(I) chloride'], a:0 },
+  { p:'CO₂', q:'What is its molecular shape?', c:['Linear','Bent','Tetrahedral','Trigonal pyramidal'], a:0 },
+  { p:'Fe₂O₃', q:'Pick the exact name!', c:['iron(III) oxide','iron(II) oxide','diiron trioxide','iron oxide'], a:0 },
+  { p:'N₂O₄', q:'Pick the exact name!', c:['dinitrogen tetroxide','nitrogen(IV) oxide','nitrogen oxide','dinitrogen trioxide'], a:0 },
+  { p:'NH₃', q:'What is its molecular shape?', c:['Trigonal pyramidal','Trigonal planar','Bent','Linear'], a:0 },
+  { p:'Al₂(SO₄)₃', q:'Pick the exact name!', c:['aluminum sulfate','aluminum(III) sulfate','dialuminum trisulfate','aluminum sulfide'], a:0 },
+  { p:'H₂O', q:'Why is water bent?', c:['2 lone pairs on O','0 lone pairs on O','Ionic bond','Double bonds'], a:0 },
+  { p:'CO', q:'Pick the exact name!', c:['carbon monoxide','monocarbon monoxide','carbon(II) oxide','carbon oxide'], a:0 },
+  { p:'K – Br', q:'What type of bond?', c:['Ionic','Polar covalent','Nonpolar covalent','Metallic'], a:0 },
+  { p:'CH₄', q:'What is its molecular shape?', c:['Tetrahedral','Square planar','Bent','Linear'], a:0 }
+];
+const GAME_TRAPS_ITEMS = [
+  { p:'20 °C → 40 °C', q:'In Charles’s Law, what do you do FIRST?', c:['Add +273 to both (Kelvin!)','Double the volume','Multiply by 20','Subtract 273'], a:0 },
+  { p:'22.0 g CO₂ (44.01 g/mol)', q:'How do you get MOLES?', c:['22.0 ÷ 44.01 = 0.500 mol','44.01 ÷ 22.0 = 2.00 mol','22.0 × 44.01','44.01 − 22.0'], a:0 },
+  { p:'Rigid tank: 300 K → 450 K', q:'Pressure goes from 2.00 atm to:', c:['3.00 atm (goes UP!)','1.33 atm (goes down)','2.00 atm (stays same)','6.00 atm'], a:0 },
+  { p:'Limiting Reactant', q:'How do you spot it?', c:['Makes LESS product & runs out first','Smallest mass in grams','Always on the right','Left over at the end'], a:0 },
+  { p:'Percent Yield', q:'Which formula is right?', c:['(Actual ÷ Theoretical) × 100','(Theoretical ÷ Actual) × 100','Can be 130%','Actual + Theoretical'], a:0 },
+  { p:'pH 3 vs pH 5', q:'Which has more H⁺, and how much?', c:['pH 3 has 100× more H⁺','pH 5 has 100× more H⁺','pH 3 has 2× more H⁺','pH 5 has 20× more H⁺'], a:0 },
+  { p:'0.00450 m', q:'How many significant figures?', c:['3 sig figs','5 sig figs','2 sig figs','6 sig figs'], a:0 },
+  { p:'Ca²⁺ ion (Z = 20)', q:'How many electrons?', c:['18 electrons (lost 2)','22 electrons (gained 2)','20 electrons','2 electrons'], a:0 },
+  { p:'¹⁴₆C → ⁰₋₁e + ?', q:'What happens to the atomic number?', c:['Goes UP to 7 (Nitrogen)','Goes down to 5 (Boron)','Stays 6','Drops by 2'], a:0 },
+  { p:'Diluting a solution', q:'When you add water, what stays constant?', c:['Moles of solute','Molarity','Volume','Density'], a:0 }
+];
+function startGame(type){
+  const src = type === 'naming' ? GAME_NAMING_ITEMS : GAME_TRAPS_ITEMS;
+  const items = src.map(it => {
+    const order = [0,1,2,3].sort(()=>Math.random()-0.5);
+    return { p: it.p, q: it.q, c: order.map(k => it.c[k]), a: order.indexOf(it.a) };
+  });
+  gameRun = { type, idx: 0, score: 0, streak: 0, items, feedback: null, done: false };
+  practiceTab = type === 'naming' ? 'game-naming' : 'game-traps';
+  render();
+}
+function renderGame(){
+  const g = gameRun;
+  const isNaming = g.type === 'naming';
+  const title = isNaming ? '🎮 Naming & Shapes Blitz' : '⚡ Chem Trap Buster';
+  if (g.done){
+    return `
+    <div class="bg-white rounded-3xl p-8 border-2 border-indigo-200 max-w-xl mx-auto text-center space-y-4 shadow">
+      <div class="text-6xl">${g.score >= 8 ? '🔥' : '⚡'}</div>
+      <h2 class="font-display text-3xl font-bold text-slate-900">${title} Complete!</h2>
+      <div class="font-display text-5xl font-bold text-indigo-700">${g.score} / ${g.items.length}</div>
+      <p class="text-base font-semibold text-slate-700">Best Score: ${state.gameBest[g.type]} / ${g.items.length}</p>
+      <div class="flex justify-center gap-3 pt-2">
+        <button id="btn-game-back" class="px-5 py-2.5 rounded-2xl bg-slate-200 font-bold text-sm">← Practice Hub</button>
+        <button data-start="game-${g.type}" class="px-5 py-2.5 rounded-2xl bg-indigo-600 text-white font-bold text-sm">Play Again ↻</button>
+      </div>
+    </div>`;
+  }
+  const it = g.items[g.idx];
+  return `
+  <div class="max-w-2xl mx-auto space-y-4">
+    <div class="flex items-center justify-between">
+      <button id="btn-game-back" class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-300 font-bold text-sm">← Practice Hub</button>
+      <span class="font-display text-xl font-bold text-slate-900">${title}</span>
+      <span class="text-sm font-bold text-slate-600">${g.idx+1}/${g.items.length}</span>
+    </div>
+    <div class="grid grid-cols-3 gap-3 text-center">
+      <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-2.5"><div class="text-sm font-bold text-emerald-800">SCORE</div><div class="font-display text-2xl font-bold text-emerald-950">${g.score}</div></div>
+      <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-2.5"><div class="text-sm font-bold text-amber-800">STREAK 🔥</div><div class="font-display text-2xl font-bold text-amber-950">${g.streak}</div></div>
+      <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-2.5"><div class="text-sm font-bold text-purple-800">BEST</div><div class="font-display text-2xl font-bold text-purple-950">${state.gameBest[g.type]}</div></div>
+    </div>
+    <div class="rounded-3xl p-6 text-white text-center shadow-md" style="background:${isNaming?'linear-gradient(120deg,#e11d48,#f97316)':'linear-gradient(120deg,#0d9488,#0284c7)'};">
+      <div class="text-sm font-bold uppercase tracking-wider opacity-90">${it.q}</div>
+      <div class="font-display text-3xl sm:text-4xl font-bold mt-1">${it.p}</div>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      ${it.c.map((ch, i) => {
+        let cls = 'bg-white hover:bg-slate-50 border-slate-300 text-slate-900';
+        if (g.feedback !== null){
+          if (i === it.a) cls = 'bg-emerald-100 border-emerald-600 text-emerald-950';
+          else if (i === g.feedback && i !== it.a) cls = 'bg-rose-100 border-rose-500 text-rose-950';
+        }
+        return `<button data-gamechoice="${i}" ${g.feedback!==null?'disabled':''} class="p-4 rounded-2xl border-2 font-bold text-base text-left transition ${cls}">${ch}</button>`;
+      }).join('')}
+    </div>
+    ${g.feedback !== null ? `<button id="btn-game-next" class="w-full py-3 rounded-2xl bg-slate-900 text-white font-extrabold text-base">Next Round →</button>` : ''}
+  </div>`;
+}
+
+/* ============================================================
+   20. SCREEN 6: FULL FINAL EXAM (40 MC + 4 Worked Problems, 90 min)
+   ============================================================ */
+function formatTime(secs){
+  const m = Math.floor(secs / 60);
+  const s = secs % 60;
+  return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+function startExamTimer(){
+  if (examRun.timerId) clearInterval(examRun.timerId);
+  examRun.timerId = setInterval(() => {
+    if (!examRun.started || examRun.finished) { clearInterval(examRun.timerId); return; }
+    examRun.secsLeft = Math.max(0, examRun.secsLeft - 1);
+    const el = document.getElementById('exam-clock');
+    if (el) el.textContent = formatTime(examRun.secsLeft);
+    if (examRun.secsLeft === 0) finishExam();
+  }, 1000);
+}
+function finishExam(){
+  if (examRun.timerId) clearInterval(examRun.timerId);
+  examRun.finished = true;
+  let score = 0;
+  const results = {};
+  FINAL_EXAM.forEach(q => {
+    const given = examRun.answers[q.id];
+    if (given === undefined || given === '') {
+      results[q.id] = { right: false, almost: false, pts: 0, say: 'Unanswered' };
+      addMiss(q.id);
+      return;
+    }
+    const res = hub.check(q, given);
+    const pts = res.right ? 1 : (res.almost ? 0.5 : 0);
+    score += pts;
+    results[q.id] = Object.assign({ pts }, res);
+    if (!res.right) addMiss(q.id);
+  });
+  examRun.results = results;
+  const pct = Math.round((score / FINAL_EXAM.length) * 100);
+  state.examLast = { score, total: FINAL_EXAM.length, pct };
+  if (!state.examBest || pct > state.examBest.pct) state.examBest = state.examLast;
+  saveState();
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderExam(){
+  // Start Screen
+  if (!examRun.started){
+    return `
+    <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-indigo-200 max-w-3xl mx-auto shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-900 font-extrabold text-sm">🏆 Full Final Simulation</span>
+          <h1 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 mt-2">Chemistry Fall Final Exam</h1>
+        </div>
+        <div class="text-5xl">🧪</div>
+      </div>
+      <p class="text-base font-semibold text-slate-700">Built to match your teacher's exact final format from your notes: 40 multiple-choice questions across Units 1–8 plus 4 worked problems where units &amp; sig figs count!</p>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+        <div class="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200"><div class="font-display text-2xl font-bold text-indigo-900">44</div><div class="text-sm font-bold text-slate-700">40 MC + 4 Calc</div></div>
+        <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200"><div class="font-display text-2xl font-bold text-sky-900">90 min</div><div class="text-sm font-bold text-slate-700">Live Countdown</div></div>
+        <div class="p-3.5 rounded-2xl bg-teal-50 border border-teal-200"><div class="font-display text-2xl font-bold text-teal-900">Table Only</div><div class="text-sm font-bold text-slate-700">No Formula Sheet</div></div>
+        <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200"><div class="font-display text-2xl font-bold text-amber-900">${state.examBest ? state.examBest.pct+'%' : '—'}</div><div class="text-sm font-bold text-slate-700">Best Score</div></div>
+      </div>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <button data-start="exam-begin" class="px-7 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-base shadow-lg transition">Start 90-Minute Final →</button>
+        <button id="btn-ptable-exam" class="px-5 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-base">Open Periodic Table</button>
+      </div>
+    </div>`;
+  }
+
+  // Results Screen
+  if (examRun.finished){
+    const total = FINAL_EXAM.length;
+    const score = Object.values(examRun.results).reduce((a,b)=>a+b.pts, 0);
+    const pct = Math.round((score / total) * 100);
+    const r = 56, circ = 2*Math.PI*r, dash = circ * (1 - pct/100);
+    const missed = FINAL_EXAM.filter(q => !examRun.results[q.id].right);
+
+    return `
+    <div class="space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-indigo-200 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        <div class="md:col-span-4 flex flex-col items-center">
+          <svg viewBox="0 0 140 140" class="w-36 h-36">
+            <circle cx="70" cy="70" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="14"/>
+            <circle cx="70" cy="70" r="${r}" fill="none" stroke="${pct>=85?'#059669':pct>=70?'#d97706':'#e11d48'}" stroke-width="14" stroke-linecap="round"
+              stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dash.toFixed(1)}" transform="rotate(-90 70 70)"/>
+            <text x="70" y="78" text-anchor="middle" font-family="Fredoka" font-size="30" font-weight="700" fill="#0f172a">${pct}%</text>
+          </svg>
+          <div class="font-display text-2xl font-bold text-slate-900 mt-1">${score} / ${total} Points</div>
+          <button data-start="exam-begin" class="mt-3 px-5 py-2.5 rounded-2xl bg-indigo-600 text-white font-bold text-sm">Take New Final ↻</button>
+        </div>
+
+        <!-- Per-Unit Colored Bars -->
+        <div class="md:col-span-8 space-y-2.5">
+          <h2 class="font-display text-2xl font-bold text-slate-900 mb-2">Score by Unit</h2>
+          ${UNITS.map(u => {
+            const uQs = FINAL_EXAM.filter(q => q.unit === u.id);
+            const uPts = uQs.reduce((a,q) => a + (examRun.results[q.id]?.pts || 0), 0);
+            const uPct = Math.round((uPts / uQs.length) * 100);
+            return `<div class="space-y-1">
+              <div class="flex justify-between text-sm font-bold">
+                <span>${u.icon} Unit ${u.id}: ${u.short}</span>
+                <span>${uPts}/${uQs.length} (${uPct}%)</span>
+              </div>
+              <div class="h-3 rounded-full bg-slate-100 overflow-hidden">
+                <div class="h-full rounded-full" style="width:${uPct}%;background:${u.hex};"></div>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+
+      <!-- Review Missed Questions -->
+      <div class="space-y-3">
+        <h2 class="font-display text-2xl font-bold text-slate-900">${missed.length ? `Review Your ${missed.length} Misses (Also Saved to My Misses)` : '🎉 Perfect 100%! Zero Misses!'}</h2>
+        ${missed.map(q => {
+          const u = U(q.unit);
+          const res = examRun.results[q.id];
+          const sol = Array.isArray(q.choices) ? q.choices[q.answer] : q.number;
+          return `<div class="bg-white rounded-2xl p-4 border-2 space-y-1.5" style="border-color:${u.border};">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg text-sm font-extrabold text-white" style="background:${u.hex};">Unit ${u.id}</span>
+              <span class="text-sm font-bold ${res.almost?'text-amber-700':'text-rose-700'}">${res.almost?'Half credit (units/sig figs)':'Missed'}</span>
+              <button data-unit="${q.unit}" class="text-sm font-bold underline" style="color:${u.dark};">Go to Unit ${u.id} Lab →</button>
+            </div>
+            <div class="font-bold text-base text-slate-900">${q.ask}</div>
+            <div class="text-sm font-extrabold text-emerald-800">✅ Correct: ${sol}</div>
+            <div class="text-sm font-semibold text-slate-700">${(q.steps||[]).join(' ')}</div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+  }
+
+  // Active Exam Screen
+  const q = FINAL_EXAM[examRun.idx];
+  const u = U(q.unit);
+  const isMC = Array.isArray(q.choices);
+  const saved = examRun.answers[q.id];
+  const answeredCnt = Object.keys(examRun.answers).filter(k => examRun.answers[k] !== '' && examRun.answers[k] !== undefined).length;
+  const letters = ['A','B','C','D'];
+
+  return `
+  <div class="space-y-4">
+    <!-- Top Exam Bar -->
+    <div class="bg-slate-900 text-white rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 shadow">
+      <div class="flex items-center gap-3">
+        <span class="font-display text-lg font-bold">Q ${examRun.idx+1} / ${FINAL_EXAM.length}</span>
+        <span class="text-sm font-bold px-2.5 py-0.5 rounded-lg bg-white/15">Answered: ${answeredCnt}/${FINAL_EXAM.length}</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="font-display text-xl font-bold text-amber-300">⏱️ <span id="exam-clock">${formatTime(examRun.secsLeft)}</span></span>
+        <button id="btn-ptable-exam" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm">Periodic Table</button>
+        <button id="btn-exam-submit" class="px-4 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm">Submit Final ✓</button>
+      </div>
+    </div>
+
+    <!-- Jump Palette -->
+    <div class="bg-white rounded-2xl p-3 border border-slate-200 flex flex-wrap gap-1.5">
+      ${FINAL_EXAM.map((item, i) => {
+        const has = examRun.answers[item.id] !== undefined && examRun.answers[item.id] !== '';
+        const cur = i === examRun.idx;
+        return `<button data-exjump="${i}" class="w-9 h-8 rounded-lg text-sm font-extrabold border transition ${cur?'bg-slate-900 text-white border-slate-900':has?'bg-indigo-100 text-indigo-950 border-indigo-300':'bg-slate-50 text-slate-600 border-slate-200'}">${i+1}</button>`;
+      }).join('')}
+    </div>
+
+    <!-- Question Box -->
+    <div class="bg-white rounded-3xl p-6 border-2 shadow-sm space-y-4" style="border-color:${u.border};">
+      <div class="flex items-center gap-2">
+        <span class="px-3 py-1 rounded-xl text-sm font-extrabold text-white" style="background:${u.hex};">${u.icon} Unit ${u.id}</span>
+        <span class="text-sm font-bold text-slate-600">${q.isProblem ? 'Worked Problem (include unit & sig figs!)' : 'Multiple Choice'}</span>
+      </div>
+      <h2 class="font-display text-2xl font-bold text-slate-900">${q.ask}</h2>
+      ${isMC ? `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${q.choices.map((ch, i) => `
+            <button data-exchoice="${i}" class="p-4 rounded-2xl border-2 text-left font-bold text-base flex items-center gap-3 transition ${saved===i?'bg-indigo-600 text-white border-indigo-700 shadow':'bg-slate-50 hover:bg-slate-100 border-slate-300 text-slate-900'}">
+              <span class="w-8 h-8 rounded-xl flex items-center justify-center font-extrabold text-sm shrink-0 ${saved===i?'bg-white text-indigo-900':'bg-white border border-slate-300 text-slate-900'}">${letters[i]}</span>
+              <span>${ch}</span>
+            </button>`).join('')}
+        </div>
+      ` : `
+        <input id="exam-typed-input" type="text" value="${escapeAttr(saved || '')}" placeholder="${q.placeholder || 'number and unit'}"
+          class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-300 focus:border-indigo-600 focus:outline-none text-base font-bold"/>
+      `}
+    </div>
+
+    <div class="flex items-center justify-between">
+      <button id="btn-ex-prev" class="px-5 py-2.5 rounded-2xl bg-white border-2 border-slate-300 font-bold text-sm">← Prev</button>
+      <button id="btn-ex-next" class="px-5 py-2.5 rounded-2xl bg-indigo-600 text-white font-bold text-sm shadow">${examRun.idx === FINAL_EXAM.length - 1 ? 'Review / Submit →' : 'Next →'}</button>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   21. MAIN RENDER & EVENT DELEGATION
+   ============================================================ */
+function escapeAttr(str){
+  return String(str).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+}
+
+function render(){
+  // Update sticky nav active style
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    const active = btn.dataset.view === state.view;
+    btn.className = `nav-btn shrink-0 px-3.5 py-2 rounded-xl font-bold text-sm flex items-center gap-1.5 transition ${
+      active ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-700 hover:bg-slate-100'
+    }`;
+  });
+  updateMissBadge();
+
+  const root = document.getElementById('app-root');
+  if (state.view === 'home') root.innerHTML = renderHome();
+  else if (state.view === 'lessons') root.innerHTML = renderLessons();
+  else if (state.view === 'walkthrough') root.innerHTML = renderWalkthrough();
+  else if (state.view === 'misses') root.innerHTML = renderMisses();
+  else if (state.view === 'practice') root.innerHTML = renderPractice();
+  else if (state.view === 'exam') root.innerHTML = renderExam();
+}
+
+function handleQuestionSubmit(mode, given){
+  const isWT = mode === 'wt';
+  const list = isWT ? WALKTHROUGH.filter(q => q.unit === state.wtUnit) : missList();
+  const idx = isWT ? state.wtIdx : state.missIdx;
+  const q = list[idx];
+  const sess = isWT ? wtSession : missSession;
+  if (!q || sess.revealed) return;
+  if (given === '' || given === undefined) return;
+
+  sess.lastInput = given;
+  const res = hub.check(q, given);
+  sess.feedback = res;
+
+  if (res.right){
+    sess.revealed = true;
+    if (isWT){
+      if (!state.wtResults[q.id]) state.wtResults[q.id] = sess.tries === 0 ? 'first' : 'second';
+      if (sess.tries > 0) addMiss(q.id);
+    } else {
+      clearMiss(q.id);
+    }
+    saveState();
+  } else if (res.almost){
+    // Almost does NOT count as a wrong answer; let Sam fix unit/sig figs!
+  } else {
+    sess.tries++;
+    if (isWT) addMiss(q.id);
+    if (sess.tries >= 2){
+      sess.revealed = true;
+      if (isWT && !state.wtResults[q.id]) state.wtResults[q.id] = 'wrong';
+      saveState();
+    }
+  }
+  render();
+}
+
+function resetQuestionSession(mode){
+  const fresh = { tries: 0, feedback: null, showHint: false, revealed: false, lastInput: '' };
+  if (mode === 'wt') wtSession = fresh;
+  else missSession = fresh;
+}
+
+// Global click handler
+document.addEventListener('click', ev => {
+  const t = ev.target;
+
+  // Periodic table & reset
+  if (t.closest('#btn-ptable-top') || t.closest('#btn-ptable-exam')) { togglePTable(true); return; }
+  if (t.closest('#btn-close-ptable') || t.id === 'ptable-modal') { togglePTable(false); return; }
+  if (t.closest('#btn-reset')){
+    if (confirm('Erase all saved progress for Sam and start fresh?')){
+      localStorage.removeItem(STORAGE_KEY);
+      state = defaultState();
+      resetQuestionSession('wt');
+      resetQuestionSession('miss');
+      practiceTab = 'hub';
+      examRun = { started:false, finished:false, idx:0, answers:{}, results:{}, secsLeft:90*60, timerId:null };
+      render();
+    }
+    return;
+  }
+
+  // Main menu view buttons
+  const vBtn = t.closest('[data-view]');
+  if (vBtn){
+    if (vBtn.dataset.view === 'practice') practiceTab = 'hub';
+    setView(vBtn.dataset.view);
+    return;
+  }
+
+  // Open unit lessons (from Home cards, Trail map, Lesson row, or Review link)
+  const uBtn = t.closest('[data-unit]');
+  if (uBtn){
+    openUnitLesson(Number(uBtn.dataset.unit), uBtn.dataset.lidx ? Number(uBtn.dataset.lidx) : 0);
+    return;
+  }
+
+  // data-start buttons (quizzes, games, flashcards, misses, exam)
+  const sBtn = t.closest('[data-start]');
+  if (sBtn){
+    const s = sBtn.dataset.start;
+    if (s === 'misses-home' || s === 'misses-practice'){ setView('misses'); return; }
+    if (s === 'flashcards'){ practiceTab = 'cards'; state.view = 'practice'; render(); return; }
+    if (s === 'game-naming'){ state.view = 'practice'; startGame('naming'); return; }
+    if (s === 'game-traps'){ state.view = 'practice'; startGame('traps'); return; }
+    if (s.startsWith('quiz-u')){
+      const uid = Number(s.replace('quiz-u',''));
+      quizRun = { unit: uid, idx: 0, score: 0, revealed: false, lastRes: null, lastInput: '' };
+      practiceTab = 'quiz';
+      state.view = 'practice';
+      render();
+      return;
+    }
+    if (s === 'exam-go'){ setView('exam'); return; }
+    if (s === 'exam-begin'){
+      examRun = { started: true, finished: false, idx: 0, answers: {}, results: {}, secsLeft: 90*60, timerId: null };
+      state.view = 'exam';
+      startExamTimer();
+      render();
+      return;
+    }
+  }
+
+  // Lesson sub-tabs & prev/next/done
+  const lPick = t.closest('[data-lpick]');
+  if (lPick){ state.lessonIdx = Number(lPick.dataset.lpick); saveState(); render(); return; }
+  if (t.closest('#btn-l-prev')){
+    const uLessons = LESSONS.filter(l => l.unit === state.lessonUnit);
+    if (state.lessonIdx > 0) state.lessonIdx--;
+    else if (state.lessonUnit > 1){ state.lessonUnit--; state.lessonIdx = LESSONS.filter(l => l.unit === state.lessonUnit).length - 1; }
+    saveState(); render(); return;
+  }
+  if (t.closest('#btn-l-next')){
+    const uLessons = LESSONS.filter(l => l.unit === state.lessonUnit);
+    if (state.lessonIdx < uLessons.length - 1) state.lessonIdx++;
+    else if (state.lessonUnit < 8){ state.lessonUnit++; state.lessonIdx = 0; }
+    saveState(); render(); return;
+  }
+  if (t.closest('#btn-l-done')){
+    const lesson = LESSONS.filter(l => l.unit === state.lessonUnit)[state.lessonIdx];
+    state.lessonsDone[lesson.id] = !state.lessonsDone[lesson.id];
+    saveState(); render(); return;
+  }
+
+  // Lesson interactive buttons (data-lact)
+  const lAct = t.closest('[data-lact]');
+  if (lAct){
+    const lesson = LESSONS.filter(l => l.unit === state.lessonUnit)[state.lessonIdx];
+    const st = lessonState[lesson.id];
+    const [k, v] = lAct.dataset.lact.split(':');
+    if (k === 'preset' && v === 'ca'){ st.p = 20; st.n = 20; st.e = 18; }
+    else if (k === 'hl' && v === 'inc'){ st.hl = (st.hl + 1) % 5; }
+    else if (['p','n','e','h2','o2','a','b','c'].includes(k) && (v === '1' || v === '-1')){
+      const mins = {p:6,n:6,e:6,h2:2,o2:1,a:1,b:1,c:1};
+      const maxs = {p:20,n:20,e:20,h2:6,o2:4,a:6,b:6,c:4};
+      st[k] = Math.max(mins[k], Math.min(maxs[k], st[k] + Number(v)));
+    } else {
+      st[k] = isNaN(Number(v)) ? v : Number(v);
+    }
+    render(); return;
+  }
+
+  // Walkthrough navigation
+  const wtU = t.closest('[data-wtunit]');
+  if (wtU){ state.wtUnit = Number(wtU.dataset.wtunit); state.wtIdx = 0; resetQuestionSession('wt'); saveState(); render(); return; }
+  const wtI = t.closest('[data-wtidx]');
+  if (wtI){ state.wtIdx = Number(wtI.dataset.wtidx); resetQuestionSession('wt'); saveState(); render(); return; }
+  if (t.closest('#btn-wt-prev')){
+    if (state.wtIdx > 0) state.wtIdx--;
+    resetQuestionSession('wt'); saveState(); render(); return;
+  }
+  if (t.closest('#btn-wt-next')){
+    const list = WALKTHROUGH.filter(q => q.unit === state.wtUnit);
+    if (state.wtIdx < list.length - 1) state.wtIdx++;
+    else if (state.wtUnit < 8){ state.wtUnit++; state.wtIdx = 0; }
+    resetQuestionSession('wt'); saveState(); render(); return;
+  }
+
+  // Misses navigation
+  if (t.closest('#btn-miss-prev')){
+    const len = missList().length;
+    if (len) state.missIdx = (state.missIdx - 1 + len) % len;
+    resetQuestionSession('miss'); render(); return;
+  }
+  if (t.closest('#btn-miss-next')){
+    const len = missList().length;
+    if (len) state.missIdx = (state.missIdx + 1) % len;
+    resetQuestionSession('miss'); render(); return;
+  }
+
+  // Walkthrough & Misses question actions
+  const qChoice = t.closest('[data-qchoice]');
+  if (qChoice){
+    const [mode, idxStr] = qChoice.dataset.qchoice.split(':');
+    handleQuestionSubmit(mode, Number(idxStr));
+    return;
+  }
+  const qAct = t.closest('[data-qact]');
+  if (qAct){
+    const [act, mode] = qAct.dataset.qact.split(':');
+    const sess = mode === 'wt' ? wtSession : missSession;
+    if (act === 'hint'){ sess.showHint = true; render(); return; }
+    if (act === 'show'){ sess.revealed = true; render(); return; }
+    if (act === 'check'){
+      const inp = document.getElementById('q-typed-input');
+      if (inp) handleQuestionSubmit(mode, inp.value.trim());
+      return;
+    }
+  }
+
+  // Practice Unit Quiz actions
+  if (t.closest('#btn-quiz-back') || t.closest('#btn-cards-back') || t.closest('#btn-game-back')){
+    practiceTab = 'hub'; render(); return;
+  }
+  const qzCh = t.closest('[data-quizchoice]');
+  if (qzCh && quizRun && !quizRun.revealed){
+    const choiceIdx = Number(qzCh.dataset.quizchoice);
+    const q = UNIT_QUIZZES[quizRun.unit][quizRun.idx];
+    const res = hub.check(q, choiceIdx);
+    quizRun.lastInput = choiceIdx;
+    quizRun.lastRes = res;
+    quizRun.revealed = true;
+    if (res.right) quizRun.score++;
+    else addMiss(q.id);
+    render(); return;
+  }
+  if (t.closest('#btn-quiz-check') && quizRun && !quizRun.revealed){
+    const inp = document.getElementById('quiz-typed-input');
+    const val = inp ? inp.value.trim() : '';
+    if (!val) return;
+    const q = UNIT_QUIZZES[quizRun.unit][quizRun.idx];
+    const res = hub.check(q, val);
+    quizRun.lastInput = val;
+    quizRun.lastRes = res;
+    quizRun.revealed = true;
+    if (res.right) quizRun.score++;
+    else addMiss(q.id);
+    render(); return;
+  }
+  if (t.closest('#btn-quiz-next') && quizRun){
+    quizRun.idx++;
+    quizRun.revealed = false;
+    quizRun.lastRes = null;
+    quizRun.lastInput = '';
+    if (quizRun.idx >= UNIT_QUIZZES[quizRun.unit].length){
+      const prev = state.quizBest[quizRun.unit] || 0;
+      if (quizRun.score > prev){ state.quizBest[quizRun.unit] = quizRun.score; saveState(); }
+    }
+    render(); return;
+  }
+
+  // Flashcards
+  if (t.closest('#flashcard-flipper')){ cardRun.flipped = !cardRun.flipped; render(); return; }
+  if (t.closest('#btn-card-shuffle')){
+    cardRun.deck = cardRun.deck.slice().sort(()=>Math.random()-0.5);
+    cardRun.idx = 0; cardRun.flipped = false; render(); return;
+  }
+  if (t.closest('#btn-card-knew')){
+    const c = cardRun.deck[cardRun.idx];
+    state.cardsKnown[c.id] = true; saveState();
+    cardRun.idx = (cardRun.idx + 1) % cardRun.deck.length; cardRun.flipped = false; render(); return;
+  }
+  if (t.closest('#btn-card-again')){
+    const c = cardRun.deck[cardRun.idx];
+    delete state.cardsKnown[c.id]; saveState();
+    cardRun.idx = (cardRun.idx + 1) % cardRun.deck.length; cardRun.flipped = false; render(); return;
+  }
+
+  // Arcade Games
+  const gCh = t.closest('[data-gamechoice]');
+  if (gCh && gameRun && gameRun.feedback === null){
+    const pick = Number(gCh.dataset.gamechoice);
+    const it = gameRun.items[gameRun.idx];
+    gameRun.feedback = pick;
+    if (pick === it.a){
+      gameRun.score++; gameRun.streak++;
+      if (gameRun.score > state.gameBest[gameRun.type]){
+        state.gameBest[gameRun.type] = gameRun.score; saveState();
+      }
+    } else {
+      gameRun.streak = 0;
+    }
+    render(); return;
+  }
+  if (t.closest('#btn-game-next') && gameRun){
+    gameRun.idx++; gameRun.feedback = null;
+    if (gameRun.idx >= gameRun.items.length) gameRun.done = true;
+    render(); return;
+  }
+
+  // Final Exam actions
+  const exJump = t.closest('[data-exjump]');
+  if (exJump){ examRun.idx = Number(exJump.dataset.exjump); render(); return; }
+  const exCh = t.closest('[data-exchoice]');
+  if (exCh){
+    const q = FINAL_EXAM[examRun.idx];
+    examRun.answers[q.id] = Number(exCh.dataset.exchoice);
+    render(); return;
+  }
+  if (t.closest('#btn-ex-prev')){ if (examRun.idx > 0){ examRun.idx--; render(); } return; }
+  if (t.closest('#btn-ex-next')){
+    if (examRun.idx < FINAL_EXAM.length - 1){ examRun.idx++; render(); }
+    else if (confirm('Submit your Final Exam and see your score breakdown?')) finishExam();
+    return;
+  }
+  if (t.closest('#btn-exam-submit')){
+    if (confirm('Submit your Final Exam now?')) finishExam();
+    return;
+  }
+});
+
+// Input & Change handlers (sliders, dropdown, typed exam answer)
+document.addEventListener('input', ev => {
+  const sl = ev.target.closest('[data-lslider]');
+  if (sl){
+    const lesson = LESSONS.filter(l => l.unit === state.lessonUnit)[state.lessonIdx];
+    lessonState[lesson.id][sl.dataset.lslider] = Number(sl.value);
+    render();
+    return;
+  }
+  if (ev.target.id === 'exam-typed-input'){
+    const q = FINAL_EXAM[examRun.idx];
+    examRun.answers[q.id] = ev.target.value;
+  }
+});
+document.addEventListener('change', ev => {
+  if (ev.target.id === 'sel-card-unit'){
+    const u = Number(ev.target.value);
+    cardRun.unitFilter = u;
+    cardRun.deck = u === 0 ? VOCAB.slice() : VOCAB.filter(v => v.u === u);
+    cardRun.idx = 0; cardRun.flipped = false;
+    render();
+  }
+});
+
+// Enter key submits typed answers cleanly
+document.addEventListener('keydown', ev => {
+  if (ev.key !== 'Enter') return;
+  if (document.activeElement && document.activeElement.id === 'q-typed-input'){
+    ev.preventDefault();
+    const mode = state.view === 'misses' ? 'miss' : 'wt';
+    handleQuestionSubmit(mode, document.activeElement.value.trim());
+  } else if (document.activeElement && document.activeElement.id === 'quiz-typed-input'){
+    ev.preventDefault();
+    const btn = document.getElementById('btn-quiz-check');
+    if (btn) btn.click();
+  }
+});
+
+// Initial render
+render();
+})();
+</script>
+</body>
+</html>
