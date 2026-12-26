@@ -77,7 +77,7 @@ async function main() {
 
     console.log(`[2/4] Streaming ${provider}...`);
     const request = { files, studentName, subjectInfo, features, extraNotes };
-    const { html, modelUsed, inputTokens, outputAndThinkTokens, costUsd } = await (provider === 'claude' ? writeWithClaude(request, effort) : writeWithGemini(request, guide));
+    const { html, note, modelUsed, inputTokens, outputAndThinkTokens, costUsd } = await (provider === 'claude' ? writeWithClaude(request, effort) : writeWithGemini(request, guide));
     const cleanHtml = addLogoBar(html);
 
     console.log(
@@ -110,6 +110,7 @@ async function main() {
       outputAndThinkTokens,
       costUsd,
       durationSec,
+      note, // for the review email
       commitMessage: `Study Hub (Tester): ${studentName} - ${subjectInfo}`
     };
     fs.writeFileSync(path.join(process.cwd(), '.build_result.json'), JSON.stringify(meta, null, 2));
@@ -164,10 +165,10 @@ async function writeWithGemini({ files, studentName, subjectInfo, features, extr
     contents.push({ role: 'user', parts: [{ text: last ? `${CONTINUE} This is your last answer. There is room for about ${Math.max(10, Math.round((room - 8000) * 3 / 10000) * 10)},000 characters in it, so plan the rest of the page to fit and to work.` : CONTINUE }] });
   }
 
-  const correct = (text) => gemini.ask([{ role: 'user', parts: [{ text }] }], { thinkingLevel: 'MEDIUM', schema: EDITS });
-  const page = await correctScripts(extractPage(written), correct);
-  const html = guide ? await tryOut(page.html, correct) : page.html;
-  return { html, modelUsed: `${GEMINI_MODEL} (${GEMINI_THINKING_LEVEL})`, ...gemini.bill };
+  const ask = (text, schema = EDITS, most) => gemini.ask([{ role: 'user', parts: [{ text }] }], { thinkingLevel: 'MEDIUM', schema, most });
+  const page = await correctScripts(extractPage(written), ask);
+  const tried = guide ? await tryOut(page.html, subjectInfo, ask) : page;
+  return { html: tried.html, note: tried.note, modelUsed: `${GEMINI_MODEL} (${GEMINI_THINKING_LEVEL})`, ...gemini.bill };
 }
 
 // Puts the next answer behind what's there. Sometimes it repeats the last words first, or opens a code block, or starts over.
@@ -194,12 +195,12 @@ function openGemini() {
   const room = async (contents) => longest(await countTokens(apiKey, contents));
 
   // Waits while Gemini is too busy, which costs nothing. An answer that got lost on the way may be charged, so Gemini is
-  // asked only once more after that.
-  async function ask(contents, settings) {
+  // asked only once more after that. most: a lower limit for the length of this answer
+  async function ask(contents, { most = LONGEST_ANSWER, ...settings }) {
     const input = await countTokens(apiKey, contents);
     let [lost, busy] = [0, 0];
     for (;;) {
-      const maxOutputTokens = longest(input);
+      const maxOutputTokens = Math.min(most, longest(input));
       if (maxOutputTokens < SHORTEST_ANSWER) throw new Error(`This page has cost $${(bill.costUsd + lostUsd).toFixed(2)} so far, so nothing more was asked of Gemini.`);
       try {
         const res = await streamGeminiNeon(apiKey, contents, { ...settings, maxOutputTokens });
@@ -548,6 +549,8 @@ async function postCallback(webAppUrl, data) {
   const res = await send().catch(send); // a connection from before can be closed at that very moment
   console.log('Callback response:', res.status, (await res.text()).slice(0, 200));
 }
+
+module.exports = { openGemini }; // for bench/drawings
 
 if (require.main === module) {
   if (process.argv.includes('--callback')) {

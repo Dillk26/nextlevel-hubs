@@ -2,11 +2,11 @@ name: Builder image test
 
 # Packs the test builder as cloud/setup.sh does, and makes pages with it for made-up requests. Google Cloud, Gemini and
 # Claude are stand-ins, so there are no keys, no AI calls and no costs. It runs on this side branch only, when something
-# changes that goes into the image itself.
+# changes that goes into the image.
 on:
   push:
     branches: [claude/friendly-lamport-qg7vpg]
-    paths: [cloud/Dockerfile, sat-act/package-lock.json, .github/workflows/test-builder-image.yml]
+    paths: ['cloud/**', 'scripts/**', 'sat-act/lib/**', sat-act/package-lock.json, .github/workflows/test-builder-image.yml, '!**/*.md']
 
 permissions:
   contents: read

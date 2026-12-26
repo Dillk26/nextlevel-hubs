@@ -23,7 +23,7 @@ export const canLook = Boolean(BROWSER);
 
 // Runs work(browser), and closes the browser after it. One at a time: the test builder is a small computer.
 let last = Promise.resolve();
-function withBrowser(work) {
+export function withBrowser(work) {
   const run = async () => {
     const env = Object.fromEntries(['PATH', 'HOME'].filter((name) => process.env[name]).map((name) => [name, process.env[name]])); // not the builder's keys
     const proxy = process.env.HTTPS_PROXY && { server: process.env.HTTPS_PROXY };
@@ -72,8 +72,9 @@ export function lookAt(html, { pictures = true, most = 24 } = {}) {
   });
 }
 
-// Opens the page in a window of its own. It has no saved progress, also when it is started again.
-async function open(browser, html, options, onError) {
+// Opens the page in a window of its own. It has no saved progress, also when it is started again. helpers: functions that
+// the ones which run inside the page call there, by name.
+export async function open(browser, html, options, onError, helpers = {}) {
   const context = await browser.newContext({ ...options, reducedMotion: 'reduce', serviceWorkers: 'block' });
   const page = await context.newPage();
   page.setDefaultTimeout(8000);
@@ -84,13 +85,13 @@ async function open(browser, html, options, onError) {
     if (url === ADDRESS) return route.fulfill({ contentType: 'text/html; charset=utf-8', body: html });
     return FROM_ELSEWHERE.test(url) ? route.continue() : route.abort();
   });
-  await page.addInitScript(`localStorage.clear(); sessionStorage.clear(); Object.assign(window, { buttonsOf: ${buttonsOf}, drawingFaults: ${drawingFaults} })`);
+  await page.addInitScript(`localStorage.clear(); sessionStorage.clear(); Object.assign(window, { ${Object.entries({ buttonsOf, drawingFaults, ...helpers }).map(([name, code]) => `${name}: ${code}`).join(', ')} })`);
   await start(page);
   return page;
 }
 
 // Loads the page and waits until its fonts are there and its own code has started.
-async function start(page) {
+export async function start(page) {
   await page.goto(ADDRESS, { waitUntil: 'load', timeout: 45000 });
   await page.addStyleTag({ content: '*, ::before, ::after { transition-duration: 1ms !important; transition-delay: 0s !important }' }); // or a button is measured halfway to its new color
   await page.evaluate(() => Promise.race([Promise.all([document.fonts.ready, typeof hub === 'object' && hub.ready]), new Promise((r) => { setTimeout(r, 4000); })]));

@@ -101,15 +101,17 @@ export function assistant({ model, effort }) {
   return { bill, write, edit };
 }
 
-// All edits, or the complete ones if the answer was cut off.
-export function readEdits(json) {
+// A list from an answer in JSON: all of it, or what is complete if the answer was cut off. Nothing if there is no such list.
+export function readList(json, name) {
   for (let end = json.length; end > 0; end = json.lastIndexOf('}', end - 1)) {
     try {
-      return JSON.parse(end === json.length ? json : `${json.slice(0, end + 1)}]}`).edits;
-    } catch { /* go back to the end of the edit before */ }
+      const list = JSON.parse(end === json.length ? json : `${json.slice(0, end + 1)}]}`)[name];
+      return Array.isArray(list) ? list : undefined;
+    } catch { /* go back to the end of the entry before */ }
   }
-  return [];
+  return undefined;
 }
+export const readEdits = (json) => readList(json, 'edits') || [];
 
 export function applyEdits(file, edits) {
   let [edited, made] = [file, 0];

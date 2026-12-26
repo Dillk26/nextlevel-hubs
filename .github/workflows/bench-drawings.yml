@@ -1,0 +1,51 @@
+name: Drawing check test (bench)
+
+# Runs only when bench/drawings/run-request.json changes on this side branch. It uses real AI calls, up to the budget in that
+# file. It never runs on main and never touches the live study hubs or GitHub Pages.
+on:
+  push:
+    branches: [claude/friendly-lamport-qg7vpg]
+    paths: [bench/drawings/run-request.json]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bench-drawings
+  cancel-in-progress: false
+
+jobs:
+  drawing-check-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install
+        run: npm ci --prefix sat-act --no-audit --no-fund
+
+      - name: Run the test (up to the budget in run-request.json)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node bench/drawings/run.mjs bench/drawings/results/run-${{ github.run_number }}
+
+      - name: Save the results to this branch
+        if: always()
+        run: |
+          git config user.name "Next Level Bench Bot"
+          git config user.email "bot@nextleveleducate.com"
+          git add bench/drawings/results/ || true
+          if git diff --cached --quiet; then echo "No results to save"; exit 0; fi
+          git commit -m "Bench results: drawing check test (run ${{ github.run_number }})"
+          for i in 1 2 3; do
+            git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep 5
+          done
+          exit 1

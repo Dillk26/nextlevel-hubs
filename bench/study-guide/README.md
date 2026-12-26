@@ -25,6 +25,7 @@ In `stand-in/`, a program answers in the AI's place, so these tests cost nothing
 | `node bench/study-guide/stand-in/…` | What it tries |
 |---|---|
 | `gemini.mjs` | Gemini: pages in several answers, broken code, dead buttons, a busy Gemini, lost answers, the spending limit |
+| `facts.mjs` | The check of what the drawings say: whether the browser reads every position, and whether wrong facts are corrected without breaking the page |
 | `answers.mjs` | How a finished page judges what a student types: 273 ways to write an answer, and what it says about typical mistakes |
 | `page.mjs` | The ready-made part of every page in a browser: questions, controls, exam, saved progress |
 | `look.mjs` | Whether the builder notices broken and badly made screens, drawings and questions: 29 planted mistakes, and three things that only look like one |

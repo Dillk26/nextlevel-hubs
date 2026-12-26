@@ -114,11 +114,14 @@ const onOnePassage = ([first, second, third]) => {
 function studyPage(prompt, examples) {
   if (prompt.includes('BREAK')) return 'this is not a finished page';
   const guide = prompt.includes('Build a study app for') && examples === 8;
-  return `<!DOCTYPE html><html><head><title>Study page</title></head><body><h1>Cells${guide ? ' up close' : ''}</h1><script>const cards = [{ q: 'cell' }${prompt.match(/TYPO|HOPELESS/)?.[0].replace(/.+/, ' /* $& */') || ']'};</script><footer>${prompt.match(/(?:clean footer:|last line of the page is) "(.+?)"/)[1]}</footer></body></html>`;
+  const lesson = prompt.includes('DRAWING') ? '<main><button data-unit="1">Unit 1</button><h2>Falling</h2><svg viewBox="0 0 600 400" width="600" height="400"><text x="40" y="90" font-size="30">10 kg weigh 980 N</text></svg></main>' : '';
+  return `<!DOCTYPE html><html><head><title>Study page</title></head><body><h1>Cells${guide ? ' up close' : ''}</h1>${lesson}<script>const cards = [{ q: 'cell' }${prompt.match(/TYPO|HOPELESS/)?.[0].replace(/.+/, ' /* $& */') || ']'};</script><footer>${prompt.match(/(?:clean footer:|last line of the page is) "(.+?)"/)[1]}</footer></body></html>`;
 }
 
 function gemini(body) {
   const prompt = body.contents[0].parts.map((p) => p.text || '').join('\n');
+  if (prompt.includes('1.0 [all the time] Falling | 10 kg weigh 980 N')) return JSON.stringify({ mistakes: [{ where: ['1.0'], shows: '10 kg weigh 980 N', why: '10 × 9.8 = 98.', right: '10 kg weigh 98 N' }] });
+  if (prompt.includes('rightAfterAll')) return JSON.stringify({ rightAfterAll: [], edits: [{ find: 'weigh 980 N', replace: 'weigh 98 N' }] });
   if (prompt.includes("A browser can't run this script")) return JSON.stringify({ edits: prompt.includes('HOPELESS') ? [{ find: 'something else', replace: '' }] : [{ find: 'const', replace: 'let' }, { find: "'cell' }", replace: "'cell' }]" }] });
   if (prompt.includes('BREAK') || body.generationConfig.responseMimeType !== 'application/json') return studyPage(prompt, body.contents[0].parts.filter((p) => p.inline_data).length);
   const wanted = prompt.match(/Write (\d+) new, original/);

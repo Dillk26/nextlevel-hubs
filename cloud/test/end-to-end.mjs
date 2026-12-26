@@ -225,7 +225,7 @@ try {
   // ---- Things that go wrong, all at once
   for (const [slug, extra] of Object.entries({
     'long-guide': { extraNotes: 'LONG' }, 'typo-guide': { extraNotes: 'TYPO' }, 'lost-guide': { extraNotes: 'LOST' },
-    'busy-guide': { extraNotes: 'BUSY' }, 'hopeless-guide': { extraNotes: 'HOPELESS' }, 'word-guide': { fileIds: ['1'] }, 'nosave-guide': {},
+    'busy-guide': { extraNotes: 'BUSY' }, 'drawing-guide': { extraNotes: 'DRAWING' }, 'hopeless-guide': { extraNotes: 'HOPELESS' }, 'word-guide': { fileIds: ['1'] }, 'nosave-guide': {},
   })) await direct(next.key, 'build-study-hub', slug, extra);
   for (const [slug, extraNotes] of [['typo-hub', 'TYPO'], ['broken-hub', 'BREAK'], ['slow-hub', 'SLOW'], ['stuck-hub', 'STUCK']]) await direct(next.key, 'build-subject-hub', slug, { extraNotes });
   for (const [slug, aiNotes] of [['broken-homework', 'BREAK'], ['stuck-homework', 'STUCK'], ['silent-homework', 'SILENT']]) await direct(next.key, 'build-sat-act-hw', slug, { assignmentId: slug, submitToken: 's', modes: ['generate'], sections: [{ name: 'SAT Math', domains: [] }], count: 5, aiNotes });
@@ -269,6 +269,7 @@ try {
     check(`${who}: written by the form's own AI, with the form's own instructions`, g['AI Model'] === 'gemini-4-neon (HIGH)' && text.includes(`<h1>${title}</h1>`), [g['AI Model'], text]);
     check(`${who}: the page opens at its link, with the company’s name`, g['Live Study Hub URL'].startsWith(`${door}/${id}/${folder}/`) && text.includes(id === 'next-level' ? 'Built by Next Level Education • nextleveleducate.com' : 'Built by Bright Path <Tutoring> • brightpath.example'), text);
     check(`${who}: ${id === 'next-level' ? 'no logo bar, as on the live site' : 'the company’s logo is above the page'}`, text.includes('data:image/png') === (id !== 'next-level') && (id === 'next-level' || (text.includes(picture) && text.includes('background:#0B5D4E;border-bottom:3px solid #F2A33A'))), text.slice(0, 600));
+    check(`${who}: the review email says ${folder === 'drafts' ? 'how the check of the drawings went' : 'nothing about drawings'}`, guide.mails[0].htmlBody.includes('Drawing check: the drawings couldn&#39;t be read, so please look at them yourself.') === (folder === 'drafts') && guide.mails[0].htmlBody.includes('Drawing check') === (folder === 'drafts'), guide.mails[0].htmlBody.match(/.{0,80}Drawing check.{0,200}/));
     check(`${who}: the link has a first name and a random code, nothing else`, /\/sam-[0-9a-f]{10}\/$/.test(g['Live Study Hub URL']), g['Live Study Hub URL']);
     guide.call('approveAndSendRow', 'Form Responses 1', 2, g['Approval Token'], 'family@example.com', '');
     const card = guide.get({ sheet: 'Form Responses 1', row: '2', token: g['Approval Token'] });
@@ -290,10 +291,11 @@ try {
   const answer = 0.063; // what one of Gemini's answers costs here
   check('study guide: written by Gemini, whatever the request says, and reported once', await made('good-guide', 'drafts', answer), reportOf('good-guide'));
   check('subject tutoring: written by Gemini and reported once', await made('good-hub', 'subjects', answer), reportOf('good-hub'));
-  if (canLook || opt('image')) check('study guides: a browser tried every one of them, and no subject page', log.split('screens in a browser: 0 things').length === 7 + Math.max(1, guides.length - 1), log.match(/.*(in a browser|Trying the page).*/g));
+  if (canLook || opt('image')) check('study guides: a browser tried every one of them, and no subject page', log.split('screens in a browser: 0 things').length === 8 + Math.max(1, guides.length - 1), log.match(/.*(in a browser|Trying the page).*/g));
   check('study guide longer than one answer: joined without a gap, and both answers are in the cost', await made('long-guide', 'drafts', 2 * answer), reportOf('long-guide'));
   check('connection to Gemini lost halfway: asked once more', await made('lost-guide', 'drafts', answer), reportOf('lost-guide'));
   check('Gemini is busy: asked again after a pause', await made('busy-guide', 'drafts', answer) && log.includes('Gemini is too busy (HTTP 503)'), reportOf('busy-guide'));
+  if (canLook || opt('image')) check('a wrong fact in a drawing: corrected, and told in the review email', await made('drawing-guide', 'drafts', 3 * answer) && /10 kg weigh 98 N</.test((await open(only('drawing-guide').liveUrl)).text) && only('drawing-guide').note === 'Drawing check: 1 mistake found and corrected, in "Falling".', reportOf('drawing-guide'));
   for (const [token, folder, title] of [['typo-guide', 'drafts', 'Cells up close'], ['typo-hub', 'subjects', 'Cells']]) {
     const { costUsd, liveUrl } = only(token);
     const { text } = await open(liveUrl);
@@ -309,7 +311,7 @@ try {
   check('page that can’t be saved: reported once as failed', /Could not save companies\/next-level\/drafts\/nosave-guide/.test(only('nosave-guide').error), reportOf('nosave-guide'));
   check('failed pages are not shown', (await open(`${door}/next-level/subjects/broken-hub/`)).status === 404);
   check('finished requests are deleted, the 7 failed ones kept', waiting() === 7, waiting());
-  check('failed pages don’t count', pagesOf('next-level') === (guides.length ? 12 : 10) && pagesOf('bright-path') === 2, [pagesOf('next-level'), pagesOf('bright-path')]);
+  check('failed pages don’t count', pagesOf('next-level') === (guides.length ? 13 : 11) && pagesOf('bright-path') === 2, [pagesOf('next-level'), pagesOf('bright-path')]);
 
   // ---- The list of companies
   const list = await company([]);
