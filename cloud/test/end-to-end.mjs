@@ -295,7 +295,7 @@ try {
   check('study guide longer than one answer: joined without a gap, and both answers are in the cost', await made('long-guide', 'drafts', 2 * answer), reportOf('long-guide'));
   check('connection to Gemini lost halfway: asked once more', await made('lost-guide', 'drafts', answer), reportOf('lost-guide'));
   check('Gemini is busy: asked again after a pause', await made('busy-guide', 'drafts', answer) && log.includes('Gemini is too busy (HTTP 503)'), reportOf('busy-guide'));
-  if (canLook || opt('image')) check('a wrong fact in a drawing: corrected, and told in the review email', await made('drawing-guide', 'drafts', 3 * answer) && /10 kg weigh 98 N</.test((await open(only('drawing-guide').liveUrl)).text) && only('drawing-guide').note === 'Drawing check: 1 mistake found and corrected, in "Falling".', reportOf('drawing-guide'));
+  if (canLook || opt('image')) check('a wrong fact in a drawing: corrected, and the form is told', await made('drawing-guide', 'drafts', 3 * answer) && /10 kg weigh 98 N</.test((await open(only('drawing-guide').liveUrl)).text) && only('drawing-guide').note === 'Drawing check: 1 mistake found and corrected.\n- "Falling", all the time: it said "10 kg weigh 980 N". 10 × 9.8 = 98.', reportOf('drawing-guide'));
   for (const [token, folder, title] of [['typo-guide', 'drafts', 'Cells up close'], ['typo-hub', 'subjects', 'Cells']]) {
     const { costUsd, liveUrl } = only(token);
     const { text } = await open(liveUrl);

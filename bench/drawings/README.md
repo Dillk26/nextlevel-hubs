@@ -19,3 +19,21 @@ This test has it check finished guides whose wrong facts are known, with real AI
 **A run costs real money.** It starts when `run-request.json` is pushed to the test branch. `budgetUsd` is the limit for all guides in it together: before each request, the builder works out what the longest answer would cost, and doesn't ask if that doesn't fit. The guides are checked in the order of the list, so the last one is left out if the money is gone by then. The questions, the answers and the corrected pages land in `results/run-<number>/`.
 
 The same for free, with a stand-in for Gemini: `node bench/study-guide/stand-in/facts.mjs`
+
+## Results
+
+### Run 1: all three mistakes in run 4's guide
+
+| | |
+|---|---|
+| Found | all 3 known mistakes, in 19 drawings with 128 lines of text |
+| False alarms | none |
+| Corrected | all 3, in 4 places of the code. Every other drawing says the same as before |
+| Price | $0.41: 22 cents for the check, 19 cents for the correction |
+| Time | 4 minutes |
+
+- **The other two parts didn't run.** Gemini thinks for about 100 tokens on each line before it answers, which costs more than the text itself. After 41 cents, the longest answer to one more question didn't fit into the $0.50, so nothing more was asked. Still open: the guide from run 3, and whether a second check of the same guide finds the same.
+- **"Coffee" is still at pH 3 and 4,** though real coffee is close to 5. The check only reports what is certainly wrong.
+- Three mistakes in one guide are a small sample, and they were known when the check was written.
+
+Changed since then: the answer to the check may be longer, because a guide with as many lines as run 3's (195) would have come close to the limit. And the review email doesn't only name the drawings, but also says what was wrong and why, so that the tutor can judge the correction.

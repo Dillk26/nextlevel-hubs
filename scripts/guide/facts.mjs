@@ -6,7 +6,8 @@ import { lookAt } from '../../sat-act/lib/look.mjs';
 import { readDrawings } from '../../sat-act/lib/read-drawings.mjs';
 
 const MOST_MISTAKES = 20;
-const MOST_TOKENS = 20000; // for one answer, thinking included: at most about 30 cents
+// The longest answers, thinking included: at most about 50 and 30 cents. It thinks about 100 tokens for each line it reads.
+const [MOST_TO_FIND, MOST_TO_CORRECT] = [32000, 20000];
 const ALWAYS = 'all the time';
 const BETWEEN = '\n=== ANOTHER PART OF THE FILE ===\n';
 
@@ -39,7 +40,7 @@ export async function checkFacts({ html, errors }, subject, ask) {
     const drawings = linesOf(places);
     const count = drawings.reduce((sum, { lines }) => sum + lines.length, 0);
     console.log(`  -> Read ${places.length} drawings in ${count} lines; asking whether what they say is right`);
-    found = readMistakes((await ask(fill('facts.md', { subject, places: told(drawings) }), MISTAKES, MOST_TOKENS)).text, drawings);
+    found = readMistakes((await ask(fill('facts.md', { subject, places: told(drawings) }), MISTAKES, MOST_TO_FIND)).text, drawings);
     if (!found.length) {
       console.log('  -> Nothing wrong in the drawings');
       return { html, note: noteOn(places, [], [], odd) };
@@ -100,7 +101,7 @@ async function correct(html, places, found, ask) {
   const { text } = await ask(`This is from a study app for a student. Its drawings change with buttons and sliders. A teacher read what they say and found this:\n\n${found.map((mistake, i) => `${i + 1}. ${told1(mistake)}`).join('\n')}\n\n` +
     'First check each point yourself. If the app is right after all, put the number of the point in "rightAfterAll" and change nothing for it.\n\n' +
     'For the others, list in "edits" what to change in the code. "find" is copied exactly from the code and long enough to be in it only once; "replace" goes in its place. If a rule or a formula in the code is wrong, correct that, so that every position is right, also those that nobody mentioned. What is drawn has to fit the new words: heights, sizes, counts, colors. Change nothing else.\n\n' +
-    `THE CODE (only the parts of the file that belong to these drawings):\n${code}`, CORRECTION, MOST_TOKENS);
+    `THE CODE (only the parts of the file that belong to these drawings):\n${code}`, CORRECTION, MOST_TO_CORRECT);
   const { edited, made, missed } = applyEdits(code, readList(text, 'edits') || []);
   console.log(`  -> ${made} places changed in the code${missed ? `; ${missed} more weren't found` : ''}`);
   const pieces = edited.split(BETWEEN);
@@ -111,12 +112,14 @@ async function correct(html, places, found, ask) {
   return { edited: page + html.slice(at), right };
 }
 
-// For the person who approves the page
+// For the person who approves the page: what was wrong, where, and why, so that they can judge the correction too
 function noteOn(places, corrected, open, odd = []) {
-  const titles = (mistakes) => [...new Set(mistakes.map(({ lines }) => `"${lines[0].title}"`))].join(', ');
-  const mistakes = (n) => `${n} mistake${n === 1 ? '' : 's'}`;
-  const left = [...open.map(told1), ...odd];
-  if (!corrected.length && !left.length) return `Drawing check: nothing wrong was found in ${places.length} drawing${places.length === 1 ? '' : 's'}.`;
-  return ['Drawing check:', corrected.length && `${mistakes(corrected.length)} found and corrected, in ${titles(corrected)}.`,
-    left.length && `Please look at this before you approve: ${left.join(' • ')}`].filter(Boolean).join(' ');
+  const count = (n, thing) => `${n} ${thing}${n === 1 ? '' : 's'}`;
+  const where = ({ lines }) => `"${lines[0].title}", ${lines.slice(0, 3).map(({ how }) => how).join(', ')}${lines.length > 3 ? ' and more' : ''}`;
+  const short = (text) => (text.length > 80 ? `${text.slice(0, 80)}…` : text);
+  const said = corrected.map((mistake) => `${where(mistake)}: it said "${short(mistake.shows)}". ${mistake.why}`);
+  const left = [...open.map((mistake) => `${where(mistake)}: it says "${short(mistake.shows)}". ${mistake.why} Right would be: ${mistake.right}`), ...odd];
+  if (!said.length && !left.length) return `Drawing check: nothing wrong was found in ${count(places.length, 'drawing')}.`;
+  return `Drawing check: ${[said.length && `${count(said.length, 'mistake')} found and corrected.\n${bullets(said)}`,
+    left.length && `Please look at this before you approve:\n${bullets(left)}`].filter(Boolean).join('\n')}`;
 }

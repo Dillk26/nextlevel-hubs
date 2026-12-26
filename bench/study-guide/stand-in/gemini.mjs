@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { request } from '../packet.mjs';
-import { MARS, SPACE, fixed, marsEdit } from './facts.mjs';
+import { MARS, SPACE, fixed, marsEdit, marsNote } from './facts.mjs';
 
 const here = import.meta.dirname;
 const UPLOADS = ['review.pdf', 'notes-1.jpg', 'quiz-1.jpg'];
@@ -141,8 +141,8 @@ const tests = {
     assert.equal(asked.length, 3);
     assert.match(asked[1].contents[0].parts[0].text, /ready for a test: Chemistry Fall Final[\s\S]*10 kg on: Mars/);
     assert.deepEqual(asked.slice(1).map(({ generationConfig: { thinkingConfig, responseJsonSchema } }) => [thinkingConfig.thinkingLevel, responseJsonSchema.required]), [['MEDIUM', ['mistakes']], ['MEDIUM', ['rightAfterAll', 'edits']]]);
-    assert.deepEqual(asked.map(({ generationConfig }) => generationConfig.maxOutputTokens), [65536, 20000, 20000]);
-    assert.equal(meta.note, 'Drawing check: 1 mistake found and corrected, in "Falling Everywhere".');
+    assert.deepEqual(asked.map(({ generationConfig }) => generationConfig.maxOutputTokens), [65536, 32000, 20000]);
+    assert.equal(meta.note, marsNote);
     assert.equal(meta.costUsd.toFixed(4), (usd(asked[0].input, 30000) + usd(asked[1].input, 4000) + usd(asked[2].input, 2000)).toFixed(4));
   },
   async 'no money left for the drawing check: the page is used, and the review email says so'() {

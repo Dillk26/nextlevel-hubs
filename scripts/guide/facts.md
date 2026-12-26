@@ -18,4 +18,6 @@ For each mistake:
 - `why`: in one or two short sentences, why that is wrong.
 - `right`: what has to be there instead, for each of these lines.
 
+A tutor reads `why` and `right` too, who doesn't know the numbers of the lines. So name the button or the position there instead.
+
 {{places}}

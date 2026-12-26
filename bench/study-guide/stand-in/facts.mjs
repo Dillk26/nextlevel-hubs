@@ -63,6 +63,9 @@ go('home');
 
 export const MARS = { where: ['1.3'], shows: 'Weight: 73 N', why: '10 × 3.7 = 37.', right: 'Weight: 37 N' };
 const PLUTO = { where: ['4.2'], shows: 'Pluto', why: 'Pluto is a dwarf planet of rock and ice.', right: 'the color of rock' };
+const OPEN = 'Please look at this before you approve:\n- ';
+const [marsSaid, plutoSaid] = [[MARS, '"Falling Everywhere", after "Mars"'], [PLUTO, '"Planet table", the color of "Gas giant"']].map(([{ shows, why }, where]) => `${where}: it said "${shows}". ${why}`);
+export const marsNote = `Drawing check: 1 mistake found and corrected.\n- ${marsSaid}`;
 export const fixed = SPACE.replace("name === 'Mars' ? 73 : Math.round(10 * g)", 'Math.round(10 * g)');
 export const marsEdit = { find: "name === 'Mars' ? 73 : Math.round(10 * g)", replace: 'Math.round(10 * g)' };
 
@@ -120,8 +123,8 @@ const tests = {
     const { errors } = await readDrawings(page);
     assert.deepEqual(errors, [seen]);
     const [quiet, ended] = [await check([{ mistakes: [] }], page), await check([{ mistakes: [{ ...MARS, shows: 'g = NaN m/s²' }] }, { rightAfterAll: [], edits: [{ find: "'x' * 1", replace: '3.7' }] }], page)];
-    assert.equal(quiet.note, `Drawing check: Please look at this before you approve: ${seen}`);
-    assert.equal(ended.note, 'Drawing check: 1 mistake found and corrected, in "Falling Everywhere".');
+    assert.equal(quiet.note, `Drawing check: ${OPEN}${seen}`);
+    assert.equal(ended.note, marsNote.replace(MARS.shows, 'g = NaN m/s²'));
   },
   async 'nothing wrong: one question, and the page stays as it is'() {
     const { html, note, asked } = await check([{ mistakes: [] }]);
@@ -134,7 +137,7 @@ const tests = {
   async 'a wrong number: corrected with a few lines of code instead of the whole page'() {
     const { html, note, asked } = await check([{ mistakes: [MARS] }, { rightAfterAll: [], edits: [marsEdit] }]);
     assert.equal(html, fixed);
-    assert.equal(note, 'Drawing check: 1 mistake found and corrected, in "Falling Everywhere".');
+    assert.equal(note, marsNote);
     assert.match(asked[1].text, /1\. "Falling Everywhere", \[after "Mars"\]: it says "Weight: 73 N"\. 10 × 3\.7 = 37\. Right would be: Weight: 37 N[\s\S]*THE CODE[\s\S]*name === 'Mars' \? 73/);
     assert(asked[1].text.length < SPACE.length / 1.5, 'only parts of the page');
     assert.deepEqual(asked[1].schema.required, ['rightAfterAll', 'edits']);
@@ -142,22 +145,22 @@ const tests = {
   async 'two drawings at once, one of them a table with a list behind it'() {
     const { html, note } = await check([{ mistakes: [MARS, PLUTO] }, { rightAfterAll: [], edits: [marsEdit, { find: "['Pluto', 'gas']", replace: "['Pluto', 'rock']" }] }]);
     assert.equal(html, fixed.replace("['Pluto', 'gas']", "['Pluto', 'rock']"));
-    assert.equal(note, 'Drawing check: 2 mistakes found and corrected, in "Falling Everywhere", "Planet table".');
+    assert.equal(note, `Drawing check: 2 mistakes found and corrected.\n- ${marsSaid}\n- ${plutoSaid}`);
   },
   async 'the colors get a new group, so the lines move: the mistake still counts as corrected'() {
     const edits = [{ find: "['Pluto', 'gas']", replace: "['Pluto', 'dwarf']" }, { find: "['Ceres', 'rock']", replace: "['Ceres', 'dwarf']" }, { find: '<span class="rock">Rock</span>', replace: '<span class="dwarf" style="background:#ddd">Dwarf</span> <span class="rock">Rock</span>' }, { find: `'<div class="' + kind + '">'`, replace: `'<div class="' + kind + '"' + (kind === 'dwarf' ? ' style="background:#ddd"' : '') + '>'` }];
     const { note } = await check([{ mistakes: [PLUTO] }, { rightAfterAll: [], edits }]);
-    assert.equal(note, 'Drawing check: 1 mistake found and corrected, in "Planet table".');
+    assert.equal(note, `Drawing check: 1 mistake found and corrected.\n- ${plutoSaid}`);
   },
   async 'wrong in one position, and after the correction everywhere: not corrected'() {
     const { note } = await check([{ mistakes: [MARS] }, { rightAfterAll: [], edits: [{ ...marsEdit, replace: '73' }] }]);
-    assert.match(note, /^Drawing check: Please look at this before you approve: "Falling Everywhere"/);
+    assert(note.startsWith(`Drawing check: ${OPEN}"Falling Everywhere"`), note);
   },
   async 'the wrong words were not copied exactly: it counts as corrected only if the line changes'() {
     const inOtherWords = { ...MARS, shows: '73 newtons on Mars' };
     const other = { ...PLUTO, shows: 'Pluto is a gas giant' };
     const { note } = await check([{ mistakes: [inOtherWords, other] }, { rightAfterAll: [], edits: [marsEdit] }]);
-    assert.match(note, /^Drawing check: 1 mistake found and corrected, in "Falling Everywhere"\. Please look at this before you approve: "Planet table"/);
+    assert(note.startsWith(`${marsNote.replace(MARS.shows, inOtherWords.shows)}\n${OPEN}"Planet table"`), note);
   },
   async 'right after all: nothing changes, and nobody is bothered with it'() {
     const { html, note } = await check([{ mistakes: [{ ...MARS, where: ['1.1'], shows: 'Weight: 98 N' }] }, { rightAfterAll: [1], edits: [] }]);
@@ -167,13 +170,13 @@ const tests = {
   async 'only one of two is corrected: the other one is told to the person who approves'() {
     const { html, note } = await check([{ mistakes: [MARS, PLUTO] }, { rightAfterAll: [], edits: [marsEdit, { find: 'Pluto is not in the code', replace: '' }] }]);
     assert.equal(html, fixed);
-    assert.equal(note, 'Drawing check: 1 mistake found and corrected, in "Falling Everywhere". Please look at this before you approve: "Planet table", [the color of "Gas giant"]: it says "Pluto". Pluto is a dwarf planet of rock and ice. Right would be: the color of rock');
+    assert.equal(note, `${marsNote}\n${OPEN}"Planet table", the color of "Gas giant": it says "Pluto". Pluto is a dwarf planet of rock and ice. Right would be: the color of rock`);
   },
   async 'a correction that breaks the page: the page stays as it was, and the mistake is told'() {
     for (const replace of ['nobody()', '10 *', 'NaN']) {
       const { html, note } = await check([{ mistakes: [MARS] }, { rightAfterAll: [], edits: [{ ...marsEdit, replace }] }]);
       assert.equal(html, SPACE);
-      assert.match(note, /^Drawing check: Please look at this before you approve: "Falling Everywhere", \[after "Mars"\]: it says "Weight: 73 N"/);
+      assert(note.startsWith(`Drawing check: ${OPEN}"Falling Everywhere", after "Mars": it says "Weight: 73 N"`), note);
     }
   },
   async 'no answer, an answer that can\'t be read, or a line that doesn\'t exist: the page is safe'() {
@@ -185,13 +188,13 @@ const tests = {
     }
     const later = await check([{ mistakes: [MARS] }, new Error('no money left')]);
     assert.equal(later.html, SPACE);
-    assert.match(later.note, /Please look at this before you approve: "Falling Everywhere"/);
+    assert.match(later.note, /Please look at this before you approve:\n- "Falling Everywhere"/);
   },
   async 'an answer that was cut off: what is complete counts'() {
     const cut = JSON.stringify({ mistakes: [MARS, PLUTO] }).slice(0, -30);
     const { html, note } = await check([cut, { rightAfterAll: [], edits: [marsEdit] }]);
     assert.equal(html, fixed);
-    assert.equal(note, 'Drawing check: 1 mistake found and corrected, in "Falling Everywhere".');
+    assert.equal(note, marsNote);
   },
   async 'a page without lessons: said, and nothing is asked'() {
     const { note, asked } = await check([], '<!DOCTYPE html><html><body><main>Hello</main><script>let a = 1;</script></body></html>');

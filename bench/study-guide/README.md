@@ -68,7 +68,7 @@ The same 20 pages, with four changes to Gemini's instructions. It's one guide ag
 
 What was wrong with it:
 
-- **Three facts in the drawings.** Cubes of the same size raise the water to different heights, depending on the metal. Soap stands at pH 6, coffee at 3 and 4. The periodic table calls aluminum, gallium, tin and lead transition metals. The builder's check finds broken drawings, not wrong ones.
+- **Three facts in the drawings.** Cubes of the same size raise the water to different heights, depending on the metal. Soap stands at pH 6, coffee at 3 and 4. The periodic table calls aluminum, gallium, tin and lead transition metals. The builder's check in the browser finds broken drawings, not wrong ones. That's why there is now [a check of the facts](../drawings/README.md) too, which found and corrected all three.
 - **Eight topics are only in the questions:** significant figures, unit conversions, isotopes, electron configurations, types of reactions, the combined gas law, calculating with q = mcΔT, and what makes a reaction faster.
 - **The correction came from the builder's own check.** It let half a percent pass, so it took the typical mistake 28.4 for the right answer 28.5 and blamed the page. For the same reason it judged students wrong: 4.3 L where the answer is 4.27 L was simply a miss.
 - A quiz counts a missing unit as wrong and doesn't say why. On a laptop, two of the eight units are cut off in the lessons' row.
