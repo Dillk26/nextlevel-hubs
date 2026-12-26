@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import { chromium } from 'playwright-core';
 
-const BROWSER = [process.env.BROWSER_PATH, '/usr/bin/chromium', '/usr/bin/google-chrome', '/opt/pw-browsers/chromium'].find((file) => file && fs.existsSync(file));
+export const BROWSER = [process.env.BROWSER_PATH, '/usr/bin/chromium', '/usr/bin/google-chrome', '/opt/pw-browsers/chromium'].find((file) => file && fs.existsSync(file));
 const ADDRESS = 'https://page.test/';
 const FROM_ELSEWHERE = /^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.tailwindcss\.com)\//;
 const SIZES = {

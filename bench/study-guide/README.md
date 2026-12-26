@@ -18,6 +18,21 @@ One guide is made for each thinking level in the list, and each gets an equal sh
 
 If a guide stops halfway, its finished steps are kept in `results/steps/`. The next run goes on from there instead of paying for them again, as long as nothing in `scripts/guide/` was changed.
 
+## Trying the builder for free
+
+In `stand-in/`, a program answers in Claude's place, so these tests cost nothing. Run them after every change to the study guide builder:
+
+| `node bench/study-guide/stand-in/…` | What it tries |
+|---|---|
+| `answers.mjs` | How a finished page judges what a student types: 224 ways to write an answer |
+| `page.mjs` | The ready-made part of every page in a browser: questions, controls, exam, saved progress |
+| `look.mjs` | Whether the builder notices broken and badly made screens and drawings: 23 planted mistakes |
+| `failures.mjs` | Answers that can't be read or get lost, a busy Claude, an empty account, going on where a build stopped |
+| `limit.mjs` | Whether the spending limit holds |
+| `build.mjs` | A complete guide for the 20 pages, to look at |
+
+`npm ci --prefix sat-act` and `pip install pillow pillow-heif numpy opencv-python-headless pypdfium2` are needed once, and a Chrome or Chromium browser.
+
 ## How a guide is judged
 
 Decided before the run:

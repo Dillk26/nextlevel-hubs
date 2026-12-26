@@ -93,7 +93,7 @@ async function drawSome(items, name, { claude, kept, correct, about, places, pag
 }
 
 // ---------- Scripts
-function readSet(answer) {
+export function readSet(answer) {
   const set = { shared: '', pieces: [] };
   for (const [, name, code] of answer.matchAll(/<script\b[^>]*\bdata-for=["']([^"']+)["'][^>]*>([\s\S]*?)<\/script>/g)) {
     if (name.trim() === 'shared') set.shared += `${code.trim()}\n`;
@@ -108,10 +108,10 @@ const withOwn = (shared, { ids, code }) => ({ ids, code: shared ? `{\n${shared}\
 
 // Each set has a room of its own, so that two artists can use the same names. A mistake in one drawing doesn't stop the rest.
 const guarded = (name, code) => `try {\n${code}\n} catch (err) { setTimeout(() => { throw new Error('the script ${name}: ' + err.message); }); }`;
-const codeOf = ({ shared, pieces }) => `(() => { const { ${PEN} } = pen; ${guarded('shared', `${shared}\n${pieces.map(({ ids, code }) => guarded(ids.join(' '), code)).join('\n')}`)} })();`;
+export const codeOf = ({ shared, pieces }) => `(() => { const { ${PEN} } = pen; ${guarded('shared', `${shared}\n${pieces.map(({ ids, code }) => guarded(ids.join(' '), code)).join('\n')}`)} })();`;
 
 // Has the scripts corrected that a browser couldn't read, or leaves them out. Nothing is run here.
-async function readable({ shared, pieces }, correct) {
+export async function readable({ shared, pieces }, correct) {
   const runs = (set) => { try { return Boolean(new vm.Script(codeOf(set))); } catch { return false; } };
   const fix = async (name, code, inSet) => {
     if (runs(inSet(code))) return code;

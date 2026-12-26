@@ -101,6 +101,11 @@ may_read claude-api-key "$JOB"
 step "4/6 Packing the builder (this takes a few minutes)"
 gcloud artifacts repositories describe study-hubs --location "$REGION" >/dev/null 2>&1 \
   || settle gcloud artifacts repositories create study-hubs --location "$REGION" --repository-format docker
+# Every run of this setup adds about half a GB. Google keeps the last 3 and deletes older ones after a day.
+versions=$(mktemp)
+echo '[{"name": "old", "action": {"type": "Delete"}, "condition": {"tagState": "any", "olderThan": "1d"}},
+  {"name": "recent", "action": {"type": "Keep"}, "mostRecentVersions": {"keepCount": 3}}]' >"$versions"
+gcloud artifacts repositories set-cleanup-policies study-hubs --location "$REGION" --policy "$versions" --no-dry-run >/dev/null 2>&1 || true
 gcloud auth configure-docker "$REGION-docker.pkg.dev" --quiet 2>/dev/null
 IMAGE="$REGION-docker.pkg.dev/$PROJECT/study-hubs/builder:$(git rev-parse --short HEAD)"
 docker build --quiet -f cloud/Dockerfile -t "$IMAGE" .

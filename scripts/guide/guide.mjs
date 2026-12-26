@@ -125,7 +125,7 @@ function keeper(request) {
 }
 
 // The finished file. What the page needs goes right after <head>, before anything Claude wrote.
-function putTogether(html, { content, fonts, drawings, ink, page }) {
+export function putTogether(html, { content, fonts, drawings, ink, page }) {
   const head = `<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 ${fonts.link}
 <style>:root { --text: ${fonts.text}; --display: ${fonts.display}; --ink: ${ink}; --page: ${page}; }
