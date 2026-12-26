@@ -11,7 +11,7 @@ The study guide builder uses Claude Opus 5.6 at the thinking level `medium`. The
 A run costs real money. It starts when `run-request.json` is pushed to the test branch:
 
 ```json
-{ "levels": ["medium"], "budgetUsd": 10 }
+{ "levels": ["medium"], "budgetUsd": 12 }
 ```
 
 One guide is made for each thinking level in the list, and each gets an equal share of the budget. The results land in `results/run-<number>/`: each guide, its log, and cost, time and thinking tokens.
