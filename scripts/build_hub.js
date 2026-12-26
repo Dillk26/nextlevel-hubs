@@ -1,15 +1,16 @@
 /**
  * NEXT LEVEL STUDY HUBS — GITHUB ACTIONS WORKER (scripts/build_hub.js)
- * With Gemini it needs no npm packages (Node built-in https + fetch + fs). With Claude it uses the ones in sat-act/.
+ * A study hub by Gemini needs no npm packages (Node built-in https + fetch + fs). Study guides use the ones in sat-act/.
  *
  * Runs inside GitHub Actions (no 6-min Apps Script timeout, no 5-min undici timeout), or in the test builder in cloud/:
  *   1. Privately fetches uploaded Drive photos/PDFs from TesterCode.js Web App, and gets the photos ready for the AI
  *   2. Has the page written by the request's AI (job.provider):
  *        gemini   Gemini 4 Neon, HIGH thinking. Files go through the Files API (avoids the 20 MB inline limit). It goes
- *                 on if the page is longer than one answer
+ *                 on if the page is longer than one answer. With job.guide it gets the instructions for a study guide
+ *                 from many pages (guide/gemini.md) and pictures of pages with the right style
  *        claude   Claude Opus 5.6, which makes study guides in several steps (guide/guide.mjs). job.effort is its
  *                 thinking level: low, medium, high, xhigh or max
- *   3. Blocks pages that were cut off or whose code can't run (Claude first tries to correct the code, if there's a key)
+ *   3. Blocks pages that were cut off or whose code can't run (the AI that wrote the page first tries to correct it)
  *   4. Saves HTML to drafts/<slug>/index.html for GitHub Pages
  *   5. Posts exact tokens, $ cost & build time back to Google Sheets + triggers Review Email
  */
@@ -25,7 +26,11 @@ const GEMINI_MODEL = 'gemini-4-neon';
 const GEMINI_THINKING_LEVEL = 'HIGH';
 const PRICE_INPUT_PER_M = 3.00;   // $3.00 / 1M input tokens
 const PRICE_OUTPUT_PER_M = 15.00; // $15.00 / 1M output + thinking tokens
-const MAX_CONTINUATIONS = 2;
+const MOST_ANSWERS = 3;           // for one page
+const LONGEST_ANSWER = 65536;     // tokens, thinking included
+const SHORTEST_ANSWER = 8000;     // a shorter one is of no use
+const MOST_USD = Number(process.env.GEMINI_MOST_USD || 5); // for one page, corrections included
+const WAITS = (process.env.GEMINI_WAITS || '30,60,120,240').split(',').map(Number); // seconds, while Gemini is too busy
 // Gemini has thought for about 6 minutes before its first word. Ten quiet minutes mean the request is stuck.
 const QUIET_MINUTES = Number(process.env.GEMINI_QUIET_MINUTES || 10);
 
@@ -55,6 +60,7 @@ async function main() {
     subjectInfo = 'Study Guide',
     features = 'Teach each topic with visuals, walk through questions step by step, and include practice tests',
     extraNotes = '',
+    guide = false,
     slug = `study-hub-${Date.now()}`,
     outputPrefix = 'drafts',
     customDomain = '',
@@ -69,14 +75,9 @@ async function main() {
     const files = await fetchUploads({ webAppUrl, sheetName, row, token, fileIds }, { text: true });
 
     console.log(`[2/4] Streaming ${provider}...`);
-    const result = provider === 'claude'
-      ? await (await import('./guide/guide.mjs')).makeGuide({ files, studentName, subjectInfo, features, extraNotes, company: companyLook(), model: CLAUDE_MODEL, effort, extractPage, correct: correctScripts })
-      : await generateCompleteHtmlWithGemini(buildBrandedPrompt(studentName, subjectInfo, features, extraNotes), files);
-    const { modelUsed, inputTokens, outputAndThinkTokens } = result;
-
-    const page = await correctScripts(result.html);
-    const costUsd = result.costUsd + page.costUsd;
-    const cleanHtml = addLogoBar(page.html);
+    const request = { files, studentName, subjectInfo, features, extraNotes };
+    const { html, modelUsed, inputTokens, outputAndThinkTokens, costUsd } = await (provider === 'claude' ? writeWithClaude(request, effort) : writeWithGemini(request, guide));
+    const cleanHtml = addLogoBar(html);
 
     console.log(
       `[3/4] Verified complete HTML (${cleanHtml.length} chars) | ` +
@@ -128,62 +129,105 @@ async function main() {
   }
 }
 
-// Asks once more when an answer got lost on the way. A lost answer may be charged too, so not more often than that.
-async function askTwice(who, ask) {
-  return ask().catch((err) => {
-    if (!err.lost) throw err;
-    console.log(`  -> ${who} didn't answer (${err.message}); asking once more`);
-    return ask().catch((again) => { throw again.lost ? new Error(`${who} didn't answer, twice (${again.message}).`) : again; });
-  });
+async function writeWithClaude(request, effort) {
+  const { makeGuide } = await import('./guide/guide.mjs');
+  const result = await makeGuide({ ...request, company: companyLook(), model: CLAUDE_MODEL, effort, extractPage, correct: correctScripts });
+  const page = await correctScripts(result.html);
+  return { ...result, html: page.html, costUsd: result.costUsd + page.costUsd };
 }
 
-/**
- * Generates HTML and automatically continues if Gemini hits MAX_TOKENS mid-file.
- */
-async function generateCompleteHtmlWithGemini(promptText, files) {
+async function writeWithGemini({ files, studentName, subjectInfo, features, extraNotes }, guide) {
+  const gemini = openGemini();
+  const uploads = [];
+  for (const { name, buffer, mimeType, jpeg } of files) {
+    const [data, type] = jpeg ? [jpeg, 'image/jpeg'] : [buffer, mimeType];
+    uploads.push({ name, part: { file_data: { mime_type: type, file_uri: await uploadToGeminiFilesApi(gemini.apiKey, data, type, name) } } });
+  }
+  const parts = guide
+    ? (await import('./guide/gemini.mjs')).guideRequest({ uploads, studentName, subjectInfo, features, extraNotes, company: companyLook() })
+    : [{ text: buildBrandedPrompt(studentName, subjectInfo, features, extraNotes) }, ...uploads.map(({ part }) => part)];
+
+  const contents = [{ role: 'user', parts }];
+  let written = '';
+  for (let answer = 1; ; answer++) {
+    const { text, finishReason } = await gemini.ask(contents, { thinkingLevel: answer === 1 ? GEMINI_THINKING_LEVEL : 'MEDIUM' });
+    if (process.env.KEEP_DIR) fs.writeFileSync(path.join(process.env.KEEP_DIR, `answer-${answer}.txt`), text);
+    written = join(written, text);
+    if ((/<\/html\s*>/i.test(written) && finishReason !== 'MAX_TOKENS') || answer === MOST_ANSWERS) break;
+    // It gets everything back that it has written, so that the rest fits.
+    contents.push({ role: 'model', parts: [{ text }] });
+    const room = await gemini.room(contents);
+    const last = answer + 1 === MOST_ANSWERS || room < LONGEST_ANSWER;
+    console.log(`  -> The page is longer than that; asking for the rest${last ? ', in one last answer' : ''}`);
+    contents.push({ role: 'user', parts: [{ text: last ? `${CONTINUE} This is your last answer. There is room for about ${Math.max(10, Math.round((room - 8000) * 3 / 10000) * 10)},000 characters in it, so plan the rest of the page to fit and to work.` : CONTINUE }] });
+  }
+
+  const correct = (text) => gemini.ask([{ role: 'user', parts: [{ text }] }], { thinkingLevel: 'MEDIUM', schema: EDITS });
+  const { html } = await correctScripts(extractPage(written), correct);
+  return { html, modelUsed: `${GEMINI_MODEL} (${GEMINI_THINKING_LEVEL})`, ...gemini.bill };
+}
+
+// Puts the next answer behind what's there. Sometimes it repeats the last words first, or opens a code block, or starts over.
+function join(page, answer) {
+  const next = page ? answer.replace(/^\s*```\w*\n/, '') : answer;
+  if (/^\s*(<!doctype html|<html\b)/i.test(next)) return next;
+  for (let same = Math.min(3000, page.length, next.length); same >= 20; same--) {
+    if (page.endsWith(next.slice(0, same))) return page + next.slice(same);
+  }
+  return page + next;
+}
+
+// Gemini, with the bill of one page. Before each request it works out what the longest answer would cost, so that a page
+// can't cost more than MOST_USD.
+function openGemini() {
   const apiKey = (process.env.GEMINI_API_KEY || '').trim();
   if (!apiKey) throw new Error('Missing GEMINI_API_KEY repository secret.');
-  const fileParts = [];
-  for (const file of files) {
-    const [data, mimeType] = file.jpeg ? [file.jpeg, 'image/jpeg'] : [file.buffer, file.mimeType];
-    fileParts.push({ file_data: { mime_type: mimeType, file_uri: await uploadToGeminiFilesApi(apiKey, data, mimeType, file.name) } });
+  const usd = (input, output) => (input * PRICE_INPUT_PER_M + output * PRICE_OUTPUT_PER_M) / 1_000_000;
+  const bill = { inputTokens: 0, outputAndThinkTokens: 0, costUsd: 0 };
+  let lostUsd = 0; // the most that answers which got lost on the way can have cost
+
+  // How long the answer to a request of so many tokens may be
+  const longest = (input) => Math.min(LONGEST_ANSWER, Math.floor((MOST_USD - bill.costUsd - lostUsd - usd(input, 0)) / PRICE_OUTPUT_PER_M * 1_000_000));
+  const room = async (contents) => longest(await countTokens(apiKey, contents));
+
+  // Waits while Gemini is too busy, which costs nothing. An answer that got lost on the way may be charged, so Gemini is
+  // asked only once more after that.
+  async function ask(contents, settings) {
+    const input = await countTokens(apiKey, contents);
+    let [lost, busy] = [0, 0];
+    for (;;) {
+      const maxOutputTokens = longest(input);
+      if (maxOutputTokens < SHORTEST_ANSWER) throw new Error(`This page has cost $${(bill.costUsd + lostUsd).toFixed(2)} so far, so nothing more was asked of Gemini.`);
+      try {
+        const res = await streamGeminiNeon(apiKey, contents, { ...settings, maxOutputTokens });
+        bill.inputTokens += res.inputTokens;
+        bill.outputAndThinkTokens += res.outputAndThinkTokens;
+        bill.costUsd += usd(res.inputTokens, res.outputAndThinkTokens);
+        console.log(`  -> Stream finished (reason: ${res.finishReason || 'none'}, ${res.text.length} chars, ${res.thinkTokens} of ${res.outputAndThinkTokens} tokens were thinking, first word after ${res.firstWord}s, all of it after ${res.seconds}s); $${(bill.costUsd + lostUsd).toFixed(2)} so far`);
+        return res;
+      } catch (err) {
+        if (err.lost) {
+          lostUsd += usd(input, maxOutputTokens);
+          if (lost++) throw new Error(`Gemini didn't answer, twice (${err.message}).`);
+          console.log(`  -> Gemini didn't answer (${err.message}); asking once more`);
+        } else if ([429, 500, 502, 503, 504].includes(err.status) && busy < WAITS.length) {
+          console.log(`  -> Gemini is too busy (HTTP ${err.status}); asking again in ${WAITS[busy]}s`);
+          await new Promise((r) => { setTimeout(r, WAITS[busy++] * 1000); });
+        } else throw err;
+      }
+    }
   }
+  return { apiKey, bill, room, ask };
+}
 
-  const contents = [{ role: 'user', parts: [{ text: promptText }, ...fileParts] }];
-  let combinedText = '';
-  let totalInputTokens = 0;
-  let totalOutputAndThinkTokens = 0;
-
-  for (let attempt = 0; attempt <= MAX_CONTINUATIONS; attempt++) {
-    const thinkingLevel = attempt === 0 ? GEMINI_THINKING_LEVEL : 'MEDIUM';
-    if (attempt > 0) {
-      console.log(`  -> Output truncated (attempt ${attempt}/${MAX_CONTINUATIONS}). Requesting seamless continuation...`);
-    }
-
-    const res = await askTwice('Gemini', () => streamGeminiNeon(apiKey, contents, thinkingLevel));
-    totalInputTokens += res.inputTokens;
-    totalOutputAndThinkTokens += res.outputAndThinkTokens;
-    combinedText += res.text;
-
-    const hasClosingHtml = combinedText.toLowerCase().includes('</html>');
-    if (hasClosingHtml && res.finishReason !== 'MAX_TOKENS') {
-      break;
-    }
-
-    if (attempt < MAX_CONTINUATIONS) {
-      const tail = combinedText.slice(-1500);
-      contents.push({ role: 'model', parts: [{ text: tail }] });
-      contents.push({ role: 'user', parts: [{ text: CONTINUE }] });
-    }
-  }
-
-  return {
-    html: extractPage(combinedText),
-    inputTokens: totalInputTokens,
-    outputAndThinkTokens: totalOutputAndThinkTokens,
-    costUsd: (totalInputTokens / 1_000_000) * PRICE_INPUT_PER_M + (totalOutputAndThinkTokens / 1_000_000) * PRICE_OUTPUT_PER_M,
-    modelUsed: `${GEMINI_MODEL} (${GEMINI_THINKING_LEVEL})`
-  };
+// How long a request is, in tokens. Asking that is free. Without an answer it's a guess, rather too much than too little.
+async function countTokens(apiKey, contents) {
+  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:countTokens`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+    body: JSON.stringify({ contents })
+  }).then((answer) => answer.json()).catch(() => ({}));
+  return res.totalTokens || 150_000;
 }
 
 /**
@@ -233,17 +277,17 @@ async function uploadToGeminiFilesApi(apiKey, buffer, mimeType, displayName) {
 /**
  * Streams Gemini 4 Neon via SSE over native Node `https` (eliminates Node fetch's 5-min headersTimeout).
  */
-function streamGeminiNeon(apiKey, contents, thinkingLevel) {
+function streamGeminiNeon(apiKey, contents, { thinkingLevel, maxOutputTokens, schema }) {
   return new Promise((resolve, reject) => {
+    const started = Date.now();
     const lost = (err) => reject(Object.assign(err, { lost: true })); // no answer, or only part of one
     const endpoint = `/v1beta/models/${GEMINI_MODEL}:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey)}`;
     const bodyStr = JSON.stringify({
       contents,
       generationConfig: {
-        maxOutputTokens: 65536,
-        thinkingConfig: {
-          thinkingLevel: thinkingLevel || GEMINI_THINKING_LEVEL
-        }
+        maxOutputTokens,
+        thinkingConfig: { thinkingLevel },
+        ...(schema && { responseMimeType: 'application/json', responseJsonSchema: schema })
       }
     });
 
@@ -262,19 +306,21 @@ function streamGeminiNeon(apiKey, contents, thinkingLevel) {
           let errBody = '';
           res.on('data', (chunk) => { errBody += chunk.toString('utf8'); });
           res.on('end', () => {
-            reject(new Error(`Gemini Stream HTTP ${res.statusCode}: ${errBody.slice(0, 400)}`));
+            reject(Object.assign(new Error(`Gemini Stream HTTP ${res.statusCode}: ${errBody.slice(0, 400)}`), { status: res.statusCode }));
           });
           return;
         }
 
+        res.setEncoding('utf8'); // a letter can lie across two chunks
         let sseBuffer = '';
         const textChunks = [];
+        let firstWord;
         let lastUsage = {};
         let finishReason = '';
         let chunkCount = 0;
 
         res.on('data', (chunk) => {
-          sseBuffer += chunk.toString('utf8');
+          sseBuffer += chunk;
           const lines = sseBuffer.split('\n');
           sseBuffer = lines.pop() || '';
 
@@ -301,6 +347,7 @@ function streamGeminiNeon(apiKey, contents, thinkingLevel) {
               if (Array.isArray(parts)) {
                 for (const p of parts) {
                   if (!p.thought && p.text) {
+                    firstWord ??= Math.round((Date.now() - started) / 1000);
                     textChunks.push(p.text);
                   }
                 }
@@ -314,18 +361,20 @@ function streamGeminiNeon(apiKey, contents, thinkingLevel) {
         res.on('end', () => {
           const fullText = textChunks.join('');
           if (!fullText.trim()) {
-            return reject(new Error('Gemini stream completed with empty HTML output.'));
+            return lost(new Error(`it wrote nothing: ${finishReason || 'no reason given'}`));
           }
           const inputTokens = lastUsage.promptTokenCount || 0;
           const outputAndThinkTokens = lastUsage.totalTokenCount
             ? Math.max(0, lastUsage.totalTokenCount - inputTokens)
             : (lastUsage.candidatesTokenCount || 0) + (lastUsage.thoughtsTokenCount || 0);
 
-          console.log(`  -> Stream finished (reason: ${finishReason || 'STOP'}, ${fullText.length} chars)`);
           resolve({
             text: fullText,
             inputTokens,
             outputAndThinkTokens,
+            thinkTokens: lastUsage.thoughtsTokenCount || 0,
+            firstWord,
+            seconds: Math.round((Date.now() - started) / 1000),
             finishReason
           });
         });
@@ -368,7 +417,7 @@ function addLogoBar(html) {
   return withBar === html ? html.replace(/<\/html>\s*$/i, () => `${script}</html>`) : withBar;
 }
 
-// Gemini's instructions. Claude's are in guide/.
+// Gemini's instructions for a study hub. Those for study guides are in guide/.
 function buildBrandedPrompt(studentName, subjectInfo, features, extraNotes) {
   const look = companyLook();
   const title = `"${studentName}'s Study Hub — ${subjectInfo}"`;
@@ -453,23 +502,27 @@ const EDITS = {
   additionalProperties: false
 };
 
-// One missing bracket leaves a page blank or its buttons dead. Claude gets the script and the error and says which few
-// places to change, which costs far less than a new page. A page that still can't run after two tries is not used.
-async function correctScripts(html) {
+const askClaude = process.env.ANTHROPIC_API_KEY && (async (text) => {
+  const { callClaude } = await import('../sat-act/lib/models.mjs');
+  return callClaude({ model: CLAUDE_MODEL, effort: 'medium', messages: [{ role: 'user', content: text }], schema: EDITS });
+});
+
+// One missing bracket leaves a page blank or its buttons dead. The AI that wrote the page gets the script and the error and
+// says which few places to change, which costs far less than a new page. A page that still can't run after two tries is
+// not used.
+async function correctScripts(html, ask = askClaude) {
   let costUsd = 0;
   for (let attempt = 1; ; attempt++) {
     const broken = brokenScript(html);
     if (!broken) return { html, costUsd };
-    if (attempt === 3 || !process.env.ANTHROPIC_API_KEY) throw Object.assign(new Error(`The page's code has a mistake that would stop it from working, so the page was not used (${broken.error}).`), { costUsd });
-    console.log(`  -> The page's code has a mistake (${broken.error}); asking Claude to correct it`);
+    if (attempt === 3 || !ask) throw Object.assign(new Error(`The page's code has a mistake that would stop it from working, so the page was not used (${broken.error}).`), { costUsd });
+    console.log(`  -> The page's code has a mistake (${broken.error}); asking for a correction`);
     try {
-      const { callClaude } = await import('../sat-act/lib/models.mjs');
       const text = `A browser can't run this script from a web page: ${broken.error}\n\n` +
         'List what to change so that it runs. "find" is copied exactly from the script and long enough to be in it only once; "replace" goes in its place. Change nothing that isn\'t broken.\n\n' +
         `SCRIPT:\n${broken.code}`;
-      const res = await callClaude({ model: CLAUDE_MODEL, effort: 'medium', messages: [{ role: 'user', content: text }], schema: EDITS });
-      costUsd += res.costUsd;
-      if (!res.ok) continue;
+      const res = await ask(text);
+      costUsd += res.costUsd || 0; // Gemini keeps its own bill
       let code = broken.code;
       for (const { find, replace } of JSON.parse(res.text).edits) {
         if (code.split(find).length === 2) code = code.replace(find, () => replace);
@@ -482,12 +535,13 @@ async function correctScripts(html) {
 }
 
 async function postCallback(webAppUrl, data) {
-  const res = await fetch(webAppUrl, {
+  const send = () => fetch(webAppUrl, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data),
     redirect: 'follow'
   });
+  const res = await send().catch(send); // a connection from before can be closed at that very moment
   console.log('Callback response:', res.status, (await res.text()).slice(0, 200));
 }
 

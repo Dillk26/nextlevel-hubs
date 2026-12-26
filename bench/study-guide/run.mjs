@@ -4,11 +4,13 @@
 //   node run.mjs <results folder>
 //
 // run-request.json says what to run:
-//   levels      thinking levels, one guide each, in this order: "low" | "medium" | "high" | "xhigh" | "max"
-//   budgetUsd   the limit for all of them together; meter.mjs holds it. Each gets an equal share, and what the ones
-//               before it left over
+//   ai          "gemini": one guide, as the form makes it | "claude" (without this line)
+//   levels      Claude's thinking levels, one guide each, in this order: "low" | "medium" | "high" | "xhigh" | "max"
+//   budgetUsd   the limit for all of them together. Claude's is held by meter.mjs: each guide gets an equal share, and what
+//               the ones before it left over. Gemini's is held by the builder itself (MOST_USD in scripts/build_hub.js)
 //
-// If a guide stops halfway, its finished steps stay in the results folder's neighbor "steps", so the next run goes on from
+// Gemini's answers are kept as they came, so nothing that was paid for is lost if the builder can't use them. If a guide
+// by Claude stops halfway, its finished steps stay in the results folder's neighbor "steps", so the next run goes on from
 // there, as long as nothing in scripts/guide was changed.
 import fs from 'node:fs';
 import http from 'node:http';
@@ -21,15 +23,18 @@ import { startMeter } from './meter.mjs';
 
 const here = import.meta.dirname;
 const out = path.resolve(process.argv[2]);
-const { levels, budgetUsd } = JSON.parse(fs.readFileSync(process.env.RUN_REQUEST || path.join(here, 'run-request.json'), 'utf8'));
+const { ai = 'claude', levels, budgetUsd } = JSON.parse(fs.readFileSync(process.env.RUN_REQUEST || path.join(here, 'run-request.json'), 'utf8'));
 const LIMIT = 45; // minutes per guide
 const UPLOADS = ['review.pdf', 'notes-1.jpg', 'notes-2.jpg', 'notes-3.jpg', 'vocabulary-1.jpg', 'vocabulary-2.jpg', 'lab.jpg', 'quiz-1.jpg', 'quiz-2.jpg'];
 const log = (text) => console.log(`[${new Date().toISOString().slice(11, 19)}] ${text}`);
-const noKey = (text) => text.split(process.env.ANTHROPIC_API_KEY.trim()).join('(key)'); // the results are public
+const [keyName, guides] = ai === 'gemini' ? ['GEMINI_API_KEY', ['gemini']] : ['ANTHROPIC_API_KEY', levels];
+const noKey = (text) => text.split(process.env[keyName].trim()).join('(key)'); // the results are public
 
 // Claude gets to see its page, for which this computer needs a browser. Without one, the test stops here, before it costs anything.
-if (!canLook) throw new Error('There is no browser here.');
-await lookAt('<!DOCTYPE html><title>Try-out</title><p>Can this computer open a page?</p>');
+if (ai === 'claude') {
+  if (!canLook) throw new Error('There is no browser here.');
+  await lookAt('<!DOCTYPE html><title>Try-out</title><p>Can this computer open a page?</p>');
+}
 
 // Hands the builder its uploads and takes its error message, as the Sheet's script would.
 let error;
@@ -45,14 +50,20 @@ await new Promise((resolve) => sheet.listen(0, '127.0.0.1', resolve));
 
 const meter = await startMeter(log);
 const results = [];
-for (const [i, effort] of levels.entries()) {
-  log(`--- ${effort}`);
-  meter.limitUsd = (budgetUsd * (i + 1)) / levels.length;
+for (const [i, name] of guides.entries()) {
+  log(`--- ${name}`);
+  meter.limitUsd = (budgetUsd * (i + 1)) / guides.length;
   error = undefined;
   const [spent, calls] = [meter.spentUsd, meter.calls.length];
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'guide-'));
-  const job = { ...form, provider: 'claude', effort, slug: 'guide', outputPrefix: '', fileIds: UPLOADS, webAppUrl: `http://127.0.0.1:${sheet.address().port}/`, sheetName: 'Test', row: 2, token: 'test' };
-  const env = { PATH: process.env.PATH, HOME: os.homedir(), ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY, ANTHROPIC_BASE_URL: meter.address, CLIENT_PAYLOAD: JSON.stringify(job), KEEP_DIR: path.join(out, '../steps') };
+  const folder = path.join(out, name);
+  fs.mkdirSync(folder, { recursive: true });
+  const [how, settings] = ai === 'gemini'
+    ? [{ guide: true }, { GEMINI_MOST_USD: String(budgetUsd), GEMINI_QUIET_MINUTES: '15', KEEP_DIR: folder }]
+    : [{ effort: name }, { ANTHROPIC_BASE_URL: meter.address, KEEP_DIR: path.join(out, '../steps') }];
+  const job = { ...form, provider: ai, ...how, slug: 'guide', outputPrefix: '', fileIds: UPLOADS, webAppUrl: `http://127.0.0.1:${sheet.address().port}/`, sheetName: 'Test', row: 2, token: 'test' };
+  const standIn = JSON.parse(process.env.STAND_IN || '{}'); // for a free try-out
+  const env = { PATH: process.env.PATH, HOME: os.homedir(), [keyName]: process.env[keyName], CLIENT_PAYLOAD: JSON.stringify(job), ...settings, ...standIn };
   const started = Date.now();
   let text = '';
   const child = spawn(process.execPath, [path.join(here, '../../scripts/build_hub.js')], { cwd: dir, env, timeout: LIMIT * 60000 });
@@ -66,12 +77,11 @@ for (const [i, effort] of levels.entries()) {
 
   const page = path.join(dir, 'guide/index.html');
   const ok = fs.existsSync(page);
-  const folder = path.join(out, effort);
-  fs.mkdirSync(folder, { recursive: true });
+  if (ai === 'gemini') meter.spentUsd = Number([...text.matchAll(/\$([\d.]+) so far/g)].pop()?.[1] || 0);
   fs.writeFileSync(path.join(folder, 'log.txt'), noKey(text));
   if (ok) fs.copyFileSync(page, path.join(folder, 'guide.html'));
   results.push({
-    effort,
+    name,
     ok,
     error: ok ? undefined : error || (code === null ? `stopped after ${LIMIT} minutes` : `stopped with code ${code}`),
     characters: ok ? fs.readFileSync(page, 'utf8').length : 0,
@@ -81,7 +91,7 @@ for (const [i, effort] of levels.entries()) {
   });
   fs.writeFileSync(path.join(out, 'results.json'), noKey(JSON.stringify({ budgetUsd, spentUsd: Math.round(meter.spentUsd * 1e4) / 1e4, results }, null, 1)));
 }
-for (const r of results) log(`${r.effort}: ${r.ok ? `${r.characters} characters` : `FAILED (${r.error})`}, $${r.costUsd}, ${r.seconds} s`);
+for (const r of results) log(`${r.name}: ${r.ok ? `${r.characters} characters` : `FAILED (${r.error})`}, $${r.costUsd}, ${r.seconds} s`);
 log(`$${meter.spentUsd.toFixed(2)} of $${budgetUsd} spent`);
 meter.close();
 sheet.close();

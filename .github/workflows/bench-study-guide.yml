@@ -36,6 +36,7 @@ jobs:
       - name: Run the test (up to the budget in run-request.json)
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node bench/study-guide/run.mjs bench/study-guide/results/run-${{ github.run_number }}
 
       - name: Save the results to this branch

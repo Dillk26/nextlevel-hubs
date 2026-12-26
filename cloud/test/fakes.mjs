@@ -5,7 +5,7 @@
 //              the settings cloud/setup.sh gives the real job
 //   Gemini     writes simple sums (the second one of each set has a wrong answer key) or a small study page with the
 //              footer it was asked for; the uploaded sums share a passage with a graph and a table, and each is drawn for
-//              only one of them
+//              only one of them. It corrects the code of its own pages
 //   Claude     works the sums out, so it disagrees with the wrong answer keys; compared with the uploaded page, it finds
 //              the graph drawn wrong. It refuses a request that hands it the writer's drawings along with the page.
 //              It also makes study guides, step by step (fake-guide.mjs), corrects the code of pages, changes a title when
@@ -157,6 +157,7 @@ globalThis.fetch = async (input, options = {}) => {
   if (url.hostname === 'storage.googleapis.com') return storage(url, options);
   if (url.hostname === 'run.googleapis.com') return startJob(options);
   if (url.hostname === 'api.anthropic.com') return claude(options);
+  if (url.pathname.endsWith(':countTokens')) return json({ totalTokens: 1000 });
   if (url.hostname === 'generativelanguage.googleapis.com') return url.searchParams.has('done') ? json({ file: { uri: 'files/1' } }) : new Response('', { headers: { 'x-goog-upload-url': `${url.origin}/upload?done=1` } });
   return realFetch(input, options);
 };
@@ -180,6 +181,7 @@ function studyPage(prompt) {
 
 function gemini(body) {
   const prompt = body.contents[0].parts.map((p) => p.text || '').join('\n');
+  if (stepOf(prompt) === 'correction') return answers.correction(prompt);
   if (prompt.includes('BREAK') || body.generationConfig.responseMimeType !== 'application/json') return studyPage(prompt);
   const wanted = prompt.match(/Write (\d+) new, original/);
   const questions = wanted ? sums(Number(wanted[1]), 50) : onOnePassage(sums(3, 10));

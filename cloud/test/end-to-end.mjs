@@ -299,7 +299,7 @@ try {
   check('subject tutoring: written by Gemini and reported once', await made('good-hub', 'subjects', gemini, 0.063), reportOf('good-hub'));
   check('study guide with a step longer than one answer, and finished by a stand-in: joined without a gap, and every model’s work is in the cost', await made('long-guide', 'drafts', claude, full + 0.69), reportOf('long-guide'));
   check('connection to Claude lost halfway: asked once more', await made('lost-guide', 'drafts', claude, full), reportOf('lost-guide'));
-  for (const [token, folder, model, cost] of [['typo-guide', 'drafts', claude, full + 0.44], ['typo-hub', 'subjects', gemini, 0.503]]) {
+  for (const [token, folder, model, cost] of [['typo-guide', 'drafts', claude, full + 0.44], ['typo-hub', 'subjects', gemini, 2 * 0.063]]) {
     const { costUsd, liveUrl } = only(token);
     const { text } = await open(liveUrl);
     check(`${token}: the mistake in its code is corrected, and nothing else is changed`, costUsd?.toFixed(2) === cost.toFixed(2) && only(token).modelUsed === model && liveUrl.includes(`/${folder}/`) && text.includes(`<h1>${folder === 'drafts' ? title : 'Cells'}</h1>`) && text.includes("<script>let cards = [{ q: 'cell' }] /* TYPO */;</script>"), reportOf(token));

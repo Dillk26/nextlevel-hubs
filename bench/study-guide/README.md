@@ -1,29 +1,30 @@
 # Study guide tests
 
-The study guide builder uses Claude Opus 5.6 at the thinking level `medium`. These tests have the same builder make a study guide, with real AI calls. They run on GitHub, on the test branch only, and never touch `main` or the live pages.
+These tests have the study guide builder (`scripts/build_hub.js`) make a study guide, with real AI calls: by Gemini 4 Neon, which writes the whole page itself, or by Claude Opus 5.6, which makes it in steps. They run on GitHub, on the test branch only, and never touch `main` or the live pages.
 
 **The request is made up.** `packet.mjs` holds a chemistry final for a student called Sam: 8 units, 64 questions, a lab graph with 5 more, two graded quizzes with 10 more, three pages of class notes, and 60 vocabulary words. `make.mjs` turned it into 20 pages (`packet/`): a printed PDF of 12 pages, and 8 pictures that look like tilted phone photos. Every question has one right answer. The answers stay in `packet.mjs`; the AI never sees them. `node packet.mjs` prints them.
 
-**The spending limit holds.** Every Claude request goes through `meter.mjs`, which works out what the longest possible answer would cost. A request that doesn't fit into what's left waits until the others are done. If it still doesn't fit, its answer gets a shorter limit, or the request is refused. An answer that gets lost on the way counts at its highest possible price.
+**The spending limit holds.** Before each request to Gemini, the builder works out what the longest answer would cost, and gives the answer a shorter limit if that doesn't fit into the budget, or stops. Every Claude request goes through `meter.mjs`, which works out what the longest possible answer would cost. A request that doesn't fit into what's left waits until the others are done. If it still doesn't fit, its answer gets a shorter limit, or the request is refused. An answer that gets lost on the way counts at its highest possible price.
 
 ## Starting a run
 
 A run costs real money. It starts when `run-request.json` is pushed to the test branch:
 
 ```json
-{ "levels": ["medium"], "budgetUsd": 12 }
+{ "ai": "gemini", "budgetUsd": 3 }
 ```
 
-One guide is made for each thinking level in the list, and each gets an equal share of the budget. The results land in `results/run-<number>/`: each guide, its log, and cost, time and thinking tokens.
+This makes one guide by Gemini. For Claude it's `{ "ai": "claude", "levels": ["medium"], "budgetUsd": 12 }`: one guide for each thinking level in the list, and each gets an equal share of the budget. The results land in `results/run-<number>/`: each guide, its log, cost and time, and Gemini's answers as they came.
 
-If a guide stops halfway, its finished steps are kept in `results/steps/`. The next run goes on from there instead of paying for them again, as long as nothing in `scripts/guide/` was changed.
+If a guide by Claude stops halfway, its finished steps are kept in `results/steps/`. The next run goes on from there instead of paying for them again, as long as nothing in `scripts/guide/` was changed.
 
 ## Trying the builder for free
 
-In `stand-in/`, a program answers in Claude's place, so these tests cost nothing. Run them after every change to the study guide builder:
+In `stand-in/`, a program answers in the AI's place, so these tests cost nothing. Run them after every change to the study guide builder:
 
 | `node bench/study-guide/stand-in/…` | What it tries |
 |---|---|
+| `gemini.mjs` | Gemini: pages in several answers, broken code, a busy Gemini, lost answers, the spending limit |
 | `answers.mjs` | How a finished page judges what a student types: 224 ways to write an answer |
 | `page.mjs` | The ready-made part of every page in a browser: questions, controls, exam, saved progress |
 | `look.mjs` | Whether the builder notices broken and badly made screens and drawings: 23 planted mistakes |

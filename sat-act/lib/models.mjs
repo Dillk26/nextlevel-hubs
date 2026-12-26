@@ -76,6 +76,7 @@ function geminiStreamOnce(model, body) {
           });
           return;
         }
+        res.setEncoding('utf8'); // a letter can lie across two chunks
         let buf = '';
         const chunks = [];
         let usage = {};
@@ -95,7 +96,7 @@ function geminiStreamOnce(model, body) {
           if (parsed.promptFeedback && parsed.promptFeedback.blockReason) finish = `BLOCKED_${parsed.promptFeedback.blockReason}`;
         };
         res.on('data', (c) => {
-          buf += c.toString('utf8');
+          buf += c;
           const lines = buf.split('\n');
           buf = lines.pop() || '';
           lines.forEach(handle);
