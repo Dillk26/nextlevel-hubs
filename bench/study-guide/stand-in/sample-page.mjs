@@ -14,7 +14,8 @@ export function samplePage(mistakes = []) {
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <style>
 body{margin:0;font:17px/1.5 Nunito,sans-serif;background:#eef4ff;color:#1c2340}h1,h2{font-family:Fredoka,sans-serif}
-header{background:linear-gradient(120deg,#4f46e5,#c026d3);color:#fff;padding:16px 24px${has('tall header') ? ';position:sticky;top:0;height:170px' : ''}}nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 24px}
+header{background:linear-gradient(120deg,#4f46e5,#c026d3);color:#fff;padding:16px 24px${has('tall header') || has('header scrolls away') ? ';position:sticky;top:0;height:170px' : ''}}${has('tall header') ? 'main{min-height:1500px}' : ''}${has('header scrolls away') ? 'html,body{overflow-x:hidden;height:100%}main{min-height:1500px}' : ''}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 24px}
 button{border:0;border-radius:14px;padding:12px 18px;background:#fff;color:#1c2340;box-shadow:0 2px 6px #0002;cursor:pointer}
 main{max-width:1150px;margin:auto;padding:16px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .card{background:#fff;border-radius:18px;padding:18px}.answer{font-size:${has('small box') ? 13 : 17}px;padding:10px;width:150px}

@@ -48,7 +48,7 @@ export function lookAt(html, { pictures = true, most = 24 } = {}) {
     const shots = { laptop: [], phone: [] };
     const look = (size) => walk(browser, html, size, most, async (page, name) => {
       if (pictures) shots[size].push({ name, jpeg: await picture(page, size === 'phone' ? 1500 : 2300) });
-      return page.evaluate(faultsHere, size);
+      return [...await page.evaluate(faultsHere, size), ...(size === 'phone' ? await page.evaluate(tallHeader) : [])];
     });
     const press = () => walk(browser, html, 'laptop', most, (page) => page.evaluate(pressEverything));
     const [laptop, phone, pressed] = await Promise.all([look('laptop'), look('phone'), press()]);
@@ -218,6 +218,16 @@ function whatItShows() {
   return { text, empty: main.innerText.trim().length < 20 && !drawn, odd: [...new Set(text.match(/\S*[ \n]?(\bundefined\b|\bNaN\b|\[object \w+\])/g) || [])] };
 }
 
+// Scrolls down to see what is still at the top then. "sticky" in the code doesn't say that it really stays.
+async function tallHeader() {
+  window.scrollTo({ top: 500, behavior: 'instant' });
+  await new Promise((r) => { setTimeout(r, 150); });
+  const stays = scrollY > 250 && [...document.body.querySelectorAll('*')].filter((e) => /sticky|fixed/.test(getComputedStyle(e).position) && e.checkVisibility()).map((e) => e.getBoundingClientRect())
+    .find(({ top, width, height }) => top > -2 && top < 2 && width > innerWidth * 0.8 && height > 130 && height < innerHeight * 0.6); // taller is a window over the page
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  return stays ? [`the header stays on the screen and takes ${Math.round(stays.height)} of its ${innerHeight} pixels`] : [];
+}
+
 function faultsHere(size) {
   const phone = size === 'phone';
   const out = new Set();
@@ -274,9 +284,6 @@ function faultsHere(size) {
   }
   if (small.length) out.add(`${small.length} pieces of text are smaller than 13 pixels, such as ${quote(small[0])}`);
   if (phone) {
-    const stays = [...document.body.querySelectorAll('*')].filter((e) => /sticky|fixed/.test(style(e).position) && seen(e)).map((e) => e.getBoundingClientRect())
-      .find(({ top, width, height }) => top < 2 && width > wide * 0.8 && height > 130 && height < innerHeight * 0.6); // taller is a window over the page
-    if (stays) out.add(`the header stays on the screen and takes ${Math.round(stays.height)} of its ${innerHeight} pixels`);
     const buttons = [...document.querySelectorAll('button, [role="button"], select, input:not([type="checkbox"]):not([type="radio"]):not([type="range"])')].filter(seen);
     const name = (e) => quote(e.textContent.trim() || e.ariaLabel || e.placeholder || e.tagName);
     const low = buttons.filter((e) => !(e instanceof SVGElement) && e.getBoundingClientRect().height < 32);

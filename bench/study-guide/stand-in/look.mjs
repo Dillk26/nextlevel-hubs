@@ -16,11 +16,14 @@ const ON_THE_PAGE = {
   empty: /"Exam" shows nothing/, 'dead units': /none of the 3 buttons with data-unit/, 'cut off': /is cut off at the bottom/, 'tiny part': /parts of a drawing that can be tapped are smaller than 16 pixels, such as "Neon"/,
   'open game': /start "Match game"" shows ".*NaN"/, 'tall header': /the header stays on the screen and takes 2\d\d of its 844 pixels/, 'part throws': /nobody is not defined/, 'wide row': /pixels wider than the screen, because of <div class="row">/,
 };
+const FINE = { 'header scrolls away': /the header stays/ }; // looks like a mistake in the code, but isn't one on the screen
 const IN_DRAWINGS = { 1.1: 'throws', 1.3: 'tiny', 2.1: 'nan', 3.1: 'out', 4.1: 'missing', 5.3: 'dead', 6.2: 'won', 7.1: 'never', 8.1: 'overlap', 4.4: 'changes', q3: 'gives away' };
 
 async function page(mistake) {
   const { errors, faults } = await lookAt(samplePage([mistake]), { pictures: false });
-  const all = [...errors, ...faults], hit = all.find((line) => ON_THE_PAGE[mistake].test(line));
+  const all = [...errors, ...faults];
+  if (FINE[mistake]) return console.log(`${all.some((line) => FINE[mistake].test(line)) ? 'BAD' : 'ok '} page, ${mistake}: ${all.join(' | ')}`);
+  const hit = all.find((line) => ON_THE_PAGE[mistake].test(line));
   console.log(hit ? `ok  page, ${mistake}: ${hit}` : `BAD page, ${mistake}: not found, only ${JSON.stringify(all)}`);
 }
 async function drawn(bad) {
@@ -40,7 +43,7 @@ async function drawn(bad) {
 }
 
 // A look at a time per process, so four processes share the work
-const jobs = { ...Object.fromEntries(Object.keys(ON_THE_PAGE).map((name) => [name, () => page(name)])), 'drawings with mistakes': () => drawn(IN_DRAWINGS), 'drawings without': () => drawn({}) };
+const jobs = { ...Object.fromEntries(Object.keys({ ...ON_THE_PAGE, ...FINE }).map((name) => [name, () => page(name)])), 'drawings with mistakes': () => drawn(IN_DRAWINGS), 'drawings without': () => drawn({}) };
 if (process.argv[2]) await jobs[process.argv[2]]();
 else {
   const queue = Object.keys(jobs);
@@ -52,6 +55,6 @@ else {
       await new Promise((r) => { child.on('close', r); });
     }
   }));
-  const wanted = Object.keys(ON_THE_PAGE).length + Object.keys(IN_DRAWINGS).length + 1;
+  const wanted = Object.keys({ ...ON_THE_PAGE, ...FINE }).length + Object.keys(IN_DRAWINGS).length + 1;
   console.log(`${text.match(/^ok /gm)?.length || 0} of ${wanted} fine`);
 }

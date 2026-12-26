@@ -54,7 +54,7 @@ This run used the 20 pages and Gemini 4 Neon, with instructions of its own ([`ge
 
 | | |
 |---|---|
-| 1. Look | Colorful and playful, few words, a drawing to play with in each of the 19 lessons, a color for each unit. Weak: some text is only 9 to 12 pixels tall, one label is too wide for its box, and on a phone the header stays on the screen and takes 198 of its 844 pixels |
+| 1. Look | Colorful and playful, few words, a drawing to play with in each of the 19 lessons, a color for each unit. Weak: some text is only 9 to 12 pixels tall, one label is too wide for its box, and the menu is out of reach once you scroll down, although its code was meant to keep it there |
 | 2. Right answers to the packet's questions | 79 of 79, with right steps |
 | 2. Right answers to its own new questions | 108 of 108: 8 quizzes, 2 games, a final exam with 40 multiple choice questions and 4 problems |
 | 3. Covered | All 8 units, 60 words, the lab graph, the 5 quiz mistakes, the class notes and the tutor's notes |
