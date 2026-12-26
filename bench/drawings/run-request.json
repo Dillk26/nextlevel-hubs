@@ -1,0 +1,8 @@
+{
+  "budgetUsd": 0.5,
+  "guides": {
+    "run-4": "../study-guide/results/run-4/gemini/guide.html",
+    "run-3": "../study-guide/results/run-3/gemini/guide.html",
+    "run-4-again": "../study-guide/results/run-4/gemini/guide.html"
+  }
+}
