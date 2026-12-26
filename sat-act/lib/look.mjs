@@ -474,7 +474,8 @@ function wrongQuestions() {
       if (twice !== undefined) errors.push(`${name} has the choice "${twice}" twice`);
     } else {
       if (!hub.check(q, solution).right) errors.push(`${name} doesn't accept its own answer "${plain(solution)}"`);
-      for (const [wrong] of slips) if (hub.check(q, wrong).right || /add the unit/.test(hub.check(q, wrong).say)) errors.push(`${name} takes the mistake "${plain(wrong)}" for the right answer`);
+      // Only a remark: the student's answer is judged correctly, the line about this mistake just never shows
+      for (const [wrong] of slips) if (hub.check(q, wrong).right || /add the unit/.test(hub.check(q, wrong).say)) faults.push(`${name} lists the right answer "${plain(wrong)}" as a mistake`);
     }
     const goal = q.number ? plain(solution).match(/[\d.,]*/)[0] : plain(solution);
     const whole = new RegExp(`(?<![\\w.])${goal.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w]|\\.\\d)`, 'i');

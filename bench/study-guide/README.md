@@ -25,9 +25,9 @@ In `stand-in/`, a program answers in the AI's place, so these tests cost nothing
 | `node bench/study-guide/stand-in/…` | What it tries |
 |---|---|
 | `gemini.mjs` | Gemini: pages in several answers, broken code, dead buttons, a busy Gemini, lost answers, the spending limit |
-| `answers.mjs` | How a finished page judges what a student types: 224 ways to write an answer, and what it says about typical mistakes |
+| `answers.mjs` | How a finished page judges what a student types: 273 ways to write an answer, and what it says about typical mistakes |
 | `page.mjs` | The ready-made part of every page in a browser: questions, controls, exam, saved progress |
-| `look.mjs` | Whether the builder notices broken and badly made screens, drawings and questions: 29 planted mistakes |
+| `look.mjs` | Whether the builder notices broken and badly made screens, drawings and questions: 29 planted mistakes, and three things that only look like one |
 | `failures.mjs` | Answers that can't be read or get lost, a busy Claude, an empty account, going on where a build stopped |
 | `limit.mjs` | Whether the spending limit holds |
 | `build.mjs` | A complete guide for the 20 pages, to look at |
@@ -47,6 +47,34 @@ Decided before the run:
 One guide is a small sample. A clear difference means something; a small one can be chance.
 
 ## Results
+
+### Run 4: bigger drawings, typed answers, a second try and a pile of misses
+
+The same 20 pages, with four changes to Gemini's instructions. It's one guide against one guide, so read it as a direction.
+
+| | Run 3 | Run 4 |
+|---|---|---|
+| Price | $1.96 | $2.56, 49 cents of it for a correction that wasn't needed |
+| Time | 11 minutes | 14 minutes |
+| A lesson's drawing on a laptop | usually 607 × 300 pixels | 713 × 476 pixels in every lesson |
+| Words beside it | 92 on average | 65 |
+| Questions with a typed answer | 4 of 187 | 79 of 163 |
+| After a mistake | the steps | a line about this mistake and a second try, then the steps |
+| Missed questions | | in a pile that empties as they're answered right |
+| Right answers | all | all |
+| Wrong facts in drawings | 1 | 3 |
+| Topics without a lesson | 1 | 8 |
+
+What was wrong with it:
+
+- **Three facts in the drawings.** Cubes of the same size raise the water to different heights, depending on the metal. Soap stands at pH 6, coffee at 3 and 4. The periodic table calls aluminum, gallium, tin and lead transition metals. The builder's check finds broken drawings, not wrong ones.
+- **Eight topics are only in the questions:** significant figures, unit conversions, isotopes, electron configurations, types of reactions, the combined gas law, calculating with q = mcΔT, and what makes a reaction faster.
+- **The correction came from the builder's own check.** It let half a percent pass, so it took the typical mistake 28.4 for the right answer 28.5 and blamed the page. For the same reason it judged students wrong: 4.3 L where the answer is 4.27 L was simply a miss.
+- A quiz counts a missing unit as wrong and doesn't say why. On a laptop, two of the eight units are cut off in the lessons' row.
+
+Since then, a listed mistake is always a mistake, however close it comes. A number that's right but rounded too far gets "Right, but rounded too far" and can be corrected. And a harmless entry in the list of mistakes no longer starts a paid correction: with Gemini's answers from this run played back, the builder has nothing left to say about the questions. The instructions now ask for a lesson or a button for every topic, and for a second look at what a drawing says in each position. How much that helps has to be seen in the next real guide.
+
+How this was checked: all 163 answers, the lines about mistakes, the 60 cards and the lessons were read and calculated again, every button and slider of all 18 drawings was tried, and the page was used like a student would, on a laptop and a phone.
 
 ### Run 3: Gemini writes the whole guide, for $1.96
 

@@ -15,10 +15,10 @@ import { samplePage } from './sample-page.mjs';
 const ON_THE_PAGE = {
   'small box': /answer boxes have text smaller than 16/, wide: /pixels wider than the screen/, label: /wider than its box|runs out of its drawing/, pale: /hard to read/, throws: /nowhere is not defined/, nan: /shows ".*NaN"/,
   empty: /"Exam" shows nothing/, 'dead units': /none of the 3 buttons with data-unit/, 'cut off': /is cut off at the bottom/, 'tiny part': /parts of a drawing that can be tapped are smaller than 16 pixels, such as "Neon"/,
-  'open game': /start "Match game"" shows ".*NaN"/, 'tall header': /the header stays on the screen and takes 2\d\d of its 844 pixels/, 'own answer': /balloon.*doesn't accept its own answer "4\.27 L"/, 'right mistake': /takes the mistake "4\.26" for the right answer/, 'same choice': /has the choice "8\.00 L" twice/, 'hint tells': /the hint "It is a little.*says the answer/,
+  'open game': /start "Match game"" shows ".*NaN"/, 'tall header': /the header stays on the screen and takes 2\d\d of its 844 pixels/, 'own answer': /balloon.*doesn't accept its own answer "4\.27 L"/, 'right mistake': /lists the right answer "4\.27" as a mistake/, 'same choice': /has the choice "8\.00 L" twice/, 'hint tells': /the hint "It is a little.*says the answer/,
   'part throws': /nobody is not defined/, 'wide row': /pixels wider than the screen, because of <div class="row">/,
 };
-const FINE = { 'header scrolls away': /the header stays/, questions: /the question/ }; // looks like a mistake in the code, but isn't one on the screen
+const FINE = { 'header scrolls away': /the header stays/, questions: /the question/, 'mistake close by': /the question/ }; // looks like a mistake in the code, but isn't one on the screen
 const IN_DRAWINGS = { 1.1: 'throws', 1.3: 'tiny', 2.1: 'nan', 3.1: 'out', 4.1: 'missing', 5.3: 'dead', 6.2: 'won', 7.1: 'never', 8.1: 'overlap', 4.4: 'changes', q3: 'gives away' };
 
 async function page(mistake) {

@@ -11,7 +11,7 @@ export function samplePage(mistakes = []) {
     + (has('wide row') ? '<nav style="position:fixed;left:0;right:0;bottom:0;background:#fff">Bar</nav><div class="row" style="width:900px;background:#fde68a">A row that is too wide</div>' : '');
   // Questions for hub (scripts/guide/answers.js), with one mistake or none
   const asked = {
-    'own answer': { digits: 2 }, 'right mistake': { slips: [['4.26', 'Round at the end.']] }, 'hint tells': { hint: 'It is a little more than 4 L: 4.27 L.' },
+    'own answer': { digits: 2 }, 'right mistake': { slips: [['4.27', 'Round at the end.']] }, 'mistake close by': { slips: [['4.26', 'Round at the end.']] }, 'hint tells': { hint: 'It is a little more than 4 L: 4.27 L.' },
     'same choice': { number: undefined, choices: ['4.27 L', '8.00 L', '8.00 L', '3.74 L'], answer: 0 }, questions: {},
   };
   const question = Object.entries(asked).filter(([name]) => has(name)).map(([, wrong]) => ({ id: 'w1', ask: 'A balloon holds 4.00 L at 20 °C. How big is it at 40 °C?', unit: 2, number: '4.27 L', digits: 3, slips: [['8.00', 'You doubled °C.']], hint: 'Kelvins!', ...wrong }));

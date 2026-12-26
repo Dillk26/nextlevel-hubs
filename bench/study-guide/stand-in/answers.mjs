@@ -8,7 +8,7 @@ const table = [
   [n('-3.5'), { right: ['-3.5', '−3.5', '–3.5', '- 3.5', '-3.50', '-7/2', '-3 1/2', 'x = -3.5'], wrong: ['3.5', '-3.6', '-3'] }],
   [n('0.75'), { right: ['0.75', '.75', '3/4', '¾', '6/8', '75e-2'], wrong: ['0.8', '3/5', '75'] }],
   [n('1/3'), { right: ['1/3', '2/6', '0.333333333333'], wrong: ['0.3', '3'] }],
-  [n('2.67'), { right: ['2.67', '2.667', '8/3', '2.6667', '2 2/3'], wrong: ['2.7', '2.6', '2.68', '2.66', '3'] }],
+  [n('2.67'), { right: ['2.67', '2.667', '8/3', '2.6667', '2 2/3'], wrong: ['2.6', '2.68', '2.66', '3'] }],
   [n('0.5'), { right: ['0.5', '1/2', '½', '.50'], wrong: ['0.45', '0.54', '5'] }],
   [n('3.50', { unit: 'g/mL', digits: 3 }), { right: ['3.50 g/mL', '3.50g/ml', '3.50 g per mL', '3.50 grams per milliliter', '3.50 g mL^-1', '3.50 g·mL⁻¹'], almost: ['3.50', '3.5 g/mL', '3.500 g/mL', '3.50 kg/L', '3.50 g'], wrong: ['3.40 g/mL', '35.0 g/mL', 'g/mL', '-3.50 g/mL'] }],
   [n('25', { unit: '°C' }), { right: ['25 °C', '25°C', '25 C', '25 degrees celsius', '25 degrees C', '25 deg C', '25 Celsius', '25º C', '25˚C'], almost: ['25', '25 K', '25 °F'], wrong: ['24 °C'] }],
@@ -50,6 +50,20 @@ for (const [part, wanted] of table) for (const [say, tries] of Object.entries(wa
   expect(`hub, ${JSON.stringify(part)}, ${JSON.stringify(t)}`, how(hub.check({ ...rest, words, answer, number: goals, unit: 5 }, t)), say === 'empty' ? 'wrong' : say);
 }
 
+// Only the script in Gemini's pages: rounded too far is almost right, and a question can say how close is close enough
+const newer = [
+  [{ number: '4.27 L', digits: 3 }, { right: ['4.27 L', '4.26 L', '4.28 L'], almost: ['4.3 L', '4.3', '4.273 L'], wrong: ['4.2 L', '4.4 L', '4 L', '5 L', '43 L'] }],
+  [{ number: '8780 J', digits: 3 }, { right: ['8780 J', '8.78e3 J', '8790 J', '8800 J'], almost: ['8.8e3 J', '8778 J'], wrong: ['9000 J', '8600 J', '4180 J'] }],
+  [{ number: '0.0800 M', digits: 3 }, { right: ['0.0800 M'], almost: ['0.08 M', '0.080 M', '0.0800'], wrong: ['0.1 M', '0.8 M'] }],
+  [{ number: '28.5 g', digits: 3, within: 0 }, { right: ['28.5 g', '28.5 grams'], almost: ['28.5', '28.46 g', '29 g'], wrong: ['28.4 g', '28.6 g', '30 g'] }],
+  [{ number: '1/3' }, { right: ['1/3', '2/6'], almost: ['0.33', '0.333'], wrong: ['0.3', '0.34', '3'] }],
+  [{ number: '2.67' }, { right: ['2.67', '8/3'], almost: ['2.7'], wrong: ['2.6', '3'] }],
+  [{ number: '145' }, { right: ['145'], wrong: ['150', '140', '144', '146'] }],
+  [{ number: '-3.55' }, { right: ['-3.55'], almost: ['-3.6'], wrong: ['3.6', '-3.4', '0'] }],
+  [{ number: '36.5 mL', digits: 3, within: 0.2 }, { right: ['36.4 mL', '36.7 mL'], almost: ['36.5'], wrong: ['36.2 mL', '35 mL'] }],
+];
+for (const [part, wanted] of newer) for (const [say, tries] of Object.entries(wanted)) for (const t of tries) expect(`hub, ${JSON.stringify(part)}, ${JSON.stringify(t)}`, how(hub.check(part, t)), say);
+
 const balloon = { unit: 5, number: '4.27 L', digits: 3, slips: [['8.00', 'You doubled °C.'], ['3.74', 'Upside down.']] };
 const said = (q, given) => { const { right, almost, say, solution } = hub.check(q, given); return [right, almost, say, solution]; };
 expect('a typical mistake', said(balloon, '8 L'), [false, false, 'You doubled °C.', '4.27 L']);
@@ -59,6 +73,13 @@ expect('no unit', said(balloon, '4.27'), [false, true, 'Right number. Now add th
 expect('nothing', said(balloon, ' '), [false, false, 'Type your answer first.', '4.27 L']);
 expect('right', said(balloon, '4.27 liters'), [true, false, '', '4.27 L']);
 expect('another unit', said(balloon, '4270 mL')[0], false);
+expect('rounded too far', said(balloon, '4.3 L'), [false, true, 'Right, but rounded too far. Give 3 significant figures.', '4.27 L']);
+expect('and without a unit', said(balloon, '4.3')[2], 'Right, but rounded too far. Give 3 significant figures and the unit.');
+// From the fourth run: typical mistakes that come close to the right answer
+const round = { number: '28.5 g', digits: 3, slips: [['28.4', 'Look at the next digit.'], ['28.46', 'Four figures.']] }, liquid = { number: '0.789 g/mL', digits: 3, slips: [['1.27', 'Upside down.'], ['0.788', 'Round up.']] };
+expect('a mistake close by', [said(round, '28.4 g'), said(round, '28.46 g'), said(liquid, '0.788 g/mL'), said({ number: '2.4 L', digits: 2, within: 0.1, slips: [['2.5', 'Divide again.']] }, '2.5 L')].map((r) => [r[0], r[1], r[2]]), [[false, false, 'Look at the next digit.'], [false, false, 'Four figures.'], [false, false, 'Round up.'], [false, false, 'Divide again.']]);
+expect('the right answers next to them', [said(round, '28.5 g')[0], said(liquid, '0.789 g/mL')[0], said(liquid, '0.790 g/mL')[0], said(liquid, '0.7886 g/mL')[1]], [true, true, true, true]);
+expect('the right answer in the list of mistakes', said({ number: '2.50 mol', digits: 3, slips: [['2.5', 'Keep the zero.']] }, '2.50 mol')[0], true);
 expect('a wrong name', said({ words: ['copper(II) chloride'], slips: [['copper chloride', 'Which copper?']] }, 'Copper Chloride'), [false, false, 'Which copper?', 'copper(II) chloride']);
 expect('dollars', said({ number: '$12.50' }, '12.5 dollars'), [true, false, '', '$12.50']);
 expect('a power of ten', said({ number: ['3.01 × 10²³ molecules', '3.01 × 10²³ particles'] }, '3.01e23 particles'), [true, false, '', '3.01 × 10²³ molecules']);

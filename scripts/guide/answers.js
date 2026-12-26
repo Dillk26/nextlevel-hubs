@@ -50,35 +50,41 @@ window.hub = (() => {
     if (same(exact)) return { right: true };
     return exact && same(false) ? { almost: true, say: 'Almost. Capital letters and accents count here.' } : {};
   }
-  function checkNumber(number, { digits, within = 0 }, given) {
+  function checkNumber(number, { digits, within }, given) {
     const [mine, goal] = [readNumber(given), readNumber(number)];
     if (!mine || !goal) return {};
     // 2.667 and 8/3 are right where our answer says 2.67. With fewer digits, the next number could be a wrong answer.
-    const off = Math.abs(mine.value - goal.value), rounding = Math.abs(goal.value) * 1e-9 + 1e-12;
-    if (off > Math.max(within, digits ? Math.abs(goal.value) * 0.005 : 0, goal.most > 2 && goal.half) + rounding) return {};
-    const unit = goal.rest.trim();
-    if (unit && unitOf(unit) !== unitOf(mine.rest)) return { almost: true, say: mine.rest.trim() ? `Right number, but the unit should be ${unit}.` : 'Right number. Now add the unit!' };
+    // Whoever rounds on the way ends up close by, 18.01 instead of 18.02. That is right too, unless the question says how close.
+    const off = Math.abs(mine.value - goal.value), tiny = Math.abs(goal.value) * 1e-9 + 1e-12;
+    const unit = goal.rest.trim(), sameUnit = !unit || unitOf(unit) === unitOf(mine.rest);
+    if (off > Math.max(within ?? (digits ? Math.abs(goal.value) * 0.005 : 0), goal.most > 2 && goal.half) + tiny) {
+      // 4.3 where the answer is 4.27: right, only rounded too far. Not with one digit, and not 120 for 123 in a plain calculation.
+      const step = 10 ** (Math.floor(Math.log10(Math.abs(mine.value))) - mine.least + 1);
+      const rounded = mine.least > 1 && (goal.fraction || mine.least < (digits || goal.most)) && (digits || mine.half) && off <= step / 2 + tiny;
+      return rounded ? { almost: true, say: `Right, but rounded too far.${digits ? ` Give ${digits} significant figures${sameUnit ? '' : ' and the unit'}.` : ''}` } : {};
+    }
+    if (!sameUnit) return { almost: true, say: mine.rest.trim() ? `Right number, but the unit should be ${unit}.` : 'Right number. Now add the unit!' };
     if (digits && !mine.fraction && (mine.most < digits || mine.least > digits)) return { almost: true, say: `Right value. Now write it with ${digits} significant figures.` };
     return { right: true };
   }
   // slips: what went wrong when a student gives exactly this wrong answer. For choices one line at the place of each choice,
-  // otherwise pairs of a wrong answer and its line.
-  function slipOf(question, given) {
-    if (question.choices) return question.slips?.[placeOf(question, given)];
-    const mine = readNumber(given);
-    const like = (wrong) => {
-      const value = readNumber(wrong)?.value;
-      return question.words ? word(wrong) === word(given) : mine && Math.abs(mine.value - value) <= Math.abs(value) * 0.005;
-    };
-    return list(question.slips).find((pair) => Array.isArray(pair) && like(pair[0]))?.[1];
+  // otherwise pairs of a wrong answer and its line. A number belongs to the nearest one, but not if the right answer is as near.
+  function slipOf({ choices, words, number, slips }, given) {
+    if (choices) return slips?.[placeOf({ choices }, given)];
+    const pairs = list(slips).filter(Array.isArray);
+    if (words) return pairs.find(([wrong]) => word(wrong) === word(given))?.[1];
+    const mine = readNumber(given), far = (text) => Math.abs(mine?.value - readNumber(text)?.value);
+    const [nearest] = pairs.filter(([wrong]) => far(wrong) <= Math.abs(readNumber(wrong).value) * 0.005).sort(([a], [b]) => far(a) - far(b));
+    return nearest && !list(number).some((right) => far(right) <= far(nearest[0])) ? nearest[1] : '';
   }
   function check(question, given) {
     const { choices, answer, words, number } = question;
     const tries = choices ? [{ right: placeOf(question, given) === Number(answer) }]
       : !String(given ?? '').trim() ? [{ say: 'Type your answer first.' }]
         : words ? [checkWords(question, given)] : list(number).map((n) => checkNumber(n, question, given));
-    const { right = false, almost = false, say = '' } = tries.find((r) => r.right) || tries.find((r) => r.almost) || tries[0] || {};
-    return { right, almost, say: say || (!right && slipOf(question, given)) || '', solution: choices ? choices[answer] : list(words ?? number)[0] };
+    const slip = slipOf(question, given); // a typical wrong number is wrong, however close it comes: 28.4 for 28.5
+    const { right = false, almost = false, say = '' } = (slip && !choices && !words && {}) || tries.find((r) => r.right) || tries.find((r) => r.almost) || tries[0] || {};
+    return { right, almost, say: say || (!right && slip) || '', solution: choices ? choices[answer] : list(words ?? number)[0] };
   }
 
   // ---------- Before the first question is shown: the right answers go to other places, the same at every visit. all: every
