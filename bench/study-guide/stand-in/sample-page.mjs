@@ -14,7 +14,7 @@ export function samplePage(mistakes = []) {
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <style>
 body{margin:0;font:17px/1.5 Nunito,sans-serif;background:#eef4ff;color:#1c2340}h1,h2{font-family:Fredoka,sans-serif}
-header{background:linear-gradient(120deg,#4f46e5,#c026d3);color:#fff;padding:16px 24px}nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 24px}
+header{background:linear-gradient(120deg,#4f46e5,#c026d3);color:#fff;padding:16px 24px${has('tall header') ? ';position:sticky;top:0;height:170px' : ''}}nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 24px}
 button{border:0;border-radius:14px;padding:12px 18px;background:#fff;color:#1c2340;box-shadow:0 2px 6px #0002;cursor:pointer}
 main{max-width:1150px;margin:auto;padding:16px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .card{background:#fff;border-radius:18px;padding:18px}.answer{font-size:${has('small box') ? 13 : 17}px;padding:10px;width:150px}
@@ -22,11 +22,12 @@ main{max-width:1150px;margin:auto;padding:16px;display:grid;gap:16px;grid-templa
 <header><h1>Sam's Sample Lab</h1></header><nav id="menu"></nav><main id="main"></main>
 <script>
 const UNITS = ${JSON.stringify(units)};
+let playing = '';
 const main = document.getElementById('main'), menu = document.getElementById('menu');
 const views = {
   Home: () => '<div class="card"><h2>Ready, Sam?</h2><p>Three short stops today.</p></div>',
   Lessons: () => UNITS.map((u) => '<button data-unit="' + u + '" onclick="lesson(\\'' + u + '\\')"><b>' + u + '</b><br>Open the lesson</button>').join(''),
-  Practice: () => ['Quiz', 'Match game'].map((g) => '<button data-start="' + g + '" onclick="play(\\'' + g + '\\')">Start: ' + g + '</button>').join(''),
+  Practice: () => ${has('open game') ? 'playing || ' : ''}['Quiz', 'Match game'].map((g) => '<button data-start="' + g + '" onclick="play(\\'' + g + '\\')">Start: ' + g + '</button>').join(''),
   Exam: () => ${has('empty') ? "''" : `'<div class="card"><h2>Final exam</h2><p>Forty questions in ninety minutes.</p><button data-start="Exam" onclick="play(\\'Exam\\')">Begin</button></div>'`},
 };
 function show(v) { menu.innerHTML = Object.keys(views).map((k) => '<button data-view="' + k + '" onclick="show(\\'' + k + '\\')">' + k + '</button>').join(''); main.innerHTML = views[v](); }
@@ -35,7 +36,7 @@ function lesson(u) {
   main.innerHTML = '<div class="card"${has('wide') ? ' style="width:760px"' : ''}><h2>' + u + '</h2><svg viewBox="0 0 500 260" width="100%"><rect x="60" y="60" width="160" height="70" rx="12" fill="#c7d2fe"/><text x="140" y="102" font-size="22" text-anchor="middle">${has('label') ? 'a label that is far too long for its box' : 'nucleus'}</text><circle cx="360" cy="130" r="70" fill="#fbcfe8"/><text x="360" y="136" font-size="22" text-anchor="middle">' + u + '</text></svg></div><div class="card"${has('pale') ? ' style="background:#fff;color:#d8dbe6"' : ''}>One idea about ' + u + '.</div>${extra}<div class="card"><input class="answer" type="text" placeholder="your answer"><button onclick="check(this)">Check</button><p></p></div>';
 }
 function check(b) { b.nextElementSibling.textContent = b.previousElementSibling.value === '12' ? 'Right!' : 'Not yet'; }
-function play(g) { const score = ${has('nan') ? 'UNITS.missing / 2' : '3'}; main.innerHTML = '<div class="card"><h2>' + g + '</h2><p>Your score: ' + score + '</p><button onclick="${has('throws') ? 'nowhere()' : 'show(\\\'Practice\\\')'}">Next card</button></div>'; }
+function play(g) { const score = ${has('nan') ? 'UNITS.missing / 2' : has('open game') ? "g === 'Match game' ? UNITS.missing / 2 : 3" : '3'}; main.innerHTML = '<div class="card"><h2>' + g + '</h2><p>Your score: ' + score + '</p><button onclick="${has('throws') ? 'nowhere()' : 'show(\\\'Practice\\\')'}">Next card</button></div>'; playing = main.innerHTML; }
 show('Home');
 </script></body></html>`;
 }

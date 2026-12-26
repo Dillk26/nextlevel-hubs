@@ -102,7 +102,7 @@ export function assistant({ model, effort }) {
 }
 
 // All edits, or the complete ones if the answer was cut off.
-function readEdits(json) {
+export function readEdits(json) {
   for (let end = json.length; end > 0; end = json.lastIndexOf('}', end - 1)) {
     try {
       return JSON.parse(end === json.length ? json : `${json.slice(0, end + 1)}]}`).edits;
@@ -111,7 +111,7 @@ function readEdits(json) {
   return [];
 }
 
-function applyEdits(file, edits) {
+export function applyEdits(file, edits) {
   let [edited, made] = [file, 0];
   for (const { find, through, replace } of edits) {
     const start = find ? edited.indexOf(find) : -1;

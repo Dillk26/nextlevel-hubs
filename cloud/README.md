@@ -3,8 +3,8 @@
 This folder is the **test** version of the builder behind the Google Forms. It makes the same pages as the live version, with the same builder programs. These things are different:
 
 - Builds run on Google Cloud instead of GitHub. A build can take up to 55 minutes.
-- Each form has its own AI, and study guides are written by Claude (see the table below).
-- If the AI stops answering (Gemini for 10 minutes, Claude for 5), the builder asks once more. If that gets stuck too, the build stops and you get an email. (On GitHub, a stuck request holds up the page until the build's own time limit.)
+- Each form has its own instructions for the AI and its own upload limit (see the table below).
+- If the AI stops answering for 10 minutes, the builder asks once more. If that gets stuck too, the build stops and you get an email. (On GitHub, a stuck request holds up the page until the build's own time limit.)
 - Pages open at the builder's own address, or at a Vercel address, instead of github.io.
 - It works for more than one company. Each has its own name, logo, colors, approver, page limit and key.
 
@@ -12,15 +12,17 @@ This folder is the **test** version of the builder behind the Google Forms. It m
 |---|---|---|
 | SAT/ACT homework | Gemini 4 Neon; Claude Haiku 5.5 checks the answers | 10 |
 | Subject tutoring | Gemini 4 Neon | 5 |
-| Study guides | Claude Opus 5.6, at the thinking level "medium" | 10, or 20 with a second upload question |
+| Study guides | Gemini 4 Neon | 10, or 20 with a second upload question |
 
-To change the AI or the thinking level of the two study forms, edit [`lanes.mjs`](lanes.mjs). Then paste the line from step 1 again.
+The three forms stay separate, so each can get its own AI later: [`lanes.mjs`](lanes.mjs) says who writes a form's pages.
 
 The pages also have fixes that the live version doesn't have yet:
 
 - **Photos are straightened before the AI sees them,** also inside a PDF. When a page is photographed at a slight angle, the AI misreads its graphs ([the test](../bench/photos/README.md)). It uses no AI, so it's free, and takes about 3 seconds per photo.
-- **Study guides are made in steps, so 20 pages of uploads fit.** Claude first plans the guide, then makes the screens, the drawings and new questions at the same time. In the live version, Gemini writes the whole page in one answer, and its limit is what cut off a long final.
-- **Claude looks at the study guide before you do.** The builder opens every screen and drawing in a browser, on a laptop and a phone. Claude gets the pictures and a list of what doesn't work or is hard to read, and corrects it.
+- **Study guides get [their own instructions](../scripts/guide/gemini.md) and [pictures of pages with the right style](../scripts/guide/examples),** for big drawings, few words and a design of their own.
+- **Long study guides are finished.** One answer from Gemini holds about 130,000 to 190,000 characters. When a page needs more, Gemini goes on from where it stopped, and now it sees everything it has written so far. The live version shows it only the last few lines.
+- **A browser tries each study guide before you see it.** The builder goes to every screen on a laptop and a phone, and presses the buttons. If something doesn't work, Gemini corrects it.
+- **A page can't cost more than $5 in AI.** The builder works out the highest possible price before each request to Gemini.
 - **Study pages that are cut off or have broken code don't reach you.** This goes for subject tutoring, too. If something can't be corrected, you get an email with the reason instead of the page. Nobody but you checks what the page says, so still look at each one before you approve it.
 - **A file the AI can't read stops the request before it costs anything,** and the email says which file. Word files, for example, have to be saved as a PDF. The live version leaves them out without telling you.
 - **SAT/ACT: the answer check reads graphs from the page itself,** and compares every redrawn graph and table with it. It used to go by the first AI's drawing, so it repeated that AI's mistakes.
@@ -74,7 +76,6 @@ Good to know:
 - Don't run `setupSatActForm` or `setupTesterForm` in a copy, or choose "Set up form and tabs" in the SAT/ACT menu. Each of them makes another new form.
 - Scripts that run under one Google account share its daily email limit, so test emails count toward the live forms' limit too.
 - **Subject tutoring (low tier):** never switch on the script that came with the copy, because it publishes to the live site. Replace it as in step 2 above. The new script understands this form's questions.
-- Anthropic keeps what Claude is sent for a study guide for 30 days. Claude Opus 5.6 can't be used without that.
 
 ## 3. Add a company
 
@@ -150,10 +151,10 @@ The low tier form can keep its current script. If you replace it one day, save a
 
 ## If something goes wrong
 
-- When a build fails, the script emails you the reason. Send the form again to retry. A study guide goes on from the steps that were finished, instead of paying for them again, if you send the same form with the same files within 7 days.
-- "The Claude account has no credit left": add credit in the [Claude Console](https://platform.claude.com/settings/billing). You can also switch on auto-reload there.
+- When a build fails, the script emails you the reason. Send the form again to retry.
+- The SAT/ACT review email says that the answer check didn't run: the Claude account may have no credit left. Add some in the [Claude Console](https://platform.claude.com/settings/billing). You can also switch on auto-reload there.
 - Each build's log is in Google Cloud under [Cloud Run > Jobs](https://console.cloud.google.com/run/jobs) > `study-hub-build`.
-- The request of a failed build, and the finished steps of a study guide, are kept in private storage for 7 days, then deleted.
+- The request of a failed build is kept in private storage for 7 days, then deleted.
 
 ## Testing changes to this folder
 

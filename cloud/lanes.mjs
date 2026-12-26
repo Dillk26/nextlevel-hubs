@@ -3,11 +3,11 @@
 // the subject tutoring one. The last is cloud/company.mjs asking for a sample page, which uses no AI and doesn't count
 // as one of the company's pages.
 //
-// ai picks who writes a form's pages, whatever the request says. effort is Claude's thinking level: low, medium, high,
-// xhigh or max. The SAT/ACT builder has its own AI settings.
+// ai picks who writes a form's pages, whatever the request says. guide: true gives Gemini the instructions for study
+// guides (scripts/guide/gemini.md) instead of the short ones. The SAT/ACT builder has its own AI settings.
 export const LANES = new Map([
   ['build-sat-act-hw', { folder: 'hw', program: 'sat-act/worker.mjs' }],
-  ['build-study-hub', { folder: 'drafts', program: 'scripts/build_hub.js', ai: { provider: 'claude', effort: 'medium' } }],
+  ['build-study-hub', { folder: 'drafts', program: 'scripts/build_hub.js', ai: { provider: 'gemini', guide: true } }],
   ['build-subject-hub', { folder: 'subjects', program: 'scripts/build_hub.js', ai: { provider: 'gemini' } }],
   ['sample', { folder: 'hw', program: 'cloud/sample.mjs', free: true }],
 ]);

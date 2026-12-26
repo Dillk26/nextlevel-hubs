@@ -5,16 +5,14 @@
 //              the settings cloud/setup.sh gives the real job
 //   Gemini     writes simple sums (the second one of each set has a wrong answer key) or a small study page with the
 //              footer it was asked for; the uploaded sums share a passage with a graph and a table, and each is drawn for
-//              only one of them. It corrects the code of its own pages
+//              only one of them. It corrects the code of its own pages. A study guide's page says so if it was asked for
+//              with the instructions and the style examples for study guides
 //   Claude     works the sums out, so it disagrees with the wrong answer keys; compared with the uploaded page, it finds
-//              the graph drawn wrong. It refuses a request that hands it the writer's drawings along with the page.
-//              It also makes study guides, step by step (fake-guide.mjs), corrects the code of pages, changes a title when
-//              it's shown pictures of its page, and answers with an error if a request breaks one of its rules
+//              the graph drawn wrong. It refuses a request that hands it the writer's drawings along with the page
 // A request can ask for a problem with a word in its notes or page name: BREAK (no page comes back), TYPO (its code has a
-// mistake), HOPELESS (a mistake that can't be corrected), SLOW, nosave; for Gemini STUCK (it doesn't answer the first
-// time) and SILENT (it never answers; both with a quiet limit of half a second); for Claude LOST (the first answer stops
-// halfway), REFUSE (the safety filter stops it), LONG (another model takes over halfway, and then the page is longer than
-// one answer) and NOCREDIT (the account is empty after the first step, until the form is sent again).
+// mistake), HOPELESS (a mistake that can't be corrected), LONG (the page is longer than one answer), LOST (the first
+// answer stops halfway), BUSY (the first time it has too much to do), STUCK (it doesn't answer the first time) and SILENT
+// (it never answers; both with a quiet limit of half a second), SLOW, nosave.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -22,7 +20,6 @@ import https from 'node:https';
 import { spawn } from 'node:child_process';
 import { EventEmitter } from 'node:events';
 import { PassThrough } from 'node:stream';
-import { answers, stepOf } from './fake-guide.mjs';
 
 const { FAKE_BUCKET, NODE_OPTIONS, PATH } = process.env;
 const file = (name) => path.join(FAKE_BUCKET, encodeURIComponent(name));
@@ -58,30 +55,9 @@ function startJob(options) {
   const app = fs.mkdtempSync(path.join(os.tmpdir(), 'app-'));
   for (const dir of ['cloud', 'scripts', 'sat-act']) fs.cpSync(dir, path.join(app, dir), { recursive: true, filter: (f) => path.basename(f) !== 'node_modules' });
   fs.symlinkSync(path.resolve('sat-act/node_modules'), path.join(app, 'sat-act/node_modules'));
-  const env = { [name]: value, FAKE_BUCKET, NODE_OPTIONS, PATH, BUCKET: 'pages', FRONT_URL: `http://127.0.0.1:${process.env.PORT}`, GEMINI_API_KEY: 'fake', ANTHROPIC_API_KEY: 'fake', ...(request.includes('SLOW') && { BUILD_LIMIT_MINUTES: '0.05' }), ...(/STUCK|SILENT/.test(request) && { GEMINI_QUIET_MINUTES: '0.01' }) };
+  const env = { [name]: value, FAKE_BUCKET, NODE_OPTIONS, PATH, BUCKET: 'pages', FRONT_URL: `http://127.0.0.1:${process.env.PORT}`, GEMINI_API_KEY: 'fake', ANTHROPIC_API_KEY: 'fake', ...(request.includes('SLOW') && { BUILD_LIMIT_MINUTES: '0.05' }), ...(/STUCK|SILENT/.test(request) && { GEMINI_QUIET_MINUTES: '0.01' }), GEMINI_WAITS: '0.2,0.2' };
   spawn(process.execPath, [path.join(app, 'cloud/run-job.mjs')], { env, stdio: 'inherit' });
   return json({ name: 'operations/1' });
-}
-
-// Claude's answer comes in pieces. cut: the connection is lost before the end.
-function answer({ model, blocks, stop = 'end_turn', usage, cut }) {
-  const events = [{ type: 'message_start', message: { id: 'msg_1', type: 'message', role: 'assistant', model, content: [], stop_reason: null, stop_sequence: null, usage } }];
-  for (const [index, { text, signature, ...block }] of blocks.entries()) {
-    events.push({ type: 'content_block_start', index, content_block: { ...block, ...(text && { text: '' }), ...(signature && { signature: '' }) } });
-    if (text) events.push({ type: 'content_block_delta', index, delta: { type: 'text_delta', text } });
-    if (signature) events.push({ type: 'content_block_delta', index, delta: { type: 'signature_delta', signature } });
-    events.push({ type: 'content_block_stop', index });
-  }
-  events.push({ type: 'message_delta', delta: { stop_reason: stop, stop_sequence: null }, usage }, { type: 'message_stop' });
-  const sent = events.slice(0, cut ? -2 : undefined).map((e) => `event: ${e.type}\ndata: ${JSON.stringify(e)}\n\n`);
-  const body = new ReadableStream({
-    pull(stream) {
-      if (sent.length) stream.enqueue(new TextEncoder().encode(sent.shift()));
-      else if (cut) stream.error(new TypeError('terminated'));
-      else stream.close();
-    },
-  });
-  return new Response(body, { headers: { 'Content-Type': 'text/event-stream' } });
 }
 
 // The answer checker
@@ -100,55 +76,16 @@ function claudeChecks({ messages: [{ content }] }) {
       return { id: q.id, answer: 'ABCD'[q.choices.indexOf(String(a + b))], confidence: 'high', problem: '' };
     }) };
   }
-  return answer({ model: 'claude-haiku-5-5', blocks: [{ type: 'text', text: JSON.stringify(reply) }], usage: { input_tokens: 500, output_tokens: 100 } });
-}
-
-// The study guide writer (fake-guide.mjs has the guide), and the correction of any page's code. It refuses what the real
-// one would refuse.
-const LONGEST = { plan: 128000, 'drawings, second look': 48000, 'screens, second look': 40000 };
-let lost = false;
-function claudeWrites(body, headers) {
-  const { model, stream, max_tokens: room, messages, output_config: { effort, format }, fallbacks, ...rest } = body;
-  const standIn = 'claude-opus-4-8';
-  const usage = { input_tokens: 10000, output_tokens: 20000 }; // $0.44, or $0.55 for the stand-in
-  const words = typeof messages[0].content === 'string' ? messages[0].content : messages[0].content.map((c) => c.text || '').join('\n');
-  const step = stepOf(words);
-  const photos = messages.flatMap((m) => m.content).filter((c) => c.type === 'image').map((c) => c.source.media_type);
-  const wrong = Object.keys(rest).length ? `not allowed here: ${Object.keys(rest)}`
-    : headers.get('anthropic-beta') !== 'server-side-fallback-2026-07-01' || fallbacks !== 'default' ? 'no stand-in asked for'
-    : !step ? 'an unknown step'
-    : !stream || room !== (LONGEST[step] || 64000) || effort !== 'medium' ? 'wrong length or thinking level'
-    : Boolean(format) !== ['correction', 'screens, second look'].includes(step) ? 'edits come as a list, everything else as text'
-    : photos.some((type) => type !== 'image/jpeg') ? 'unreadable photo'
-    : messages.at(-1).role !== 'user' ? 'the last message has to be the user\'s' : '';
-  const refuse = (message) => json({ type: 'error', error: { type: 'invalid_request_error', message } }, 400);
-  if (wrong) return refuse(wrong);
-  if (words.includes('NOCREDIT') && step !== 'plan' && !sentAgain('NOCREDIT')) return refuse('Your credit balance is too low to access the Anthropic API.');
-  if (words.includes('REFUSE')) return answer({ model, blocks: [], stop: 'refusal', usage });
-  const text = answers[step](words);
-  const thought = { type: 'thinking', thinking: '', signature: 's1' };
-  if (step === 'plan' && words.includes('LOST') && !lost) {
-    lost = true;
-    return answer({ model, blocks: [thought, { type: 'text', text: text.slice(0, 90) }], usage, cut: true });
-  }
-  if (step !== 'screens' || !words.includes('LONG')) return answer({ model, blocks: [thought, { type: 'text', text }], usage });
-  // The start of the page by the first model, a bit more by the stand-in, and the rest in a second answer
-  const [first, second, third] = [text.slice(0, 40), text.slice(40, 90), text.slice(90)];
-  const change = { type: 'fallback', from: { model }, to: { model: standIn }, trigger: { type: 'refusal' } };
-  if (messages.length === 1) {
-    const iterations = [{ type: 'message', model, input_tokens: 10000, output_tokens: 5000 }, { type: 'fallback_message', model: standIn, ...usage }];
-    return answer({ model, blocks: [thought, { type: 'text', text: first }, change, { type: 'thinking', thinking: '', signature: 's2' }, { type: 'text', text: second }], stop: 'max_tokens', usage: { ...usage, iterations } });
-  }
-  const before = messages[1].content.map((c) => c.signature || c.text || c.type);
-  if (before.join('|') !== [first, 'fallback', 's2', second].join('|')) return refuse(`the earlier answer was changed: ${before}`);
-  return answer({ model, blocks: [{ type: 'text', text: third }], usage });
-}
-// The request of a failed build stays in the bucket, so there are two when the form is sent again.
-const sentAgain = (word) => fs.readdirSync(FAKE_BUCKET).filter((name) => /^jobs%2F[^%]+\.json$/.test(name) && fs.readFileSync(path.join(FAKE_BUCKET, name), 'utf8').includes(word)).length > 1;
-
-function claude(options) {
-  const body = JSON.parse(options.body);
-  return body.model.includes('haiku') ? claudeChecks(body) : claudeWrites(body, new Headers(options.headers));
+  const usage = { input_tokens: 500, output_tokens: 100 };
+  const events = [
+    { type: 'message_start', message: { id: 'msg_1', type: 'message', role: 'assistant', model: 'claude-haiku-5-5', content: [], stop_reason: null, stop_sequence: null, usage } },
+    { type: 'content_block_start', index: 0, content_block: { type: 'text', text: '' } },
+    { type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text: JSON.stringify(reply) } },
+    { type: 'content_block_stop', index: 0 },
+    { type: 'message_delta', delta: { stop_reason: 'end_turn', stop_sequence: null }, usage },
+    { type: 'message_stop' },
+  ];
+  return new Response(events.map((e) => `event: ${e.type}\ndata: ${JSON.stringify(e)}\n\n`).join(''), { headers: { 'Content-Type': 'text/event-stream' } });
 }
 
 globalThis.fetch = async (input, options = {}) => {
@@ -156,7 +93,7 @@ globalThis.fetch = async (input, options = {}) => {
   if (url.hostname === 'metadata.google.internal') return json({ access_token: 'fake-token', expires_in: 3600 });
   if (url.hostname === 'storage.googleapis.com') return storage(url, options);
   if (url.hostname === 'run.googleapis.com') return startJob(options);
-  if (url.hostname === 'api.anthropic.com') return claude(options);
+  if (url.hostname === 'api.anthropic.com') return claudeChecks(JSON.parse(options.body));
   if (url.pathname.endsWith(':countTokens')) return json({ totalTokens: 1000 });
   if (url.hostname === 'generativelanguage.googleapis.com') return url.searchParams.has('done') ? json({ file: { uri: 'files/1' } }) : new Response('', { headers: { 'x-goog-upload-url': `${url.origin}/upload?done=1` } });
   return realFetch(input, options);
@@ -173,22 +110,24 @@ const onOnePassage = ([first, second, third]) => {
     .map((q) => ({ ...q, stem: `A class counted marbles in jars (see Figure 1 and Table 1).\n\n${q.stem}` }));
 };
 
-// The page the prompt asks for. With TYPO in the notes, a bracket is missing from its code.
-function studyPage(prompt) {
+// The page the prompt asks for. With TYPO or HOPELESS in the notes, a bracket is missing from its code.
+function studyPage(prompt, examples) {
   if (prompt.includes('BREAK')) return 'this is not a finished page';
-  return `<!DOCTYPE html><html><head><title>Study page</title></head><body><h1>Cells</h1><script>const cards = [{ q: 'cell' }${prompt.includes('TYPO') ? ' /* TYPO */' : ']'};</script><footer>${prompt.match(/clean footer: "(.+?)"/)[1]}</footer></body></html>`;
+  const guide = prompt.includes('Build a study app for') && examples === 8;
+  return `<!DOCTYPE html><html><head><title>Study page</title></head><body><h1>Cells${guide ? ' up close' : ''}</h1><script>const cards = [{ q: 'cell' }${prompt.match(/TYPO|HOPELESS/)?.[0].replace(/.+/, ' /* $& */') || ']'};</script><footer>${prompt.match(/(?:clean footer:|last line of the page is) "(.+?)"/)[1]}</footer></body></html>`;
 }
 
 function gemini(body) {
   const prompt = body.contents[0].parts.map((p) => p.text || '').join('\n');
-  if (stepOf(prompt) === 'correction') return answers.correction(prompt);
-  if (prompt.includes('BREAK') || body.generationConfig.responseMimeType !== 'application/json') return studyPage(prompt);
+  if (prompt.includes("A browser can't run this script")) return JSON.stringify({ edits: prompt.includes('HOPELESS') ? [{ find: 'something else', replace: '' }] : [{ find: 'const', replace: 'let' }, { find: "'cell' }", replace: "'cell' }]" }] });
+  if (prompt.includes('BREAK') || body.generationConfig.responseMimeType !== 'application/json') return studyPage(prompt, body.contents[0].parts.filter((p) => p.inline_data).length);
   const wanted = prompt.match(/Write (\d+) new, original/);
   const questions = wanted ? sums(Number(wanted[1]), 50) : onOnePassage(sums(3, 10));
   return JSON.stringify({ inventory: questions.map((q) => q.id), questions });
 }
 
-let stuck = false;
+const did = new Set();
+const once = (word, request) => request.includes(word) && !did.has(word) && Boolean(did.add(word));
 const realRequest = https.request;
 https.request = (options, onResponse) => {
   if (options.hostname !== 'generativelanguage.googleapis.com') return realRequest(options, onResponse);
@@ -199,13 +138,25 @@ https.request = (options, onResponse) => {
     destroy() {},
     write: (chunk) => chunks.push(Buffer.from(chunk)),
     end() {
-      const body = Buffer.concat(chunks).toString('utf8');
-      if (body.includes('SLOW')) return void setInterval(() => {}, 1000); // never answers
-      if (body.includes('SILENT') || (body.includes('STUCK') && !stuck)) return void (stuck = true);
+      const request = Buffer.concat(chunks).toString('utf8');
+      if (request.includes('SLOW')) return void setInterval(() => {}, 1000); // never answers
+      if (request.includes('SILENT') || once('STUCK', request)) return;
       clearTimeout(quiet);
-      const res = Object.assign(new PassThrough(), { statusCode: 200 });
+      const busy = once('BUSY', request);
+      const res = Object.assign(new PassThrough(), { statusCode: busy ? 503 : 200 });
       onResponse(res);
-      res.end(`data: ${JSON.stringify({ candidates: [{ content: { parts: [{ text: gemini(JSON.parse(body)) }] }, finishReason: 'STOP' }], usageMetadata: { promptTokenCount: 1000, totalTokenCount: 5000 } })}\n\n`);
+      if (busy) return void res.end('{"error":{"message":"The model is overloaded."}}');
+      const body = JSON.parse(request);
+      let [text, finishReason] = [gemini(body), 'STOP'];
+      if (request.includes('LONG')) {
+        const [start, before] = [text.slice(0, 150), body.contents[1]?.parts[0].text];
+        if (!before) [text, finishReason] = [start, 'MAX_TOKENS'];
+        else text = before === start ? text.slice(150) : 'the earlier answer was changed';
+      }
+      const answer = `data: ${JSON.stringify({ candidates: [{ content: { parts: [{ text }] }, finishReason }], usageMetadata: { promptTokenCount: 1000, totalTokenCount: 5000 } })}\n\n`;
+      if (!once('LOST', request)) return void res.end(answer);
+      res.write(answer.slice(0, 90));
+      setImmediate(() => res.destroy(new Error('socket hang up')));
     },
   });
 };

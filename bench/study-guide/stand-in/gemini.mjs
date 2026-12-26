@@ -12,7 +12,8 @@ import { request } from '../packet.mjs';
 const here = import.meta.dirname;
 const UPLOADS = ['review.pdf', 'notes-1.jpg', 'quiz-1.jpg'];
 const words = Array.from({ length: 400 }, (_, i) => `  { word: 'H₂O ${i}', icon: '🧪', meaning: 'Sam’s ${i}th drop: 10⁻${i % 9} L' },`).join('\n');
-const PAGE = `<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Sam</title></head>\n<body><button onclick="go()">Go</button>\n<script>\nconst words = [\n${words}\n];\nfunction go() { return words.length; }\n</script>\n</body></html>`;
+const PAGE = `<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Sam</title></head>\n<body><nav><button data-view="home" onclick="show('Your chemistry final is close')">Home</button><button data-view="words" onclick="show('Sixty words that you have to know')">Words</button></nav>\n<main id="main">Your chemistry final is close</main><button onclick="go()">Count the words</button>\n<script>\nconst words = [\n${words}\n];\nfunction go() { return words.length; }\nfunction show(text) { document.getElementById('main').textContent = text; }\n</script>\n</body></html>`;
+const DEAD = PAGE.replace('function go()', 'function start()'); // it runs, but one of its buttons does nothing
 const BROKEN = PAGE.replace('\n];\nfunction', '\n;\nfunction');
 const full = { output: 65536, thinking: 6000, finish: 'MAX_TOKENS' };
 const usd = (input, output) => (input * 3 + output * 15) / 1e6;
@@ -106,6 +107,32 @@ const tests = {
     assert.equal(html, '');
     assert.equal(asked.length, 3);
     assert.match(error, /mistake that would stop it from working/);
+  },
+  async 'a button that does nothing: the browser finds it, and Gemini corrects it'() {
+    const edits = JSON.stringify({ edits: [{ find: 'function start()', replace: 'function go()' }] });
+    const { html, asked, meta } = await build([{ text: DEAD, output: 30000 }, { text: edits, output: 3000 }]);
+    assert.equal(html, PAGE);
+    assert.equal(asked.length, 2);
+    assert.match(asked[1].contents[0].parts[0].text, /"Count the words" gives the mistake "Uncaught ReferenceError: go is not defined"[\s\S]*THE FILE:\n<!DOCTYPE html>/);
+    assert.equal(meta.costUsd.toFixed(4), (usd(asked[0].input, 30000) + usd(asked[1].input, 3000)).toFixed(4));
+  },
+  async 'the gray text in an answer box: never an example, because that can be the answer'() {
+    const box = (gray) => `<input ${gray}><script>const free = { placeholder: "${gray.includes('Search') ? 'Search 60 words' : 'e.g. 3.00 mol'}" };</script></body>`;
+    const { html } = await build([{ text: PAGE.replace('</body>', box('placeholder="e.g. 4.50 L"')) }]);
+    assert.equal(html, PAGE.replace('</body>', '<input placeholder="Your answer"><script>const free = { placeholder: "Your answer" };</script></body>'));
+    const other = PAGE.replace('</body>', box('placeholder="Search a word" class="placeholder:text-slate-400"'));
+    assert.equal((await build([{ text: other }])).html, other);
+  },
+  async 'a correction that makes it worse: the page stays as it was'() {
+    const edits = JSON.stringify({ edits: [{ find: 'function show(text) {', replace: 'function show(text) { nothing();' }] });
+    const { html, asked } = await build([{ text: DEAD }, { text: edits }]);
+    assert.equal(html, DEAD);
+    assert.equal(asked.length, 2);
+  },
+  async 'no money left for the correction: the page stays as it was'() {
+    const { html, asked } = await build([{ text: DEAD, ...full, finish: 'STOP' }], { most: 1.1 });
+    assert.equal(html, DEAD);
+    assert.equal(asked.length, 1);
   },
   async 'too busy: it waits, and that costs nothing'() {
     const { html, asked, meta, log } = await build([{ status: 503 }, { status: 429 }, { text: PAGE, output: 30000 }]);

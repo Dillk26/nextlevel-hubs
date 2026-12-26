@@ -1,6 +1,6 @@
 # One image for both parts of the builder: the front door (the default command) and the build job (cloud/run-job.mjs).
 # It has the same tools the GitHub builds use: Node, Python for levelling phone photos and turning them into JPEGs, and a
-# browser with emoji, in which Claude looks at the study guides it makes.
+# browser with emoji, in which the builder tries each study guide before anyone sees it.
 FROM node:22-bookworm-slim AS node
 WORKDIR /app/sat-act
 COPY sat-act/package.json sat-act/package-lock.json ./

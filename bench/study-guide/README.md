@@ -24,10 +24,10 @@ In `stand-in/`, a program answers in the AI's place, so these tests cost nothing
 
 | `node bench/study-guide/stand-in/…` | What it tries |
 |---|---|
-| `gemini.mjs` | Gemini: pages in several answers, broken code, a busy Gemini, lost answers, the spending limit |
+| `gemini.mjs` | Gemini: pages in several answers, broken code, dead buttons, a busy Gemini, lost answers, the spending limit |
 | `answers.mjs` | How a finished page judges what a student types: 224 ways to write an answer |
 | `page.mjs` | The ready-made part of every page in a browser: questions, controls, exam, saved progress |
-| `look.mjs` | Whether the builder notices broken and badly made screens and drawings: 23 planted mistakes |
+| `look.mjs` | Whether the builder notices broken and badly made screens and drawings: 25 planted mistakes |
 | `failures.mjs` | Answers that can't be read or get lost, a busy Claude, an empty account, going on where a build stopped |
 | `limit.mjs` | Whether the spending limit holds |
 | `build.mjs` | A complete guide for the 20 pages, to look at |
@@ -48,17 +48,40 @@ One guide is a small sample. A clear difference means something; a small one can
 
 ## Results
 
+### Run 3: Gemini writes the whole guide, for $1.96
+
+This run used the 20 pages and Gemini 4 Neon, with instructions of its own ([`gemini.md`](../../scripts/guide/gemini.md)) and pictures of pages with the right style. The page is 242,913 characters long. Gemini wrote it in two answers: the first reached the most it can write at once, and the second went on in the middle of a line without a break.
+
+| | |
+|---|---|
+| 1. Look | Colorful and playful, few words, a drawing to play with in each of the 19 lessons, a color for each unit. Weak: some text is only 9 to 12 pixels tall, one label is too wide for its box, and on a phone the header stays on the screen and takes 198 of its 844 pixels |
+| 2. Right answers to the packet's questions | 79 of 79, with right steps |
+| 2. Right answers to its own new questions | 108 of 108: 8 quizzes, 2 games, a final exam with 40 multiple choice questions and 4 problems |
+| 3. Covered | All 8 units, 60 words, the lab graph, the 5 quiz mistakes, the class notes and the tutor's notes |
+| 4. Works in a browser and on a phone | Yes. Every button and slider of every drawing was tried, and what they show is right, except one: 9 slices of bread and 4 of cheese are called a tie |
+| 5. Price and time | $1.96, 11 minutes |
+
+What was wrong with it is about practicing, not about chemistry:
+
+- **It gave answers away.** The gray example in the answer box of all four exam problems was the right answer ("e.g. 4.50 L"). In most questions with a graph, the point that they ask for was already marked. The notes about old quiz mistakes stood above the question, some with the answer in them.
+- **The right answer was B in half of the questions, and D in 3 of 159.**
+- **Two right ways to type an answer were refused:** 3.000 mol instead of 3.00 mol, and mol/L instead of M.
+
+The instructions now cover all of this, and the builder replaces any example in an answer box by itself. It also tries the finished page in a browser now, on a laptop and a phone, and Gemini corrects what doesn't work. How much the new instructions help has to be seen in the next real guide.
+
+How this was checked: every question, hint, step, word and lesson was read one by one, and every calculation done again. The packet's answers were compared with `packet.mjs`. A quiz, both games, the flashcards and the exam were played in a browser.
+
 ### Run 2: 20 pages don't fit into one answer
 
 This run used the 20 pages and the new design instructions, at medium. It didn't produce a page. Claude's first answer reached the most it can write at once, 128,000 tokens (54,182 of them were thinking), after 17 minutes, and the page wasn't finished. When the builder asked for the rest, the Claude account ran out of credit. The first answer cost $2.85, the second at most about $0.90.
 
-Since then, a guide is made in steps ([`scripts/guide/guide.mjs`](../../scripts/guide/guide.mjs)):
+Since then, a guide by Claude is made in steps ([`scripts/guide/guide.mjs`](../../scripts/guide/guide.mjs)):
 
 1. **The plan.** Claude reads the uploads and writes down the units, the lessons, the file's questions with their answers, and the words. This is the only step that sees the uploads.
 2. **At the same time: the screens, the drawings and new questions.** Several requests share the drawings, a few units each. The checking of answers, the progress and the controls of the drawings are ready-made (`page.js`), so Claude doesn't write them again for each guide.
 3. **A second look.** The builder opens everything in a browser, on a laptop and a phone. Claude gets the pictures and a list of what doesn't work or is hard to read, and corrects it.
 
-So the length of one answer is no longer the limit, and a build that stops doesn't have to start over. A finished run with real AI is still to come. With stand-in answers instead of AI, the 20 pages take 16 requests. Going by what Claude wrote in runs 1 and 2, a guide for 20 pages should cost about $7 to $8, perhaps up to $9.50, and take 15 to 20 minutes.
+So the length of one answer is no longer the limit, and a build that stops doesn't have to start over. This was only tried with stand-in answers, never with real AI: going by what Claude wrote in runs 1 and 2, a guide for 20 pages would cost about $7 to $8, perhaps up to $9.50. That's why Gemini writes the study guides (run 3).
 
 ### Run 1: high or medium thinking? Medium stays
 

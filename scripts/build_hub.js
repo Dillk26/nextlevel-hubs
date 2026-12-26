@@ -7,7 +7,8 @@
  *   2. Has the page written by the request's AI (job.provider):
  *        gemini   Gemini 4 Neon, HIGH thinking. Files go through the Files API (avoids the 20 MB inline limit). It goes
  *                 on if the page is longer than one answer. With job.guide it gets the instructions for a study guide
- *                 from many pages (guide/gemini.md) and pictures of pages with the right style
+ *                 from many pages (guide/gemini.md) and pictures of pages with the right style, and a browser tries
+ *                 the finished page
  *        claude   Claude Opus 5.6, which makes study guides in several steps (guide/guide.mjs). job.effort is its
  *                 thinking level: low, medium, high, xhigh or max
  *   3. Blocks pages that were cut off or whose code can't run (the AI that wrote the page first tries to correct it)
@@ -143,8 +144,9 @@ async function writeWithGemini({ files, studentName, subjectInfo, features, extr
     const [data, type] = jpeg ? [jpeg, 'image/jpeg'] : [buffer, mimeType];
     uploads.push({ name, part: { file_data: { mime_type: type, file_uri: await uploadToGeminiFilesApi(gemini.apiKey, data, type, name) } } });
   }
+  const { guideRequest, tryOut } = guide ? await import('./guide/gemini.mjs') : {};
   const parts = guide
-    ? (await import('./guide/gemini.mjs')).guideRequest({ uploads, studentName, subjectInfo, features, extraNotes, company: companyLook() })
+    ? guideRequest({ uploads, studentName, subjectInfo, features, extraNotes, company: companyLook() })
     : [{ text: buildBrandedPrompt(studentName, subjectInfo, features, extraNotes) }, ...uploads.map(({ part }) => part)];
 
   const contents = [{ role: 'user', parts }];
@@ -163,7 +165,8 @@ async function writeWithGemini({ files, studentName, subjectInfo, features, extr
   }
 
   const correct = (text) => gemini.ask([{ role: 'user', parts: [{ text }] }], { thinkingLevel: 'MEDIUM', schema: EDITS });
-  const { html } = await correctScripts(extractPage(written), correct);
+  const page = await correctScripts(extractPage(written), correct);
+  const html = guide ? await tryOut(page.html, correct) : page.html;
   return { html, modelUsed: `${GEMINI_MODEL} (${GEMINI_THINKING_LEVEL})`, ...gemini.bill };
 }
 

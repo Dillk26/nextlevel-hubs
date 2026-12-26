@@ -66,7 +66,7 @@ export function lookAt(html, { pictures = true, most = 24 } = {}) {
   });
 }
 
-// Opens the page in a window of its own, and waits until its fonts are there and its own code has started.
+// Opens the page in a window of its own. It has no saved progress, also when it is started again.
 async function open(browser, html, options, onError) {
   const context = await browser.newContext({ ...options, reducedMotion: 'reduce', serviceWorkers: 'block' });
   const page = await context.newPage();
@@ -78,10 +78,16 @@ async function open(browser, html, options, onError) {
     if (url === ADDRESS) return route.fulfill({ contentType: 'text/html; charset=utf-8', body: html });
     return FROM_ELSEWHERE.test(url) ? route.continue() : route.abort();
   });
-  await page.addInitScript(`Object.assign(window, { buttonsOf: ${buttonsOf}, drawingFaults: ${drawingFaults} })`);
-  await page.goto(ADDRESS, { waitUntil: 'load', timeout: 45000 });
-  await page.evaluate(() => Promise.race([Promise.all([document.fonts.ready, typeof hub === 'object' && hub.ready]), new Promise((r) => { setTimeout(r, 4000); })]));
+  await page.addInitScript(`localStorage.clear(); sessionStorage.clear(); Object.assign(window, { buttonsOf: ${buttonsOf}, drawingFaults: ${drawingFaults} })`);
+  await start(page);
   return page;
+}
+
+// Loads the page and waits until its fonts are there and its own code has started.
+async function start(page) {
+  await page.goto(ADDRESS, { waitUntil: 'load', timeout: 45000 });
+  await page.addStyleTag({ content: '*, ::before, ::after { transition-duration: 1ms !important; transition-delay: 0s !important }' }); // or a button is measured halfway to its new color
+  await page.evaluate(() => Promise.race([Promise.all([document.fonts.ready, typeof hub === 'object' && hub.ready]), new Promise((r) => { setTimeout(r, 4000); })]));
 }
 
 // Goes to every screen once and calls visit(page, name) there, which returns a list of what is wrong.
@@ -90,16 +96,26 @@ async function walk(browser, html, size, most, visit) {
   let at = 'the first screen';
   const page = await open(browser, html, SIZES[size], (message) => errors.add(`the code stops on "${at}": ${message}`));
   const names = (kind) => page.evaluate((k) => [...new Set(buttonsOf(k).map(([name]) => name))], kind);
-  const go = async (kind, name) => {
+  const press = async (kind, name) => {
     at = name;
-    await page.evaluate(([k, n]) => {
+    const there = await page.evaluate(([k, n]) => {
       const same = buttonsOf(k).filter(([other]) => other === n).map(([, e]) => e);
       const e = same.find((x) => x.checkVisibility()) || same[0];
       if (e?.click) e.click();
       else e?.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })); // a part of a drawing has no click()
       window.scrollTo(0, 0);
+      return Boolean(e);
     }, [kind, name]);
-    await page.waitForTimeout(300);
+    if (there) await page.waitForTimeout(300);
+    return there;
+  };
+  // Through the main menu to a lesson, a quiz or a game. Where the last game is still open instead of the list with the
+  // others, their buttons aren't there. Then the page starts again.
+  const go = async ({ view, kind, name }) => {
+    const pressBoth = async () => (!view || await press('view', view)) && (!kind || press(kind, name));
+    if (await pressBoth()) return true;
+    await start(page);
+    return pressBoth();
   };
 
   // Where to go: the whole main menu, then the first of each kind of thing that can be opened (a lesson, a quiz, the
@@ -109,7 +125,7 @@ async function walk(browser, html, size, most, visit) {
   const [known, more] = [new Set(), []];
   for (const kind of ['unit', 'start']) {
     for (const view of views) {
-      await go('view', view);
+      await go({ view });
       for (const name of await names(kind)) {
         if (known.has(kind + name)) continue;
         known.add(kind + name);
@@ -123,8 +139,7 @@ async function walk(browser, html, size, most, visit) {
   const shown = { view: new Set(), unit: new Set(), start: new Set() };
   const visits = stops.slice(0, most);
   for (const { view, kind, name } of visits) {
-    if (view) await go('view', view);
-    if (kind) await go(kind, name);
+    if (!await go({ view, kind, name })) continue;
     const title = [view ?? 'the first screen', kind && `${kind} "${name}"`].filter(Boolean).join(', ');
     const { text, empty, odd } = await page.evaluate(whatItShows);
     shown[kind ?? 'view'].add(text);
@@ -259,6 +274,9 @@ function faultsHere(size) {
   }
   if (small.length) out.add(`${small.length} pieces of text are smaller than 13 pixels, such as ${quote(small[0])}`);
   if (phone) {
+    const stays = [...document.body.querySelectorAll('*')].filter((e) => /sticky|fixed/.test(style(e).position) && seen(e)).map((e) => e.getBoundingClientRect())
+      .find(({ top, width, height }) => top < 2 && width > wide * 0.8 && height > 130 && height < innerHeight * 0.6); // taller is a window over the page
+    if (stays) out.add(`the header stays on the screen and takes ${Math.round(stays.height)} of its ${innerHeight} pixels`);
     const buttons = [...document.querySelectorAll('button, [role="button"], select, input:not([type="checkbox"]):not([type="radio"]):not([type="range"])')].filter(seen);
     const name = (e) => quote(e.textContent.trim() || e.ariaLabel || e.placeholder || e.tagName);
     const low = buttons.filter((e) => !(e instanceof SVGElement) && e.getBoundingClientRect().height < 32);

@@ -16,6 +16,7 @@ import http from 'node:http';
 import { spawn } from 'node:child_process';
 import { isDeepStrictEqual as same } from 'node:util';
 import { loadBrand } from '../../sat-act/build-page.mjs';
+import { canLook } from '../../sat-act/lib/look.mjs';
 import { fetchUploads } from '../../sat-act/lib/uploads.mjs';
 import { LANES } from '../lanes.mjs';
 import { loadScript } from './google-script.mjs';
@@ -190,9 +191,9 @@ try {
   if (opt('hub-script')) {
     const sheet = { tab: 'Form Responses 1', headers: ['Timestamp', 'Tutor Name', 'Student First Name', 'Subject, Unit & Test Date', 'What should the Study Hub include?', 'Extra Notes / Prompt (Optional)', 'Upload Study Materials (Photos / PDFs)', 'Hub Status', 'Live Study Hub URL'] };
     guides.push(
-      ['Next Level study guide', 'next-level', load(opt('hub-script'), 'guide', next.key, sheet), 'drafts', 'claude-opus-5-6 (medium)'],
-      ['Bright Path study guide', 'bright-path', load(opt('hub-script'), 'brightGuide', bright.key, sheet), 'drafts', 'claude-opus-5-6 (medium)'],
-      ['Next Level subject tutoring', 'next-level', load(opt('hub-script'), 'subject', next.key, sheet, { FORM: 'Subject' }), 'subjects', 'gemini-4-neon (HIGH)'],
+      ['Next Level study guide', 'next-level', load(opt('hub-script'), 'guide', next.key, sheet), 'drafts', 'Cells up close'],
+      ['Bright Path study guide', 'bright-path', load(opt('hub-script'), 'brightGuide', bright.key, sheet), 'drafts', 'Cells up close'],
+      ['Next Level subject tutoring', 'next-level', load(opt('hub-script'), 'subject', next.key, sheet, { FORM: 'Subject' }), 'subjects', 'Cells'],
     );
     check('Bright Path study guide: checkSetup shows the form, the company, who approves and the pages', setupOf(guides[1][2]) === `Setup looks complete.\n\nForm: study guides\n${about.replace('0 of 2', '1 of 2')}`, guides[1][2].notes);
     check('Next Level subject tutoring: checkSetup shows the form', setupOf(guides[2][2]).includes('\n\nForm: subject tutoring\nCompany: Next Level Education\n'), guides[2][2].notes);
@@ -207,7 +208,7 @@ try {
       check(`${who}: the script starts the build`, status === 'BUILDING...' && !model, [status, model]);
     }
   } else await direct(bright.key, 'build-study-hub', 'bright-guide', { studentName: 'Sam', subjectInfo: 'Cells' });
-  const cells = { studentName: 'Sam', subjectInfo: 'Cells', provider: 'gemini' }; // the form's own AI counts, not this one
+  const cells = { studentName: 'Sam', subjectInfo: 'Cells', provider: 'claude' }; // the form's own AI counts, not this one
   await direct(next.key, 'build-study-hub', 'good-guide', cells);
   await direct(next.key, 'build-subject-hub', 'good-hub', cells);
 
@@ -224,8 +225,7 @@ try {
   // ---- Things that go wrong, all at once
   for (const [slug, extra] of Object.entries({
     'long-guide': { extraNotes: 'LONG' }, 'typo-guide': { extraNotes: 'TYPO' }, 'lost-guide': { extraNotes: 'LOST' },
-    'hopeless-guide': { extraNotes: 'HOPELESS' }, 'refused-guide': { extraNotes: 'REFUSE' }, 'word-guide': { fileIds: ['1'] }, 'nosave-guide': {},
-    'poor-guide': { extraNotes: 'NOCREDIT' },
+    'busy-guide': { extraNotes: 'BUSY' }, 'hopeless-guide': { extraNotes: 'HOPELESS' }, 'word-guide': { fileIds: ['1'] }, 'nosave-guide': {},
   })) await direct(next.key, 'build-study-hub', slug, extra);
   for (const [slug, extraNotes] of [['typo-hub', 'TYPO'], ['broken-hub', 'BREAK'], ['slow-hub', 'SLOW'], ['stuck-hub', 'STUCK']]) await direct(next.key, 'build-subject-hub', slug, { extraNotes });
   for (const [slug, aiNotes] of [['broken-homework', 'BREAK'], ['stuck-homework', 'STUCK'], ['silent-homework', 'SILENT']]) await direct(next.key, 'build-sat-act-hw', slug, { assignmentId: slug, submitToken: 's', modes: ['generate'], sections: [{ name: 'SAT Math', domains: [] }], count: 5, aiNotes });
@@ -261,12 +261,12 @@ try {
   check('the AI cost is in Next Level’s emails, but not in a client’s; its Sheet has it', showsCost(sat) && !showsCost(brightSat) && Number(row(brightSat, 1)['Cost ($)']) > 0, row(brightSat, 1)['Cost ($)']);
 
   // ---- Study guide and subject tutoring pages and emails
-  for (const [who, id, guide, folder, model] of guides) {
+  for (const [who, id, guide, folder, title] of guides) {
     await until(() => guide.sheet.last()['Hub Status'] !== 'BUILDING...');
     const g = guide.sheet.last();
     check(`${who}: ready, one review email`, g['Hub Status'] === 'READY FOR REVIEW' && guide.mails.length === 1, [g['Hub Status'], guide.mails.map((m) => m.subject)]);
-    check(`${who}: written by the form's own AI`, g['AI Model'] === model, g['AI Model']);
     const text = (await open(g['Live Study Hub URL'])).text;
+    check(`${who}: written by the form's own AI, with the form's own instructions`, g['AI Model'] === 'gemini-4-neon (HIGH)' && text.includes(`<h1>${title}</h1>`), [g['AI Model'], text]);
     check(`${who}: the page opens at its link, with the company’s name`, g['Live Study Hub URL'].startsWith(`${door}/${id}/${folder}/`) && text.includes(id === 'next-level' ? 'Built by Next Level Education • nextleveleducate.com' : 'Built by Bright Path <Tutoring> • brightpath.example'), text);
     check(`${who}: ${id === 'next-level' ? 'no logo bar, as on the live site' : 'the company’s logo is above the page'}`, text.includes('data:image/png') === (id !== 'next-level') && (id === 'next-level' || (text.includes(picture) && text.includes('background:#0B5D4E;border-bottom:3px solid #F2A33A'))), text.slice(0, 600));
     check(`${who}: the link has a first name and a random code, nothing else`, /\/sam-[0-9a-f]{10}\/$/.test(g['Live Study Hub URL']), g['Live Study Hub URL']);
@@ -276,42 +276,30 @@ try {
     if (id === 'bright-path') check(`${who}: its emails never name Next Level`, same(guide.mails.map((m) => m.name), ['Bright Path <Tutoring> Study Hubs', 'Bright Path <Tutoring>']) && !namesNextLevel(guide.mails) && !namesNextLevel(card), guide.mails);
   }
 
-  check('the iPhone photos were converted, for both AIs', log.split('upload 1: IMG_0001.HEIC').length === 3 + guides.length && !/could not prepare/.test(log));
+  check('the iPhone photos were converted', log.split('upload 1: IMG_0001.HEIC').length === 3 + guides.length && !/could not prepare/.test(log));
 
   // ---- What the job reported
   await until(() => reports.length >= sent.length);
   await wait(2000); // long enough for a second report to show up, if there were one
   const reportOf = (token) => reports.filter((r) => r.token === token);
   const only = (token) => (reportOf(token).length === 1 ? reportOf(token)[0] : {});
-  const made = async (token, folder, model, cost) => {
+  const made = async (token, folder, cost) => {
     const { ok, liveUrl, modelUsed, costUsd } = only(token);
-    return ok === true && liveUrl === `${door}/next-level/${folder}/${token}/` && modelUsed === model && costUsd.toFixed(2) === cost.toFixed(2) && /<h1>Cells.*const cards = \[\{ q: 'cell' \}\];.*<\/html>$/s.test((await open(liveUrl)).text);
+    return ok === true && liveUrl === `${door}/next-level/${folder}/${token}/` && modelUsed === 'gemini-4-neon (HIGH)' && costUsd.toFixed(3) === cost.toFixed(3) && /<h1>Cells.*const cards = \[\{ q: 'cell' \}\];.*<\/html>$/s.test((await open(liveUrl)).text);
   };
-  const [claude, gemini] = ['claude-opus-5-6 (medium)', 'gemini-4-neon (HIGH)'];
-  // A study guide takes five answers of $0.44: the plan, the screens, new questions, and drawings for the plan and for
-  // these questions. Where there is a browser, Claude then sees both sets of drawings and the screens, and changes the title.
-  const looks = log.includes('Opened the page');
-  const [full, title] = [(looks ? 8 : 5) * 0.44, looks ? 'Cells up close' : 'Cells'];
-  const guideText = (await open(only('good-guide').liveUrl)).text;
-  check(`study guide: ${looks ? 'Claude saw its page, and what it changed is on it' : 'no browser here, so the page stays as Claude wrote it'}`, guideText.includes(`<h1>${title}</h1>`), guideText);
-  check('study guide: written by Claude, whatever the request says, and reported once', await made('good-guide', 'drafts', claude, full), reportOf('good-guide'));
-  check('study guide: the questions from the files, the new ones, the words and the drawings are in it', ['Which part makes energy?', 'What does the membrane do?', 'Which part is the city hall?', 'the smallest living thing', "hub.scene('1.2'", "hub.picture('q1'", "hub.picture('e1'"].every((part) => guideText.includes(part)), guideText);
-  check('subject tutoring: written by Gemini and reported once', await made('good-hub', 'subjects', gemini, 0.063), reportOf('good-hub'));
-  check('study guide with a step longer than one answer, and finished by a stand-in: joined without a gap, and every model’s work is in the cost', await made('long-guide', 'drafts', claude, full + 0.69), reportOf('long-guide'));
-  check('connection to Claude lost halfway: asked once more', await made('lost-guide', 'drafts', claude, full), reportOf('lost-guide'));
-  for (const [token, folder, model, cost] of [['typo-guide', 'drafts', claude, full + 0.44], ['typo-hub', 'subjects', gemini, 2 * 0.063]]) {
+  const answer = 0.063; // what one of Gemini's answers costs here
+  check('study guide: written by Gemini, whatever the request says, and reported once', await made('good-guide', 'drafts', answer), reportOf('good-guide'));
+  check('subject tutoring: written by Gemini and reported once', await made('good-hub', 'subjects', answer), reportOf('good-hub'));
+  if (canLook || opt('image')) check('study guides: a browser tried every one of them, and no subject page', log.split('screens in a browser: 0 things').length === 7 + Math.max(1, guides.length - 1), log.match(/.*(in a browser|Trying the page).*/g));
+  check('study guide longer than one answer: joined without a gap, and both answers are in the cost', await made('long-guide', 'drafts', 2 * answer), reportOf('long-guide'));
+  check('connection to Gemini lost halfway: asked once more', await made('lost-guide', 'drafts', answer), reportOf('lost-guide'));
+  check('Gemini is busy: asked again after a pause', await made('busy-guide', 'drafts', answer) && log.includes('Gemini is too busy (HTTP 503)'), reportOf('busy-guide'));
+  for (const [token, folder, title] of [['typo-guide', 'drafts', 'Cells up close'], ['typo-hub', 'subjects', 'Cells']]) {
     const { costUsd, liveUrl } = only(token);
     const { text } = await open(liveUrl);
-    check(`${token}: the mistake in its code is corrected, and nothing else is changed`, costUsd?.toFixed(2) === cost.toFixed(2) && only(token).modelUsed === model && liveUrl.includes(`/${folder}/`) && text.includes(`<h1>${folder === 'drafts' ? title : 'Cells'}</h1>`) && text.includes("<script>let cards = [{ q: 'cell' }] /* TYPO */;</script>"), reportOf(token));
+    check(`${token}: the mistake in its code is corrected, and nothing else is changed`, costUsd?.toFixed(3) === (2 * answer).toFixed(3) && liveUrl.includes(`/${folder}/`) && text.includes(`<h1>${title}</h1>`) && text.includes("<script>let cards = [{ q: 'cell' }] /* TYPO */;</script>"), reportOf(token));
   }
   check('study guide with a mistake that can’t be corrected: not used, and reported once with the place', /mistake that would stop it from working.*const cards/.test(only('hopeless-guide').error), reportOf('hopeless-guide'));
-  // Only the plan and the plan's drawings were made before that. The other guide with kept steps is the hopeless one.
-  const guidesWithSteps = () => new Set(stored('jobs/steps/next-level/').map((f) => f.split('/')[3])).size;
-  check('Claude’s account is empty halfway: said in plain words, and the finished steps are kept', /no credit left.*goes on from there/.test(only('poor-guide').error) && guidesWithSteps() === 2, [reportOf('poor-guide'), stored('jobs/steps/')]);
-  await direct(next.key, 'build-study-hub', 'paid-guide', { extraNotes: 'NOCREDIT' });
-  await until(() => reportOf('paid-guide').length);
-  check('the same form again: it goes on from there, and after that the kept steps are deleted', await made('paid-guide', 'drafts', claude, (looks ? 5 : 3) * 0.44) && guidesWithSteps() === 1, [reportOf('paid-guide'), stored('jobs/steps/')]);
-  check('study guide stopped by Claude’s safety filter: reported once, in plain words', /safety filter stopped this page/.test(only('refused-guide').error), reportOf('refused-guide'));
   check('a Word file: refused before any AI is used, with what to do', only('word-guide').error === 'The AI can\'t read "Unit 2.docx". Save it as a PDF or a photo, then send the form again.', reportOf('word-guide'));
   check('no page came back: reported once as failed', /didn't write a page. It answered: "this is not a finished page/.test(only('broken-hub').error), reportOf('broken-hub'));
   check('failed homework: reported once as failed', only('broken-homework').ok === false && /invalid JSON/.test(only('broken-homework').error), reportOf('broken-homework'));
@@ -320,7 +308,7 @@ try {
   check('build that never ends: stopped and reported once', /took longer than/.test(only('slow-hub').error), reportOf('slow-hub'));
   check('page that can’t be saved: reported once as failed', /Could not save companies\/next-level\/drafts\/nosave-guide/.test(only('nosave-guide').error), reportOf('nosave-guide'));
   check('failed pages are not shown', (await open(`${door}/next-level/subjects/broken-hub/`)).status === 404);
-  check('finished requests are deleted, the 9 failed ones kept', waiting() === 9, waiting());
+  check('finished requests are deleted, the 7 failed ones kept', waiting() === 7, waiting());
   check('failed pages don’t count', pagesOf('next-level') === (guides.length ? 12 : 10) && pagesOf('bright-path') === 2, [pagesOf('next-level'), pagesOf('bright-path')]);
 
   // ---- The list of companies
