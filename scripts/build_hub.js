@@ -206,7 +206,7 @@ function openGemini() {
         bill.inputTokens += res.inputTokens;
         bill.outputAndThinkTokens += res.outputAndThinkTokens;
         bill.costUsd += usd(res.inputTokens, res.outputAndThinkTokens);
-        console.log(`  -> Stream finished (reason: ${res.finishReason || 'none'}, ${res.text.length} chars, ${res.thinkTokens} of ${res.outputAndThinkTokens} tokens were thinking, first word after ${res.firstWord}s, all of it after ${res.seconds}s); $${(bill.costUsd + lostUsd).toFixed(2)} so far`);
+        console.log(`  -> Stream finished (reason: ${res.finishReason || 'none'}, ${res.text.length} chars, ${res.thinkTokens} of ${res.outputAndThinkTokens} tokens were thinking, ${res.cachedTokens} of the ${res.inputTokens} it read were in its cache, first word after ${res.firstWord}s, all of it after ${res.seconds}s); $${(bill.costUsd + lostUsd).toFixed(2)} so far`);
         return res;
       } catch (err) {
         if (err.lost) {
@@ -376,6 +376,7 @@ function streamGeminiNeon(apiKey, contents, { thinkingLevel, maxOutputTokens, sc
             inputTokens,
             outputAndThinkTokens,
             thinkTokens: lastUsage.thoughtsTokenCount || 0,
+            cachedTokens: lastUsage.cachedContentTokenCount || 0, // these cost less than the bill here says
             firstWord,
             seconds: Math.round((Date.now() - started) / 1000),
             finishReason
