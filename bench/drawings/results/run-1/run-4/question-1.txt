@@ -1,0 +1,185 @@
+A student uses the app below to get ready for a test: Chemistry Fall Final (Units 1-8 + 60 vocab). It is full of drawings that the student changes with buttons and sliders. A program went through all of them and wrote down what can be read there. You are an experienced teacher of this subject and go through it before the student gets it: what is wrong, and would teach something false?
+
+How to read it: each part is one drawing with the text beside it. Its line 0 is there all the time. Then there is one line for each position of its buttons and sliders, with everything that isn't there all the time. "|" separates words from different places on the screen, so two of them next to each other don't have to belong together. A line about a color says which boxes have it.
+
+Go through it line by line:
+
+- Work out every number yourself, from the others in the same line and in line 0.
+- Compare the positions with each other. What changes has to change in the right direction and by the right amount. What the button or slider can't change has to stay the same.
+- Is every name, formula, unit, sign, date, example and comparison right, and is everything in the group it belongs to?
+- Does the text beside the drawing agree with what the drawing says?
+
+Report only what is certainly wrong: a teacher would correct it in class. Leave out sensible rounding, simplifications that schoolbooks use too, wording, what is missing, and what you only suspect because you can't see the drawing. When in doubt, leave it out. If everything is right, the list is empty.
+
+For each mistake:
+
+- `where`: the numbers of the lines that show it, such as "4.2". The same mistake in several lines is one entry.
+- `shows`: the wrong words, copied exactly from the first of these lines.
+- `why`: in one or two short sentences, why that is wrong.
+- `right`: what has to be there instead, for each of these lines.
+
+## 1. Compound Naming Machine
+1.0 [all the time] Unit 3 | Compound Naming Machine | YES | NO | Multi-charge? | 2 Nonmetals | Plain | (II) (III) | di- tri- tetra- | Test formula: | The Idea | Starts with metal? Fixed charge = plain name. Variable metal = Roman numeral. Two nonmetals = prefixes! | Run CuCl₂ through the machine to fix your Quiz 1 miss! | Memory Trick | Follow your note flowchart: Metal? → Multi-charge? → Roman numeral! | Test Trap | Never skip Roman numerals on Cu or Fe, and never use prefixes on metals!
+1.1 [at the start] Metal first? (NaCl) | sodium chloride | 🎯 Try This Challenge
+1.2 [after "CuCl₂"] Metal first? (CuCl₂) | copper(II) chloride | 🎉 Challenge Solved!
+1.3 [after "Fe₂O₃"] Metal first? (Fe₂O₃) | iron(III) oxide | 🎯 Try This Challenge
+1.4 [after "N₂O₄"] Metal first? (N₂O₄) | dinitrogen tetroxide | 🎯 Try This Challenge
+1.5 [after "Al₂(SO₄)₃"] Metal first? (Al₂(SO₄)₃) | aluminum sulfate | 🎯 Try This Challenge
+
+## 2. Gas Laws & Kelvin Lab
+2.0 [all the time] Unit 5 | Gas Laws & Kelvin Lab | The Idea | Squeeze syringe (P↑ V↓). Heat balloon (T↑ V↑). Heat rigid tank (T↑ P↑). ALWAYS KELVIN! | Switch to Rigid Tank and heat to 450 K—watch P hit 3.00 atm (Quiz 2 fix)! | Memory Trick | ALWAYS KELVIN (+273)! Never double 20°C to 40°C—that’s only 293 K to 313 K! | Test Trap | On Quiz 2 you dropped P to 1.33 atm when heating—hotter gas pushes HARDER!
+2.1 [at the start] Boyle: P₁V₁ = P₂V₂ (Inverse) | P = 2.0 atm | V = 6.0 L | Pressure: 2 atm | 🎯 Try This Challenge
+2.2 [slider "Pressure" at 1] Boyle: P₁V₁ = P₂V₂ (Inverse) | P = 1.0 atm | V = 12.0 L | Pressure: 1 atm | 🎯 Try This Challenge
+2.3 [slider "Pressure" at 3] Boyle: P₁V₁ = P₂V₂ (Inverse) | P = 3.0 atm | V = 4.0 L | Pressure: 3 atm | 🎯 Try This Challenge
+2.4 [slider "Pressure" at 4] Boyle: P₁V₁ = P₂V₂ (Inverse) | P = 4.0 atm | V = 3.0 L | Pressure: 4 atm | 🎯 Try This Challenge
+2.5 [slider "Pressure" at 5] Boyle: P₁V₁ = P₂V₂ (Inverse) | P = 5.0 atm | V = 2.4 L | Pressure: 5 atm | 🎯 Try This Challenge
+2.6 [after "Charles (Balloon)"] Charles: V₁/T₁ = V₂/T₂ (Direct) | 40 °C | = 313 K | 4.27 L | +273 K! | Not double! 40°C is only 313/293 K | Temp: 40 °C (313 K) | 🎯 Try This Challenge
+2.7 [after "Charles (Balloon)", then slider "Temp" at 1] Charles: V₁/T₁ = V₂/T₂ (Direct) | 20 °C | = 293 K | 4.00 L | +273 K! | Not double! 40°C is only 313/293 K | Temp: 20 °C (293 K) | 🎯 Try This Challenge
+2.8 [after "Charles (Balloon)", then slider "Temp" at 3] Charles: V₁/T₁ = V₂/T₂ (Direct) | 60 °C | = 333 K | 4.55 L | +273 K! | Not double! 40°C is only 313/293 K | Temp: 60 °C (333 K) | 🎯 Try This Challenge
+2.9 [after "Charles (Balloon)", then slider "Temp" at 4] Charles: V₁/T₁ = V₂/T₂ (Direct) | 80 °C | = 353 K | 4.82 L | +273 K! | Not double! 40°C is only 313/293 K | Temp: 80 °C (353 K) | 🎯 Try This Challenge
+2.10 [after "Charles (Balloon)", then slider "Temp" at 5] Charles: V₁/T₁ = V₂/T₂ (Direct) | 100 °C | = 373 K | 5.09 L | +273 K! | Not double! 40°C is only 313/293 K | Temp: 100 °C (373 K) | 🎯 Try This Challenge
+2.11 [after "Rigid Tank (P vs T)"] Rigid Tank: P₁/T₁ = P₂/T₂ | T = 300 K | 2.00 atm | Temp: 300 K | 🎯 Try This Challenge
+2.12 [after "Rigid Tank (P vs T)", then slider "Temp" at 1] Rigid Tank: P₁/T₁ = P₂/T₂ | T = 250 K | 1.67 atm | Temp: 250 K | 🎯 Try This Challenge
+2.13 [after "Rigid Tank (P vs T)", then slider "Temp" at 3] Rigid Tank: P₁/T₁ = P₂/T₂ | T = 350 K | 2.33 atm | Temp: 350 K | 🎯 Try This Challenge
+2.14 [after "Rigid Tank (P vs T)", then slider "Temp" at 4] Rigid Tank: P₁/T₁ = P₂/T₂ | T = 400 K | 2.67 atm | Temp: 400 K | 🎯 Try This Challenge
+2.15 [after "Rigid Tank (P vs T)", then slider "Temp" at 5] Rigid Tank: P₁/T₁ = P₂/T₂ | T = 450 K | 3.00 atm | Temp: 450 K | 🎉 Challenge Solved!
+
+## 3. Limiting Reactant vs % Yield
+3.0 [all the time] Unit 4 | Limiting Reactant vs % Yield | 2 H₂ + O₂ → 2 H₂O | Actual H₂O: | The Idea | Limiting reactant runs out FIRST (makes LESS product). % Yield = actual ÷ theoretical × 100. | 🎯 Try This Challenge | Set 6 H₂ + 2 O₂ (just like Q33!) and check why O₂ limits! | Memory Trick | Grilled cheese: 10 bread + 4 cheese → only 4 sandwiches! Cheese limits. | Test Trap | Don’t mix them up! Limiting = runs out first. % Yield = never over 100%!
+3.1 [at the start] Start: 4 H₂, 3 O₂ | Makes 4 H₂O | H₂ limits! | Leftover: 0 H₂, 1 O₂ | % Yield: 75% | 3 ÷ 4 × 100 | H₂: 4 | O₂: 3
+3.2 [slider "Actual H₂O" at 1] Start: 4 H₂, 3 O₂ | Makes 4 H₂O | H₂ limits! | Leftover: 0 H₂, 1 O₂ | % Yield: 25% | 1 ÷ 4 × 100 | H₂: 4 | O₂: 3
+3.3 [slider "Actual H₂O" at 2] Start: 4 H₂, 3 O₂ | Makes 4 H₂O | H₂ limits! | Leftover: 0 H₂, 1 O₂ | % Yield: 50% | 2 ÷ 4 × 100 | H₂: 4 | O₂: 3
+3.4 [slider "Actual H₂O" at 4] Start: 4 H₂, 3 O₂ | Makes 4 H₂O | H₂ limits! | Leftover: 0 H₂, 1 O₂ | % Yield: 100% | 4 ÷ 4 × 100 | H₂: 4 | O₂: 3
+3.5 [after "−"] Start: 3 H₂, 3 O₂ | Makes 2 H₂O | H₂ limits! | Leftover: 1 H₂, 2 O₂ | % Yield: 100% | 2 ÷ 2 × 100 | H₂: 3 | O₂: 3
+3.6 [after "−", then slider "Actual H₂O" at 1] Start: 3 H₂, 3 O₂ | Makes 2 H₂O | H₂ limits! | Leftover: 1 H₂, 2 O₂ | % Yield: 50% | 1 ÷ 2 × 100 | H₂: 3 | O₂: 3
+3.7 [after "− (2)"] Start: 4 H₂, 2 O₂ | Makes 4 H₂O | Exact tie! | Leftover: 0 H₂, 0 O₂ | % Yield: 75% | 3 ÷ 4 × 100 | H₂: 4 | O₂: 2
+3.8 [after "− (2)", then slider "Actual H₂O" at 1] Start: 4 H₂, 2 O₂ | Makes 4 H₂O | Exact tie! | Leftover: 0 H₂, 0 O₂ | % Yield: 25% | 1 ÷ 4 × 100 | H₂: 4 | O₂: 2
+3.9 [after "− (2)", then slider "Actual H₂O" at 2] Start: 4 H₂, 2 O₂ | Makes 4 H₂O | Exact tie! | Leftover: 0 H₂, 0 O₂ | % Yield: 50% | 2 ÷ 4 × 100 | H₂: 4 | O₂: 2
+3.10 [after "− (2)", then slider "Actual H₂O" at 4] Start: 4 H₂, 2 O₂ | Makes 4 H₂O | Exact tie! | Leftover: 0 H₂, 0 O₂ | % Yield: 100% | 4 ÷ 4 × 100 | H₂: 4 | O₂: 2
+
+## 4. Density & Meniscus Lab
+4.0 [all the time] Unit 1 | Density & Meniscus Lab | 30 | 35 | 40 | Meniscus | Read bottom of curve • D = m ÷ V | Drop a 2.00 cm cube (8.00 cm³): | The Idea | Density = mass ÷ volume. Denser objects sink; always read the meniscus bottom. | Pick Copper (8.96 g/cm³) and watch the water rise by 8.0 mL! | Memory Trick | Heart trick: D = M / V (draw a heart, slice it horizontally!). | Test Trap | Reading the meniscus edge or forgetting units costs −1 every time!
+4.1 [at the start] 35.0 mL | Aluminum | Al | 21.6 g ÷ 8.00 | 2.7 g/cm³ | 🎯 Try This Challenge
+4.2 [after "Iron (7.87)"] 36.5 mL | Iron | Fe | 63 g ÷ 8.00 | 7.87 g/cm³ | 🎯 Try This Challenge
+4.3 [after "Copper (8.96)"] 38.0 mL | Copper | Cu | 71.7 g ÷ 8.00 | 8.96 g/cm³ | 🎉 Challenge Solved!
+4.4 [after "Lead (11.3)"] 38.0 mL | Lead | Pb | 90.4 g ÷ 8.00 | 11.3 g/cm³ | 🎯 Try This Challenge
+
+## 5. Bohr Atom & Ion Builder
+5.0 [all the time] Unit 2 | Bohr Atom & Ion Builder | The Idea | Protons set the element; Mass # = p⁺ + n⁰; losing electrons makes a + ion. | 🎯 Try This Challenge | Build neutral Sodium-23 (11 p⁺, 12 n⁰, 11 e⁻) from Q16! | Memory Trick | CATions are PAW-sitive (lost e⁻); ANions are Negative (gained e⁻). | Test Trap | Ca²⁺ LOST 2 electrons (18 e⁻), it did NOT gain 2!
+5.1 [at the start] 11 p⁺ | 11 n⁰ | Na-22 | 1+ ion | Mass # 22 | 10 e⁻ total | 8 valence | 11 p⁺ | 11 n⁰ | 10 e⁻
+5.2 [after "p⁺ −"] 10 p⁺ | 11 n⁰ | Ne-21 | Neutral | Mass # 21 | 10 e⁻ total | 8 valence | 10 p⁺ | 11 n⁰ | 10 e⁻
+5.3 [after "n⁰ −"] 11 p⁺ | 10 n⁰ | Na-21 | 1+ ion | Mass # 21 | 10 e⁻ total | 8 valence | 11 p⁺ | 10 n⁰ | 10 e⁻
+5.4 [after "e⁻ −"] 11 p⁺ | 11 n⁰ | Na-22 | 2+ ion | Mass # 22 | 9 e⁻ total | 7 valence | 11 p⁺ | 11 n⁰ | 9 e⁻
+5.5 [after "Try Ca²⁺"] 20 p⁺ | 20 n⁰ | Ca-40 | 2+ ion | Mass # 40 | 18 e⁻ total | 8 valence | 20 p⁺ | 20 n⁰ | 18 e⁻
+
+## 6. Molarity & Dilution Lab
+6.0 [all the time] Unit 6 | Molarity & Dilution Lab | Dilution: M₁V₁ = M₂V₂ | Moles = 0.30 mol | (Never changes!) | Add water to total volume: | The Idea | M = moles ÷ liters. When you add water to dilute (M₁V₁ = M₂V₂), MOLES stay the same! | Dilute 50 mL of 6.0 M HCl up to 300 mL—watch M drop to 1.00 M! | Memory Trick | Adding water spreads the same solute dots out → paler color, lower M. | Test Trap | Convert mL to Liters (÷ 1000) for M = mol/L! (500 mL = 0.500 L)
+6.1 [at the start] Vol = 50 mL | 6.00 M | 🎯 Try This Challenge
+6.2 [after "100 mL"] Vol = 100 mL | 3.00 M | 🎯 Try This Challenge
+6.3 [after "150 mL"] Vol = 150 mL | 2.00 M | 🎯 Try This Challenge
+6.4 [after "300 mL"] Vol = 300 mL | 1.00 M | 🎉 Challenge Solved!
+
+## 7. Heating Curve of Substance Z
+7.0 [all the time] Unit 7 | Heating Curve of Substance Z | 15° | 75° | 0 | 8 | 14 | 24 min | The Idea | Slanted lines = temperature rises (q = m·c·ΔT). Flat plateaus = phase change (T stays steady!). | Slide Time into the melting plateau (3–8 min) at 15 °C! | Memory Trick | Flat = Phase change (melting or boiling). Slant = Warming one state. | Test Trap | Melting takes 8 − 3 = 5 minutes—don’t count from minute 0!
+7.1 [at the start] Liquid warming • 35 °C | Time: 10 min | 🎯 Try This Challenge
+7.2 [slider "Time" at 0] Solid warming • -15 °C | Time: 0 min | 🎯 Try This Challenge
+7.3 [slider "Time" at 3] Melting (15°C) • 15 °C | Time: 3 min | 🎉 Challenge Solved!
+7.4 [slider "Time" at 5] Melting (15°C) • 15 °C | Time: 5 min | 🎉 Challenge Solved!
+7.5 [slider "Time" at 8] Melting (15°C) • 15 °C | Time: 8 min | 🎉 Challenge Solved!
+7.6 [slider "Time" at 11] Liquid warming • 45 °C | Time: 11 min | 🎯 Try This Challenge
+7.7 [slider "Time" at 14] Boiling (75°C) • 75 °C | Time: 14 min | 🎯 Try This Challenge
+7.8 [slider "Time" at 16] Boiling (75°C) • 75 °C | Time: 16 min | 🎯 Try This Challenge
+7.9 [slider "Time" at 19] Boiling (75°C) • 75 °C | Time: 19 min | 🎯 Try This Challenge
+7.10 [slider "Time" at 22] Boiling (75°C) • 75 °C | Time: 22 min | 🎯 Try This Challenge
+7.11 [slider "Time" at 24] Boiling (75°C) • 75 °C | Time: 24 min | 🎯 Try This Challenge
+7.12 [slider "Time" at 27] Gas warming • 105 °C | Time: 27 min | 🎯 Try This Challenge
+7.13 [after "Boiling (18m)"] Boiling (75°C) • 75 °C | Time: 18 min | 🎯 Try This Challenge
+
+## 8. Nuclear Shield & Equations
+8.0 [all the time] Unit 8 | Nuclear Shield & Equations | ☢ | Paper | Foil | Lead | Fire particle: | The Idea | Alpha (⁴₂He) stops at paper; Beta (⁰₋₁e) stops at foil; Gamma needs thick lead! | Fire Beta (⁰₋₁e) to see aluminum foil stop it and check ¹⁴₆C → ¹⁴₇N! | Memory Trick | Top numbers add to the SAME on both sides. Bottom numbers too! | Test Trap | In beta decay, 6 = −1 + 7, so atomic number goes UP by 1!
+8.1 [at the start] ²³⁸₉₂U → ⁴₂He + ²³⁴₉₀Th | 🎯 Try This Challenge
+8.2 [after "Beta (⁰₋₁e)"] ¹⁴₆C → ⁰₋₁e + ¹⁴₇N | 🎉 Challenge Solved!
+8.3 [after "Gamma (γ)"] Pure energy (no mass) | 🎯 Try This Challenge
+
+## 9. VSEPR Molecule Shaper
+9.0 [all the time] Unit 3 | VSEPR Molecule Shaper | Inspect shape: | The Idea | Lone pairs on the center atom are invisible bullies—they push bonds downward! | Select CO₂ to see 0 lone pairs = straight Linear shape! | Memory Trick | No lone pairs on CO₂ = straight line (180°). Water has 2 lone pairs = bent! | Test Trap | On Quiz 1 you called CO₂ bent—check the central Carbon for lone pairs first!
+9.1 [at the start] O | H | H | H₂O | 2 lone pairs | 104.5° | Bent | 🎯 Try This Challenge
+9.2 [after "CO₂"] O | C | O | CO₂ | 0 lone pairs | 180° | Linear | 🎉 Challenge Solved!
+9.3 [after "NH₃"] N | H | H | H | NH₃ | 1 lone pair | 107° | Pyramidal | 🎯 Try This Challenge
+9.4 [after "CH₄"] C | H | H | H | H | CH₄ | 0 lone pairs | 109.5° | Tetrahedral | 🎯 Try This Challenge
+
+## 10. Bond Tug-of-War (ΔEN)
+10.0 [all the time] Unit 3 | Bond Tug-of-War (ΔEN) | e⁻ e⁻ | Pick atom pair: | The Idea | Subtract electronegativities: <0.5 nonpolar, 0.5–1.7 polar covalent, >1.7 ionic! | Pull H–Cl (ΔEN = 0.96) to create a Polar Covalent bond! | Memory Trick | Equal pull = share fair (nonpolar). Big bully = steals electron (ionic!). | Test Trap | Metal + nonmetal is ionic (transfer), NOT shared covalent!
+10.1 [at the start] ΔEN = 0.00 | H | H | 2.20 | 2.20 | Nonpolar Covalent | 🎯 Try This Challenge
+10.2 [after "H – Cl (0.96)"] ΔEN = 0.96 | H | Cl | 2.20 | 3.16 | δ+ | δ− | Polar Covalent | 🎉 Challenge Solved!
+10.3 [after "K – Br (2.14)"] ΔEN = 2.14 | K | Br | 0.82 | 2.96 | K⁺ | Br⁻ | Ionic Bond! | 🎯 Try This Challenge
+
+## 11. Periodic Families & Trends
+11.0 [all the time] Unit 2 | Periodic Families & Trends | The Idea | Radius grows down & left (K is big). Electronegativity grows up & right (F wins!). | Switch to Electronegativity and spot why F > O > N! | Memory Trick | Fluorine is the tiny electron-hog (highest EN); Francium is the giant (biggest radius). | Test Trap | Radius and Electronegativity point in OPPOSITE directions!
+11.1 [at the start] K | Atomic Radius Trend | Bigger DOWN & LEFT → K > Na > Cl | 🎯 Try This Challenge
+11.2 [after "Electronegativity"] F | O | Electronegativity Trend | Higher UP & RIGHT → N < O < F! | 🎉 Challenge Solved!
+11.3 [after "4 Shaded Groups"] A | B | C | D | 4 Key Periodic Families | A: Alkali Metals | B: Transition | C: Halogens | D: Noble Gases | 🎯 Try This Challenge
+
+## 12. Ideal Gas (PV = nRT) & STP
+12.0 [all the time] Unit 5 | Ideal Gas (PV = nRT) & STP | STP = 1.00 atm & 273 K (0 °C) | PV = nRT | R = 0.0821 | 1 mol = 22.4 L | Moles at STP (1 atm, 273 K): | The Idea | PV = nRT with R = 0.0821. At STP (0 °C, 1 atm), 1 mole of ANY gas fills 22.4 L! | Set 0.75 mol at STP to see it fill 16.8 L (just like Q40)! | Memory Trick | Say "Piv-Nert" for PV = nRT! And 1 mol STP = 22.4 L. | Test Trap | Use R = 0.0821 only when P is in atm, V in L, and T in KELVIN!
+12.1 [at the start] 1.00 mol | 22.4 L | 22.4 L | 🎯 Try This Challenge
+12.2 [after "0.50 mol"] 0.50 mol | 11.2 L | 11.2 L | 🎯 Try This Challenge
+12.3 [after "0.75 mol"] 0.75 mol | 16.8 L | 16.8 L | 🎉 Challenge Solved!
+12.4 [after "1.50 mol"] 1.50 mol | 33.6 L | 33.6 L | 🎯 Try This Challenge
+
+## 13. Equation Balancer Scale
+13.0 [all the time] Unit 4 | Equation Balancer Scale | Al: 2 | Al: 2 | Keep balancing! | The Idea | Same count of every atom on both sides! Change coefficients, NEVER subscripts. | 🎯 Try This Challenge | Balance Al + O₂ → Al₂O₃ (make left & right pans level)! | Memory Trick | Odd oxygen (3) vs even (2)? Put a 2 in front of Al₂O₃ first! | Test Trap | Never change Al₂O₃ to AlO—subscripts lock the molecule’s identity!
+13.1 [at the start] 2 Al + 1 O₂ → 1 Al₂O₃ | O: 2 | O: 3 | 2 Al | 1 O₂ | → 1 Al₂O₃
+13.2 [after "−"] 1 Al + 1 O₂ → 1 Al₂O₃ | Al: 1 | O: 2 | O: 3 | 1 Al | 1 O₂ | → 1 Al₂O₃
+13.3 [after "+ (2)"] 2 Al + 2 O₂ → 1 Al₂O₃ | O: 4 | O: 3 | 2 Al | 2 O₂ | → 1 Al₂O₃
+13.4 [after "+ (3)"] 2 Al + 2 O₂ → 2 Al₂O₃ | O: 4 | Al: 4 | O: 6 | 2 Al | 2 O₂ | → 2 Al₂O₃
+
+## 14. The Interactive Mole Map
+14.0 [all the time] Unit 4 | The Interactive Mole Map | Liters STP | Grams | MOLES | Particles | ÷ MM | × MM | ×6.02 | ×22.4 | The Idea | Everything goes through MOLES! Divide going IN to moles, multiply going OUT. | Click Grams → Moles to fix Quiz 2 (22.0 g CO₂ ÷ 44.01 = 0.500 mol)! | Memory Trick | IN to Moles = DIVIDE (÷). OUT from Moles = MULTIPLY (×). | Test Trap | On Quiz 2 you divided 44 ÷ 22 instead of 22.0 g ÷ 44.01 g/mol!
+14.1 [at the start] 2.50 mol × 18.02 = 45.0 g | 🎯 Try This Challenge
+14.2 [after "Grams → Moles"] 22.0 g ÷ 44.01 = 0.500 mol | 🎉 Challenge Solved!
+14.3 [after "Moles → Particles"] 0.350 × 6.02×10²³ = 2.11×10²³ | 🎯 Try This Challenge
+14.4 [after "Moles → L (STP)"] 0.750 mol × 22.4 = 16.8 L | 🎯 Try This Challenge
+
+## 15. States of Matter & Changes
+15.0 [all the time] Unit 1 | States of Matter & Changes | Sig figs: count at end! | The Idea | Solids lock tight; liquids slide together; gases zoom apart. Chemical changes make new stuff. | 🎯 Try This Challenge | Pick Liquid and toggle Chemical Change (Iron Rusting)! | Memory Trick | Solid = soldiers in rows; Liquid = crowd at bottom; Gas = bees everywhere. | Test Trap | Melting & dissolving are PHYSICAL—only rusting/burning makes a new substance!
+15.1 [at the start] Solid | Fixed shape | Physical Change | Still H₂O! | Same formula
+15.2 [after "Liquid"] Liquid | Flows loosely | Physical Change | Still H₂O! | Same formula
+15.3 [after "Gas"] Gas | Fills box | Physical Change | Still H₂O! | Same formula
+15.4 [after "Chemical (Iron Rusts)"] Gas | Fills box | Chemical Change | Fe | Rust | New: Fe₂O₃! | New substance
+
+## 16. pH Rainbow & Solubility
+16.0 [all the time] Unit 6 | pH Rainbow & Solubility | 0 Acid | 7 | 14 Base | The Idea | Below 7 = acid (more H⁺). Above 7 = base. pH + pOH = 14. Each pH step = 10× H⁺! | Slide pH to 11 (Cleaner) to see Basic + pOH = 3! | Memory Trick | pH 3 has 100× more H⁺ than pH 5 (2 steps = 10 × 10 = 100)! | Test Trap | MORE H⁺ means a LOWER pH number, NOT a higher one!
+16.1 [at the start] pH 3 • pOH 11 | ACID (Sour) | Like: Coffee | Slide pH (0–14): 3 | 🎯 Try This Challenge
+16.2 [slider "Slide pH (0–14)" at 1] pH 1 • pOH 13 | ACID (Sour) | Like: Lemon | Slide pH (0–14): 1 | 🎯 Try This Challenge
+16.3 [slider "Slide pH (0–14)" at 2] pH 2 • pOH 12 | ACID (Sour) | Like: Lemon | Slide pH (0–14): 2 | 🎯 Try This Challenge
+16.4 [slider "Slide pH (0–14)" at 4] pH 4 • pOH 10 | ACID (Sour) | Like: Coffee | Slide pH (0–14): 4 | 🎯 Try This Challenge
+16.5 [slider "Slide pH (0–14)" at 5] pH 5 • pOH 9 | ACID (Sour) | Like: Coffee | Slide pH (0–14): 5 | 🎯 Try This Challenge
+16.6 [slider "Slide pH (0–14)" at 6] pH 6 • pOH 8 | ACID (Sour) | Like: Soap | Slide pH (0–14): 6 | 🎯 Try This Challenge
+16.7 [slider "Slide pH (0–14)" at 7] pH 7 • pOH 7 | NEUTRAL | Like: Water | Slide pH (0–14): 7 | 🎯 Try This Challenge
+16.8 [slider "Slide pH (0–14)" at 8] pH 8 • pOH 6 | BASE (Slippery) | Like: Soap | Slide pH (0–14): 8 | 🎯 Try This Challenge
+16.9 [slider "Slide pH (0–14)" at 9] pH 9 • pOH 5 | BASE (Slippery) | Like: Soap | Slide pH (0–14): 9 | 🎯 Try This Challenge
+16.10 [slider "Slide pH (0–14)" at 10] pH 10 • pOH 4 | BASE (Slippery) | Like: Soap | Slide pH (0–14): 10 | 🎯 Try This Challenge
+16.11 [slider "Slide pH (0–14)" at 11] pH 11 • pOH 3 | BASE (Slippery) | Like: Cleaner | Slide pH (0–14): 11 | 🎉 Challenge Solved!
+16.12 [slider "Slide pH (0–14)" at 12] pH 12 • pOH 2 | BASE (Slippery) | Like: Bleach | Slide pH (0–14): 12 | 🎯 Try This Challenge
+16.13 [slider "Slide pH (0–14)" at 13] pH 13 • pOH 1 | BASE (Slippery) | Like: Bleach | Slide pH (0–14): 13 | 🎯 Try This Challenge
+
+## 17. Energy Hill & Catalyst
+17.0 [all the time] Unit 7 | Energy Hill & Catalyst | React | Prod | The Idea | Exothermic drops down (−ΔH). Activation energy (Ea) is reactants → peak. Catalyst lowers the hill! | 🎯 Try This Challenge | Switch ON the Catalyst on an Exothermic hill—watch Ea shrink! | Memory Trick | EXO = EXits (products lower, −ΔH). ENDO = ENters (products higher, +ΔH). | Test Trap | Ea starts from REACTANTS (40 kJ), NOT from 0! Catalyst never changes ΔH!
+17.1 [at the start] Ea=60 kJ | ΔH = −20 kJ
+17.2 [after "Endothermic (+ΔH)"] Ea=75 kJ | ΔH = +30 kJ
+17.3 [after "Catalyst: OFF"] Ea=45 kJ | ΔH = +30 kJ
+
+## 18. Half-Life & Fusion Clock
+18.0 [all the time] Unit 8 | Half-Life & Fusion Clock | 80 → 40 → 20 → 10 | Sun = FUSION • Power Plant = Fission | The Idea | Every half-life cuts remaining isotope in HALF (1 → 1/2 → 1/4 → 1/8). Sun = FUSION! | 🎯 Try This Challenge | Click +1 Half-Life until 3 half-lives pass (10 g / 1/8 left)! | Memory Trick | FuSion = S for Sun (nuclei fuse together). FiSSion = Splits apart! | Test Trap | 3 half-lives is 1/8 left (1/2 × 1/2 × 1/2), NOT 1/3!
+18.1 [at the start] Half-Life = 6 days • Day 0 | 80 g left | Fraction: 1 | Elapsed: 0 half-lives (0 days)
+18.2 [after "+1 Half-Life (6 days) →"] Half-Life = 6 days • Day 6 | 40 g left | Fraction: 1/2 | Elapsed: 1 half-lives (6 days)
+
+## 19. Periodic Table
+19.0 [all the time] Reference Periodic Table (Same as Your Final!) | Tap any element to see its atomic number, molar mass, and group | Tap an element below to inspect it — remember: NO formula sheet on the final, only this table! | Alkali Metals | Alkaline Earth | Transition Metals | Nonmetals / Metalloids | Halogens | Noble Gases
+19.1 [the color of "Nonmetals / Metalloids"] 1 H | 5 B | 6 C | 7 N | 8 O | 14 Si | 15 P | 16 S | 32 Ge | 33 As | 34 Se
+19.2 [the color of "Noble Gases"] 2 He | 10 Ne | 18 Ar | 36 Kr | 54 Xe | 86 Rn
+19.3 [the color of "Alkali Metals"] 3 Li | 11 Na | 19 K | 37 Rb | 55 Cs
+19.4 [the color of "Alkaline Earth"] 4 Be | 12 Mg | 20 Ca | 38 Sr | 56 Ba | 88 Ra
+19.5 [the color of "Halogens"] 9 F | 17 Cl | 35 Br | 53 I
+19.6 [the color of "Transition Metals"] 13 Al | 21 Sc | 22 Ti | 23 V | 24 Cr | 25 Mn | 26 Fe | 27 Co | 28 Ni | 29 Cu | 30 Zn | 31 Ga | 47 Ag | 50 Sn | 79 Au | 80 Hg | 82 Pb | 90 Th | 91 Pa | 92 U

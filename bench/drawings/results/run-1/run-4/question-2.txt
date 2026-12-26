@@ -1,0 +1,224 @@
+This is from a study app for a student. Its drawings change with buttons and sliders. A teacher read what they say and found this:
+
+1. "Density & Meniscus Lab", [at the start], [after "Iron (7.87)"]: it says "35.0 mL". Every cube has the same 8.00 cm³ (8.0 mL) volume and is denser than water, so each sinks completely and displaces 8.0 mL regardless of its density. Starting from 30.0 mL, the water level must be 38.0 mL for aluminum and iron just like copper and lead. Right would be: 4.1: 38.0 mL; 4.2: 38.0 mL
+2. "pH Rainbow & Solubility", [slider "Slide pH (0–14)" at 6]: it says "Like: Soap". At pH 6 the solution is acidic, whereas soap is basic (alkaline, pH 8–10, as shown in 16.8–16.10). Right would be: A mildly acidic example such as Like: Milk or Like: Rainwater
+3. "Periodic Table", [the color of "Transition Metals"]: it says "13 Al | 21 Sc | 22 Ti | 23 V | 24 Cr | 25 Mn | 26 Fe | 27 Co | 28 Ni | 29 Cu | 30 Zn | 31 Ga | 47 Ag | 50 Sn | 79 Au | 80 Hg | 82 Pb | 90 Th | 91 Pa | 92 U". 13 Al, 31 Ga, 50 Sn, and 82 Pb are post-transition (main-group) metals rather than transition metals, and 90 Th, 91 Pa, and 92 U are actinides (inner transition metals). Right would be: Only the d-block elements (21 Sc–30 Zn, 47 Ag, 79 Au, 80 Hg) belong in Transition Metals; 13 Al, 31 Ga, 50 Sn, and 82 Pb should be classified as Post-Transition Metals, and 90 Th, 91 Pa, and 92 U as Actinides.
+
+First check each point yourself. If the app is right after all, put the number of the point in "rightAfterAll" and change nothing for it.
+
+For the others, list in "edits" what to change in the code. "find" is copied exactly from the code and long enough to be in it only once; "replace" goes in its place. If a rule or a formula in the code is wrong, correct that, so that every position is right, also those that nobody mentioned. What is drawn has to fit the new words: heights, sizes, counts, colors. Change nothing else.
+
+THE CODE (only the parts of the file that belong to these drawings):
+        <h2 class="font-display text-xl font-bold">Reference Periodic Table (Same as Your Final!)</h2>
+        <p class="text-sm text-indigo-100">Tap any element to see its atomic number, molar mass, and group</p>
+
+=== ANOTHER PART OF THE FILE ===
+      Tap an element below to inspect it — remember: NO formula sheet on the final, only this table!
+
+=== ANOTHER PART OF THE FILE ===
+        <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-900 border border-rose-300">Alkali Metals</span>
+        <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300">Alkaline Earth</span>
+        <span class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-900 border border-sky-300">Transition Metals</span>
+        <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-300">Nonmetals / Metalloids</span>
+
+=== ANOTHER PART OF THE FILE ===
+function svgBeaker(x, y, w, h, fillPct, liquidColor, opts={}){
+  const liqH = Math.max(0, Math.min(1, fillPct)) * (h - 24);
+  const liqY = y + h - 8 - liqH;
+  const ticks = [0.25, 0.5, 0.75].map(t => {
+    const ty = y + h - 8 - t * (h - 24);
+    return `<line x1="${x+12}" y1="${ty}" x2="${x+32}" y2="${ty}" stroke="#475569" stroke-width="3" stroke-linecap="round"/>`;
+  }).join('');
+  return `<g>
+    <rect x="${x+4}" y="${y+8}" width="${w-8}" height="${h-12}" rx="14" fill="#ffffff" fill-opacity="0.72"/>
+    ${liqH > 2 ? `<path d="M${x+6} ${liqY} Q${x+w/2} ${liqY+8} ${x+w-6} ${liqY} L${x+w-6} ${y+h-14} Q${x+w-6} ${y+h-6} ${x+w-14} ${y+h-6} L${x+14} ${y+h-6} Q${x+6} ${y+h-6} ${x+6} ${y+h-14} Z" fill="${liquidColor}"/>` : ''}
+    <path d="M${x-6} ${y} L${x+6} ${y+12} L${x+6} ${y+h-14} Q${x+6} ${y+h} ${x+20} ${y+h} L${x+w-20} ${y+h} Q${x+w-6} ${y+h} ${x+w-6} ${y+h-14} L${x+w-6} ${y+12} L${x+w+6} ${y}" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="${x+14}" y="${y+18}" width="8" height="${h-40}" rx="4" fill="#ffffff" fill-opacity="0.45"/>
+    ${ticks}
+    ${opts.label ? svgLabel(x + w/2, y + h + 30, opts.label, { size: 26, fill: '#1e293b' }) : ''}
+  </g>`;
+
+=== ANOTHER PART OF THE FILE ===
+    id: 'u1-1', unit: 1, title: 'Density & Meniscus Lab',
+    idea: 'Density = mass ÷ volume. Denser objects sink; always read the meniscus bottom.',
+    challenge: 'Pick Copper (8.96 g/cm³) and watch the water rise by 8.0 mL!',
+    trick: 'Heart trick: D = M / V (draw a heart, slice it horizontally!).',
+    trap: 'Reading the meniscus edge or forgetting units costs −1 every time!',
+    init: { metal: 0 }, // 0:Al, 1:Fe, 2:Cu, 3:Pb
+    controls(st){
+      const metals = [
+        { n:'Aluminum', d:2.70, m:21.6, col:'#94a3b8' },
+        { n:'Iron', d:7.87, m:63.0, col:'#64748b' },
+        { n:'Copper', d:8.96, m:71.7, col:'#d97706' },
+        { n:'Lead', d:11.3, m:90.4, col:'#334155' }
+      ];
+      return `<div class="flex flex-wrap gap-2 items-center">
+        <span class="text-sm font-bold text-slate-700 mr-1">Drop a 2.00 cm cube (8.00 cm³):</span>
+        ${metals.map((m,i)=>`<button data-lact="metal:${i}" class="px-3 py-1.5 rounded-xl text-sm font-bold border-2 transition ${st.metal===i?'bg-teal-600 text-white border-teal-700 shadow':'bg-white text-slate-800 border-slate-300 hover:border-teal-500'}">${m.n} (${m.d})</button>`).join('')}
+      </div>`;
+    },
+    solved(st){ return st.metal === 2; },
+    draw(st){
+      const metals = [
+        { n:'Al', full:'Aluminum', d:2.70, m:21.6, col:'#94a3b8', sinkY:260 },
+        { n:'Fe', full:'Iron', d:7.87, m:63.0, col:'#64748b', sinkY:292 },
+        { n:'Cu', full:'Copper', d:8.96, m:71.7, col:'#ea580c', sinkY:304 },
+        { n:'Pb', full:'Lead', d:11.3, m:90.4, col:'#334155', sinkY:310 }
+      ];
+      const m = metals[st.metal];
+      const cylVol = 30 + (st.metal === 0 ? 5.0 : st.metal === 1 ? 6.5 : 8.0);
+      const meniscusY = 340 - (cylVol - 25) * 14;
+      const needleAng = -45 + (m.d / 12) * 90;
+      return `<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+        <rect width="600" height="400" rx="22" fill="#f0fdfa"/>
+        <rect x="0" y="345" width="600" height="55" fill="#ccfbf1"/>
+        <!-- Graduated Cylinder (left) -->
+        <rect x="64" y="65" width="110" height="285" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="5"/>
+        <path d="M68 ${meniscusY-8} Q119 ${meniscusY+12} 170 ${meniscusY-8} L170 346 L68 346 Z" fill="#38bdf8" fill-opacity="0.78"/>
+        <line x1="68" y1="${meniscusY+2}" x2="212" y2="${meniscusY+2}" stroke="#e11d48" stroke-width="4" stroke-dasharray="7 5"/>
+        <circle cx="119" cy="${meniscusY+2}" r="6" fill="#e11d48"/>
+        ${[30,35,40].map(v=>{
+          const ty = 340 - (v - 25)*14;
+          return `<line x1="68" y1="${ty}" x2="96" y2="${ty}" stroke="#0f172a" stroke-width="4"/>`+svgLabel(42, ty+9, `${v}`, {size:26, fill:'#0f172a', anchor:'end'});
+        }).join('')}
+        ${svgLabel(119, 44, 'Meniscus', {size:26, fill:'#115e59'})}
+        ${svgPill(192, meniscusY-22, 134, 44, '#ffe4e6', '#e11d48', `${cylVol.toFixed(1)} mL`, '#9f1239', 26)}
+        <!-- Cube & Scale (right) -->
+        <rect x="355" y="105" width="190" height="240" rx="18" fill="#ffffff" stroke="#0d9488" stroke-width="4"/>
+        ${svgLabel(450, 144, m.full, {size:28, fill:'#0f172a'})}
+        <!-- 3D Cube -->
+        <g transform="translate(415,165)">
+          <rect x="0" y="14" width="62" height="62" rx="6" fill="${m.col}" stroke="#0f172a" stroke-width="4"/>
+          <polygon points="0,14 18,0 80,0 62,14" fill="${m.col}" fill-opacity="0.7" stroke="#0f172a" stroke-width="3"/>
+          <polygon points="62,14 80,0 80,62 62,76" fill="${m.col}" fill-opacity="0.85" stroke="#0f172a" stroke-width="3"/>
+          ${svgLabel(31, 56, m.n, {size:28, fill:'#ffffff'})}
+        </g>
+        ${svgLabel(450, 282, `${m.m} g ÷ 8.00`, {size:26, fill:'#334155'})}
+        ${svgPill(368, 294, 164, 42, '#0d9488', '#115e59', `${m.d} g/cm³`, '#ffffff', 26)}
+        ${svgLabel(300, 384, 'Read bottom of curve • D = m ÷ V', {size:26, fill:'#115e59'})}
+      </svg>`;
+
+=== ANOTHER PART OF THE FILE ===
+          ${svgPill(34, 294, 250, 44, '#ffe4e6', '#e11d48', 'A: Alkali Metals', '#881337', 26)}
+
+=== ANOTHER PART OF THE FILE ===
+    id: 'u6-2', unit: 6, title: 'pH Rainbow & Solubility',
+    idea: 'Below 7 = acid (more H⁺). Above 7 = base. pH + pOH = 14. Each pH step = 10× H⁺!',
+    challenge: 'Slide pH to 11 (Cleaner) to see Basic + pOH = 3!',
+    trick: 'pH 3 has 100× more H⁺ than pH 5 (2 steps = 10 × 10 = 100)!',
+    trap: 'MORE H⁺ means a LOWER pH number, NOT a higher one!',
+    init: { ph: 3 },
+    controls(st){
+      return `<div class="flex flex-wrap gap-3 items-center">
+        <label class="text-sm font-bold text-emerald-950 flex items-center gap-2">Slide pH (0–14): <span class="text-base font-extrabold">${st.ph}</span>
+          <input type="range" min="1" max="13" value="${st.ph}" data-lslider="ph" class="chem-slider w-40"/>
+        </label>
+        <button data-lact="ph:2" class="px-2.5 py-2 rounded-lg bg-rose-100 text-rose-900 font-bold text-sm">Lemon (2)</button>
+        <button data-lact="ph:7" class="px-2.5 py-2 rounded-lg bg-emerald-100 text-emerald-900 font-bold text-sm">Water (7)</button>
+        <button data-lact="ph:11" class="px-2.5 py-2 rounded-lg bg-purple-100 text-purple-900 font-bold text-sm">Cleaner (11)</button>
+      </div>`;
+    },
+    solved(st){ return st.ph === 11; },
+    draw(st){
+      const ph = st.ph;
+      const poh = 14 - ph;
+      const kind = ph < 7 ? 'ACID (Sour)' : ph === 7 ? 'NEUTRAL' : 'BASE (Slippery)';
+      const col = ph < 4 ? '#e11d48' : ph < 7 ? '#f59e0b' : ph === 7 ? '#10b981' : ph < 11 ? '#0284c7' : '#7c3aed';
+      const ex = ph<=2?'Lemon':ph<=5?'Coffee':ph===7?'Water':ph<=10?'Soap':ph===11?'Cleaner':'Bleach';
+      const markerX = 46 + (ph / 14) * 508;
+      return `<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+        <rect width="600" height="400" rx="22" fill="#ecfdf5"/>
+        <!-- Rainbow bar -->
+        <defs><linearGradient id="phGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#e11d48"/><stop offset="35%" stop-color="#f59e0b"/><stop offset="50%" stop-color="#10b981"/><stop offset="75%" stop-color="#0284c7"/><stop offset="100%" stop-color="#7c3aed"/>
+        </linearGradient></defs>
+        <rect x="46" y="72" width="508" height="36" rx="18" fill="url(#phGrad)" stroke="#0f172a" stroke-width="3"/>
+        <polygon points="${markerX},114 ${markerX-14},142 ${markerX+14},142" fill="#0f172a"/>
+        ${svgLabel(54, 54, '0 Acid', {size:26, fill:'#9f1239', anchor:'start'})}
+        ${svgLabel(300, 54, '7', {size:26, fill:'#065f46'})}
+        ${svgLabel(546, 54, '14 Base', {size:26, fill:'#5b21b6', anchor:'end'})}
+        <!-- Liquid Flask + Readout -->
+        ${svgBeaker(64, 168, 174, 188, 0.72, col)}
+        <rect x="272" y="164" width="294" height="196" rx="20" fill="#ffffff" stroke="${col}" stroke-width="4"/>
+        ${svgLabel(419, 210, `pH ${ph}  •  pOH ${poh}`, {size:28, fill:'#0f172a'})}
+        ${svgPill(298, 228, 242, 48, col, '#0f172a', kind, '#ffffff', 26)}
+        ${svgLabel(419, 324, `Like: ${ex}`, {size:26, fill:'#334155'})}
+      </svg>`;
+
+=== ANOTHER PART OF THE FILE ===
+  { id:'w3', num:'Q3', unit:1, ask:'A 35.0 mL sample of a liquid has a mass of 27.6 g. What is its density?', number:'0.789 g/mL', digits:3,
+    placeholder:'number and unit',
+    slips:[['1.27','You divided volume by mass! Density is mass ÷ volume.'],['966','You multiplied mass and volume! Density is mass ÷ volume.']],
+    hint:'Use Density = mass ÷ volume, then round to 3 significant figures.',
+    steps:['Formula: Density = mass ÷ volume.','Divide: 27.6 g ÷ 35.0 mL = 0.78857… g/mL.','Both measurements have 3 sig figs → 0.789 g/mL.'] },
+
+=== ANOTHER PART OF THE FILE ===
+    steps:['Volume of cube = (2.00 cm)³ = 8.00 cm³.','Density = 71.7 g ÷ 8.00 cm³ = 8.9625 → 8.96 g/cm³ (3 sig figs).','Matching the table: 8.96 g/cm³ is Copper!'] },
+
+=== ANOTHER PART OF THE FILE ===
+  {id:'ex40',unit:8,ask:'Why must units and sig figs be checked at the very end of a problem?',choices:['Rounding early causes error, and missing units lose points','Sig figs only matter in Unit 1','Units are optional on finals','Rounding early makes answers larger'],answer:0,steps:['From your notes: units on EVERY answer (−1 each!) and round sig figs at the very end!']},
+
+=== ANOTHER PART OF THE FILE ===
+const PT_ELEMENTS = [
+  [1,'H','Hydrogen',1.01,1,1,'nm'],[2,'He','Helium',4.00,1,18,'ng'],
+  [3,'Li','Lithium',6.94,2,1,'ak'],[4,'Be','Beryllium',9.01,2,2,'ae'],[5,'B','Boron',10.81,2,13,'nm'],[6,'C','Carbon',12.01,2,14,'nm'],[7,'N','Nitrogen',14.01,2,15,'nm'],[8,'O','Oxygen',16.00,2,16,'nm'],[9,'F','Fluorine',19.00,2,17,'hl'],[10,'Ne','Neon',20.18,2,18,'ng'],
+  [11,'Na','Sodium',22.99,3,1,'ak'],[12,'Mg','Magnesium',24.31,3,2,'ae'],[13,'Al','Aluminum',26.98,3,13,'tr'],[14,'Si','Silicon',28.09,3,14,'nm'],[15,'P','Phosphorus',30.97,3,15,'nm'],[16,'S','Sulfur',32.06,3,16,'nm'],[17,'Cl','Chlorine',35.45,3,17,'hl'],[18,'Ar','Argon',39.95,3,18,'ng'],
+  [19,'K','Potassium',39.10,4,1,'ak'],[20,'Ca','Calcium',40.08,4,2,'ae'],[21,'Sc','Scandium',44.96,4,3,'tr'],[22,'Ti','Titanium',47.87,4,4,'tr'],[23,'V','Vanadium',50.94,4,5,'tr'],[24,'Cr','Chromium',52.00,4,6,'tr'],[25,'Mn','Manganese',54.94,4,7,'tr'],[26,'Fe','Iron',55.85,4,8,'tr'],[27,'Co','Cobalt',58.93,4,9,'tr'],[28,'Ni','Nickel',58.69,4,10,'tr'],[29,'Cu','Copper',63.55,4,11,'tr'],[30,'Zn','Zinc',65.38,4,12,'tr'],[31,'Ga','Gallium',69.72,4,13,'tr'],[32,'Ge','Germanium',72.63,4,14,'nm'],[33,'As','Arsenic',74.92,4,15,'nm'],[34,'Se','Selenium',78.97,4,16,'nm'],[35,'Br','Bromine',79.90,4,17,'hl'],[36,'Kr','Krypton',83.80,4,18,'ng'],
+  [37,'Rb','Rubidium',85.47,5,1,'ak'],[38,'Sr','Strontium',87.62,5,2,'ae'],[47,'Ag','Silver',107.87,5,11,'tr'],[50,'Sn','Tin',118.71,5,14,'tr'],[53,'I','Iodine',126.90,5,17,'hl'],[54,'Xe','Xenon',131.29,5,18,'ng'],
+  [55,'Cs','Cesium',132.91,6,1,'ak'],[56,'Ba','Barium',137.33,6,2,'ae'],[79,'Au','Gold',196.97,6,11,'tr'],[80,'Hg','Mercury',200.59,6,12,'tr'],[82,'Pb','Lead',207.2,6,14,'tr'],[86,'Rn','Radon',222,6,18,'ng'],
+  [88,'Ra','Radium',226,7,2,'ae'],[90,'Th','Thorium',232.04,7,4,'tr'],[91,'Pa','Protactinium',231.04,7,5,'tr'],[92,'U','Uranium',238.03,7,6,'tr']
+];
+function buildPeriodicTable(){
+  const grid = document.getElementById('ptable-grid-body');
+  if (!grid || grid.dataset.built) return;
+  const colMap = { ak:'bg-rose-100 text-rose-950 border-rose-300', ae:'bg-amber-100 text-amber-950 border-amber-300', tr:'bg-sky-100 text-sky-950 border-sky-300', nm:'bg-emerald-100 text-emerald-950 border-emerald-300', hl:'bg-orange-100 text-orange-950 border-orange-300', ng:'bg-purple-100 text-purple-950 border-purple-300' };
+  const famName = { ak:'Alkali Metal', ae:'Alkaline Earth', tr:'Transition / Metal', nm:'Nonmetal / Metalloid', hl:'Halogen', ng:'Noble Gas' };
+  const byPos = {};
+  PT_ELEMENTS.forEach(e => { byPos[`${e[4]}-${e[5]}`] = e; });
+  let html = '';
+  for(let r=1;r<=7;r++){
+    for(let c=1;c<=18;c++){
+      const e = byPos[`${r}-${c}`];
+      if (!e) { html += `<div></div>`; continue; }
+      html += `<button type="button" data-pt="${e[0]}" class="p-1 rounded-lg border text-center leading-tight hover:scale-105 transition ${colMap[e[6]]}">
+        <div class="text-[11px] font-bold opacity-80">${e[0]}</div>
+        <div class="text-sm font-extrabold">${e[1]}</div>
+      </button>`;
+    }
+  }
+  grid.innerHTML = html;
+  grid.dataset.built = '1';
+  grid.addEventListener('click', ev => {
+
+=== ANOTHER PART OF THE FILE ===
+function togglePTable(show){
+  buildPeriodicTable();
+  const m = document.getElementById('ptable-modal');
+  m.classList.toggle('hidden', !show);
+  m.classList.toggle('flex', show);
+
+=== ANOTHER PART OF THE FILE ===
+          <div class="text-sm font-extrabold flex items-center gap-1.5" style="color:${unit.textOnSoft};"><span>💡</span><span>The Idea</span></div>
+
+=== ANOTHER PART OF THE FILE ===
+            <span>${isSolved?'🎉 Challenge Solved!':'🎯 Try This Challenge'}</span>
+
+=== ANOTHER PART OF THE FILE ===
+        <!-- Card 3: Memory Trick -->
+        <div class="p-3.5 rounded-2xl bg-indigo-50 border-2 border-indigo-200">
+          <div class="text-sm font-extrabold text-indigo-900 flex items-center gap-1.5"><span>🧠</span><span>Memory Trick</span></div>
+          <p class="text-sm font-semibold text-slate-900 mt-0.5 leading-snug">${lesson.trick}</p>
+        </div>
+
+        <!-- Card 4: Test Trap -->
+        <div class="p-3.5 rounded-2xl bg-rose-50 border-2 border-rose-200">
+          <div class="text-sm font-extrabold text-rose-900 flex items-center gap-1.5"><span>🚨</span><span>Test Trap</span></div>
+
+=== ANOTHER PART OF THE FILE ===
+  if (t.closest('#btn-ptable-top') || t.closest('#btn-ptable-exam')) { togglePTable(true); return; }
+
+=== ANOTHER PART OF THE FILE ===
+    const uLessons = LESSONS.filter(l => l.unit === state.lessonUnit);
+    if (state.lessonIdx > 0) state.lessonIdx--;
+    else if (state.lessonUnit > 1){ state.lessonUnit--; state.lessonIdx = LESSONS.filter(l => l.unit === state.lessonUnit).length - 1; }
+    saveState(); render(); return;

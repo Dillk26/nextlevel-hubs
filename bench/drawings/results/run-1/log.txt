@@ -1,0 +1,24 @@
+--- run-4
+  -> Read 19 drawings in 128 lines; asking whether what they say is right
+  -> Stream finished (reason: STOP, 1290 chars, 12451 of 12994 tokens were thinking, 0 of the 9225 it read were in its cache, first word after 77s, all of it after 80s); $0.22 so far
+  -> 3 things are wrong in the drawings:
+- "Density & Meniscus Lab", [at the start], [after "Iron (7.87)"]: it says "35.0 mL". Every cube has the same 8.00 cm³ (8.0 mL) volume and is denser than water, so each sinks completely and displaces 8.0 mL regardless of its density. Starting from 30.0 mL, the water level must be 38.0 mL for aluminum and iron just like copper and lead. Right would be: 4.1: 38.0 mL; 4.2: 38.0 mL
+- "pH Rainbow & Solubility", [slider "Slide pH (0–14)" at 6]: it says "Like: Soap". At pH 6 the solution is acidic, whereas soap is basic (alkaline, pH 8–10, as shown in 16.8–16.10). Right would be: A mildly acidic example such as Like: Milk or Like: Rainwater
+- "Periodic Table", [the color of "Transition Metals"]: it says "13 Al | 21 Sc | 22 Ti | 23 V | 24 Cr | 25 Mn | 26 Fe | 27 Co | 28 Ni | 29 Cu | 30 Zn | 31 Ga | 47 Ag | 50 Sn | 79 Au | 80 Hg | 82 Pb | 90 Th | 91 Pa | 92 U". 13 Al, 31 Ga, 50 Sn, and 82 Pb are post-transition (main-group) metals rather than transition metals, and 90 Th, 91 Pa, and 92 U are actinides (inner transition metals). Right would be: Only the d-block elements (21 Sc–30 Zn, 47 Ag, 79 Au, 80 Hg) belong in Transition Metals; 13 Al, 31 Ga, 50 Sn, and 82 Pb should be classified as Post-Transition Metals, and 90 Th, 91 Pa, and 92 U as Actinides.
+  ...streaming chunk #25 (1445 chars so far)
+  ...streaming chunk #50 (2526 chars so far)
+  ...streaming chunk #75 (3761 chars so far)
+  ...streaming chunk #100 (4770 chars so far)
+  ...streaming chunk #125 (6006 chars so far)
+  -> Stream finished (reason: STOP, 6014 chars, 8082 of 11108 tokens were thinking, 0 of the 7498 it read were in its cache, first word after 46s, all of it after 61s); $0.41 so far
+  -> 4 places changed in the code
+  -> 3 of them corrected. Something else is said now in: Density & Meniscus Lab, pH Rainbow & Solubility, Periodic Table
+Drawing check: 3 mistakes found and corrected, in "Density & Meniscus Lab", "pH Rainbow & Solubility", "Periodic Table".
+--- run-3
+  -> Read 20 drawings in 195 lines; asking whether what they say is right
+  -> Checking the drawings didn't work (This page has cost $0.41 so far, so nothing more was asked of Gemini.)
+Drawing check: it didn't work this time, so please look at the drawings yourself.
+--- run-4-again
+  -> Read 19 drawings in 128 lines; asking whether what they say is right
+  -> Checking the drawings didn't work (This page has cost $0.41 so far, so nothing more was asked of Gemini.)
+Drawing check: it didn't work this time, so please look at the drawings yourself.

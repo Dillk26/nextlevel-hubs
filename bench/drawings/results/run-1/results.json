@@ -1,0 +1,39 @@
+{
+  "spentUsd": 0.41169900000000004,
+  "budgetUsd": 0.5,
+  "guides": {
+    "run-4": {
+      "note": "Drawing check: 3 mistakes found and corrected, in \"Density & Meniscus Lab\", \"pH Rainbow & Solubility\", \"Periodic Table\".",
+      "corrected": true,
+      "seconds": 245,
+      "asked": [
+        {
+          "costUsd": 0.222585,
+          "seconds": 80,
+          "inputTokens": 9225,
+          "thinkTokens": 12451,
+          "outputAndThinkTokens": 12994
+        },
+        {
+          "costUsd": 0.18911400000000003,
+          "seconds": 61,
+          "inputTokens": 7498,
+          "thinkTokens": 8082,
+          "outputAndThinkTokens": 11108
+        }
+      ]
+    },
+    "run-3": {
+      "note": "Drawing check: it didn't work this time, so please look at the drawings yourself.",
+      "corrected": false,
+      "seconds": 56,
+      "asked": []
+    },
+    "run-4-again": {
+      "note": "Drawing check: it didn't work this time, so please look at the drawings yourself.",
+      "corrected": false,
+      "seconds": 44,
+      "asked": []
+    }
+  }
+}

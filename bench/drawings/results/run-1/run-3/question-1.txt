@@ -1,0 +1,254 @@
+A student uses the app below to get ready for a test: Chemistry Fall Final (Units 1-8 + 60 vocab). It is full of drawings that the student changes with buttons and sliders. A program went through all of them and wrote down what can be read there. You are an experienced teacher of this subject and go through it before the student gets it: what is wrong, and would teach something false?
+
+How to read it: each part is one drawing with the text beside it. Its line 0 is there all the time. Then there is one line for each position of its buttons and sliders, with everything that isn't there all the time. "|" separates words from different places on the screen, so two of them next to each other don't have to belong together. A line about a color says which boxes have it.
+
+Go through it line by line:
+
+- Work out every number yourself, from the others in the same line and in line 0.
+- Compare the positions with each other. What changes has to change in the right direction and by the right amount. What the button or slider can't change has to stay the same.
+- Is every name, formula, unit, sign, date, example and comparison right, and is everything in the group it belongs to?
+- Does the text beside the drawing agree with what the drawing says?
+
+Report only what is certainly wrong: a teacher would correct it in class. Leave out sensible rounding, simplifications that schoolbooks use too, wording, what is missing, and what you only suspect because you can't see the drawing. When in doubt, leave it out. If everything is right, the list is empty.
+
+For each mistake:
+
+- `where`: the numbers of the lines that show it, such as "4.2". The same mistake in several lines is one entry.
+- `shows`: the wrong words, copied exactly from the first of these lines.
+- `why`: in one or two short sentences, why that is wrong.
+- `right`: what has to be there instead, for each of these lines.
+
+## 1. The Naming Flowchart (Fix Quiz 1!)
+1.0 [all the time] 🧲 UNIT 3: BONDING & NAMING | The Naming Flowchart (Fix Quiz 1!) | Starts with a metal? | YES | NO | More than 1 charge? | Greek Prefixes! | No Roman # | ROMAN (II/III) | mono/di/tri/tetra | Result: | 💡 THE BIG IDEA | Metal + nonmetal uses ion names (plus Roman numerals if variable charge); two nonmetals use Greek prefixes. | 🕹️ TRY IT ON THE LAB | Test CuCl₂ and Fe₂O₃ in the Flowchart Machine to see why Roman numerals light up! | 🧠 MEMORY TRICK | HOFBrINCl = the 7 diatomic pairs. Metal in middle? Ask: “What’s its charge?” → Roman numeral! | 🚨 TEST TRAP ALERT | Quiz 1 #1 Trap: Calling CuCl₂ “copper chloride” — copper has multiple charges, so write copper(II) chloride!
+1.1 [at the start] CuCl₂ | copper(II) chloride | Sam’s Quiz 1 #1! Cu can be +1 or +2; two Cl⁻ need Cu²⁺ → (II)!
+1.2 [after "Fe₂O₃"] Fe₂O₃ | iron(III) oxide | Review Q19 & Notes! Three O²⁻ = −6, so two Fe = +6 → Fe³⁺ (III)!
+1.3 [after "N₂O₄"] N₂O₄ | dinitrogen tetroxide | Two nonmetals → use Greek prefixes (di = 2, tetra = 4)!
+1.4 [after "CO"] CO | carbon monoxide | Quiz 1 #3 (Sam nailed it!). Drop mono on the first element.
+1.5 [after "NaCl"] NaCl | sodium chloride | Group 1 metal always +1 → NO Roman numeral, NO prefixes!
+
+## 2. Boyle’s Syringe & Charles’s Balloon (Fix Quiz 2!)
+2.0 [all the time] 🎈 UNIT 5: GASES | Boyle’s Syringe & Charles’s Balloon (Fix Quiz 2!) | 💡 THE BIG IDEA | Squeeze a syringe (P↑ V↓, inverse). Heat a balloon or rigid tank (T↑ V↑ or P↑, direct) — ALWAYS use Kelvin! | 🕹️ TRY IT ON THE LAB | Test 20 °C → 40 °C in Balloon Mode to see why 4.00 L becomes 4.27 L — NOT 8.00 L! | 🧠 MEMORY TRICK | ALWAYS KELVIN (+273)! Hotter rigid tank = faster hits = HIGHER pressure (not lower!). | 🚨 TEST TRAP ALERT | Quiz 2 #2 & #5 Traps: Doubling Celsius instead of Kelvin, and flipping direct P/T into inverse!
+2.1 [at the start] ☀️ | 4.00 L | ALWAYS KELVIN! | 20 °C + 273 | = 293 K | 4.00 × (293/293) | = 4.00 L | Balloon Temp: 20 °C (293 K)
+2.2 [slider "Balloon Temp" at -23] ☀️ | 3.41 L | ALWAYS KELVIN! | -23 °C + 273 | = 250 K | 4.00 × (250/293) | = 3.41 L | Balloon Temp: -23 °C (250 K)
+2.3 [slider "Balloon Temp" at 2] ☀️ | 3.75 L | ALWAYS KELVIN! | 2 °C + 273 | = 275 K | 4.00 × (275/293) | = 3.75 L | Balloon Temp: 2 °C (275 K)
+2.4 [slider "Balloon Temp" at 27] ☀️ | 4.10 L | ALWAYS KELVIN! | 27 °C + 273 | = 300 K | 4.00 × (300/293) | = 4.10 L | Balloon Temp: 27 °C (300 K)
+2.5 [slider "Balloon Temp" at 52] ☀️ | 4.44 L | ALWAYS KELVIN! | 52 °C + 273 | = 325 K | 4.00 × (325/293) | = 4.44 L | Balloon Temp: 52 °C (325 K)
+2.6 [slider "Balloon Temp" at 77] ☀️ | 4.78 L | ALWAYS KELVIN! | 77 °C + 273 | = 350 K | 4.00 × (350/293) | = 4.78 L | Balloon Temp: 77 °C (350 K)
+2.7 [slider "Balloon Temp" at 102] ☀️ | 5.12 L | ALWAYS KELVIN! | 102 °C + 273 | = 375 K | 4.00 × (375/293) | = 5.12 L | Balloon Temp: 102 °C (375 K)
+2.8 [slider "Balloon Temp" at 127] ☀️ | 5.46 L | ALWAYS KELVIN! | 127 °C + 273 | = 400 K | 4.00 × (400/293) | = 5.46 L | Balloon Temp: 127 °C (400 K)
+2.9 [slider "Balloon Temp" at 152] ☀️ | 5.80 L | ALWAYS KELVIN! | 152 °C + 273 | = 425 K | 4.00 × (425/293) | = 5.80 L | Balloon Temp: 152 °C (425 K)
+2.10 [slider "Balloon Temp" at 177] ☀️ | 6.14 L | ALWAYS KELVIN! | 177 °C + 273 | = 450 K | 4.00 × (450/293) | = 6.14 L | Balloon Temp: 177 °C (450 K)
+2.11 [slider "Balloon Temp" at 202] ☀️ | 6.48 L | ALWAYS KELVIN! | 202 °C + 273 | = 475 K | 4.00 × (475/293) | = 6.48 L | Balloon Temp: 202 °C (475 K)
+2.12 [slider "Balloon Temp" at 227] ☀️ | 6.83 L | ALWAYS KELVIN! | 227 °C + 273 | = 500 K | 4.00 × (500/293) | = 6.83 L | Balloon Temp: 227 °C (500 K)
+2.13 [after "💉 Boyle’s Syringe"] Boyle: Squeeze Syringe → P↑ V↓ (PV = 12) | P = 2.0 atm | V = 6.00 L | Slide Pressure (1 to 6 atm): | At 5 atm → 2.40 L (Q43)
+2.14 [after "💉 Boyle’s Syringe", then slider "Slide Pressure (1 to 6 atm)" at 1] Boyle: Squeeze Syringe → P↑ V↓ (PV = 12) | P = 1.0 atm | V = 12.00 L | Slide Pressure (1 to 6 atm): | At 5 atm → 2.40 L (Q43)
+2.15 [after "💉 Boyle’s Syringe", then slider "Slide Pressure (1 to 6 atm)" at 1.5] Boyle: Squeeze Syringe → P↑ V↓ (PV = 12) | P = 1.5 atm | V = 8.00 L | Slide Pressure (1 to 6 atm): | At 5 atm → 2.40 L (Q43)
+2.16 [after "💉 Boyle’s Syringe", then slider "Slide Pressure (1 to 6 atm)" at 2.5] Boyle: Squeeze Syringe → P↑ V↓ (PV = 12) | P = 2.5 atm | V = 4.80 L | Slide Pressure (1 to 6 atm): | At 5 atm → 2.40 L (Q43)
+2.17 [after "💉 Boyle’s Syringe", then slider "Slide Pressure (1 to 6 atm)" at 3] Boyle: Squeeze Syringe → P↑ V↓ (PV = 12) | P = 3.0 atm | V = 4.00 L | Slide Pressure (1 to 6 atm): | At 5 atm → 2.40 L (Q43)
+2.18 [after "💉 Boyle’s Syringe", then slider "Slide Pressure (1 to 6 atm)" at 3.5] Boyle: Squeeze Syringe → P↑ V↓ (PV = 12) | P = 3.5 atm | V = 3.43 L | Slide Pressure (1 to 6 atm): | At 5 atm → 2.40 L (Q43)
+2.19 [after "💉 Boyle’s Syringe", then slider "Slide Pressure (1 to 6 atm)" at 4] Boyle: Squeeze Syringe → P↑ V↓ (PV = 12) | P = 4.0 atm | V = 3.00 L | Slide Pressure (1 to 6 atm): | At 5 atm → 2.40 L (Q43)
+2.20 [after "💉 Boyle’s Syringe", then slider "Slide Pressure (1 to 6 atm)" at 4.5] Boyle: Squeeze Syringe → P↑ V↓ (PV = 12) | P = 4.5 atm | V = 2.67 L | Slide Pressure (1 to 6 atm): | At 5 atm → 2.40 L (Q43)
+2.21 [after "💉 Boyle’s Syringe", then slider "Slide Pressure (1 to 6 atm)" at 5] Boyle: Squeeze Syringe → P↑ V↓ (PV = 12) | P = 5.0 atm | V = 2.40 L | Slide Pressure (1 to 6 atm): | At 5 atm → 2.40 L (Q43)
+2.22 [after "💉 Boyle’s Syringe", then slider "Slide Pressure (1 to 6 atm)" at 5.5] Boyle: Squeeze Syringe → P↑ V↓ (PV = 12) | P = 5.5 atm | V = 2.18 L | Slide Pressure (1 to 6 atm): | At 5 atm → 2.40 L (Q43)
+2.23 [after "💉 Boyle’s Syringe", then slider "Slide Pressure (1 to 6 atm)" at 6] Boyle: Squeeze Syringe → P↑ V↓ (PV = 12) | P = 6.0 atm | V = 2.00 L | Slide Pressure (1 to 6 atm): | At 5 atm → 2.40 L (Q43)
+2.24 [after "🥫 Rigid Tank (Quiz 2 #5)"] Rigid Steel Tank: P₁/T₁ = P₂/T₂ (Direct!) | 300 K | Baseline 300 K | 2.00 | atm | Quiz 2 #5 Fix: At 450 K, P = 2.00 × (450/300) = 3.00 atm! | Tank Temp: 300 K
+2.25 [after "🥫 Rigid Tank (Quiz 2 #5)", then slider "Tank Temp" at 150] Rigid Steel Tank: P₁/T₁ = P₂/T₂ (Direct!) | 150 K | Baseline 300 K | 1.00 | atm | Quiz 2 #5 Fix: At 450 K, P = 2.00 × (450/300) = 3.00 atm! | Tank Temp: 150 K
+2.26 [after "🥫 Rigid Tank (Quiz 2 #5)", then slider "Tank Temp" at 195] Rigid Steel Tank: P₁/T₁ = P₂/T₂ (Direct!) | 195 K | Baseline 300 K | 1.30 | atm | Quiz 2 #5 Fix: At 450 K, P = 2.00 × (450/300) = 3.00 atm! | Tank Temp: 195 K
+2.27 [after "🥫 Rigid Tank (Quiz 2 #5)", then slider "Tank Temp" at 240] Rigid Steel Tank: P₁/T₁ = P₂/T₂ (Direct!) | 240 K | Baseline 300 K | 1.60 | atm | Quiz 2 #5 Fix: At 450 K, P = 2.00 × (450/300) = 3.00 atm! | Tank Temp: 240 K
+2.28 [after "🥫 Rigid Tank (Quiz 2 #5)", then slider "Tank Temp" at 285] Rigid Steel Tank: P₁/T₁ = P₂/T₂ (Direct!) | 285 K | Baseline 300 K | 1.90 | atm | Quiz 2 #5 Fix: At 450 K, P = 2.00 × (450/300) = 3.00 atm! | Tank Temp: 285 K
+2.29 [after "🥫 Rigid Tank (Quiz 2 #5)", then slider "Tank Temp" at 330] Rigid Steel Tank: P₁/T₁ = P₂/T₂ (Direct!) | 330 K | Faster hits → P UP! | 2.20 | atm | Quiz 2 #5 Fix: At 450 K, P = 2.00 × (450/300) = 3.00 atm! | Tank Temp: 330 K
+2.30 [after "🥫 Rigid Tank (Quiz 2 #5)", then slider "Tank Temp" at 375] Rigid Steel Tank: P₁/T₁ = P₂/T₂ (Direct!) | 375 K | Faster hits → P UP! | 2.50 | atm | Quiz 2 #5 Fix: At 450 K, P = 2.00 × (450/300) = 3.00 atm! | Tank Temp: 375 K
+2.31 [after "🥫 Rigid Tank (Quiz 2 #5)", then slider "Tank Temp" at 420] Rigid Steel Tank: P₁/T₁ = P₂/T₂ (Direct!) | 420 K | Faster hits → P UP! | 2.80 | atm | Quiz 2 #5 Fix: At 450 K, P = 2.00 × (450/300) = 3.00 atm! | Tank Temp: 420 K
+2.32 [after "🥫 Rigid Tank (Quiz 2 #5)", then slider "Tank Temp" at 465] Rigid Steel Tank: P₁/T₁ = P₂/T₂ (Direct!) | 465 K | Faster hits → P UP! | 3.10 | atm | Quiz 2 #5 Fix: At 450 K, P = 2.00 × (450/300) = 3.00 atm! | Tank Temp: 465 K
+2.33 [after "🥫 Rigid Tank (Quiz 2 #5)", then slider "Tank Temp" at 510] Rigid Steel Tank: P₁/T₁ = P₂/T₂ (Direct!) | 510 K | Faster hits → P UP! | 3.40 | atm | Quiz 2 #5 Fix: At 450 K, P = 2.00 × (450/300) = 3.00 atm! | Tank Temp: 510 K
+2.34 [after "🥫 Rigid Tank (Quiz 2 #5)", then slider "Tank Temp" at 555] Rigid Steel Tank: P₁/T₁ = P₂/T₂ (Direct!) | 555 K | Faster hits → P UP! | 3.70 | atm | Quiz 2 #5 Fix: At 450 K, P = 2.00 × (450/300) = 3.00 atm! | Tank Temp: 555 K
+2.35 [after "🥫 Rigid Tank (Quiz 2 #5)", then slider "Tank Temp" at 600] Rigid Steel Tank: P₁/T₁ = P₂/T₂ (Direct!) | 600 K | Faster hits → P UP! | 4.00 | atm | Quiz 2 #5 Fix: At 450 K, P = 2.00 × (450/300) = 3.00 atm! | Tank Temp: 600 K
+
+## 3. Limiting Reactant Factory
+3.0 [all the time] 🥪 UNIT 4: REACTIONS & STOICHIOMETRY | Limiting Reactant Factory | MADE: | 💡 THE BIG IDEA | The limiting reactant runs out FIRST and decides how much product you can make — even if you started with more grams! | 🕹️ TRY IT ON THE LAB | Switch to H₂ + O₂ mode with 6 H₂ and 2 O₂ (Q33) and hit REACT! | 🧠 MEMORY TRICK | Grilled Cheese Rule: 10 bread + 4 cheese = only 4 sandwiches! Cheese is limiting; 2 bread left over. | 🚨 TEST TRAP ALERT | Guessing the smaller gram number is limiting without converting both to moles of product first.
+3.1 [at the start] ⚪ H₂ | 6 | Need 2 each | ⚫ O₂ | 2 | Need 1 each | Tap React! | Ready | Limiting Reactant = O₂ (runs out FIRST!) | H₂: | 6 | O₂: | 2
+3.2 [after "🥪 Grilled Cheese (Notes!)"] 🍞 Bread | 10 | Need 2 each | 🧀 Cheese | 4 | Need 1 each | Tap React! | Ready | Limiting Reactant = Cheese (runs out FIRST!) | Bread: | 10 | Cheese: | 4
+3.3 [after "−"] 🍞 Bread | 9 | Need 2 each | 🧀 Cheese | 4 | Need 1 each | Tap React! | Ready | Limiting Reactant = Exact tie! (runs out FIRST!) | Bread: | 9 | Cheese: | 4
+3.4 [after "− (2)"] 🍞 Bread | 10 | Need 2 each | 🧀 Cheese | 3 | Need 1 each | Tap React! | Ready | Limiting Reactant = Cheese (runs out FIRST!) | Bread: | 10 | Cheese: | 3
+3.5 [after "⚡ REACT!"] 🍞 Bread | 2 | Left over | 🧀 Cheese | 0 | EMPTY! | 4 Sandwiches | Limiting: Cheese | Limiting Reactant = Cheese (runs out FIRST!) | Bread: | 10 | Cheese: | 4
+
+## 4. Density & Graduated Cylinders
+4.0 [all the time] ⚖️ UNIT 1: MATTER & MEASUREMENT | Density & Graduated Cylinders | 2.00 cm cube → 8.00 cm³ | 30 | 35 | 38.0 | D = m ÷ V | g/cm³ | Drop a metal cube: | 💡 THE BIG IDEA | Density = mass ÷ volume — it is a metal’s fingerprint, and you read a cylinder at the bottom of the meniscus. | 🕹️ TRY IT ON THE LAB | Drop the 2.00 cm copper cube (71.7 g) in and check its density! | 🧠 MEMORY TRICK | I ♥ Density: draw a heart — top half looks like M, bottom looks like V (M ÷ V)! | 🚨 TEST TRAP ALERT | Forgetting units (-1 pt each!) or forgetting to cube a cube’s side (2.00³ = 8.00 cm³).
+4.1 [at the start] 71.7 g | Copper | 71.7 ÷ 8.00 | 8.96
+4.2 [after "Aluminum"] 21.6 g | Aluminum | 21.6 ÷ 8.00 | 2.70
+4.3 [after "Iron"] 63.0 g | Iron | 63.0 ÷ 8.00 | 7.87
+4.4 [after "Lead"] 90.4 g | Lead | 90.4 ÷ 8.00 | 11.30
+
+## 5. Bohr Atoms, Protons & Ions
+5.0 [all the time] ⚛️ UNIT 2: ATOMS & PERIODIC TABLE | Bohr Atoms, Protons & Ions | Valence e⁻ | Inner e⁻ | 💡 THE BIG IDEA | Protons pick the element, Mass Number = p⁺ + n⁰, and losing electrons makes a positive cation. | 🕹️ TRY IT ON THE LAB | Build Sodium-23 (11 p⁺, 12 n⁰) then remove 2 electrons from Ca to make Ca²⁺! | 🧠 MEMORY TRICK | CATions are PAW-sitive (+). ANions are A Negative ion (−). | 🚨 TEST TRAP ALERT | Thinking Ca²⁺ GAINED 2 electrons — positive means you LOST negative electrons (20 − 2 = 18 e⁻)!
+5.1 [at the start] Sodium (Na) • Mass 23 | 11 p⁺ | 12 n⁰ | Sodium (Na) | Mass # = 11 + 12 = 23 | Charge: Neutral atom (11 e⁻) | Electrons: 11 | Neutrons: 12
+5.2 [after "−"] Sodium (Na) • Mass 23 | 11 p⁺ | 12 n⁰ | Sodium (Na) | Mass # = 11 + 12 = 23 | Charge: +1 Cation (10 e⁻) | Electrons: 10 | Neutrons: 12
+5.3 [after "− (2)"] Sodium (Na) • Mass 22 | 11 p⁺ | 11 n⁰ | Sodium (Na) | Mass # = 11 + 11 = 22 | Charge: Neutral atom (11 e⁻) | Electrons: 11 | Neutrons: 11
+5.4 [after "Ca²⁺ Ion (Q15)"] Calcium (Ca) • Mass 40 | 20 p⁺ | 20 n⁰ | Calcium (Ca) | Mass # = 20 + 20 = 40 | Charge: +2 Cation (18 e⁻) | Electrons: 18 | Neutrons: 20
+5.5 [after "Sulfur (Q11)"] Sulfur (S) • Mass 32 | 16 p⁺ | 16 n⁰ | Sulfur (S) | Mass # = 16 + 16 = 32 | Charge: Neutral atom (16 e⁻) | Electrons: 16 | Neutrons: 16
+5.6 [after "Phosphorus (Q12)"] Phosphorus (P) • Mass 31 | 15 p⁺ | 16 n⁰ | Phosphorus (P) | Mass # = 15 + 16 = 31 | Charge: Neutral atom (15 e⁻) | Electrons: 15 | Neutrons: 16
+
+## 6. Molarity, Dilution & Solubility Curve
+6.0 [all the time] 🧪 UNIT 6: SOLUTIONS, ACIDS & BASES | Molarity, Dilution & Solubility Curve | 💡 THE BIG IDEA | Molarity = mol ÷ L. Adding water dilutes the color (M₁V₁ = M₂V₂), while solute moles stay identical! | 🕹️ TRY IT ON THE LAB | Switch to Solubility Curve, set 40 °C and 80 g of salt K — see how many grams pile up undissolved! | 🧠 MEMORY TRICK | Dilute = add water, dots stay the same! Above the solubility curve = extra sits at the bottom. | 🚨 TEST TRAP ALERT | Plugging mL directly into M = mol/L! Convert 500 mL → 0.500 L first (M₁V₁=M₂V₂ works in mL on both sides).
+6.1 [at the start] M₁V₁ = M₂V₂ (Q46) | Start: 6.00 M × 50 mL | Volume now: 50 mL | M₂ = 6.00 M | 6 yellow solute dots NEVER change! | Pour water to dilute (50 → 300 mL):
+6.2 [slider "Pour water to dilute (50 → 300 mL)" at 80] M₁V₁ = M₂V₂ (Q46) | Start: 6.00 M × 50 mL | Volume now: 80 mL | M₂ = 3.75 M | 6 yellow solute dots NEVER change! | Pour water to dilute (50 → 300 mL):
+6.3 [slider "Pour water to dilute (50 → 300 mL)" at 100] M₁V₁ = M₂V₂ (Q46) | Start: 6.00 M × 50 mL | Volume now: 100 mL | M₂ = 3.00 M | 6 yellow solute dots NEVER change! | Pour water to dilute (50 → 300 mL):
+6.4 [slider "Pour water to dilute (50 → 300 mL)" at 130] M₁V₁ = M₂V₂ (Q46) | Start: 6.00 M × 50 mL | Volume now: 130 mL | M₂ = 2.31 M | 6 yellow solute dots NEVER change! | Pour water to dilute (50 → 300 mL):
+6.5 [slider "Pour water to dilute (50 → 300 mL)" at 150] M₁V₁ = M₂V₂ (Q46) | Start: 6.00 M × 50 mL | Volume now: 150 mL | M₂ = 2.00 M | 6 yellow solute dots NEVER change! | Pour water to dilute (50 → 300 mL):
+6.6 [slider "Pour water to dilute (50 → 300 mL)" at 180] M₁V₁ = M₂V₂ (Q46) | Start: 6.00 M × 50 mL | Volume now: 180 mL | M₂ = 1.67 M | 6 yellow solute dots NEVER change! | Pour water to dilute (50 → 300 mL):
+6.7 [slider "Pour water to dilute (50 → 300 mL)" at 200] M₁V₁ = M₂V₂ (Q46) | Start: 6.00 M × 50 mL | Volume now: 200 mL | M₂ = 1.50 M | 6 yellow solute dots NEVER change! | Pour water to dilute (50 → 300 mL):
+6.8 [slider "Pour water to dilute (50 → 300 mL)" at 230] M₁V₁ = M₂V₂ (Q46) | Start: 6.00 M × 50 mL | Volume now: 230 mL | M₂ = 1.30 M | 6 yellow solute dots NEVER change! | Pour water to dilute (50 → 300 mL):
+6.9 [slider "Pour water to dilute (50 → 300 mL)" at 250] M₁V₁ = M₂V₂ (Q46) | Start: 6.00 M × 50 mL | Volume now: 250 mL | M₂ = 1.20 M | 6 yellow solute dots NEVER change! | Pour water to dilute (50 → 300 mL):
+6.10 [slider "Pour water to dilute (50 → 300 mL)" at 280] M₁V₁ = M₂V₂ (Q46) | Start: 6.00 M × 50 mL | Volume now: 280 mL | M₂ = 1.07 M | 6 yellow solute dots NEVER change! | Pour water to dilute (50 → 300 mL):
+6.11 [slider "Pour water to dilute (50 → 300 mL)" at 300] M₁V₁ = M₂V₂ (Q46) | Start: 6.00 M × 50 mL | Volume now: 300 mL | M₂ = 1.00 M | 6 yellow solute dots NEVER change! | Pour water to dilute (50 → 300 mL):
+6.12 [after "📈 Salt K Curve (Q51–52)"] 0 | 10 | 20 | 30 | 40 | 50 | 60 | 0 | 20 | 40 | 60 | 80 | 100 | 120 | Temperature (°C) | g salt K / 100 g water | Temp: 40 °C (Max = 60 g) | Added: 80 g → 20 g undissolved!
+6.13 [after "📈 Salt K Curve (Q51–52)", then slider "Temp" at 20] 0 | 10 | 20 | 30 | 40 | 50 | 60 | 0 | 20 | 40 | 60 | 80 | 100 | 120 | Temperature (°C) | g salt K / 100 g water | Temp: 40 °C (Max = 60 g) | Added: 20 g → All dissolves!
+6.14 [after "📈 Salt K Curve (Q51–52)", then slider "Temp" at 30] 0 | 10 | 20 | 30 | 40 | 50 | 60 | 0 | 20 | 40 | 60 | 80 | 100 | 120 | Temperature (°C) | g salt K / 100 g water | Temp: 40 °C (Max = 60 g) | Added: 30 g → All dissolves!
+6.15 [after "📈 Salt K Curve (Q51–52)", then slider "Temp" at 40] 0 | 10 | 20 | 30 | 40 | 50 | 60 | 0 | 20 | 40 | 60 | 80 | 100 | 120 | Temperature (°C) | g salt K / 100 g water | Temp: 40 °C (Max = 60 g) | Added: 40 g → All dissolves!
+6.16 [after "📈 Salt K Curve (Q51–52)", then slider "Temp" at 50] 0 | 10 | 20 | 30 | 40 | 50 | 60 | 0 | 20 | 40 | 60 | 80 | 100 | 120 | Temperature (°C) | g salt K / 100 g water | Temp: 40 °C (Max = 60 g) | Added: 50 g → All dissolves!
+6.17 [after "📈 Salt K Curve (Q51–52)", then slider "Temp" at 60] 0 | 10 | 20 | 30 | 40 | 50 | 60 | 0 | 20 | 40 | 60 | 80 | 100 | 120 | Temperature (°C) | g salt K / 100 g water | Temp: 40 °C (Max = 60 g) | Added: 60 g → All dissolves!
+6.18 [after "📈 Salt K Curve (Q51–52)", then slider "Temp" at 70] 0 | 10 | 20 | 30 | 40 | 50 | 60 | 0 | 20 | 40 | 60 | 80 | 100 | 120 | Temperature (°C) | g salt K / 100 g water | Temp: 40 °C (Max = 60 g) | Added: 70 g → 10 g undissolved!
+6.19 [after "📈 Salt K Curve (Q51–52)", then slider "Temp" at 90] 0 | 10 | 20 | 30 | 40 | 50 | 60 | 0 | 20 | 40 | 60 | 80 | 100 | 120 | Temperature (°C) | g salt K / 100 g water | Temp: 40 °C (Max = 60 g) | Added: 90 g → 30 g undissolved!
+6.20 [after "📈 Salt K Curve (Q51–52)", then slider "Temp" at 100] 0 | 10 | 20 | 30 | 40 | 50 | 60 | 0 | 20 | 40 | 60 | 80 | 100 | 120 | Temperature (°C) | g salt K / 100 g water | Temp: 40 °C (Max = 60 g) | Added: 100 g → 40 g undissolved!
+6.21 [after "📈 Salt K Curve (Q51–52)", then slider "Temp" at 110] 0 | 10 | 20 | 30 | 40 | 50 | 60 | 0 | 20 | 40 | 60 | 80 | 100 | 120 | Temperature (°C) | g salt K / 100 g water | Temp: 40 °C (Max = 60 g) | Added: 110 g → 50 g undissolved!
+
+## 7. Heating Curve of Substance Z & q = mcΔT
+7.0 [all the time] 🔥 UNIT 7: ENERGY & REACTION RATES | Heating Curve of Substance Z & q = mcΔT | 0 | 4 | 8 | 12 | 16 | 20 | 24 | 28 | -30 | 0 | 30 | 60 | 90 | 120 | 15 | 75 | Time (minutes) — Substance Z | Temp (°C) | 💡 THE BIG IDEA | Slanted lines change temperature (q = mcΔT); flat plateaus melt or boil at constant temperature! | 🕹️ TRY IT ON THE LAB | Drag Time across minute 3–8 (melting at 15 °C) and minute 14–24 (boiling at 75 °C)! | 🧠 MEMORY TRICK | Flat = Phase Change (Temp pauses!). Slant = Speeding Up (Liquid slope = 60°C ÷ 6 min = 10 °C/min). | 🚨 TEST TRAP ALERT | Thinking ice melting is exothermic — ice TAKES IN heat from your hand, so melting is ENDOTHERMIC!
+7.1 [at the start] Minute 10 • Temp = 35 °C • LIQUID (warming) | Rises 60 °C in 6 min = +10 °C/min! (Lab Q3 & Q5!)
+7.2 [slider "Minute 10 • Temp" at 0] Minute 0 • Temp = -15 °C • SOLID (warming) | Particles vibrate faster as temp rises.
+7.3 [slider "Minute 10 • Temp" at 3] Minute 3 • Temp = 15 °C • MELTING PLATEAU (15 °C) | Temp pauses for 5 min (min 3→8) while solid turns to liquid!
+7.4 [slider "Minute 10 • Temp" at 5] Minute 5 • Temp = 15 °C • MELTING PLATEAU (15 °C) | Temp pauses for 5 min (min 3→8) while solid turns to liquid!
+7.5 [slider "Minute 10 • Temp" at 8] Minute 8 • Temp = 15 °C • MELTING PLATEAU (15 °C) | Temp pauses for 5 min (min 3→8) while solid turns to liquid!
+7.6 [slider "Minute 10 • Temp" at 11] Minute 11 • Temp = 45 °C • LIQUID (warming) | Rises 60 °C in 6 min = +10 °C/min! (Lab Q3 & Q5!)
+7.7 [slider "Minute 10 • Temp" at 14] Minute 14 • Temp = 75 °C • BOILING PLATEAU (75 °C) | Boiling from min 14 to 24! Heat breaks attractions. (Lab Q2!)
+7.8 [slider "Minute 10 • Temp" at 16] Minute 16 • Temp = 75 °C • BOILING PLATEAU (75 °C) | Boiling from min 14 to 24! Heat breaks attractions. (Lab Q2!)
+7.9 [slider "Minute 10 • Temp" at 19] Minute 19 • Temp = 75 °C • BOILING PLATEAU (75 °C) | Boiling from min 14 to 24! Heat breaks attractions. (Lab Q2!)
+7.10 [slider "Minute 10 • Temp" at 22] Minute 22 • Temp = 75 °C • BOILING PLATEAU (75 °C) | Boiling from min 14 to 24! Heat breaks attractions. (Lab Q2!)
+7.11 [slider "Minute 10 • Temp" at 24] Minute 24 • Temp = 75 °C • BOILING PLATEAU (75 °C) | Boiling from min 14 to 24! Heat breaks attractions. (Lab Q2!)
+7.12 [slider "Minute 10 • Temp" at 27] Minute 27 • Temp = 105 °C • GAS (warming) | All gas now — particles zoom faster!
+
+## 8. Radiation Shields & Nuclear Balancing
+8.0 [all the time] ☢️ UNIT 8: NUCLEAR CHEMISTRY | Radiation Shields & Nuclear Balancing | ☢️ | Paper | Al Foil | Lead | 💡 THE BIG IDEA | Paper stops Alpha (⁴₂He), aluminum stops Beta (⁰₋₁e), thick lead stops Gamma; top & bottom numbers balance on both sides. | 🕹️ TRY IT ON THE LAB | Fire Alpha, Beta, and Gamma beams at the 3 shields, then balance U-238 and C-14! | 🧠 MEMORY TRICK | Beta decay has −1 on the bottom, so the element’s atomic number goes UP by 1 (6 → 7: Carbon → Nitrogen)! | 🚨 TEST TRAP ALERT | Subtracting 1 in beta decay instead of solving 6 = −1 + ? (? = 7)!
+8.1 [at the start] ²³⁸₉₂U → ⁴₂He + ²³⁴₉₀Th (Top: 234+4=238) | Heavy helium nucleus — stopped by PAPER!
+8.2 [after "Beta (⁰₋₁e)"] ²³⁸₉₂U → ⁴₂He + ²³⁴₉₀Th (Top: 234+4=238) | Fast electron — goes through paper, stopped by ALUMINUM FOIL!
+8.3 [after "Gamma (γ)"] ²³⁸₉₂U → ⁴₂He + ²³⁴₉₀Th (Top: 234+4=238) | Pure energy — needs THICK LEAD to stop!
+8.4 [after "Toggle U-238 / C-14"] ¹⁴₆C → ⁰₋₁e + ¹⁴₇N (Bottom: 7+(−1)=6) | Pure energy — needs THICK LEAD to stop!
+
+## 9. Bond Tug-of-War & Polyatomic Formulas
+9.0 [all the time] 🧲 UNIT 3: BONDING & NAMING | Bond Tug-of-War & Polyatomic Formulas | Nonpolar <0.5 | Polar 0.5–1.7 | Ionic >1.7 | 💡 THE BIG IDEA | Subtract electronegativities: <0.5 nonpolar, 0.5–1.7 polar covalent, >1.7 ionic. Crisscross ion charges for formulas. | 🕹️ TRY IT ON THE LAB | Pull the H–Cl pair (ΔEN = 0.96) and watch the electron cloud shift toward Cl! | 🧠 MEMORY TRICK | 0.5 to 1.7 = Polar Share. Over 1.7 = Ionic Steal! Keep polyatomics like (NO₃)₂ in parentheses. | 🚨 TEST TRAP ALERT | Forgetting to multiply inside parentheses: Ca(NO₃)₂ has 1 Ca + 2 N + 6 O = 9 atoms total!
+9.1 [at the start] H | 2.20 | Cl | 3.16 | ΔEN = 0.96 → Polar Covalent
+9.2 [after "K – Br"] K | 0.82 | Br | 2.96 | ΔEN = 2.14 → Ionic Bond
+9.3 [after "O – O"] O | 3.44 | O | 3.44 | ΔEN = 0.00 → Nonpolar Covalent
+9.4 [after "C – H"] C | 2.55 | H | 2.20 | ΔEN = 0.35 → Nonpolar Covalent
+
+## 10. 3D Molecular Shapes & Lone Pairs (Fix Quiz 1!)
+10.0 [all the time] 🧲 UNIT 3: BONDING & NAMING | 3D Molecular Shapes & Lone Pairs (Fix Quiz 1!) | 💡 THE BIG IDEA | Invisible lone pairs on the central atom push bonded atoms downward — NO lone pairs on C means CO₂ is straight! | 🕹️ TRY IT ON THE LAB | Compare CO₂ (0 lone pairs) vs H₂O (2 lone pairs) and watch the purple lone-pair balloons bend water! | 🧠 MEMORY TRICK | Lone pairs are Fat Balloons: CO₂ has 0 → Linear (180°). H₂O has 2 → Bent. NH₃ has 1 → Trigonal Pyramidal. | 🚨 TEST TRAP ALERT | Quiz 1 #4 Trap: Calling CO₂ bent! Always check lone pairs on the middle atom first.
+10.1 [at the start] O | C | O | 0 Lone Pairs on C → Straight 180°! | CO2 = Linear (180°) — ZERO lone pairs on Carbon → both Oxygens push straight apart! (Fixes Quiz 1 #4!)
+10.2 [after "H2O"] O | H | H | 2 Lone Pairs push H’s down! | H2O = Bent (~104.5°) — 2 purple lone-pair balloons on Oxygen push the H atoms downward!
+10.3 [after "NH3"] N | H | H | H | 1 Lone Pair → Pyramid! | NH3 = Trigonal Pyramidal — 1 lone-pair balloon on top of Nitrogen pushes the 3 H atoms into a pyramid (Q22)!
+10.4 [after "CH4"] C | H | H | H | H | CH4 = Tetrahedral (109.5°) — 4 equal H bonds, 0 lone pairs → 3D tripod shape!
+
+## 11. Isotopes & Electron Configurations
+11.0 [all the time] ⚛️ UNIT 2: ATOMS & PERIODIC TABLE | Isotopes & Electron Configurations | Isotope Weighted Average Balance (Q10) | X-63 | 62.93 | X-65 | 64.93 | Sulfur (16 e⁻): 1s² 2s² 2p⁶ 3s² 3p⁴ (6 valence e⁻) | 💡 THE BIG IDEA | Average atomic mass is a weighted average of isotopes, and electrons fill 1s → 2s → 2p → 3s → 3p in order. | 🕹️ TRY IT ON THE LAB | Slide Isotope X-63 to 69.15% to watch the scale land right on 63.55 u! | 🧠 MEMORY TRICK | Check the superscripts in 1s² 2s² 2p⁶ 3s² 3p⁴: 2+2+6+2+4 = 16 (Sulfur’s atomic number!). | 🚨 TEST TRAP ALERT | Averaging 62.93 and 64.93 equally (63.93) instead of multiplying each by its decimal percent!
+11.1 [at the start] 63.55 u | X-63: 69.15% | X-65: 30.85%
+11.2 [slider "X-63" at 0] 64.93 u | X-63: 0.00% | X-65: 100.00%
+11.3 [slider "X-63" at 10] 64.73 u | X-63: 10.00% | X-65: 90.00%
+11.4 [slider "X-63" at 20] 64.53 u | X-63: 20.00% | X-65: 80.00%
+11.5 [slider "X-63" at 30] 64.33 u | X-63: 30.00% | X-65: 70.00%
+11.6 [slider "X-63" at 40] 64.13 u | X-63: 40.00% | X-65: 60.00%
+11.7 [slider "X-63" at 50] 63.93 u | X-63: 50.00% | X-65: 50.00%
+11.8 [slider "X-63" at 60] 63.73 u | X-63: 60.00% | X-65: 40.00%
+11.9 [slider "X-63" at 70] 63.53 u | X-63: 70.00% | X-65: 30.00%
+11.10 [slider "X-63" at 80] 63.33 u | X-63: 80.00% | X-65: 20.00%
+11.11 [slider "X-63" at 90] 63.13 u | X-63: 90.00% | X-65: 10.00%
+11.12 [slider "X-63" at 100] 62.93 u | X-63: 100.00% | X-65: 0.00%
+
+## 12. Combined Gas Law & PV = nRT
+12.0 [all the time] 🎈 UNIT 5: GASES | Combined Gas Law & PV = nRT | at STP | MEMORIZE (No Sheet!) | PV = nRT | R = 0.0821 L·atm/(mol·K) | 1 mol STP = 22.4 L | 💡 THE BIG IDEA | Use P₁V₁/T₁ = P₂V₂/T₂ when a gas changes state, PV = nRT when moles (n) appear, and 22.4 L/mol at STP. | 🕹️ TRY IT ON THE LAB | Slide moles to 0.750 mol at STP and watch the balloon hit 16.8 L! | 🧠 MEMORY TRICK | PiV = neRT (R = 0.0821 L·atm/(mol·K)). See “STP”? Instant shortcut: 1 mol = 22.4 L! | 🚨 TEST TRAP ALERT | No formula sheet on the final — memorize P₁V₁/T₁ = P₂V₂/T₂, PV = nRT, R = 0.0821, and 22.4 L/mol!
+12.1 [at the start] 16.8 L | 0.75 mol × 22.4 = 16.8 L | Moles at STP: 0.75 mol
+12.2 [slider "Moles at STP" at 0.25] 5.6 L | 0.25 mol × 22.4 = 5.6 L | Moles at STP: 0.25 mol
+12.3 [slider "Moles at STP" at 0.4] 9.0 L | 0.40 mol × 22.4 = 9.0 L | Moles at STP: 0.40 mol
+12.4 [slider "Moles at STP" at 0.5] 11.2 L | 0.50 mol × 22.4 = 11.2 L | Moles at STP: 0.50 mol
+12.5 [slider "Moles at STP" at 0.65] 14.6 L | 0.65 mol × 22.4 = 14.6 L | Moles at STP: 0.65 mol
+12.6 [slider "Moles at STP" at 0.9] 20.2 L | 0.90 mol × 22.4 = 20.2 L | Moles at STP: 0.90 mol
+12.7 [slider "Moles at STP" at 1] 22.4 L | 1.00 mol × 22.4 = 22.4 L | Moles at STP: 1.00 mol
+12.8 [slider "Moles at STP" at 1.15] 25.8 L | 1.15 mol × 22.4 = 25.8 L | Moles at STP: 1.15 mol
+12.9 [slider "Moles at STP" at 1.25] 28.0 L | 1.25 mol × 22.4 = 28.0 L | Moles at STP: 1.25 mol
+12.10 [slider "Moles at STP" at 1.4] 31.4 L | 1.40 mol × 22.4 = 31.4 L | Moles at STP: 1.40 mol
+12.11 [slider "Moles at STP" at 1.5] 33.6 L | 1.50 mol × 22.4 = 33.6 L | Moles at STP: 1.50 mol
+
+## 13. Theoretical vs Percent Yield
+13.0 [all the time] 🥪 UNIT 4: REACTIONS & STOICHIOMETRY | Theoretical vs Percent Yield | 28.1 g | Theoretical (Max) | Actual (Got) | % YIELD | Actual ÷ Theo × 100 | Never > 100%! | 💡 THE BIG IDEA | Theoretical yield is your math maximum from the limiting reactant; Percent Yield = (Actual ÷ Theoretical) × 100. | 🕹️ TRY IT ON THE LAB | Set Actual = 21.5 g and Theoretical = 28.1 g (Q36) to check the yield gauge! | 🧠 MEMORY TRICK | Percent Yield = What I GOT ÷ What I SHOULD get × 100 — and NEVER more than 100%! | 🚨 TEST TRAP ALERT | Mixing up limiting reactant (which ingredient runs out) with percent yield (lab efficiency %).
+13.1 [at the start] 21.5 g | 76.5% | Actual Collected: 21.5 g
+13.2 [slider "Actual Collected" at 5] 5.0 g | 17.8% | Actual Collected: 5.0 g
+13.3 [slider "Actual Collected" at 7.3] 7.3 g | 26.0% | Actual Collected: 7.3 g
+13.4 [slider "Actual Collected" at 9.6] 9.6 g | 34.2% | Actual Collected: 9.6 g
+13.5 [slider "Actual Collected" at 11.9] 11.9 g | 42.3% | Actual Collected: 11.9 g
+13.6 [slider "Actual Collected" at 14.2] 14.2 g | 50.5% | Actual Collected: 14.2 g
+13.7 [slider "Actual Collected" at 16.6] 16.6 g | 59.1% | Actual Collected: 16.6 g
+13.8 [slider "Actual Collected" at 18.9] 18.9 g | 67.3% | Actual Collected: 18.9 g
+13.9 [slider "Actual Collected" at 21.2] 21.2 g | 75.4% | Actual Collected: 21.2 g
+13.10 [slider "Actual Collected" at 23.5] 23.5 g | 83.6% | Actual Collected: 23.5 g
+13.11 [slider "Actual Collected" at 25.8] 25.8 g | 91.8% | Actual Collected: 25.8 g
+13.12 [slider "Actual Collected" at 28.1] 100.0% | Actual Collected: 28.1 g
+
+## 14. The Mole Map & Balancing
+14.0 [all the time] 🥪 UNIT 4: REACTIONS & STOICHIOMETRY | The Mole Map & Balancing | Liters (STP) | MOLES | Grams | Particles | ÷ MM → | ← × MM | ×6.02e23 | × 22.4 ↑ | 💡 THE BIG IDEA | Everything goes through MOLES! Divide to enter MOLES (÷ molar mass), multiply to leave MOLES (× molar mass). | 🕹️ TRY IT ON THE LAB | Pick Grams → MOLES on the map to fix Quiz 2 #3 (22.0 g CO₂ ÷ 44.01 = 0.500 mol)! | 🧠 MEMORY TRICK | IN to Moles = DIVIDE (÷). OUT of Moles = MULTIPLY (×). Balance C, then H, then O last! | 🚨 TEST TRAP ALERT | Quiz 2 #3 Trap: Dividing molar mass by grams (44 ÷ 22 = 2) instead of grams ÷ molar mass!
+14.1 [at the start] 22.0 g CO₂ ÷ 44.01 = 0.500 mol (Fixes Quiz 2 #3!)
+14.2 [after "MOLES → Grams"] 2.50 mol H₂O × 18.02 = 45.0 g
+14.3 [after "MOLES → Particles"] 0.350 mol CO₂ × 6.02×10²³ = 2.11×10²³ molecules (Q32)
+14.4 [after "MOLES → Liters (STP)"] 0.750 mol × 22.4 L = 16.8 L (Q40)
+
+## 15. Sig Figs, Metric & States of Matter
+15.0 [all the time] ⚖️ UNIT 1: MATTER & MEASUREMENT | Sig Figs, Metric & States of Matter | ✓ | 5 | ✓ | ✓ | Tap state | below! | 💡 THE BIG IDEA | Leading zeros never count, trailing zeros after a decimal DO count, and physical changes keep the same substance. | 🕹️ TRY IT ON THE LAB | Tap 0.00450 m on the Sig Fig Scanner to see which 3 digits light up green! | 🧠 MEMORY TRICK | Pacific-Atlantic Rule: Decimal Present → count from left (first nonzero). Absent → from right! | 🚨 TEST TRAP ALERT | Rounding sig figs in the middle of a problem — Sam’s notes: check sig figs at the VERY END!
+15.1 [at the start] SIG FIG X-RAY: 0.00450 m → 3 Sig Figs | 0 | ✕ | . | 0 | ✕ | 0 | ✕ | 4 | 0 | SOLID | Tight neat rows | Vibrate in place
+15.2 [after "28.4635 g"] SIG FIG X-RAY: 28.4635 g → 6 Sig Figs | 2 | 8 | . | 4 | 6 | 3 | SOLID | Tight neat rows | Vibrate in place
+15.3 [after "35.0 mL"] SIG FIG X-RAY: 35.0 mL → 3 Sig Figs | 3 | . | 0 | SOLID | Tight neat rows | Vibrate in place
+15.4 [after "8250 cm"] SIG FIG X-RAY: 8250 cm → 3 Sig Figs | 8 | 2 | 0 | ✕ | SOLID | Tight neat rows | Vibrate in place
+15.5 [after "Liquid"] SIG FIG X-RAY: 8250 cm → 3 Sig Figs | 8 | 2 | 0 | ✕ | LIQUID | Close at bottom | Slide past each other
+15.6 [after "Gas"] SIG FIG X-RAY: 8250 cm → 3 Sig Figs | 8 | 2 | 0 | ✕ | GAS | Spread wide | Zoom fast everywhere
+
+## 16. Half-Life Decay & Fission vs Fusion
+16.0 [all the time] ☢️ UNIT 8: NUCLEAR CHEMISTRY | Half-Life Decay & Fission vs Fusion | 0 | 6 | 12 | 18 | 24 | 0 | 20 | 40 | 60 | 80 | Time (days) — Isotope Q | Grams left | 💡 THE BIG IDEA | Each half-life cuts the radioactive mass in half (80 → 40 → 20 → 10 g). Fusion joins light nuclei (Sun); Fission splits heavy ones. | 🕹️ TRY IT ON THE LAB | Click “+1 Half-Life (6 days)” three times to reach day 18 and see 10 g left! | 🧠 MEMORY TRICK | fuSion = Sun (joins together!). fiSSion = Splits apart (power plants & chain reactions). | 🚨 TEST TRAP ALERT | Multiplying by 3 instead of halving 3 times: after 3 half-lives (24 days for I-131), (1/2)³ = 1/8 is left!
+16.1 [at the start] Day 0: 80 g left | Fraction: 1 (all)
+16.2 [after "+1 Half-Life (6 d)"] Day 6: 40 g left | Fraction: 1/2
+
+## 17. Periodic Table Families & Trends
+17.0 [all the time] ⚛️ UNIT 2: ATOMS & PERIODIC TABLE | Periodic Table Families & Trends | 💡 THE BIG IDEA | Atomic radius grows down and left (bigger shells); electronegativity grows up and right toward Fluorine. | 🕹️ TRY IT ON THE LAB | Switch to Electronegativity mode and spot why N < O < F! | 🧠 MEMORY TRICK | Fluorine is the Electron Bully (top-right = max electronegativity); Francium is the Fattest (bottom-left)! | 🚨 TEST TRAP ALERT | Noble gases (Group 18) already have full shells — Fluorine (Group 17) is the electronegativity champ.
+17.1 [at the start] A | B | C | D | Tap a group or switch to Radius / Electronegativity trends!
+17.2 [after "Atomic Radius (Q13)"] Atomic Radius Grows DOWN & LEFT! | Na | Mg | Cl | K | ← Largest! (4 shells) | Bigger going left
+17.3 [after "Electronegativity (Q14)"] Electronegativity Grows UP & RIGHT → F! | N | 3.04 | < | O | 3.44 | < | F | 3.98 MAX! | Order lowest → highest: N, O, F (Q14!)
+
+## 18. pH Scale, 10× Jumps & Neutralization
+18.0 [all the time] 🧪 UNIT 6: SOLUTIONS, ACIDS & BASES | pH Scale, 10× Jumps & Neutralization | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | HCl + NaOH → NaCl + H₂O | Slide pH (0 to 14): 1 step = 10× H⁺! | 💡 THE BIG IDEA | More H⁺ means LOWER pH, every 1 step on the pH scale is 10× stronger, and pH + pOH always equals 14. | 🕹️ TRY IT ON THE LAB | Slide pH to 3, then 11, then tap Neutralize to turn HCl + NaOH into salt + water! | 🧠 MEMORY TRICK | Acid = Sour (<7). Base = Slippery (>7). pH 3 vs pH 5 = 2 steps = 10² = 100× more H⁺! | 🚨 TEST TRAP ALERT | Saying pH 3 has 2× more H⁺ than pH 5 — each pH step is a power of TEN, not adding!
+18.1 [at the start] pH 3 | ACID (Sour • More H⁺) | Example: Vinegar | pOH = 14 − 3 = 11 • [H⁺]=10⁻3
+18.2 [slider "Slide pH (0 to 14)" at 0] pH 0 | ACID (Sour • More H⁺) | Example: Battery acid | pOH = 14 − 0 = 14 • [H⁺]=10⁻0
+18.3 [slider "Slide pH (0 to 14)" at 1] pH 1 | ACID (Sour • More H⁺) | Example: Stomach acid | pOH = 14 − 1 = 13 • [H⁺]=10⁻1
+18.4 [slider "Slide pH (0 to 14)" at 2] pH 2 | ACID (Sour • More H⁺) | Example: Lemon (sour) | pOH = 14 − 2 = 12 • [H⁺]=10⁻2
+18.5 [slider "Slide pH (0 to 14)" at 4] pH 4 | ACID (Sour • More H⁺) | Example: Tomato | pOH = 14 − 4 = 10 • [H⁺]=10⁻4
+18.6 [slider "Slide pH (0 to 14)" at 5] pH 5 | ACID (Sour • More H⁺) | Example: Coffee | pOH = 14 − 5 = 9 • [H⁺]=10⁻5
+18.7 [slider "Slide pH (0 to 14)" at 6] pH 6 | ACID (Sour • More H⁺) | Example: Milk | pOH = 14 − 6 = 8 • [H⁺]=10⁻6
+18.8 [slider "Slide pH (0 to 14)" at 7] pH 7 | NEUTRAL (Salt + Water) | Example: Pure Water (Neutral!) | pOH = 14 − 7 = 7 • [H⁺]=10⁻7
+18.9 [slider "Slide pH (0 to 14)" at 8] pH 8 | BASE (Slippery • More OH⁻) | Example: Baking soda | pOH = 14 − 8 = 6 • [H⁺]=10⁻8
+18.10 [slider "Slide pH (0 to 14)" at 9] pH 9 | BASE (Slippery • More OH⁻) | Example: Toothpaste | pOH = 14 − 9 = 5 • [H⁺]=10⁻9
+18.11 [slider "Slide pH (0 to 14)" at 10] pH 10 | BASE (Slippery • More OH⁻) | Example: Soap (slippery) | pOH = 14 − 10 = 4 • [H⁺]=10⁻10
+18.12 [slider "Slide pH (0 to 14)" at 11] pH 11 | BASE (Slippery • More OH⁻) | Example: Cleaner (Q48!) | pOH = 14 − 11 = 3 • [H⁺]=10⁻11
+18.13 [slider "Slide pH (0 to 14)" at 12] pH 12 | BASE (Slippery • More OH⁻) | Example: Ammonia | pOH = 14 − 12 = 2 • [H⁺]=10⁻12
+18.14 [slider "Slide pH (0 to 14)" at 13] pH 13 | BASE (Slippery • More OH⁻) | Example: Bleach | pOH = 14 − 13 = 1 • [H⁺]=10⁻13
+18.15 [slider "Slide pH (0 to 14)" at 14] pH 14 | BASE (Slippery • More OH⁻) | Example: Drain cleaner | pOH = 14 − 14 = 0 • [H⁺]=10⁻14
+
+## 19. Energy Hills, ΔH & Catalysts
+19.0 [all the time] 🔥 UNIT 7: ENERGY & REACTION RATES | Energy Hills, ΔH & Catalysts | 0 | 20 | 40 | 60 | 80 | 100 | 120 | reactants | products | Reaction progress | Energy (kJ) | 💡 THE BIG IDEA | Activation energy is the hill up from reactants; ΔH = products − reactants; catalysts lower the hill without being used up. | 🕹️ TRY IT ON THE LAB | Flip the Catalyst switch and compare Eₐ (60 kJ → 34 kJ) while ΔH stays −20 kJ! | 🧠 MEMORY TRICK | EXothermic = heat EXits (products lower, ΔH negative). Crush solids into powder = MORE surface area = FASTER! | 🚨 TEST TRAP ALERT | Bigger chunks react SLOWER (less surface area), NOT faster (Q57)!
+19.1 [at the start] Eₐ=60 | Eₐ = 60 kJ • ΔH = −20 kJ (Exothermic)
+19.2 [after "⚡ Add Catalyst"] Eₐ=34 | Eₐ = 34 kJ • ΔH = −20 kJ (Exothermic)
+19.3 [after "Exothermic (−ΔH)"] Eₐ=58 | Eₐ = 58 kJ • ΔH = +40 kJ (Endothermic)
+
+## 20. ⚛️ Periodic Table
+20.0 [all the time] Periodic Table Reference | You get this on the real final — tap any element to see its mass & group! | Tap an element tile below to inspect atomic number, molar mass, and family. | Alkali Metals (G1) | Alkaline Earth (G2) | Transition Metals (G3–12) | Halogens (G17) | Noble Gases (G18)
+20.1 [the color of "✕"] 1 H | 5 B | 6 C | 7 N | 8 O | 14 Si | 15 P | 16 S
+20.2 [the color of "Noble Gases (G18)"] 2 He | 10 Ne | 18 Ar | 36 Kr | 54 Xe | 86 Rn
+20.3 [the color of "Alkali Metals (G1)"] 3 Li | 11 Na | 19 K
+20.4 [the color of "Alkaline Earth (G2)"] 4 Be | 12 Mg | 20 Ca | 88 Ra
+20.5 [the color of "Halogens (G17)"] 9 F | 17 Cl | 35 Br | 53 I
+20.6 [a color that the legend doesn't explain] 13 Al | 82 Pb | 84 Po
+20.7 [the color of "Transition Metals (G3–12)"] 26 Fe | 29 Cu | 30 Zn | 47 Ag | 79 Au | 90 Th | 92 U

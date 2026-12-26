@@ -1,0 +1,22 @@
+{
+  "mistakes": [
+    {
+      "where": ["4.1", "4.2"],
+      "shows": "35.0 mL",
+      "why": "Every cube has the same 8.00 cm³ (8.0 mL) volume and is denser than water, so each sinks completely and displaces 8.0 mL regardless of its density. Starting from 30.0 mL, the water level must be 38.0 mL for aluminum and iron just like copper and lead.",
+      "right": "4.1: 38.0 mL; 4.2: 38.0 mL"
+    },
+    {
+      "where": ["16.6"],
+      "shows": "Like: Soap",
+      "why": "At pH 6 the solution is acidic, whereas soap is basic (alkaline, pH 8–10, as shown in 16.8–16.10).",
+      "right": "A mildly acidic example such as Like: Milk or Like: Rainwater"
+    },
+    {
+      "where": ["19.6"],
+      "shows": "13 Al | 21 Sc | 22 Ti | 23 V | 24 Cr | 25 Mn | 26 Fe | 27 Co | 28 Ni | 29 Cu | 30 Zn | 31 Ga | 47 Ag | 50 Sn | 79 Au | 80 Hg | 82 Pb | 90 Th | 91 Pa | 92 U",
+      "why": "13 Al, 31 Ga, 50 Sn, and 82 Pb are post-transition (main-group) metals rather than transition metals, and 90 Th, 91 Pa, and 92 U are actinides (inner transition metals).",
+      "right": "Only the d-block elements (21 Sc–30 Zn, 47 Ag, 79 Au, 80 Hg) belong in Transition Metals; 13 Al, 31 Ga, 50 Sn, and 82 Pb should be classified as Post-Transition Metals, and 90 Th, 91 Pa, and 92 U as Actinides."
+    }
+  ]
+}
