@@ -252,7 +252,7 @@
       <div class="hero-inner">
         <span class="eyebrow">Next Level Education · Live demos</span>
         <h1>Homework and study pages, <span>built for every student</span></h1>
-        <p>Interactive SAT and ACT homework and custom subject study hubs, made from tutor uploads or a short prompt. Every page below was built by the same forms tutors use.</p>
+        <p>Interactive SAT and ACT homework and custom subject study hubs, made from tutor uploads or a short prompt. Every page below was built by the same system tutors use. The names are made up.</p>
         <div class="hero-actions">
           <a class="btn btn-navy" href="#sat-act">SAT &amp; ACT samples</a>
           <a class="btn btn-cream" href="#compare">Gemini vs Claude</a>
@@ -398,7 +398,7 @@
             <div>
               <span class="pill pill-green"><span class="pill-dot"></span>Built with the SAT/ACT homework form</span>
               <h2>SAT &amp; ACT Homework Samples</h2>
-              <p>Walkthroughs of real College Board and ACT practice questions, new questions written by AI, and mixes of both. Students answer first, then see a step-by-step explanation. A second AI checked every answer.</p>
+              <p>New questions written by AI, questions from our own bank, and mixes of both. A student’s own homework gets the same kind of page. Students answer first, then see a step-by-step explanation. A second AI checked every answer.</p>
             </div>
           </div>
           <div class="chips" id="sample-chips" role="group" aria-label="Filter samples"></div>
@@ -427,11 +427,11 @@
           <div>
             <span class="pill pill-green"><span class="pill-dot"></span>Subject tutoring</span>
             <h2>Subject Study Hubs</h2>
-            <p>Custom study sites for real students in any subject: lessons with visuals, step-by-step walkthroughs, flashcards, games and practice tests. The first four were built end to end with the Study Hub form.</p>
+            <p>Custom study sites in any subject: lessons with visuals, step-by-step walkthroughs, flashcards, games and practice tests.</p>
           </div>
         </div>
         <div class="featured" id="featured"></div>
-        <div class="browse-bar">
+        <div class="browse-bar" id="browse">
           <div class="chips" id="hub-chips" role="group" aria-label="Filter study hubs by subject" style="margin-bottom:0"></div>
           <input class="search" id="hub-search" type="search" placeholder="Search study hubs" aria-label="Search study hubs" />
         </div>
@@ -488,19 +488,21 @@
   var DATA = JSON.parse(document.getElementById('demos-data').textContent);
   var $ = function (s) { return document.querySelector(s); };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  var TYPE = { walkthrough: 'Walkthrough of real questions', 'new': 'New AI questions', mix: 'Mix' };
+  var TYPE = { walkthrough: 'Walkthrough', bank: 'Question bank', 'new': 'New AI questions', mix: 'Mix' };
   var PLATFORM = { github: 'GitHub Pages', gsites: 'Google Sites', gemini: 'Gemini' };
 
   /* stats */
   var totalQ = DATA.samples.reduce(function (s, x) { return s + x.questions; }, 0);
   $('#stats').innerHTML = [
     [DATA.samples.length, 'SAT & ACT samples'], [totalQ, 'questions, answers checked'],
-    [DATA.comparison.questions, 'questions in the AI test'], [DATA.hubs.length, 'subject study hubs']
+    [DATA.comparison.questions, 'questions in the AI test'], [DATA.hubs.length, 'study hubs to try']
   ].map(function (s) { return '<div class="stat"><b>' + s[0] + '</b><span>' + esc(s[1]) + '</span></div>'; }).join('');
 
   /* SAT & ACT samples */
   var sampleFilter = 'All';
-  var SAMPLE_CHIPS = [['All', 'All'], ['SAT', 'SAT'], ['ACT', 'ACT'], ['walkthrough', 'Walkthroughs'], ['new', 'New AI questions'], ['mix', 'Mixes']];
+  var SAMPLE_CHIPS = [['All', 'All'], ['SAT', 'SAT'], ['ACT', 'ACT'], ['walkthrough', 'Walkthroughs'], ['bank', 'Question bank'], ['new', 'New AI questions'], ['mix', 'Mixes']].filter(function (c) {
+    return c[0] === 'All' || DATA.samples.some(function (s) { return s.exam === c[0] || s.type === c[0]; });
+  });
   function renderSamples() {
     var list = DATA.samples.filter(function (s) { return sampleFilter === 'All' || s.exam === sampleFilter || s.type === sampleFilter; });
     $('#samples').innerHTML = list.map(function (s) {
@@ -554,6 +556,8 @@
   } else previews.forEach(load);
   window.addEventListener('resize', function () { previews.forEach(fit); });
 
+  // The list with its search is only for more hubs than the big cards show.
+  if (featured.length === DATA.hubs.length) ['#browse', '#hub-count', '#hubs'].forEach(function (s) { $(s).style.display = 'none'; });
   var subjects = [];
   DATA.hubs.forEach(function (h) { if (subjects.indexOf(h.subject) === -1) subjects.push(h.subject); });
   var hubFilter = 'All', query = '';
