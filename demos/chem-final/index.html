@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Sam's Chem Lab • Fall Final Hub</title>
@@ -9,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <script>
 // Checks the answers in a study guide, however a student writes them: numbers with their units, words, and tapped choices.
-// The builder puts this file into the page before Gemini's own script (gemini.mjs), and gemini.md tells Gemini how to use it.
+// The builder copies this file into every study page, in front of the page's own script.
 window.hub = (() => {
   // ---------- Text
   const [LOW, HIGH, FLAT] = ['₀₁₂₃₄₅₆₇₈₉₊₋₍₎', '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁽⁾', '0123456789+-()'];
@@ -122,7 +123,1508 @@ window.hub = (() => {
   return { prepare, check, all };
 })();
 </script>
-<script src="https://cdn.tailwindcss.com"></script>
+<style>*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}/*
+! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com
+*//*
+1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4)
+2. Allow adding a border to an element by just adding a border-width. (https://github.com/tailwindcss/tailwindcss/pull/116)
+*/
+
+*,
+::before,
+::after {
+  box-sizing: border-box; /* 1 */
+  border-width: 0; /* 2 */
+  border-style: solid; /* 2 */
+  border-color: #e5e7eb; /* 2 */
+}
+
+::before,
+::after {
+  --tw-content: '';
+}
+
+/*
+1. Use a consistent sensible line-height in all browsers.
+2. Prevent adjustments of font size after orientation changes in iOS.
+3. Use a more readable tab size.
+4. Use the user's configured `sans` font-family by default.
+5. Use the user's configured `sans` font-feature-settings by default.
+6. Use the user's configured `sans` font-variation-settings by default.
+7. Disable tap highlights on iOS
+*/
+
+html,
+:host {
+  line-height: 1.5; /* 1 */
+  -webkit-text-size-adjust: 100%; /* 2 */
+  -moz-tab-size: 4; /* 3 */
+  tab-size: 4; /* 3 */
+  font-family: Plus Jakarta Sans, sans-serif; /* 4 */
+  font-feature-settings: normal; /* 5 */
+  font-variation-settings: normal; /* 6 */
+  -webkit-tap-highlight-color: transparent; /* 7 */
+}
+
+/*
+1. Remove the margin in all browsers.
+2. Inherit line-height from `html` so users can set them as a class directly on the `html` element.
+*/
+
+body {
+  margin: 0; /* 1 */
+  line-height: inherit; /* 2 */
+}
+
+/*
+1. Add the correct height in Firefox.
+2. Correct the inheritance of border color in Firefox. (https://bugzilla.mozilla.org/show_bug.cgi?id=190655)
+3. Ensure horizontal rules are visible by default.
+*/
+
+hr {
+  height: 0; /* 1 */
+  color: inherit; /* 2 */
+  border-top-width: 1px; /* 3 */
+}
+
+/*
+Add the correct text decoration in Chrome, Edge, and Safari.
+*/
+
+abbr:where([title]) {
+  text-decoration: underline dotted;
+}
+
+/*
+Remove the default font size and weight for headings.
+*/
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/*
+Reset links to optimize for opt-in styling instead of opt-out.
+*/
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+/*
+Add the correct font weight in Edge and Safari.
+*/
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+/*
+1. Use the user's configured `mono` font-family by default.
+2. Use the user's configured `mono` font-feature-settings by default.
+3. Use the user's configured `mono` font-variation-settings by default.
+4. Correct the odd `em` font sizing in all browsers.
+*/
+
+code,
+kbd,
+samp,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; /* 1 */
+  font-feature-settings: normal; /* 2 */
+  font-variation-settings: normal; /* 3 */
+  font-size: 1em; /* 4 */
+}
+
+/*
+Add the correct font size in all browsers.
+*/
+
+small {
+  font-size: 80%;
+}
+
+/*
+Prevent `sub` and `sup` elements from affecting the line height in all browsers.
+*/
+
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/*
+1. Remove text indentation from table contents in Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=999088, https://bugs.webkit.org/show_bug.cgi?id=201297)
+2. Correct table border color inheritance in all Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=935729, https://bugs.webkit.org/show_bug.cgi?id=195016)
+3. Remove gaps between table borders by default.
+*/
+
+table {
+  text-indent: 0; /* 1 */
+  border-color: inherit; /* 2 */
+  border-collapse: collapse; /* 3 */
+}
+
+/*
+1. Change the font styles in all browsers.
+2. Remove the margin in Firefox and Safari.
+3. Remove default padding in all browsers.
+*/
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit; /* 1 */
+  font-feature-settings: inherit; /* 1 */
+  font-variation-settings: inherit; /* 1 */
+  font-size: 100%; /* 1 */
+  font-weight: inherit; /* 1 */
+  line-height: inherit; /* 1 */
+  letter-spacing: inherit; /* 1 */
+  color: inherit; /* 1 */
+  margin: 0; /* 2 */
+  padding: 0; /* 3 */
+}
+
+/*
+Remove the inheritance of text transform in Edge and Firefox.
+*/
+
+button,
+select {
+  text-transform: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Remove default button styles.
+*/
+
+button,
+input:where([type='button']),
+input:where([type='reset']),
+input:where([type='submit']) {
+  -webkit-appearance: button; /* 1 */
+  background-color: transparent; /* 2 */
+  background-image: none; /* 2 */
+}
+
+/*
+Use the modern Firefox focus style for all focusable elements.
+*/
+
+:-moz-focusring {
+  outline: auto;
+}
+
+/*
+Remove the additional `:invalid` styles in Firefox. (https://github.com/mozilla/gecko-dev/blob/2f9eacd9d3d995c937b4251a5557d95d494c9be1/layout/style/res/forms.css#L728-L737)
+*/
+
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/*
+Add the correct vertical alignment in Chrome and Firefox.
+*/
+
+progress {
+  vertical-align: baseline;
+}
+
+/*
+Correct the cursor style of increment and decrement buttons in Safari.
+*/
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/*
+1. Correct the odd appearance in Chrome and Safari.
+2. Correct the outline style in Safari.
+*/
+
+[type='search'] {
+  -webkit-appearance: textfield; /* 1 */
+  outline-offset: -2px; /* 2 */
+}
+
+/*
+Remove the inner padding in Chrome and Safari on macOS.
+*/
+
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Change font properties to `inherit` in Safari.
+*/
+
+::-webkit-file-upload-button {
+  -webkit-appearance: button; /* 1 */
+  font: inherit; /* 2 */
+}
+
+/*
+Add the correct display in Chrome and Safari.
+*/
+
+summary {
+  display: list-item;
+}
+
+/*
+Removes the default spacing and border for appropriate elements.
+*/
+
+blockquote,
+dl,
+dd,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+figure,
+p,
+pre {
+  margin: 0;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+ol,
+ul,
+menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+Reset default styling for dialogs.
+*/
+dialog {
+  padding: 0;
+}
+
+/*
+Prevent resizing textareas horizontally by default.
+*/
+
+textarea {
+  resize: vertical;
+}
+
+/*
+1. Reset the default placeholder opacity in Firefox. (https://github.com/tailwindlabs/tailwindcss/issues/3300)
+2. Set the default placeholder color to the user's configured gray 400 color.
+*/
+
+input::placeholder,
+textarea::placeholder {
+  opacity: 1; /* 1 */
+  color: #9ca3af; /* 2 */
+}
+
+/*
+Set the default cursor for buttons.
+*/
+
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+/*
+Make sure disabled buttons don't get the pointer cursor.
+*/
+:disabled {
+  cursor: default;
+}
+
+/*
+1. Make replaced elements `display: block` by default. (https://github.com/mozdevs/cssremedy/issues/14)
+2. Add `vertical-align: middle` to align replaced elements more sensibly by default. (https://github.com/jensimmons/cssremedy/issues/14#issuecomment-634934210)
+   This can trigger a poorly considered lint error in some tools but is included by design.
+*/
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block; /* 1 */
+  vertical-align: middle; /* 2 */
+}
+
+/*
+Constrain images and videos to the parent width and preserve their intrinsic aspect ratio. (https://github.com/mozdevs/cssremedy/issues/14)
+*/
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Make elements with the HTML hidden attribute stay hidden by default */
+[hidden]:where(:not([hidden="until-found"])) {
+  display: none;
+}.container {
+  width: 100%;
+}@media (min-width: 640px) {
+
+  .container {
+    max-width: 640px;
+  }
+}@media (min-width: 768px) {
+
+  .container {
+    max-width: 768px;
+  }
+}@media (min-width: 1024px) {
+
+  .container {
+    max-width: 1024px;
+  }
+}@media (min-width: 1280px) {
+
+  .container {
+    max-width: 1280px;
+  }
+}@media (min-width: 1536px) {
+
+  .container {
+    max-width: 1536px;
+  }
+}.invisible {
+  visibility: hidden;
+}.fixed {
+  position: fixed;
+}.absolute {
+  position: absolute;
+}.relative {
+  position: relative;
+}.sticky {
+  position: sticky;
+}.inset-0 {
+  inset: 0px;
+}.z-50 {
+  z-index: 50;
+}.col-span-7 {
+  grid-column: span 7 / span 7;
+}.mx-1 {
+  margin-left: 0.25rem;
+  margin-right: 0.25rem;
+}.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}.my-7 {
+  margin-top: 1.75rem;
+  margin-bottom: 1.75rem;
+}.mb-2 {
+  margin-bottom: 0.5rem;
+}.mb-3 {
+  margin-bottom: 0.75rem;
+}.mb-4 {
+  margin-bottom: 1rem;
+}.mb-6 {
+  margin-bottom: 1.5rem;
+}.ml-0\.5 {
+  margin-left: 0.125rem;
+}.ml-1 {
+  margin-left: 0.25rem;
+}.ml-2 {
+  margin-left: 0.5rem;
+}.ml-auto {
+  margin-left: auto;
+}.mr-1 {
+  margin-right: 0.25rem;
+}.mt-0\.5 {
+  margin-top: 0.125rem;
+}.mt-1 {
+  margin-top: 0.25rem;
+}.mt-1\.5 {
+  margin-top: 0.375rem;
+}.mt-2 {
+  margin-top: 0.5rem;
+}.mt-3 {
+  margin-top: 0.75rem;
+}.mt-4 {
+  margin-top: 1rem;
+}.mt-5 {
+  margin-top: 1.25rem;
+}.mt-6 {
+  margin-top: 1.5rem;
+}.mt-7 {
+  margin-top: 1.75rem;
+}.mt-8 {
+  margin-top: 2rem;
+}.block {
+  display: block;
+}.inline-block {
+  display: inline-block;
+}.flex {
+  display: flex;
+}.inline-flex {
+  display: inline-flex;
+}.table {
+  display: table;
+}.\!grid {
+  display: grid !important;
+}.grid {
+  display: grid;
+}.hidden {
+  display: none;
+}.h-11 {
+  height: 2.75rem;
+}.h-12 {
+  height: 3rem;
+}.h-16 {
+  height: 4rem;
+}.h-2\.5 {
+  height: 0.625rem;
+}.h-24 {
+  height: 6rem;
+}.h-3 {
+  height: 0.75rem;
+}.h-36 {
+  height: 9rem;
+}.h-40 {
+  height: 10rem;
+}.h-8 {
+  height: 2rem;
+}.h-full {
+  height: 100%;
+}.max-h-\[90vh\] {
+  max-height: 90vh;
+}.min-h-screen {
+  min-height: 100vh;
+}.w-11 {
+  width: 2.75rem;
+}.w-12 {
+  width: 3rem;
+}.w-16 {
+  width: 4rem;
+}.w-20 {
+  width: 5rem;
+}.w-24 {
+  width: 6rem;
+}.w-28 {
+  width: 7rem;
+}.w-36 {
+  width: 9rem;
+}.w-40 {
+  width: 10rem;
+}.w-48 {
+  width: 12rem;
+}.w-8 {
+  width: 2rem;
+}.w-9 {
+  width: 2.25rem;
+}.w-full {
+  width: 100%;
+}.min-w-\[700px\] {
+  min-width: 700px;
+}.max-w-2xl {
+  max-width: 42rem;
+}.max-w-3xl {
+  max-width: 48rem;
+}.max-w-\[1060px\] {
+  max-width: 1060px;
+}.max-w-\[1160px\] {
+  max-width: 1160px;
+}.max-w-lg {
+  max-width: 32rem;
+}.max-w-xl {
+  max-width: 36rem;
+}.flex-1 {
+  flex: 1 1 0%;
+}.shrink {
+  flex-shrink: 1;
+}.shrink-0 {
+  flex-shrink: 0;
+}.grow {
+  flex-grow: 1;
+}.scale-105 {
+  --tw-scale-x: 1.05;
+  --tw-scale-y: 1.05;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}.transform {
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}.list-inside {
+  list-style-position: inside;
+}.list-decimal {
+  list-style-type: decimal;
+}.grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}.grid-cols-12 {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}.grid-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}.grid-cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}.flex-col {
+  flex-direction: column;
+}.flex-wrap {
+  flex-wrap: wrap;
+}.items-start {
+  align-items: flex-start;
+}.items-center {
+  align-items: center;
+}.justify-center {
+  justify-content: center;
+}.justify-between {
+  justify-content: space-between;
+}.gap-1\.5 {
+  gap: 0.375rem;
+}.gap-2 {
+  gap: 0.5rem;
+}.gap-2\.5 {
+  gap: 0.625rem;
+}.gap-3 {
+  gap: 0.75rem;
+}.gap-4 {
+  gap: 1rem;
+}.gap-5 {
+  gap: 1.25rem;
+}.gap-6 {
+  gap: 1.5rem;
+}.space-y-1 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.25rem * var(--tw-space-y-reverse));
+}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.375rem * var(--tw-space-y-reverse));
+}.space-y-2 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.5rem * var(--tw-space-y-reverse));
+}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.625rem * var(--tw-space-y-reverse));
+}.space-y-3 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.75rem * var(--tw-space-y-reverse));
+}.space-y-4 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(1rem * var(--tw-space-y-reverse));
+}.space-y-5 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(1.25rem * var(--tw-space-y-reverse));
+}.space-y-6 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(1.5rem * var(--tw-space-y-reverse));
+}.overflow-auto {
+  overflow: auto;
+}.overflow-hidden {
+  overflow: hidden;
+}.overflow-x-auto {
+  overflow-x: auto;
+}.whitespace-nowrap {
+  white-space: nowrap;
+}.rounded-2xl {
+  border-radius: 1rem;
+}.rounded-3xl {
+  border-radius: 1.5rem;
+}.rounded-full {
+  border-radius: 9999px;
+}.rounded-lg {
+  border-radius: 0.5rem;
+}.rounded-xl {
+  border-radius: 0.75rem;
+}.border {
+  border-width: 1px;
+}.border-2 {
+  border-width: 2px;
+}.border-4 {
+  border-width: 4px;
+}.border-b {
+  border-bottom-width: 1px;
+}.border-t {
+  border-top-width: 1px;
+}.border-amber-200 {
+  --tw-border-opacity: 1;
+  border-color: rgb(253 230 138 / var(--tw-border-opacity, 1));
+}.border-amber-300 {
+  --tw-border-opacity: 1;
+  border-color: rgb(252 211 77 / var(--tw-border-opacity, 1));
+}.border-amber-500 {
+  --tw-border-opacity: 1;
+  border-color: rgb(245 158 11 / var(--tw-border-opacity, 1));
+}.border-amber-700 {
+  --tw-border-opacity: 1;
+  border-color: rgb(180 83 9 / var(--tw-border-opacity, 1));
+}.border-emerald-200 {
+  --tw-border-opacity: 1;
+  border-color: rgb(167 243 208 / var(--tw-border-opacity, 1));
+}.border-emerald-300 {
+  --tw-border-opacity: 1;
+  border-color: rgb(110 231 183 / var(--tw-border-opacity, 1));
+}.border-emerald-500 {
+  --tw-border-opacity: 1;
+  border-color: rgb(16 185 129 / var(--tw-border-opacity, 1));
+}.border-emerald-600 {
+  --tw-border-opacity: 1;
+  border-color: rgb(5 150 105 / var(--tw-border-opacity, 1));
+}.border-emerald-700 {
+  --tw-border-opacity: 1;
+  border-color: rgb(4 120 87 / var(--tw-border-opacity, 1));
+}.border-indigo-200 {
+  --tw-border-opacity: 1;
+  border-color: rgb(199 210 254 / var(--tw-border-opacity, 1));
+}.border-indigo-300 {
+  --tw-border-opacity: 1;
+  border-color: rgb(165 180 252 / var(--tw-border-opacity, 1));
+}.border-indigo-700 {
+  --tw-border-opacity: 1;
+  border-color: rgb(67 56 202 / var(--tw-border-opacity, 1));
+}.border-orange-300 {
+  --tw-border-opacity: 1;
+  border-color: rgb(253 186 116 / var(--tw-border-opacity, 1));
+}.border-orange-700 {
+  --tw-border-opacity: 1;
+  border-color: rgb(194 65 12 / var(--tw-border-opacity, 1));
+}.border-purple-200 {
+  --tw-border-opacity: 1;
+  border-color: rgb(233 213 255 / var(--tw-border-opacity, 1));
+}.border-purple-300 {
+  --tw-border-opacity: 1;
+  border-color: rgb(216 180 254 / var(--tw-border-opacity, 1));
+}.border-purple-700 {
+  --tw-border-opacity: 1;
+  border-color: rgb(126 34 206 / var(--tw-border-opacity, 1));
+}.border-rose-200 {
+  --tw-border-opacity: 1;
+  border-color: rgb(254 205 211 / var(--tw-border-opacity, 1));
+}.border-rose-300 {
+  --tw-border-opacity: 1;
+  border-color: rgb(253 164 175 / var(--tw-border-opacity, 1));
+}.border-rose-400 {
+  --tw-border-opacity: 1;
+  border-color: rgb(251 113 133 / var(--tw-border-opacity, 1));
+}.border-rose-500 {
+  --tw-border-opacity: 1;
+  border-color: rgb(244 63 94 / var(--tw-border-opacity, 1));
+}.border-rose-700 {
+  --tw-border-opacity: 1;
+  border-color: rgb(190 18 60 / var(--tw-border-opacity, 1));
+}.border-sky-200 {
+  --tw-border-opacity: 1;
+  border-color: rgb(186 230 253 / var(--tw-border-opacity, 1));
+}.border-sky-300 {
+  --tw-border-opacity: 1;
+  border-color: rgb(125 211 252 / var(--tw-border-opacity, 1));
+}.border-sky-700 {
+  --tw-border-opacity: 1;
+  border-color: rgb(3 105 161 / var(--tw-border-opacity, 1));
+}.border-slate-200 {
+  --tw-border-opacity: 1;
+  border-color: rgb(226 232 240 / var(--tw-border-opacity, 1));
+}.border-slate-300 {
+  --tw-border-opacity: 1;
+  border-color: rgb(203 213 225 / var(--tw-border-opacity, 1));
+}.border-slate-900 {
+  --tw-border-opacity: 1;
+  border-color: rgb(15 23 42 / var(--tw-border-opacity, 1));
+}.border-teal-200 {
+  --tw-border-opacity: 1;
+  border-color: rgb(153 246 228 / var(--tw-border-opacity, 1));
+}.border-teal-700 {
+  --tw-border-opacity: 1;
+  border-color: rgb(15 118 110 / var(--tw-border-opacity, 1));
+}.border-white\/25 {
+  border-color: rgb(255 255 255 / 0.25);
+}.border-white\/40 {
+  border-color: rgb(255 255 255 / 0.4);
+}.bg-amber-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(254 243 199 / var(--tw-bg-opacity, 1));
+}.bg-amber-400 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(251 191 36 / var(--tw-bg-opacity, 1));
+}.bg-amber-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 251 235 / var(--tw-bg-opacity, 1));
+}.bg-amber-600 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(217 119 6 / var(--tw-bg-opacity, 1));
+}.bg-emerald-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(209 250 229 / var(--tw-bg-opacity, 1));
+}.bg-emerald-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(236 253 245 / var(--tw-bg-opacity, 1));
+}.bg-emerald-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(16 185 129 / var(--tw-bg-opacity, 1));
+}.bg-emerald-600 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(5 150 105 / var(--tw-bg-opacity, 1));
+}.bg-indigo-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(224 231 255 / var(--tw-bg-opacity, 1));
+}.bg-indigo-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(238 242 255 / var(--tw-bg-opacity, 1));
+}.bg-indigo-600 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(79 70 229 / var(--tw-bg-opacity, 1));
+}.bg-indigo-700 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(67 56 202 / var(--tw-bg-opacity, 1));
+}.bg-orange-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 237 213 / var(--tw-bg-opacity, 1));
+}.bg-orange-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 247 237 / var(--tw-bg-opacity, 1));
+}.bg-orange-600 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(234 88 12 / var(--tw-bg-opacity, 1));
+}.bg-purple-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(243 232 255 / var(--tw-bg-opacity, 1));
+}.bg-purple-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(250 245 255 / var(--tw-bg-opacity, 1));
+}.bg-purple-600 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(147 51 234 / var(--tw-bg-opacity, 1));
+}.bg-rose-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 228 230 / var(--tw-bg-opacity, 1));
+}.bg-rose-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 241 242 / var(--tw-bg-opacity, 1));
+}.bg-rose-600 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(225 29 72 / var(--tw-bg-opacity, 1));
+}.bg-sky-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(224 242 254 / var(--tw-bg-opacity, 1));
+}.bg-sky-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(240 249 255 / var(--tw-bg-opacity, 1));
+}.bg-sky-600 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(2 132 199 / var(--tw-bg-opacity, 1));
+}.bg-slate-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(241 245 249 / var(--tw-bg-opacity, 1));
+}.bg-slate-200 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(226 232 240 / var(--tw-bg-opacity, 1));
+}.bg-slate-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(248 250 252 / var(--tw-bg-opacity, 1));
+}.bg-slate-700 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(51 65 85 / var(--tw-bg-opacity, 1));
+}.bg-slate-900 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(15 23 42 / var(--tw-bg-opacity, 1));
+}.bg-slate-900\/70 {
+  background-color: rgb(15 23 42 / 0.7);
+}.bg-teal-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(204 251 241 / var(--tw-bg-opacity, 1));
+}.bg-teal-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(240 253 250 / var(--tw-bg-opacity, 1));
+}.bg-teal-600 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(13 148 136 / var(--tw-bg-opacity, 1));
+}.bg-white {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+}.bg-white\/15 {
+  background-color: rgb(255 255 255 / 0.15);
+}.bg-white\/20 {
+  background-color: rgb(255 255 255 / 0.2);
+}.bg-gradient-to-br {
+  background-image: linear-gradient(to bottom right, var(--tw-gradient-stops));
+}.from-indigo-600 {
+  --tw-gradient-from: #4f46e5 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(79 70 229 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}.from-rose-600 {
+  --tw-gradient-from: #e11d48 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(225 29 72 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}.from-teal-500 {
+  --tw-gradient-from: #14b8a6 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(20 184 166 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}.from-teal-600 {
+  --tw-gradient-from: #0d9488 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(13 148 136 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}.to-indigo-600 {
+  --tw-gradient-to: #4f46e5 var(--tw-gradient-to-position);
+}.to-orange-500 {
+  --tw-gradient-to: #f97316 var(--tw-gradient-to-position);
+}.to-purple-600 {
+  --tw-gradient-to: #9333ea var(--tw-gradient-to-position);
+}.to-sky-600 {
+  --tw-gradient-to: #0284c7 var(--tw-gradient-to-position);
+}.p-1 {
+  padding: 0.25rem;
+}.p-10 {
+  padding: 2.5rem;
+}.p-2\.5 {
+  padding: 0.625rem;
+}.p-3 {
+  padding: 0.75rem;
+}.p-3\.5 {
+  padding: 0.875rem;
+}.p-4 {
+  padding: 1rem;
+}.p-5 {
+  padding: 1.25rem;
+}.p-6 {
+  padding: 1.5rem;
+}.p-8 {
+  padding: 2rem;
+}.px-2 {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}.px-2\.5 {
+  padding-left: 0.625rem;
+  padding-right: 0.625rem;
+}.px-3 {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}.px-3\.5 {
+  padding-left: 0.875rem;
+  padding-right: 0.875rem;
+}.px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}.px-5 {
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}.px-6 {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}.px-7 {
+  padding-left: 1.75rem;
+  padding-right: 1.75rem;
+}.py-0\.5 {
+  padding-top: 0.125rem;
+  padding-bottom: 0.125rem;
+}.py-1 {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}.py-1\.5 {
+  padding-top: 0.375rem;
+  padding-bottom: 0.375rem;
+}.py-2 {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}.py-2\.5 {
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+}.py-3 {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}.py-3\.5 {
+  padding-top: 0.875rem;
+  padding-bottom: 0.875rem;
+}.py-4 {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}.py-5 {
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}.pb-2 {
+  padding-bottom: 0.5rem;
+}.pt-1 {
+  padding-top: 0.25rem;
+}.pt-2 {
+  padding-top: 0.5rem;
+}.text-left {
+  text-align: left;
+}.text-center {
+  text-align: center;
+}.font-display {
+  font-family: Fredoka, sans-serif;
+}.text-2xl {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}.text-3xl {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+}.text-4xl {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+}.text-5xl {
+  font-size: 3rem;
+  line-height: 1;
+}.text-6xl {
+  font-size: 3.75rem;
+  line-height: 1;
+}.text-\[11px\] {
+  font-size: 11px;
+}.text-base {
+  font-size: 1rem;
+  line-height: 1.5rem;
+}.text-lg {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}.text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}.text-xl {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}.font-bold {
+  font-weight: 700;
+}.font-extrabold {
+  font-weight: 800;
+}.font-medium {
+  font-weight: 500;
+}.font-semibold {
+  font-weight: 600;
+}.uppercase {
+  text-transform: uppercase;
+}.leading-snug {
+  line-height: 1.375;
+}.leading-tight {
+  line-height: 1.25;
+}.tracking-wider {
+  letter-spacing: 0.05em;
+}.text-amber-300 {
+  --tw-text-opacity: 1;
+  color: rgb(252 211 77 / var(--tw-text-opacity, 1));
+}.text-amber-700 {
+  --tw-text-opacity: 1;
+  color: rgb(180 83 9 / var(--tw-text-opacity, 1));
+}.text-amber-800 {
+  --tw-text-opacity: 1;
+  color: rgb(146 64 14 / var(--tw-text-opacity, 1));
+}.text-amber-900 {
+  --tw-text-opacity: 1;
+  color: rgb(120 53 15 / var(--tw-text-opacity, 1));
+}.text-amber-950 {
+  --tw-text-opacity: 1;
+  color: rgb(69 26 3 / var(--tw-text-opacity, 1));
+}.text-emerald-800 {
+  --tw-text-opacity: 1;
+  color: rgb(6 95 70 / var(--tw-text-opacity, 1));
+}.text-emerald-900 {
+  --tw-text-opacity: 1;
+  color: rgb(6 78 59 / var(--tw-text-opacity, 1));
+}.text-emerald-950 {
+  --tw-text-opacity: 1;
+  color: rgb(2 44 34 / var(--tw-text-opacity, 1));
+}.text-indigo-100 {
+  --tw-text-opacity: 1;
+  color: rgb(224 231 255 / var(--tw-text-opacity, 1));
+}.text-indigo-700 {
+  --tw-text-opacity: 1;
+  color: rgb(67 56 202 / var(--tw-text-opacity, 1));
+}.text-indigo-900 {
+  --tw-text-opacity: 1;
+  color: rgb(49 46 129 / var(--tw-text-opacity, 1));
+}.text-indigo-950 {
+  --tw-text-opacity: 1;
+  color: rgb(30 27 75 / var(--tw-text-opacity, 1));
+}.text-orange-900 {
+  --tw-text-opacity: 1;
+  color: rgb(124 45 18 / var(--tw-text-opacity, 1));
+}.text-orange-950 {
+  --tw-text-opacity: 1;
+  color: rgb(67 20 7 / var(--tw-text-opacity, 1));
+}.text-purple-800 {
+  --tw-text-opacity: 1;
+  color: rgb(107 33 168 / var(--tw-text-opacity, 1));
+}.text-purple-900 {
+  --tw-text-opacity: 1;
+  color: rgb(88 28 135 / var(--tw-text-opacity, 1));
+}.text-purple-950 {
+  --tw-text-opacity: 1;
+  color: rgb(59 7 100 / var(--tw-text-opacity, 1));
+}.text-rose-100 {
+  --tw-text-opacity: 1;
+  color: rgb(255 228 230 / var(--tw-text-opacity, 1));
+}.text-rose-700 {
+  --tw-text-opacity: 1;
+  color: rgb(190 18 60 / var(--tw-text-opacity, 1));
+}.text-rose-900 {
+  --tw-text-opacity: 1;
+  color: rgb(136 19 55 / var(--tw-text-opacity, 1));
+}.text-rose-950 {
+  --tw-text-opacity: 1;
+  color: rgb(76 5 25 / var(--tw-text-opacity, 1));
+}.text-sky-700 {
+  --tw-text-opacity: 1;
+  color: rgb(3 105 161 / var(--tw-text-opacity, 1));
+}.text-sky-900 {
+  --tw-text-opacity: 1;
+  color: rgb(12 74 110 / var(--tw-text-opacity, 1));
+}.text-sky-950 {
+  --tw-text-opacity: 1;
+  color: rgb(8 47 73 / var(--tw-text-opacity, 1));
+}.text-slate-300 {
+  --tw-text-opacity: 1;
+  color: rgb(203 213 225 / var(--tw-text-opacity, 1));
+}.text-slate-400 {
+  --tw-text-opacity: 1;
+  color: rgb(148 163 184 / var(--tw-text-opacity, 1));
+}.text-slate-500 {
+  --tw-text-opacity: 1;
+  color: rgb(100 116 139 / var(--tw-text-opacity, 1));
+}.text-slate-600 {
+  --tw-text-opacity: 1;
+  color: rgb(71 85 105 / var(--tw-text-opacity, 1));
+}.text-slate-700 {
+  --tw-text-opacity: 1;
+  color: rgb(51 65 85 / var(--tw-text-opacity, 1));
+}.text-slate-800 {
+  --tw-text-opacity: 1;
+  color: rgb(30 41 59 / var(--tw-text-opacity, 1));
+}.text-slate-900 {
+  --tw-text-opacity: 1;
+  color: rgb(15 23 42 / var(--tw-text-opacity, 1));
+}.text-slate-950 {
+  --tw-text-opacity: 1;
+  color: rgb(2 6 23 / var(--tw-text-opacity, 1));
+}.text-teal-50 {
+  --tw-text-opacity: 1;
+  color: rgb(240 253 250 / var(--tw-text-opacity, 1));
+}.text-teal-900 {
+  --tw-text-opacity: 1;
+  color: rgb(19 78 74 / var(--tw-text-opacity, 1));
+}.text-white {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}.text-white\/80 {
+  color: rgb(255 255 255 / 0.8);
+}.underline {
+  text-decoration-line: underline;
+}.opacity-80 {
+  opacity: 0.8;
+}.opacity-90 {
+  opacity: 0.9;
+}.shadow {
+  --tw-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --tw-shadow-colored: 0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}.shadow-2xl {
+  --tw-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  --tw-shadow-colored: 0 25px 50px -12px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}.shadow-inner {
+  --tw-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
+  --tw-shadow-colored: inset 0 2px 4px 0 var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}.shadow-lg {
+  --tw-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --tw-shadow-colored: 0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}.shadow-md {
+  --tw-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --tw-shadow-colored: 0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}.shadow-sm {
+  --tw-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}.shadow-xl {
+  --tw-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --tw-shadow-colored: 0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}.outline {
+  outline-style: solid;
+}.ring {
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+}.ring-2 {
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+}.ring-amber-500 {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(245 158 11 / var(--tw-ring-opacity, 1));
+}.ring-emerald-500 {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(16 185 129 / var(--tw-ring-opacity, 1));
+}.ring-indigo-500 {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(99 102 241 / var(--tw-ring-opacity, 1));
+}.ring-orange-500 {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(249 115 22 / var(--tw-ring-opacity, 1));
+}.ring-purple-500 {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(168 85 247 / var(--tw-ring-opacity, 1));
+}.ring-rose-500 {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(244 63 94 / var(--tw-ring-opacity, 1));
+}.ring-sky-500 {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(14 165 233 / var(--tw-ring-opacity, 1));
+}.ring-slate-900 {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(15 23 42 / var(--tw-ring-opacity, 1));
+}.ring-teal-500 {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(20 184 166 / var(--tw-ring-opacity, 1));
+}.ring-offset-1 {
+  --tw-ring-offset-width: 1px;
+}.filter {
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}.transition {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}.ease-in-out {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}.hover\:-translate-y-1:hover {
+  --tw-translate-y: -0.25rem;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}.hover\:scale-105:hover {
+  --tw-scale-x: 1.05;
+  --tw-scale-y: 1.05;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}.hover\:border-teal-500:hover {
+  --tw-border-opacity: 1;
+  border-color: rgb(20 184 166 / var(--tw-border-opacity, 1));
+}.hover\:bg-amber-200:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(253 230 138 / var(--tw-bg-opacity, 1));
+}.hover\:bg-amber-300:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(252 211 77 / var(--tw-bg-opacity, 1));
+}.hover\:bg-amber-700:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(180 83 9 / var(--tw-bg-opacity, 1));
+}.hover\:bg-emerald-100:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(209 250 229 / var(--tw-bg-opacity, 1));
+}.hover\:bg-emerald-400:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(52 211 153 / var(--tw-bg-opacity, 1));
+}.hover\:bg-emerald-700:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(4 120 87 / var(--tw-bg-opacity, 1));
+}.hover\:bg-indigo-100:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(224 231 255 / var(--tw-bg-opacity, 1));
+}.hover\:bg-indigo-50:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(238 242 255 / var(--tw-bg-opacity, 1));
+}.hover\:bg-indigo-500:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(99 102 241 / var(--tw-bg-opacity, 1));
+}.hover\:bg-indigo-700:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(67 56 202 / var(--tw-bg-opacity, 1));
+}.hover\:bg-purple-700:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(126 34 206 / var(--tw-bg-opacity, 1));
+}.hover\:bg-rose-100:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 228 230 / var(--tw-bg-opacity, 1));
+}.hover\:bg-rose-200:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(254 205 211 / var(--tw-bg-opacity, 1));
+}.hover\:bg-rose-50:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 241 242 / var(--tw-bg-opacity, 1));
+}.hover\:bg-rose-700:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(190 18 60 / var(--tw-bg-opacity, 1));
+}.hover\:bg-sky-700:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(3 105 161 / var(--tw-bg-opacity, 1));
+}.hover\:bg-slate-100:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(241 245 249 / var(--tw-bg-opacity, 1));
+}.hover\:bg-slate-200:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(226 232 240 / var(--tw-bg-opacity, 1));
+}.hover\:bg-slate-50:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(248 250 252 / var(--tw-bg-opacity, 1));
+}.hover\:bg-teal-50:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(240 253 250 / var(--tw-bg-opacity, 1));
+}.hover\:bg-white\/25:hover {
+  background-color: rgb(255 255 255 / 0.25);
+}.hover\:text-rose-900:hover {
+  --tw-text-opacity: 1;
+  color: rgb(136 19 55 / var(--tw-text-opacity, 1));
+}.hover\:shadow-lg:hover {
+  --tw-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --tw-shadow-colored: 0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}.focus\:border-indigo-600:focus {
+  --tw-border-opacity: 1;
+  border-color: rgb(79 70 229 / var(--tw-border-opacity, 1));
+}.focus\:border-slate-900:focus {
+  --tw-border-opacity: 1;
+  border-color: rgb(15 23 42 / var(--tw-border-opacity, 1));
+}.focus\:outline-none:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}.disabled\:opacity-50:disabled {
+  opacity: 0.5;
+}@media (min-width: 640px) {
+
+  .sm\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sm\:grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .sm\:flex-row {
+    flex-direction: row;
+  }
+
+  .sm\:justify-end {
+    justify-content: flex-end;
+  }
+
+  .sm\:p-5 {
+    padding: 1.25rem;
+  }
+
+  .sm\:p-6 {
+    padding: 1.5rem;
+  }
+
+  .sm\:p-7 {
+    padding: 1.75rem;
+  }
+
+  .sm\:p-8 {
+    padding: 2rem;
+  }
+
+  .sm\:px-4 {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .sm\:text-2xl {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+
+  .sm\:text-3xl {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+
+  .sm\:text-4xl {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+}@media (min-width: 768px) {
+
+  .md\:col-span-4 {
+    grid-column: span 4 / span 4;
+  }
+
+  .md\:col-span-8 {
+    grid-column: span 8 / span 8;
+  }
+
+  .md\:grid-cols-12 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .md\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}@media (min-width: 1024px) {
+
+  .lg\:col-span-4 {
+    grid-column: span 4 / span 4;
+  }
+
+  .lg\:col-span-5 {
+    grid-column: span 5 / span 5;
+  }
+
+  .lg\:col-span-7 {
+    grid-column: span 7 / span 7;
+  }
+
+  .lg\:col-span-8 {
+    grid-column: span 8 / span 8;
+  }
+
+  .lg\:grid-cols-12 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .lg\:grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}</style><script>window.tailwind={}</script>
 <script>
 tailwind.config = {
   theme: {
@@ -238,7 +1740,7 @@ tailwind.config = {
   }
 </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col"><script>(function(d){var t=d.createElement('template');t.innerHTML="\u003cdiv style=\"all:initial;display:block;background:#FFFFFF;border-bottom:1px solid rgba(15,23,42,.12)\">\u003cdiv style=\"all:initial;display:block;box-sizing:border-box;max-width:72rem;margin:0 auto;padding:8px 16px\">\u003cimg src=\"data:image/png;base64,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\" alt=\"Next Level Education\" width=\"79\" height=\"25\" style=\"all:initial;display:block;width:min(79px,60vw);height:25px;object-fit:contain;object-position:left\">\u003c/div>\u003c/div>";d.documentElement.insertBefore(t.content,d.body);d.currentScript.remove()})(document)</script>
 
 <!-- TOP HEADER (scrolls away cleanly) -->
 <header class="bg-white border-b border-slate-200">
@@ -262,12 +1764,6 @@ tailwind.config = {
     </div>
 
     <div class="flex items-center gap-2.5 flex-wrap">
-      <!-- Company Badge ONLY in Navy/Royal/Gold -->
-      <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-bold text-sm tracking-wide shadow-sm" style="background:#0f172a;color:#ffffff;border:2px solid #1e3a8a;">
-        <span class="inline-block w-2.5 h-2.5 rounded-full" style="background:#f59e0b;"></span>
-        <span style="color:#ffffff;">NEXT LEVEL</span>
-        <span style="color:#f59e0b;">EDUCATION</span>
-      </div>
       <button id="btn-ptable-top" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-900 font-semibold text-sm border border-indigo-200 transition">
         Periodic Table
       </button>
@@ -336,7 +1832,7 @@ tailwind.config = {
 <!-- FOOTER -->
 <footer class="mt-8 border-t border-slate-200 bg-white">
   <div class="max-w-[1160px] mx-auto px-4 py-4 text-center text-sm font-semibold text-slate-600">
-    Built by Next Level Education • nextleveleducate.com
+    Made for Sam by Next Level Education
   </div>
 </footer>
 
@@ -453,7 +1949,7 @@ const LESSONS = [
   {
     id: 'u1-1', unit: 1, title: 'Density & Meniscus Lab',
     idea: 'Density = mass ÷ volume. Denser objects sink; always read the meniscus bottom.',
-    challenge: 'Pick Copper (8.96 g/cm³) and watch the water rise by 8.0 mL!',
+    challenge: 'Pick Copper: the water still rises 8.0 mL. Same size, more mass, so higher density!',
     trick: 'Heart trick: D = M / V (draw a heart, slice it horizontally!).',
     trap: 'Reading the meniscus edge or forgetting units costs −1 every time!',
     init: { metal: 0 }, // 0:Al, 1:Fe, 2:Cu, 3:Pb
@@ -478,7 +1974,7 @@ const LESSONS = [
         { n:'Pb', full:'Lead', d:11.3, m:90.4, col:'#334155', sinkY:310 }
       ];
       const m = metals[st.metal];
-      const cylVol = 30 + (st.metal === 0 ? 5.0 : st.metal === 1 ? 6.5 : 8.0);
+      const cylVol = 38; // 30.0 mL of water + a cube of 8.00 cm³
       const meniscusY = 340 - (cylVol - 25) * 14;
       const needleAng = -45 + (m.d / 12) * 90;
       return `<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
@@ -898,7 +2394,7 @@ const LESSONS = [
       const r = st.route;
       const calc = [
         '22.0 g ÷ 44.01 = 0.500 mol',
-        '2.50 mol × 18.02 = 45.0 g',
+        '2.00 mol × 18.02 = 36.0 g',
         '0.350 × 6.02×10²³ = 2.11×10²³',
         '0.750 mol × 22.4 = 16.8 L'
       ][r];
@@ -1210,7 +2706,7 @@ const LESSONS = [
       const poh = 14 - ph;
       const kind = ph < 7 ? 'ACID (Sour)' : ph === 7 ? 'NEUTRAL' : 'BASE (Slippery)';
       const col = ph < 4 ? '#e11d48' : ph < 7 ? '#f59e0b' : ph === 7 ? '#10b981' : ph < 11 ? '#0284c7' : '#7c3aed';
-      const ex = ph<=2?'Lemon':ph<=5?'Coffee':ph===7?'Water':ph<=10?'Soap':ph===11?'Cleaner':'Bleach';
+      const ex = ['Lemon','Lemon','Vinegar','Tomato','Coffee','Milk','Water','Sea water','Baking soda','Soap','Cleaner','Bleach','Bleach'][ph - 1];
       const markerX = 46 + (ph / 14) * 508;
       return `<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
         <rect width="600" height="400" rx="22" fill="#ecfdf5"/>
@@ -2640,7 +4136,7 @@ function renderLessons(){
     <!-- Single-line Title + Lesson Tabs -->
     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
       <div class="flex items-center gap-2.5">
-        <span class="px-3 py-1 rounded-xl text-sm font-extrabold text-white" style="background:${unit.hex};">Unit ${unit.id}</span>
+        <span class="px-3 py-1 rounded-xl text-sm font-extrabold text-white whitespace-nowrap" style="background:${unit.hex};">Unit ${unit.id}</span>
         <h1 class="font-display text-2xl font-bold text-slate-900">${lesson.title}</h1>
       </div>
       <div class="flex items-center gap-1.5">

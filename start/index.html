@@ -45,7 +45,9 @@
   .best { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; color: var(--slate); }
   .best li { display: flex; gap: 8px; }
   .best li::before { content: "✓"; color: var(--green); font-weight: 800; }
-  .go { margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 16px; border-radius: 12px; background: var(--navy); color: #fff; font-size: 15px; font-weight: 700; }
+  .time { margin-top: auto; padding-top: 4px; display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--navy); }
+  .time::before { content: ""; width: 15px; height: 15px; flex: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2343596B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .go { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 16px; border-radius: 12px; background: var(--navy); color: #fff; font-size: 15px; font-weight: 700; }
   .choice:hover .go { background: #14232E; }
   .tag { align-self: flex-start; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: #6B5D3D; border: 1px solid var(--accent-line); text-transform: uppercase; letter-spacing: 0.06em; }
   .note { margin-top: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 16px 20px; font-size: 14px; color: var(--muted); }
@@ -83,24 +85,26 @@
     <section class="banner">
       <span class="badge">For Next Level tutors</span>
       <h1>What would you like to make?</h1>
-      <p>Pick a form. Each one builds the page automatically and emails a review link before anything is sent to a student.</p>
+      <p>Pick a form. The page builds on its own and a second AI checks it. Nothing goes to a student until a person approves it.</p>
     </section>
 
     <div class="choices">
       <a class="choice" id="study-hub" target="_blank" rel="noopener">
         <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
         <h2>Study Hub</h2>
-        <p>A custom interactive study site for any subject, from uploaded notes and worksheets or a short description.</p>
+        <p>An interactive study site for one unit or quiz, made from notes and worksheets or a short description.</p>
         <ul class="best"><li>Lessons with visuals and walkthroughs</li><li>Flashcards, games and practice tests</li><li>Any subject, any language</li></ul>
+        <div class="time">Ready to review in about 8 minutes</div>
         <span class="go">Open the Study Hub form &rarr;</span>
       </a>
       <a class="choice" id="large-uploads" target="_blank" rel="noopener">
-        <span class="tag">Large uploads</span>
+        <span class="tag">Finals and big tests</span>
         <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
-        <h2>Study Hub · Large Guides</h2>
-        <p>The same study sites, for big requests: many photos or long PDFs. It builds on GitHub, so there's no time limit.</p>
-        <ul class="best"><li>8–10+ photos or long PDFs</li><li>Full review guides and finals</li><li>Same review email and link</li></ul>
-        <span class="go">Open the Large Guides form &rarr;</span>
+        <h2>Study Guide</h2>
+        <p>One big guide for a final or a big test, made from many photos or long PDFs.</p>
+        <ul class="best"><li>Every unit of the test in one place</li><li>Walkthroughs of the student's own worksheets</li><li>Flashcards and a practice final</li></ul>
+        <div class="time">Ready to review in about 20 minutes</div>
+        <span class="go">Open the Study Guide form &rarr;</span>
       </a>
       <a class="choice featured" id="sat-act" target="_blank" rel="noopener">
         <span class="tag">New</span>
@@ -108,6 +112,7 @@
         <h2>SAT / ACT Homework</h2>
         <p>Interactive SAT and ACT homework: students answer first, then see a step-by-step explanation. Results come back to you.</p>
         <ul class="best"><li>Walk through the student's own homework</li><li>New AI questions or approved bank questions</li><li>Every answer checked by a second AI</li></ul>
+        <div class="time">Ready to review in about 4 minutes</div>
         <span class="go">Open the SAT/ACT form &rarr;</span>
       </a>
     </div>
